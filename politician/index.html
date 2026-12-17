@@ -6,6 +6,37 @@
 <meta name="color-scheme" content="light dark">
 <title>정치인 인명록</title>
 <link rel="stylesheet" href="style.css">
+<style>
+  /* 💬 남기고 싶은 말 — 게시판 버튼 (sync_github_pages.py 가 자동으로 넣습니다) */
+  .masthead-inner > .board-cta-wrap {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: end;
+    align-self: start;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 6px;
+  }
+  .masthead-inner > .board-cta-wrap .board-cta {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 2px 2px 0 var(--accent);
+  }
+  .masthead-inner > .board-cta-wrap .board-cta:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  @media (max-width: 640px) {
+    .masthead-inner > .board-cta-wrap {
+      grid-column: 1;
+      grid-row: auto;
+      justify-self: start;
+      margin: 0 0 8px;
+    }
+  }
+</style>
 </head>
 <body>
 
@@ -14,6 +45,9 @@
     <div class="switch-apps">
       <a class="switch-app" href="../officials/">🏛️ 공직자 인명록</a>
       <a class="switch-app" href="../business/">🏢 기업인 인명록</a>
+    </div>
+    <div class="board-cta-wrap">
+      <a class="switch-app board-cta" href="../board/?site=%EC%A0%95%EC%B9%98%EC%9D%B8">💬 남기고 싶은 말</a>
     </div>
     <p class="kicker"><span>의원 정리표</span><span class="kicker-dot">◆</span><span>2026. 12. 17 기준</span></p>
     <h1 class="masthead-title">정치인 인명록</h1>

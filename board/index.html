@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>💬 남기고 싶은 말 — 익명 게시판</title>
+<meta name="description" content="정치인·공직자·경영인 인명록에 남기고 싶은 말을 누구나 익명으로 쓰고, 4자리 비밀번호로 고치고 지울 수 있는 게시판">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="switch-apps">
+      <a class="switch-app" href="../politician/">🗞️ 정치인 인명록</a>
+      <a class="switch-app" href="../officials/">🏛️ 공직자 인명록</a>
+      <a class="switch-app" href="../business/">🏢 기업인 인명록</a>
+      <a class="switch-app" href="../">🏠 처음으로</a>
+    </div>
+    <p class="kicker"><span>익명 게시판</span><span class="kicker-dot">◆</span><span>4자리 비밀번호로 내 글 관리</span></p>
+    <h1 class="masthead-title">💬 남기고 싶은 말</h1>
+    <p class="masthead-sub">
+      하고 싶은 말, 그냥 적어 두세요. 회원가입 없이 누구나 쓸 수 있고,
+      내가 쓴 글과 댓글은 4자리 비밀번호로만 고치거나 지울 수 있습니다.
+    </p>
+  </div>
+</header>
+
+<main class="board-main">
+
+  <section class="board-bar" aria-label="게시판 조작">
+    <div class="filters" role="tablist" aria-label="사이트별 보기">
+      <button class="filter is-active" role="tab" aria-selected="true" data-site="전체">전체</button>
+      <button class="filter" role="tab" aria-selected="false" data-site="정치인">정치인</button>
+      <button class="filter" role="tab" aria-selected="false" data-site="공직자">공직자</button>
+      <button class="filter" role="tab" aria-selected="false" data-site="경영인">경영인</button>
+    </div>
+    <button class="write-toggle" id="write-toggle" type="button" aria-expanded="false" aria-controls="write-form">
+      ✍️ 글쓰기
+    </button>
+  </section>
+
+  <!-- 글쓰기 폼 -->
+  <form class="card write-card" id="write-form" hidden novalidate>
+    <h2 class="card-title">새 글 쓰기</h2>
+    <div class="field">
+      <label for="w-site">남기고 싶은 사이트명</label>
+      <div class="select-wrap">
+        <select id="w-site" name="site" required>
+          <option value="전체">전체</option>
+          <option value="정치인">정치인</option>
+          <option value="공직자">공직자</option>
+          <option value="경영인">경영인</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="w-title">제목</label>
+      <input id="w-title" name="title" type="text" maxlength="120" placeholder="한 줄로 남겨 주세요" required>
+    </div>
+    <div class="field">
+      <label for="w-content">내용</label>
+      <textarea id="w-content" name="content" rows="6" maxlength="5000" placeholder="하고 싶은 말을 적어 주세요." required></textarea>
+    </div>
+    <div class="field pin-field">
+      <label for="w-pin">비밀번호 4자리 <span class="hint">(수정·삭제할 때 확인합니다)</span></label>
+      <input id="w-pin" name="pin" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="0000" required>
+    </div>
+    <p class="form-msg" id="write-msg" role="status"></p>
+    <div class="form-actions">
+      <button class="btn ghost" type="button" id="write-cancel">취소</button>
+      <button class="btn primary" type="submit" id="write-submit">등록</button>
+    </div>
+  </form>
+
+  <p class="status-line" id="status-line" role="status"></p>
+
+  <section class="posts" id="post-list" aria-live="polite"></section>
+
+  <p class="empty" id="empty" hidden>
+    아직 남긴 말이 없습니다. 첫 번째 말을 남겨 보세요.
+  </p>
+
+  <footer class="board-foot">
+    <p>정치인 · 공직자 · 기업인 인명록과 함께 쓰는 익명 게시판입니다.</p>
+    <p class="foot-links">
+      <a href="../politician/">정치인 인명록</a> ·
+      <a href="../officials/">공직자 인명록</a> ·
+      <a href="../business/">기업인 인명록</a> ·
+      <a href="../">처음으로</a>
+    </p>
+  </footer>
+</main>
+
+<!-- 4자리 비밀번호 확인 창 -->
+<dialog class="pin-dialog" id="pin-dialog" aria-labelledby="pin-dialog-title">
+  <form method="dialog" class="pin-dialog-inner" id="pin-dialog-form">
+    <h2 id="pin-dialog-title">비밀번호 확인</h2>
+    <p class="pin-dialog-desc" id="pin-dialog-desc">4자리 비밀번호를 입력해 주세요.</p>
+    <input class="pin-input" id="pin-dialog-input" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="0000">
+    <p class="form-msg" id="pin-dialog-msg"></p>
+    <div class="form-actions">
+      <button class="btn ghost" type="button" value="cancel" id="pin-dialog-cancel">취소</button>
+      <button class="btn primary" type="submit" value="ok" id="pin-dialog-ok">확인</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
