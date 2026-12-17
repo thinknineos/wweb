@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>공직자 인명록</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="switch-apps">
+      <a class="switch-app" href="../politician/">🗞️ 정치인 인명록</a>
+      <a class="switch-app" href="../business/">🏢 기업인 인명록</a>
+    </div>
+    <p class="kicker"><span>주요공직자 정리표</span><span class="kicker-dot">◆</span><span>2026. 12. 17 기준</span></p>
+    <h1 class="masthead-title">공직자 인명록</h1>
+    <p class="masthead-sub">
+      수록 인물·자리 <strong id="m-total">3,858</strong>건 ·
+      판사 <strong id="m-judges">3,413</strong>명 ·
+      헌법재판관 <strong id="m-const">9</strong>명 ·
+      기관 구분 <strong id="m-orgs">20</strong>개 ·
+      수록 기사 <strong id="m-news">—</strong>건
+    </p>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="보기 전환">
+  <div class="tabbar-inner" role="tablist">
+    <button class="tab" id="tab-people" role="tab" aria-selected="true" aria-controls="panel-people" data-tab="people">
+      인물 찾기 <span class="num" id="tab-people-count">3,858</span>
+    </button>
+    <button class="tab" id="tab-orgs" role="tab" aria-selected="false" aria-controls="panel-orgs" data-tab="orgs">
+      기관·분야별 <span class="num" id="tab-org-count">20</span>
+    </button>
+  </div>
+</nav>
+
+<main>
+  <!-- 인물 찾기 -->
+  <section id="panel-people" role="tabpanel" aria-labelledby="tab-people">
+
+    <!-- ① 상단 현안 헤드라인 티커 -->
+    <section class="ticker" id="ticker" aria-label="공직·사법·검찰 현안 헤드라인">
+      <div class="ticker-bar">
+        <span class="ticker-label"><span class="accent">◆</span> 공직·사법 현안</span>
+        <div class="ticker-view" id="ticker-view">
+          <div class="ticker-track" id="ticker-track"></div>
+        </div>
+        <button class="ticker-more" id="ticker-more" type="button" aria-expanded="false" aria-controls="ticker-list">더 보기</button>
+      </div>
+      <div class="ticker-list" id="ticker-list" hidden></div>
+    </section>
+
+    <!-- ② 3단 그리드: 관심 사건 / 진행 재판 / 재판 결과 -->
+    <div class="cases-row">
+      <section class="cases" id="interest-sec" aria-label="대중들이 관심있는 사건">
+        <div class="cases-head">
+          <h2 class="cases-title"><span class="accent">◆</span> 대중들이 관심있는 사건</h2>
+          <span class="cases-note" id="interest-note"></span>
+        </div>
+        <p class="cases-sub">조선일보·동아일보·경향신문·뉴스타파 4개 매체에 실린, 지금 대한민국에서 대중이 가장 많이 읽는 사회·민생·안전 사건 기사입니다.</p>
+        <ul class="case-list" id="interest-list"></ul>
+        <div class="cases-foot"><button class="more-btn cases-more" id="interest-toggle" type="button" hidden>더 보기</button></div>
+      </section>
+
+      <section class="cases" id="ongoing-sec" aria-label="주요 진행 재판">
+        <div class="cases-head">
+          <h2 class="cases-title"><span class="accent">◆</span> 주요 진행 재판</h2>
+          <span class="cases-note" id="ongoing-note"></span>
+        </div>
+        <p class="cases-sub">지금 법정에서 심리 중인 주요 사건입니다. 사건명과 법원·진행 단계, 최근 보도일을 함께 적었습니다.</p>
+        <ul class="case-list" id="ongoing-list"></ul>
+        <div class="cases-foot"><button class="more-btn cases-more" id="ongoing-toggle" type="button" hidden>더 보기</button></div>
+      </section>
+
+      <section class="cases" id="results-sec" aria-label="주요 재판 결과">
+        <div class="cases-head">
+          <h2 class="cases-title"><span class="accent">◆</span> 주요 재판 결과</h2>
+          <span class="cases-note" id="results-note"></span>
+        </div>
+        <p class="cases-sub">최근 선고·결정된 주요 재판입니다. 결과 배지와 법원, 선고일(보도일 기준)을 함께 적었습니다.</p>
+        <ul class="case-list" id="results-list"></ul>
+        <div class="cases-foot"><button class="more-btn cases-more" id="results-toggle" type="button" hidden>더 보기</button></div>
+      </section>
+    </div>
+
+    <!-- ③ 검색 + 필터 + 주요 인물 + 목록 -->
+    <div class="search-row">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off"
+               placeholder="이름·직위·소속·시·도 검색 (예: 대법관, 서울중앙지법, 경찰청장)" aria-label="공직자 검색">
+        <button class="clear-q" id="clear-q" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="chips" id="sheet-chips" role="group" aria-label="시트 구분 필터"></div>
+      <div class="selects">
+        <div class="select-wrap">
+          <select id="field-select" aria-label="분야 필터"></select>
+        </div>
+        <div class="select-wrap">
+          <select id="org-select" aria-label="기관 필터"></select>
+        </div>
+        <div class="select-wrap">
+          <select id="sd-select" aria-label="시·도 필터"></select>
+        </div>
+        <div class="select-wrap">
+          <select id="status-select" aria-label="상태 필터"></select>
+        </div>
+        <label class="toggle" for="only-news">
+          <input type="checkbox" id="only-news">
+          <span class="track" aria-hidden="true"></span>
+          <span class="t-label">기사 수록 인물만</span>
+        </label>
+      </div>
+    </div>
+
+    <section class="featured" aria-label="기사를 모아 둔 주요 인물">
+      <div class="featured-head">
+        <h2 class="featured-title"><span class="accent">◆</span> 기사를 모아 둔 주요 인물</h2>
+        <div class="featured-tools">
+          <span class="featured-note" id="featured-note"></span>
+          <button class="fnav" id="feat-prev" type="button" aria-label="앞쪽 인물 보기" aria-controls="featured-list">‹</button>
+          <button class="fnav" id="feat-next" type="button" aria-label="뒤쪽 인물 보기" aria-controls="featured-list">›</button>
+        </div>
+      </div>
+      <div class="featured-list" id="featured-list"></div>
+    </section>
+
+    <div class="results-head">
+      <div class="results-count" id="results-count"></div>
+      <div class="sort-wrap">
+        <label for="sort-select">정렬</label>
+        <select id="sort-select">
+          <option value="default">기본순</option>
+          <option value="name">이름 가나다순</option>
+          <option value="news">기사 많은 순</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="list-col">
+        <ul class="people-list" id="people-list"></ul>
+        <div class="empty" id="empty-state" hidden></div>
+        <div class="more-wrap" id="more-wrap" hidden>
+          <button class="more-btn" id="more-btn" type="button">더 보기</button>
+        </div>
+      </div>
+
+      <aside class="detail-col" id="detail" aria-label="인물 상세"></aside>
+    </div>
+
+    <!-- 📜 지난 정보 (역사 아카이브) -->
+    <section class="archive" id="archive-sec" aria-label="지난 정보 아카이브">
+      <button class="archive-head" id="archive-toggle" type="button" aria-expanded="false" aria-controls="archive-body">
+        <span class="archive-title">📜 지난 정보 <span class="archive-sub">(아카이브)</span></span>
+        <span class="archive-count" id="archive-count">0건</span>
+        <span class="archive-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="archive-body" id="archive-body" hidden>
+        <p class="archive-note" id="archive-note"></p>
+        <div class="archive-days" id="archive-days"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- 기관·분야별 -->
+  <section id="panel-orgs" role="tabpanel" aria-labelledby="tab-orgs" hidden>
+    <p class="com-head" id="org-head"></p>
+    <div class="sum-strip" id="sum-strip"></div>
+    <div class="chips com-org-chips" id="org-field-chips" role="group" aria-label="분야 선택"></div>
+    <div class="com-grid" id="org-grid"></div>
+    <h2 class="sub-head" id="judge-head">판사 현황 <span class="num">3,413</span></h2>
+    <div class="com-grid" id="judge-grid"></div>
+    <h2 class="sub-head">판사 활동 상태 <span class="num">11</span></h2>
+    <div class="com-grid" id="activity-grid"></div>
+    <p class="foot-note" id="mil-note"></p>
+  </section>
+</main>
+
+<footer class="foot" id="foot">
+  <strong>출처</strong> · 주요공직자 정리표(2026.12.17 기준, xlsx) 전체 시트 —
+  주요공직자 480자리, 판사 3,413명, 헌법재판관 9명, 군판사 6자리(정원 33명 중 이름이 확인된 사람만).
+  이름·직위·소속·임명일만 실었고 생년월일·학력·가족 같은 개인 정보는 넣지 않았습니다.
+  기사는 조선일보·중앙일보·동아일보·경향신문·한겨레·뉴스타파·미디어몽구를 포함한 41개 매체에서 확인된 제목·날짜·원문 링크만 수록했습니다.
+</footer>
+
+<script src="data.js"></script>
+<script src="news.js"></script>
+<script src="cases.js"></script>
+<script src="topic_news.js"></script>
+<script src="history.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
