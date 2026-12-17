@@ -7,6 +7,12 @@
   const N = window.OF_NEWS || { meta: {}, persons: {}, outlets: [] };
   const C = window.OF_CASES || { interest: [], ongoing: [], results: [] };
   const T = window.OF_TOPIC_NEWS || { articles: [] };
+  const PC = window.ON_PERSON_CASES || { updatedAt: '', byPerson: {} };
+  const PERSON_CASES = PC.byPerson || {};
+  const CASE_COUNT = {};
+  Object.keys(PERSON_CASES).forEach(function (k) {
+    CASE_COUNT[k] = (PERSON_CASES[k] || []).length;
+  });
 
   const FIELDS = D.fields;
   const POOL = D.pool;
@@ -33,7 +39,10 @@
 
   // 검색 색인
   PEOPLE.forEach(function (p) {
-    p._idx = [p.name, p.pos, p.org, p.orgType, p.field, p.sd, p.note, p.src, p.sheets, p.court, p.actStatus, p.start, p.status]
+    const caseText = (PERSON_CASES[String(p.id)] || []).map(function (c) {
+      return [c.title, c.role, c.summary].filter(Boolean).join(' ');
+    }).join(' ');
+    p._idx = [p.name, p.pos, p.org, p.orgType, p.field, p.sd, p.note, p.src, p.sheets, p.court, p.actStatus, p.start, p.status, caseText]
       .filter(Boolean).join(' ').toLowerCase().replace(/\s+/g, '');
   });
 
@@ -276,6 +285,30 @@
     });
     sec.appendChild(ol);
     sec.appendChild(el('p', { class: 'sec-note', text: '갱신 때마다 이전 값을 지우지 않고 쌓아 둡니다 · 최신순' }));
+    return sec;
+  }
+
+  // 인물 상세 — ⚖️ 담당 재판 · 사건 이력 (person_cases.js)
+  // 정적 링크 예산(99칸)을 넘기지 않도록 사건 항목은 링크 없이 제목·출처를 글로만 적는다.
+  function personCasesSection(p) {
+    const rows = PERSON_CASES[String(p.id)] || [];
+    if (!rows.length) return null;
+    const sec = el('section', { class: 'd-sec d-cases' },
+      el('h3', {}, '⚖️ 담당 재판 · 사건 이력 ', el('span', { class: 'num', text: nf.format(rows.length) })));
+    const ol = el('ol', { class: 'pcase-list' });
+    rows.forEach(function (c) {
+      const li = el('li', { class: 'pcase' });
+      li.appendChild(el('div', { class: 'pcase-top' },
+        el('span', { class: 'pcase-title', text: c.title }),
+        c.role ? el('span', { class: 'badge role', text: c.role }) : null,
+        c.period ? el('span', { class: 'pcase-period', text: c.period }) : null
+      ));
+      if (c.summary) li.appendChild(el('p', { class: 'pcase-sum', text: c.summary }));
+      if (c.source) li.appendChild(el('p', { class: 'pcase-src', text: '출처 · ' + c.source }));
+      ol.appendChild(li);
+    });
+    sec.appendChild(ol);
+    sec.appendChild(el('p', { class: 'sec-note', text: '그 사람이 재판부·대법관·재판장·주심·수사 책임자로 맡았던 사건만 실었습니다 · 공개 판결·보도로 확인된 것' }));
     return sec;
   }
 
@@ -694,7 +727,10 @@
         el('span', { class: 'p-name', text: displayName(p) }),
         el('span', { class: 'p-sheet', text: (p.sheets || '').split(',').join('·') }),
         statusBadge(p),
-        (NEWS_COUNT[String(p.id)] > 0) ? el('span', { class: 'p-news', text: '기사 ' + NEWS_COUNT[String(p.id)] }) : null
+        (NEWS_COUNT[String(p.id)] > 0 || CASE_COUNT[String(p.id)] > 0) ? el('span', { class: 'p-chips' },
+          (NEWS_COUNT[String(p.id)] > 0) ? el('span', { class: 'p-news', text: '기사 ' + NEWS_COUNT[String(p.id)] }) : null,
+          (CASE_COUNT[String(p.id)] > 0) ? el('span', { class: 'p-cases', text: '사건 ' + CASE_COUNT[String(p.id)] }) : null
+        ) : null
       ),
       el('div', { class: 'p-meta' },
         p.pos ? segs.shift() : null,
@@ -817,6 +853,10 @@
 
     // 📜 지난 정보 — 이 인물의 변동 이력
     detailEl.appendChild(archivePersonSection(p));
+
+    // ⚖️ 담당 재판 · 사건 이력
+    const caseSec = personCasesSection(p);
+    if (caseSec) detailEl.appendChild(caseSec);
 
     // 수록 기사
     const arts = NEWS_PERSONS[String(p.id)] || [];
