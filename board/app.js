@@ -122,8 +122,12 @@
       state.signature = sig;
       state.lastLoaded = new Date();
       if (changed || !silent) render();
-      if (!silent) setStatus('');
-      else if (changed) setStatus('새 글이 올라왔습니다.', true);
+      if (!silent) {
+        setStatus('');
+        if (!state.posts.length && !state.editing) setFormOpen(true);
+      } else if (changed) {
+        setStatus('새 글이 올라왔습니다.', true);
+      }
       // 열려 있는 글의 댓글도 조용히 갱신
       if (silent) {
         Object.keys(state.open).forEach(function (id) {
@@ -355,8 +359,7 @@
         }
       }).then(function () {
         state.editing = null;
-        setStatus('글을 고쳤습니다.', true);
-        return refresh();
+        return refresh().then(function () { setStatus('글을 고쳤습니다.', true); });
       }).catch(function (err) {
         save.disabled = false;
         save.textContent = '저장';
@@ -418,14 +421,14 @@
         pin.value = '';
         btn.disabled = false;
         btn.textContent = '댓글 등록';
-        setStatus('댓글을 남겼습니다.', true);
-        return refresh();
-      }).then(function () { return loadComments(post.id); })
-        .catch(function (err) {
-          btn.disabled = false;
-          btn.textContent = '댓글 등록';
-          msg.textContent = err.message || '댓글을 남기지 못했습니다.';
-        });
+        return refresh().then(function () { return loadComments(post.id); })
+          .then(function () { setStatus('댓글을 남겼습니다.', true); })
+          .catch(function (err) {
+            btn.disabled = false;
+            btn.textContent = '댓글 등록';
+            msg.textContent = err.message || '댓글을 남기지 못했습니다.';
+          });
+      });
     });
 
     return wrap;
@@ -549,8 +552,7 @@
         delete state.open[post.id];
         delete state.comments[post.id];
         if (state.editing === post.id) state.editing = null;
-        setStatus('글을 삭제했습니다.', true);
-        return refresh();
+        return refresh().then(function () { setStatus('글을 삭제했습니다.', true); });
       });
   }
 
@@ -561,8 +563,9 @@
         return rest('/rpc/delete_board_comment', { method: 'POST', body: { p_id: comment.id, p_pin: pin } });
       }).then(function (done) {
         if (!done) return;
-        setStatus('댓글을 삭제했습니다.', true);
-        return refresh().then(function () { return loadComments(post.id); });
+        return refresh()
+          .then(function () { return loadComments(post.id); })
+          .then(function () { setStatus('댓글을 삭제했습니다.', true); });
       });
   }
 
@@ -580,7 +583,12 @@
     if (!writeForm) return;
     writeForm.hidden = !open;
     if (writeToggle) writeToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open && wTitle) setTimeout(function () { wTitle.focus(); }, 30);
+    if (!open) return;
+    // 빈 폼을 열 때는 지금 보고 있는 사이트를 미리 골라 준다
+    if (wSite && !wTitle.value && !wContent.value && !wPin.value && state.site !== '전체') {
+      wSite.value = state.site;
+    }
+    if (wTitle) setTimeout(function () { wTitle.focus(); }, 30);
   }
 
   if (writeToggle) {
@@ -622,8 +630,10 @@
         writeSubmit.textContent = '등록';
         setFormOpen(false);
         if (created && created.id) state.open[created.id] = true;
-        setStatus('글을 남겼습니다.', true);
-        return refresh();
+        var next = (created && created.site && created.site !== state.site)
+          ? setSite(created.site)
+          : refresh();
+        return next.then(function () { setStatus('글을 남겼습니다.', true); });
       }).catch(function (err) {
         writeSubmit.disabled = false;
         writeSubmit.textContent = '등록';
@@ -643,7 +653,7 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     state.signature = '';
-    refresh();
+    return refresh();
   }
   filterBtns.forEach(function (b) {
     b.addEventListener('click', function () { setSite(b.getAttribute('data-site')); });
