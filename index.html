@@ -25,8 +25,8 @@
   a.card:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(0,0,0,.10); border-color:var(--accent); }
   a.card:active { transform:translateY(0); }
   .emoji { font-size:26px; line-height:1; display:block; margin-bottom:10px; }
-  .card-title { font-size:19px; font-weight:800; margin:0 0 6px; letter-spacing:-.01em; }
-  .card-desc { font-size:13px; color:var(--sub); line-height:1.55; margin:0 0 12px; }
+  .card-title { font-size:16.5px; font-weight:800; line-height:1.4; margin:0 0 8px; letter-spacing:-.01em; word-break:keep-all; }
+  .card-desc { font-size:13px; color:var(--sub); line-height:1.55; margin:0 0 12px; word-break:keep-all; }
   .go { font-size:13px; font-weight:700; color:var(--accent); }
   footer { margin-top:22px; text-align:center; font-size:12px; color:var(--sub); line-height:1.6; }
 </style>
@@ -35,26 +35,26 @@
 <main>
   <header>
     <p class="kicker">매일 오전 8시 갱신 · 인명록 아카이브</p>
-    <h1>인명록 아카이브</h1>
+    <h1>당신들끼리 말고, 우리를 보세요.</h1>
     <p class="sub">보고 싶은 인명록을 고르면 새 화면에서 바로 열립니다.<br>외부 기사·입법·사건 링크는 누르면 새 탭에서 열립니다.</p>
   </header>
   <div class="cards">
     <a class="card" href="politician/">
       <span class="emoji" aria-hidden="true">🗞️</span>
-      <span class="card-title">정치인 인명록</span>
-      <p class="card-desc">국회의원·광역의원·기초의원·단체장·전직 정치인 인명록과 위원회·입법·기사·지난 정보 아카이브</p>
+      <span class="card-title">싸우지 말고 일 좀 하세요. 우리 편, 너희 편 말고 국민 편이요.</span>
+      <p class="card-desc">: 선거 때는 다 해줄 거 같이 말하는 사람들! 뽑히고 나면 뭘 하는지 제대로 보려고 만든 웹사이트</p>
       <span class="go">열기 →</span>
     </a>
     <a class="card" href="officials/">
       <span class="emoji" aria-hidden="true">🏛️</span>
-      <span class="card-title">공직자 인명록</span>
-      <p class="card-desc">판사·헌법재판관·검찰·정부·지자체 등 주요 공직자 인명록과 관심 사건·진행 재판·재판 결과</p>
+      <span class="card-title">법은 누구에게나 똑같아야 합니다. 힘 있는 사람한테만 너그럽지 마세요.</span>
+      <p class="card-desc">: 가해자는 단호하게, 권력자는 엄정하게! 공정하게 하는지 알아보려고 만든 웹사이트</p>
       <span class="go">열기 →</span>
     </a>
     <a class="card" href="business/">
       <span class="emoji" aria-hidden="true">🏢</span>
-      <span class="card-title">기업인 인명록</span>
-      <p class="card-desc">주요 기업인 인명록과 경제 뉴스·사건사고·경제 정보·기업 기사·지난 정보 아카이브</p>
+      <span class="card-title">지표 말고 장바구니를 보세요. 숫자는 좋다는데 우리 삶은 왜 그대로인가요?</span>
+      <p class="card-desc">: 일상은 가능하게, 먹고는 살아가게! 뻘소리 하는 가진자들에게 우리가 보고있다는 걸 보여주고 싶어 만든 웹사이트</p>
       <span class="go">열기 →</span>
     </a>
   </div>
