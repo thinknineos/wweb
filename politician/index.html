@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>정치인 인명록</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="switch-apps">
+      <a class="switch-app" href="../officials/">🏛️ 공직자 인명록</a>
+      <a class="switch-app" href="../business/">🏢 기업인 인명록</a>
+    </div>
+    <p class="kicker"><span>의원 정리표</span><span class="kicker-dot">◆</span><span>2026. 12. 17 기준</span></p>
+    <h1 class="masthead-title">정치인 인명록</h1>
+    <p class="masthead-sub">
+      국회의원·광역의원·기초의원·단체장·전직 정치인 <strong id="m-total">4,591</strong>명 ·
+      위원회 <strong id="m-committees">57</strong>개 ·
+      주요 인물 최근 기사 <strong id="m-news">—</strong>건 ·
+      최근 발의 법률안 <strong id="m-bills">—</strong>건 ·
+      계류 <strong id="m-pending">—</strong>건 ·
+      부결/철회 <strong id="m-rejected">—</strong>건
+    </p>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="보기 전환">
+  <div class="tabbar-inner" role="tablist">
+    <button class="tab" id="tab-people" role="tab" aria-selected="true" aria-controls="panel-people" data-tab="people">
+      인물 찾기 <span class="num" id="tab-people-count">4,591</span>
+    </button>
+    <button class="tab" id="tab-committees" role="tab" aria-selected="false" aria-controls="panel-committees" data-tab="committees">
+      위원회별 <span class="num" id="tab-committee-count">57</span>
+    </button>
+  </div>
+</nav>
+
+<main>
+  <!-- 인물 찾기 -->
+  <section id="panel-people" role="tabpanel" aria-labelledby="tab-people">
+    <!-- 정치인 전체 현안 헤드라인 티커 -->
+    <section class="topic-ticker" id="topic-ticker" aria-label="정치인 전체 현안 헤드라인" hidden>
+      <div class="ticker-bar">
+        <p class="ticker-label"><span class="tk-diamond" aria-hidden="true">◆</span>정치 현안</p>
+        <div class="ticker-view" id="ticker-view">
+          <div class="ticker-track" id="ticker-track"></div>
+        </div>
+        <button class="ticker-toggle" id="ticker-toggle" type="button" aria-expanded="false" aria-controls="topic-panel">더 보기</button>
+      </div>
+      <div class="topic-panel" id="topic-panel" hidden>
+        <div class="topic-head">
+          <h2 class="topic-title"><span class="accent">◆</span> 정치인·국회·지방의회 현안 기사</h2>
+          <span class="topic-note" id="topic-note"></span>
+        </div>
+        <ol class="topic-list" id="topic-list"></ol>
+        <p class="topic-foot">매체 배지·날짜·헤드라인 순이며, 제목을 누르면 원문이 열립니다.</p>
+      </div>
+    </section>
+
+    <div class="bills-row">
+    <section class="bills" id="bills-sec" aria-label="주요 입법 내역" hidden>
+      <div class="bills-head">
+        <h2 class="bills-title"><span class="accent">◆</span> 주요 입법 내역</h2>
+        <span class="bills-note" id="bills-note"></span>
+      </div>
+      <ul class="bill-list" id="bill-list"></ul>
+      <div class="bills-foot">
+        <button class="more-btn bills-more" id="bills-toggle" type="button" hidden>더 보기</button>
+      </div>
+    </section>
+
+    <section class="bills" id="pending-sec" aria-label="계류 중인 입법 내역" hidden>
+      <div class="bills-head">
+        <h2 class="bills-title"><span class="accent">◆</span> 계류 중인 입법 내역</h2>
+        <span class="bills-note" id="pending-note"></span>
+      </div>
+      <p class="bills-sub">제22대 국회에 계류 중인 법률안 가운데 발의 뒤 가장 오래 위원회 심사를 기다리는 순서입니다.</p>
+      <ul class="bill-list" id="pending-list"></ul>
+      <div class="bills-foot">
+        <button class="more-btn bills-more" id="pending-toggle" type="button" hidden>더 보기</button>
+      </div>
+    </section>
+
+    <section class="bills" id="rejected-sec" aria-label="부결/철회된 입법 내역" hidden>
+      <div class="bills-head">
+        <h2 class="bills-title"><span class="accent">◆</span> 부결/철회된 입법 내역</h2>
+        <span class="bills-note" id="rejected-note"></span>
+      </div>
+      <p class="bills-sub">제22대 국회에서 부결·철회·폐기로 끝난 법률안입니다. 위원회 대안으로 흡수된 ‘대안반영폐기’는 뺐습니다.</p>
+      <ul class="bill-list" id="rejected-list"></ul>
+      <div class="bills-foot">
+        <button class="more-btn bills-more" id="rejected-toggle" type="button" hidden>더 보기</button>
+      </div>
+    </section>
+    </div>
+
+    <div class="search-row" style="margin-top: 16px;">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off"
+               placeholder="이름·지역·정당·선거구·상임위 검색 (예: 서울 국민의힘, 교육위원회)" aria-label="정치인 검색">
+        <button class="clear-q" id="clear-q" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="chips" id="job-chips" role="group" aria-label="직군 필터"></div>
+      <div class="selects">
+        <div class="select-wrap">
+          <select id="sd-select" aria-label="시·도 필터"></select>
+        </div>
+        <div class="select-wrap">
+          <select id="party-select" aria-label="정당 필터"></select>
+        </div>
+        <label class="toggle" for="only-news">
+          <input type="checkbox" id="only-news">
+          <span class="track" aria-hidden="true"></span>
+          <span class="t-label">기사 수록 인물만</span>
+        </label>
+      </div>
+    </div>
+
+    <section class="featured" aria-label="기사가 모인 주요 인물">
+      <div class="featured-head">
+        <h2 class="featured-title"><span class="accent">◆</span> 기사를 모아 둔 주요 인물</h2>
+        <div class="featured-tools">
+          <span class="featured-note" id="featured-note"></span>
+          <button class="fnav" id="feat-prev" type="button" aria-label="앞쪽 인물 보기" aria-controls="featured-list">‹</button>
+          <button class="fnav" id="feat-next" type="button" aria-label="뒤쪽 인물 보기" aria-controls="featured-list">›</button>
+        </div>
+      </div>
+      <div class="featured-list" id="featured-list"></div>
+    </section>
+
+    <div class="results-head">
+      <div class="results-count" id="results-count"></div>
+      <div class="sort-wrap">
+        <label for="sort-select">정렬</label>
+        <select id="sort-select">
+          <option value="default">기본순</option>
+          <option value="name">이름 가나다순</option>
+          <option value="news">기사 많은 순</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="list-col">
+        <ul class="people-list" id="people-list"></ul>
+        <div class="empty" id="empty-state" hidden></div>
+        <div class="more-wrap" id="more-wrap" hidden>
+          <button class="more-btn" id="more-btn" type="button">더 보기</button>
+        </div>
+      </div>
+
+      <aside class="detail-col" id="detail" aria-label="인물 상세"></aside>
+    </div>
+
+    <!-- 📜 지난 정보 (역사 아카이브) -->
+    <section class="archive" id="archive-sec" aria-label="지난 정보 아카이브">
+      <button class="archive-head" id="archive-toggle" type="button" aria-expanded="false" aria-controls="archive-body">
+        <span class="archive-title">📜 지난 정보 <span class="archive-sub">(아카이브)</span></span>
+        <span class="archive-count" id="archive-count">0건</span>
+        <span class="archive-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="archive-body" id="archive-body" hidden>
+        <p class="archive-note" id="archive-note"></p>
+        <div class="archive-days" id="archive-days"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- 위원회별 -->
+  <section id="panel-committees" role="tabpanel" aria-labelledby="tab-committees" hidden>
+    <p class="com-head" id="com-head"></p>
+    <div class="chips com-org-chips" id="com-org-chips" role="group" aria-label="의회 선택"></div>
+    <div class="com-grid" id="com-grid"></div>
+  </section>
+</main>
+
+<footer class="foot" id="foot">
+  <strong>출처</strong> · 의원 정리표(2026.12.17 기준, xlsx) 전체 시트 —
+  전체통합 4,591명, 국회의원 321, 단체장 243, 전직정치인 60, 위원회별 57개.
+  기사는 조선일보·중앙일보·동아일보·경향신문·한겨레·뉴스타파·미디어몽구(유튜브)를 포함한 41개 매체에서 확인된 제목·날짜·원문 링크만 수록했습니다.
+  맨 위 ‘정치 현안’ 티커는 개인별 기사가 아니라 국회·정당·지방의회 전체에 걸린 현안 기사를
+  41개 매체의 RSS·검색과 네이버 뉴스 검색에서 모아 최신순으로 보여 줍니다(같은 사건은 한 건으로 묶음).
+  입법 내역은 국회 의안정보시스템(likms.assembly.go.kr)에서 옮겼습니다. 주요 입법 내역은 계류의안 목록의 최근 발의 법률안,
+  계류 중인 입법 내역은 같은 목록에서 가장 오래 계류된 법률안, 부결/철회된 입법 내역은 처리의안 목록에서 부결·철회·폐기로 끝난 법률안입니다.
+</footer>
+
+<script src="data.js"></script>
+<script src="news.js"></script>
+<script src="bills.js"></script>
+<script src="topic_news.js"></script>
+<script src="history.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
