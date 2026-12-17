@@ -289,7 +289,7 @@
   }
 
   // 인물 상세 — ⚖️ 담당 재판 · 사건 이력 (person_cases.js)
-  // 정적 링크 예산(99칸)을 넘기지 않도록 사건 항목은 링크 없이 제목·출처를 글로만 적는다.
+  // 출처 URL이 있으면 takeStaticLink로 링크를 연결한다 (GitHub Pages에서는 새 탭으로 바로 열림).
   function personCasesSection(p) {
     const rows = PERSON_CASES[String(p.id)] || [];
     if (!rows.length) return null;
@@ -304,7 +304,13 @@
         c.period ? el('span', { class: 'pcase-period', text: c.period }) : null
       ));
       if (c.summary) li.appendChild(el('p', { class: 'pcase-sum', text: c.summary }));
-      if (c.source) li.appendChild(el('p', { class: 'pcase-src', text: '출처 · ' + c.source }));
+      if (c.url) {
+        li.appendChild(el('p', { class: 'pcase-src' },
+          '출처 · ',
+          takeStaticLink(c.url, 'fact-link', (c.source || '원문 보기') + ' ↗')));
+      } else if (c.source) {
+        li.appendChild(el('p', { class: 'pcase-src', text: '출처 · ' + c.source }));
+      }
       ol.appendChild(li);
     });
     sec.appendChild(ol);
