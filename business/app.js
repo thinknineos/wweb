@@ -1236,6 +1236,12 @@
     }
     if (document.body) start();
     else document.addEventListener('DOMContentLoaded', start);
+    try {
+      var _pid = new URLSearchParams(window.location.search).get('person');
+      if (_pid && typeof openPerson === 'function') {
+        openPerson(Number(_pid));
+      }
+    } catch (e) {}
   })();
 
 })();
