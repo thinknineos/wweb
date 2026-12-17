@@ -7,33 +7,30 @@
 <title>공직자 인명록</title>
 <link rel="stylesheet" href="style.css">
 <style>
-  /* 💬 남기고 싶은 말 — 게시판 버튼 (sync_github_pages.py 가 자동으로 넣습니다) */
-  .masthead-inner > .board-cta-wrap {
-    grid-column: 2;
-    grid-row: 3;
-    justify-self: end;
-    align-self: start;
+  /* 💬 남기고 싶은 말 — 이동 버튼 맨 오른쪽 배치 (sync_github_pages.py 가 자동으로 넣습니다) */
+  .masthead-inner > .switch-apps,
+  .masthead-inner > .switch-links {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: flex-end;
-    margin-top: 6px;
+    gap: 6px;
   }
-  .masthead-inner > .board-cta-wrap .board-cta {
+  .masthead-inner .switch-app.board-cta {
     border-color: var(--accent);
     background: var(--accent-soft);
     box-shadow: 2px 2px 0 var(--accent);
   }
-  .masthead-inner > .board-cta-wrap .board-cta:hover {
+  .masthead-inner .switch-app.board-cta:hover {
     background: var(--accent);
     border-color: var(--accent);
     color: #fff;
     box-shadow: 2px 2px 0 var(--ink);
   }
   @media (max-width: 640px) {
-    .masthead-inner > .board-cta-wrap {
-      grid-column: 1;
-      grid-row: auto;
-      justify-self: start;
-      margin: 0 0 8px;
+    .masthead-inner > .switch-apps,
+    .masthead-inner > .switch-links {
+      justify-content: flex-start;
     }
   }
 </style>
@@ -45,8 +42,6 @@
     <div class="switch-apps">
       <a class="switch-app" href="../politician/">🗞️ 정치인 인명록</a>
       <a class="switch-app" href="../business/">🏢 기업인 인명록</a>
-    </div>
-    <div class="board-cta-wrap">
       <a class="switch-app board-cta" href="../board/?site=%EA%B3%B5%EC%A7%81%EC%9E%90">💬 남기고 싶은 말</a>
     </div>
     <p class="kicker"><span>공직자 정리표</span><span class="kicker-dot">◆</span><span>2026. 12. 17 기준</span></p>
