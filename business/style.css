@@ -896,6 +896,7 @@ section[hidden] { display: none !important; }
 .badge.status.임기만료후근무 { --c: #c07a1e; }
 .badge.status.확인필요 { --c: #7b8490; }
 .badge.status.공석 { --c: #a9413a; }
+.badge.status.해임 { --c: #a9413a; }
 .badge.status.전직 { --c: #7b7568; }
 .badge.status.사임 { --c: #8a867c; }
 .badge.status.상실 { --c: #c0602a; }

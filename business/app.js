@@ -114,6 +114,8 @@
   const OUTLET_NAME = {};
   const OUTLET_CAT = {};
   OUTLET_DEFS.forEach(function (o) { OUTLET_NAME[o.code] = o.name; OUTLET_CAT[o.code] = o.cat; });
+  // 41개 매체 밖 주요 보도 매체(예: YTN·연합뉴스) — 이름 표시용, 41개 매체 버튼 목록에는 넣지 않는다.
+  Object.keys(N.extraOutlets || {}).forEach(function (code) { OUTLET_NAME[code] = N.extraOutlets[code]; });
 
   const MARKET_ORDER = ['코스피', '코스닥', '코넥스'];
   const STATUS_ORDER = ['현직', '임기 만료 후 근무', '확인 필요', '공석'];
