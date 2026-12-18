@@ -397,7 +397,20 @@
 
   /* ───────────────────────── 📜 지난 정보 (역사 아카이브) ───────────────────────── */
   // history.js가 없거나 비어 있어도 화면이 깨지지 않게 기본값을 둔다.
-  const ARCHIVE = window.ARCHIVE_HISTORY || { updatedAt: '', personChanges: {}, pastItems: [] };
+  const ARCHIVE = window.ARCHIVE_HISTORY || { updatedAt: '', personChanges: {}, pastItems: [], personIssues: {} };
+  if (!ARCHIVE.personIssues || typeof ARCHIVE.personIssues !== 'object') ARCHIVE.personIssues = {};
+
+  // 과거 이슈 링크 — 풀에 같은 주소가 있으면 재사용하고(다른 곳에 붙어 있으면 새로 만든다), 없으면 새 앵커.
+  function archiveIssueLink(url, cls, text) {
+    if (!url) return el('span', { class: cls, text: text || '' });
+    const pooled = STATIC_LINKS.get(url);
+    if (pooled && (pooled.parentNode === STATIC_LINK_BOX || !pooled.isConnected)) {
+      pooled.className = cls || '';
+      pooled.textContent = text || '';
+      return pooled;
+    }
+    return el('a', { class: cls, href: url, text: text || '' });
+  }
   const ARCHIVE_PERSON_EMPTY_NOTE = function () {
     const base = String(ARCHIVE.baseDate || ARCHIVE.updatedAt || '2026-12-17').replace(/-/g, '. ').trim();
     return base + ' 기준 이후 변동 이력이 생기면 이곳에 누적됩니다.';
@@ -406,33 +419,59 @@
 
   function archiveDot(d) { return String(d || '').replace(/-/g, '. ').trim(); }
 
-  // 인물 상세 — 그 사람의 변동 이력(시간 역순)
+  // 인물 상세 — 과거 주요 이슈(성과·논란) + 갱신 변동 이력(시간 역순)
   function archivePersonSection(p) {
     const all = (ARCHIVE.personChanges || {})[String(p.id)] || [];
+    const issues = ((ARCHIVE.personIssues || {})[String(p.id)] || []).filter(function (x) { return x && x.title; });
     const sec = el('section', { class: 'd-sec arch-person' },
-      el('h3', {}, '📜 지난 정보 ', el('span', { class: 'num', text: nf.format(all.length) })));
-    if (!all.length) {
+      el('h3', {}, '📜 지난 정보 ', el('span', { class: 'num', text: nf.format(all.length + issues.length) })));
+    if (!all.length && !issues.length) {
       sec.appendChild(el('p', { class: 'no-news', text: ARCHIVE_PERSON_EMPTY_NOTE() }));
       return sec;
     }
-    const rows = all.map(function (c, i) { return { c: c, i: i }; }).sort(function (a, b) {
-      if (a.c.date !== b.c.date) return a.c.date < b.c.date ? 1 : -1;
-      return b.i - a.i;
-    });
-    const ol = el('ol', { class: 'hist-list' });
-    rows.forEach(function (r) {
-      const c = r.c;
-      ol.appendChild(el('li', { class: 'hist' },
-        el('span', { class: 'hist-date', text: archiveDot(c.date) }),
-        el('span', { class: 'hist-field', text: c.field || '변동' }),
-        el('span', { class: 'hist-val' },
-          el('span', { class: 'hist-before', text: c.before || '없음' }),
-          el('span', { class: 'hist-arrow', text: '→', 'aria-hidden': 'true' }),
-          el('span', { class: 'hist-after', text: c.after || '없음' })
-        )
-      ));
-    });
-    sec.appendChild(ol);
+    if (issues.length) {
+      const sorted = issues.map(function (it, i) { return { it: it, i: i }; }).sort(function (a, b) {
+        if (a.it.date !== b.it.date) return a.it.date < b.it.date ? 1 : -1;
+        return a.i - b.i;
+      });
+      const ul = el('ul', { class: 'issue-list' });
+      sorted.forEach(function (r) {
+        const it = r.it;
+        const kind = it.kind === '논란' ? '논란' : (it.kind === '성과' ? '성과' : (it.kind || '이슈'));
+        const kindCls = kind === '논란' ? 'is-bad' : (kind === '성과' ? 'is-good' : 'is-etc');
+        const li = el('li', { class: 'issue-item ' + kindCls });
+        li.appendChild(el('div', { class: 'issue-head' },
+          el('span', { class: 'issue-badge ' + kindCls, text: kind }),
+          el('span', { class: 'issue-date', text: archiveDot(it.date) }),
+          it.source ? el('span', { class: 'issue-source', text: it.source }) : null
+        ));
+        li.appendChild(el('div', { class: 'issue-title' },
+          archiveIssueLink(it.url, 'issue-link hist-issue-link', it.title)));
+        if (it.summary) li.appendChild(el('p', { class: 'issue-summary', text: it.summary }));
+        ul.appendChild(li);
+      });
+      sec.appendChild(ul);
+    }
+    if (all.length) {
+      const rows = all.map(function (c, i) { return { c: c, i: i }; }).sort(function (a, b) {
+        if (a.c.date !== b.c.date) return a.c.date < b.c.date ? 1 : -1;
+        return b.i - a.i;
+      });
+      const ol = el('ol', { class: 'hist-list' });
+      rows.forEach(function (r) {
+        const c = r.c;
+        ol.appendChild(el('li', { class: 'hist' },
+          el('span', { class: 'hist-date', text: archiveDot(c.date) }),
+          el('span', { class: 'hist-field', text: c.field || '변동' }),
+          el('span', { class: 'hist-val' },
+            el('span', { class: 'hist-before', text: c.before || '없음' }),
+            el('span', { class: 'hist-arrow', text: '→', 'aria-hidden': 'true' }),
+            el('span', { class: 'hist-after', text: c.after || '없음' })
+          )
+        ));
+      });
+      sec.appendChild(ol);
+    }
     sec.appendChild(el('p', { class: 'sec-note', text: '갱신 때마다 이전 값을 지우지 않고 쌓아 둡니다 · 최신순' }));
     return sec;
   }
@@ -465,9 +504,12 @@
   }
 
   function archiveItemNode(it) {
+    const titleNode = it.url
+      ? archiveIssueLink(it.url, 'arch-title arch-link hist-issue-link', it.title)
+      : el('span', { class: 'arch-title', text: it.title });
     return el('li', { class: 'arch-item' },
       el('span', { class: 'arch-sec', text: it.section || '' }),
-      el('span', { class: 'arch-title', text: it.title }),
+      titleNode,
       it.meta ? el('span', { class: 'arch-meta', text: it.meta }) : null
     );
   }

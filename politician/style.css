@@ -1419,3 +1419,44 @@ section[hidden] { display: none !important; }
 .hist-before { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1px; }
 .hist-arrow { color: var(--accent); margin: 0 6px; font-weight: 800; }
 .hist-after { color: var(--ink); font-weight: 700; }
+
+/* 과거 주요 이슈 — 성과(초록·파랑) / 논란(주황·빨강) */
+.issue-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.issue-item {
+  padding: 10px 0 10px 10px;
+  border-bottom: 1px solid var(--rule);
+  border-left: 3px solid var(--rule-2);
+  margin: 0 0 2px;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+}
+.issue-item.is-good { border-left-color: #1f8a5b; background: color-mix(in srgb, #1f8a5b 5%, var(--card)); }
+.issue-item.is-bad { border-left-color: #d2591b; background: color-mix(in srgb, #d2591b 5%, var(--card)); }
+.issue-item.is-etc { border-left-color: var(--ink-3); }
+.issue-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.issue-badge {
+  display: inline-block;
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em;
+  border-radius: 4px; padding: 1px 6px; line-height: 1.6;
+  border: 1px solid transparent; white-space: nowrap;
+}
+.issue-badge.is-good { color: #13633f; background: #e3f4ec; border-color: #9fd3bd; }
+.issue-badge.is-bad { color: #9c3a05; background: #fdeee2; border-color: #f0b992; }
+.issue-badge.is-etc { color: var(--ink-2); background: var(--paper-2); border-color: var(--rule-2); }
+.issue-date { font-family: var(--num); font-size: 11.5px; color: var(--ink-3); letter-spacing: 0.02em; }
+.issue-source { font-size: 11.5px; color: var(--ink-2); font-weight: 700; }
+.issue-title { font-size: 13.5px; font-weight: 700; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+.issue-link, .arch-title.arch-link {
+  color: var(--accent-deep, var(--accent));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.issue-link:hover, .arch-title.arch-link:hover { color: var(--ink); }
+.issue-summary {
+  margin: 4px 0 0; font-size: 12.5px; color: var(--ink-2);
+  line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .issue-item { padding-left: 8px; }
+}
