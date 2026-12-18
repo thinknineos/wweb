@@ -1,4 +1,4 @@
-/* 주요 기업인 인명록 — 경제지·기업 연감 느낌의 에디토리얼 스타일 */
+/* 주요 기업인 모아보기 — 경제지·기업 연감 느낌의 에디토리얼 스타일 */
 :root {
   color-scheme: light dark;
 
@@ -111,9 +111,10 @@ a { color: var(--link); }
 }
 .masthead-inner > .kicker,
 .masthead-inner > .masthead-title { grid-column: 1; }
-.masthead-inner > .masthead-sub { grid-column: 1 / -1; }
+.masthead-inner > .masthead-sub,
+.masthead-inner > .masthead-tagline { grid-column: 1 / -1; }
 
-/* 다른 인명록으로 이동 (prompt: 링크) */
+/* 다른 사이트로 이동 (prompt: 링크) */
 .switch-app {
   grid-column: 2;
   grid-row: 1 / span 2;
@@ -166,7 +167,8 @@ a { color: var(--link); }
   }
   .masthead-inner > .kicker { grid-row: 2; }
   .masthead-inner > .masthead-title { grid-row: 3; }
-  .masthead-inner > .masthead-sub { grid-row: 4; }
+  .masthead-inner > .masthead-tagline { grid-row: 4; }
+  .masthead-inner > .masthead-sub { grid-row: 5; }
 }
 .kicker {
   margin: 0 0 6px;
@@ -185,6 +187,18 @@ a { color: var(--link); }
   font-size: clamp(30px, 7.5vw, 46px);
   letter-spacing: -0.01em;
   line-height: 1.08;
+}
+.masthead-tagline {
+  margin: 10px 0 0;
+  font-family: var(--sans);
+  font-size: clamp(13.5px, 3.6vw, 15.5px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .masthead-sub {
   margin: 8px 0 0;
@@ -1333,7 +1347,7 @@ section[hidden] { display: none !important; }
 }
 .foot strong { color: var(--ink-2); }
 
-/* ═════════ 주요 공직자 인명록 — 추가분 ═════════ */
+/* ═════════ 주요 공직자 모아보기 — 추가분 ═════════ */
 
 /* ───────── 상단 현안 헤드라인 티커 ───────── */
 .ticker {
@@ -1546,7 +1560,7 @@ section[hidden] { display: none !important; }
 .tk-item a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
 
-/* ───────── 주요 기업인 인명록 추가분 ───────── */
+/* ───────── 주요 기업인 모아보기 추가분 ───────── */
 .switch-links {
   grid-column: 2;
   grid-row: 1 / span 2;

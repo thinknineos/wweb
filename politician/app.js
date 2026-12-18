@@ -1,4 +1,4 @@
-/* 정치인 인명록 — app.js (의존성 없음, 정적 파일만 사용) */
+/* 정치인 모아보기 — app.js (의존성 없음, 정적 파일만 사용) */
 (function () {
   'use strict';
 
@@ -901,7 +901,7 @@
     detailEl.appendChild(closeBtn);
 
     // 머리
-    detailEl.appendChild(el('p', { class: 'd-kicker', text: '인명록 No. ' + p.id }));
+    detailEl.appendChild(el('p', { class: 'd-kicker', text: '모아보기 No. ' + p.id }));
     detailEl.appendChild(el('h2', { class: 'd-name', text: p.name }));
     const duties = dutyItems(p);
     detailEl.appendChild(el('div', { class: 'd-badges' }, partyBadge(p.party), el('span', { class: 'badge plain', text: jobLabel(p) }),
