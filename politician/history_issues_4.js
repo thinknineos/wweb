@@ -1,0 +1,1 @@
+window.ARCHIVE_PERSON_ISSUES_4 = {};

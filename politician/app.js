@@ -399,6 +399,16 @@
   // history.js가 없거나 비어 있어도 화면이 깨지지 않게 기본값을 둔다.
   const ARCHIVE = window.ARCHIVE_HISTORY || { updatedAt: '', personChanges: {}, pastItems: [], personIssues: {} };
   if (!ARCHIVE.personIssues || typeof ARCHIVE.personIssues !== 'object') ARCHIVE.personIssues = {};
+  // history.js가 커지면 인물별 과거 이슈는 history_issues_N.js 조각으로 나뉘어 실린다 — 여기서 합친다.
+  (function () {
+    [1, 2, 3, 4].forEach(function (i) {
+      var part = window['ARCHIVE_PERSON_ISSUES_' + i];
+      if (!part || typeof part !== 'object') return;
+      Object.keys(part).forEach(function (pid) {
+        if (!ARCHIVE.personIssues[pid]) ARCHIVE.personIssues[pid] = part[pid];
+      });
+    });
+  })();
 
   // 과거 이슈 링크 — 풀에 같은 주소가 있으면 재사용하고(다른 곳에 붙어 있으면 새로 만든다), 없으면 새 앵커.
   function archiveIssueLink(url, cls, text) {
