@@ -723,7 +723,7 @@
     });
   })();
 
-  /* ───────────────────────── 입법 내역 세 묶음 ───────────────────────── */
+  /* ───────────────────────── 입법 내역 세 묶음 (본문 5건 미리보기 + 전체 보기 팝업) ───────────────────────── */
   const PN_BILLS = window.PN_BILLS || {};
   const BILLS = PN_BILLS.bills || [];
   const PENDING_BILLS = PN_BILLS.pendingBills || [];
@@ -732,88 +732,208 @@
   const COLLECTED_AT = String((PN_BILLS.meta && PN_BILLS.meta.collectedAt) || '').replace(/-/g, '.');
   // 피클 미니앱 판별 — GitHub Pages판은 정적 링크 풀을 빼고 빌드되어 STATIC_LINK_BOX 가 없다.
   const IS_MINI_APP = typeof STATIC_LINK_BOX !== 'undefined' && !!STATIC_LINK_BOX;
-  // 미니앱은 페이지당 서로 다른 링크 100개까지만 클릭 이동이 허용된다 — 풀에 없는 링크를 펼졌을 때 안내.
+  // 미니앱은 페이지당 서로 다른 링크 100개까지만 클릭 이동이 허용된다 — 팝업에 전체 목록을 열었을 때 안내.
   const BILL_LINK_NOTE = '※ 피클 미니앱에서는 각 목록의 맨 위 15건까지 원문이 바로 열리고, 나머지는 웹사이트(thinknineos.github.io/wweb/politician)에서 열립니다.';
 
   function dotted(d) { return String(d || '').replace(/-/g, '.'); }
 
+  function billItemNode(cfg, b) {
+    const li = el('li', { class: 'bill' });
+    li.appendChild(takeStaticLink(b.url, 'bill-name', b.name));
+    const meta = el('div', { class: 'bill-meta' });
+    if (cfg.badge && b.result) {
+      meta.appendChild(el('span', { class: 'bill-badge', 'data-result': b.result, text: b.result }));
+    }
+    if (cfg.stage && b.stage) {
+      meta.appendChild(el('span', { class: 'bill-stage', text: b.stage }));
+    }
+    const p = b.pid != null ? BY_ID.get(b.pid) : null;
+    if (p) {
+      const btn = el('button', { class: 'bill-proposer', type: 'button', text: p.name });
+      btn.addEventListener('click', function () {
+        if (billModalState && billModalState.open) closeBillModal();
+        openPerson(p.id);
+      });
+      meta.appendChild(btn);
+    } else if (b.proposer) {
+      meta.appendChild(el('span', { class: 'bill-proposer plain', text: b.proposer }));
+    }
+    meta.appendChild(el('span', { class: 'bill-dot', text: '·' }));
+    const when = cfg.resultDate && b.resultDate ? b.resultDate : b.date;
+    meta.appendChild(el('span', { class: 'bill-date',
+      text: dotted(when) + (cfg.resultDate && b.resultDate ? ' 의결' : '') }));
+    if (b.committee) {
+      meta.appendChild(el('span', { class: 'bill-dot', text: '·' }));
+      meta.appendChild(el('span', { class: 'bill-cmt', text: b.committee }));
+    }
+    li.appendChild(meta);
+    return li;
+  }
+
+  function billHaystack(b) {
+    const p = b.pid != null ? BY_ID.get(b.pid) : null;
+    return [b.name, p ? p.name : '', b.proposer || '', b.committee || '', b.stage || '', b.result || '']
+      .join(' ').replace(/\s+/g, ' ').toLowerCase();
+  }
+
+  /* ── 전체 목록 팝업(모달) ── */
+  let billModal = null;
+  let billModalState = null;
+
+  function ensureBillModal() {
+    if (billModal) return billModal;
+    const root = el('div', { class: 'bill-modal', id: 'bill-modal', hidden: '', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'bill-modal-title' });
+    const backdrop = el('div', { class: 'bill-modal-backdrop' });
+    const panel = el('div', { class: 'bill-modal-panel', role: 'document' });
+    const titleEl = el('h2', { class: 'bill-modal-title', id: 'bill-modal-title' });
+    const closeEl = el('button', { class: 'bill-modal-close', id: 'bill-modal-close', type: 'button', 'aria-label': '입법 내역 팝업 닫기', text: '✕' });
+    const searchEl = el('input', { class: 'bill-modal-search', id: 'bill-modal-search', type: 'search',
+      placeholder: '의안명·대표발의자·소관위원회 검색', 'aria-label': '입법 내역 검색', autocomplete: 'off', enterkeyhint: 'search' });
+    const countEl = el('span', { class: 'bill-modal-count', id: 'bill-modal-count' });
+    const noteEl = el('p', { class: 'bills-link-note bill-modal-note', id: 'bill-modal-note', hidden: '' });
+    const listEl = el('ul', { class: 'bill-list bill-modal-list', id: 'bill-modal-list' });
+    const emptyEl = el('p', { class: 'bill-modal-empty', id: 'bill-modal-empty', hidden: '', text: '검색 결과가 없습니다.' });
+
+    panel.appendChild(el('div', { class: 'bill-modal-head' }, titleEl, closeEl));
+    panel.appendChild(el('div', { class: 'bill-modal-tools' }, searchEl, countEl));
+    panel.appendChild(noteEl);
+    panel.appendChild(listEl);
+    panel.appendChild(emptyEl);
+    root.appendChild(backdrop);
+    root.appendChild(panel);
+    document.body.appendChild(root);
+
+    closeEl.addEventListener('click', closeBillModal);
+    backdrop.addEventListener('click', closeBillModal);
+    root.addEventListener('click', function (e) { if (e.target === root) closeBillModal(); });
+    searchEl.addEventListener('input', renderBillModalList);
+
+    billModal = { root: root, backdrop: backdrop, panel: panel, titleEl: titleEl, closeEl: closeEl,
+      searchEl: searchEl, countEl: countEl, noteEl: noteEl, listEl: listEl, emptyEl: emptyEl };
+    return billModal;
+  }
+
+  function onBillModalKeydown(e) {
+    const k = e.key || '';
+    if (k === 'Escape' || k === 'Esc' || e.keyCode === 27) {
+      if (e.preventDefault) e.preventDefault();
+      closeBillModal();
+    }
+  }
+
+  function openBillModal(cfg) {
+    if (billModalState && billModalState.open) return;
+    const items = cfg.items || [];
+    if (!items.length) return;
+    const m = ensureBillModal();
+    const prevScrollY = (typeof window.scrollY === 'number') ? window.scrollY : 0;
+    billModalState = {
+      cfg: cfg, items: items, open: true,
+      rows: items.map(function (b) { return { b: b, hay: billHaystack(b) }; }),
+      prevFocus: document.activeElement,
+      prevScrollY: prevScrollY,
+      prevBodyOverflow: document.body.style.overflow,
+      prevHtmlOverflow: document.documentElement.style.overflow
+    };
+    // 미리보기가 빌려 쓰고 있던 정적 링크를 풀에 돌려놓는다 — 팝업 목록이 같은 링크를 이어받는다.
+    parkStaticLinks(cfg.list);
+    m.titleEl.textContent = '';
+    m.titleEl.append(cfg.modalTitle || cfg.label || '', ' ', el('span', { class: 'bill-modal-total', text: '총 ' + nf.format(items.length) + '건' }));
+    m.searchEl.value = '';
+    m.root.hidden = false;
+    document.body.classList.add('bill-modal-open');
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    document.addEventListener('keydown', onBillModalKeydown);
+    renderBillModalList();
+    try { m.searchEl.focus({ preventScroll: true }); } catch (e) { /* 구형 브라우저 */ }
+  }
+
+  function closeBillModal() {
+    if (!billModalState || !billModalState.open) return;
+    const st = billModalState;
+    const m = ensureBillModal();
+    parkStaticLinks(m.listEl);
+    m.listEl.textContent = '';
+    m.noteEl.hidden = true;
+    m.noteEl.textContent = '';
+    m.root.hidden = true;
+    document.removeEventListener('keydown', onBillModalKeydown);
+    document.body.classList.remove('bill-modal-open');
+    document.body.style.overflow = st.prevBodyOverflow || '';
+    document.documentElement.style.overflow = st.prevHtmlOverflow || '';
+    billModalState = null;
+    st.cfg.paintPreview();          // 본문 미리보기 5건을 정적 링크와 함께 되살린다
+    if (st.prevFocus && typeof st.prevFocus.focus === 'function' && document.contains(st.prevFocus)) {
+      try { st.prevFocus.focus({ preventScroll: true }); } catch (e) { /* 무시 */ }
+    }
+    if (typeof window.scrollY === 'number' && st.prevScrollY && Math.abs(window.scrollY - st.prevScrollY) > 1) {
+      try { window.scrollTo(0, st.prevScrollY); } catch (e) { /* 무시 */ }
+    }
+  }
+
+  function renderBillModalList() {
+    if (!billModalState || !billModalState.open) return;
+    const st = billModalState;
+    const m = ensureBillModal();
+    const q = String(m.searchEl.value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    const tokens = q ? q.split(' ').filter(Boolean) : [];
+    const rows = tokens.length
+      ? st.rows.filter(function (r) {
+        for (let i = 0; i < tokens.length; i++) { if (r.hay.indexOf(tokens[i]) < 0) return false; }
+        return true;
+      })
+      : st.rows;
+    parkStaticLinks(m.listEl);
+    m.listEl.textContent = '';
+    rows.forEach(function (r) { m.listEl.appendChild(billItemNode(st.cfg, r.b)); });
+    m.emptyEl.hidden = rows.length > 0;
+    m.countEl.textContent = tokens.length
+      ? ('검색 ' + nf.format(rows.length) + '건 / 전체 ' + nf.format(st.items.length) + '건')
+      : ('전체 ' + nf.format(st.items.length) + '건');
+    if (IS_MINI_APP) {
+      const someUnpooled = rows.some(function (r) { return !STATIC_LINKS.has(r.b.url); });
+      m.noteEl.hidden = !someUnpooled;
+      m.noteEl.textContent = someUnpooled ? BILL_LINK_NOTE : '';
+    } else {
+      m.noteEl.hidden = true;
+      m.noteEl.textContent = '';
+    }
+  }
+
   function billSection(cfg) {
     const secEl = cfg.sec, listEl = cfg.list, noteEl = cfg.note, toggleEl = cfg.toggle;
     const items = cfg.items || [];
-    let open = false;
     if (!secEl || !listEl) return;
     if (!items.length) { secEl.hidden = true; return; }
     secEl.hidden = false;
 
-    const footEl = toggleEl ? toggleEl.parentNode : null;
-    let linkNoteEl = null;
-    if (footEl) {
-      linkNoteEl = el('p', { class: 'bills-link-note' });
-      linkNoteEl.hidden = true;
-      footEl.insertBefore(linkNoteEl, toggleEl);
-    }
-
-    function paint() {
+    // 본문에는 항상 5건 미리보기만 그린다 — 전체 목록은 팝업에서 본다.
+    cfg.paintPreview = function () {
       parkStaticLinks(listEl);
       listEl.textContent = '';
-      const shown = open ? items : items.slice(0, BILL_PREVIEW);
-      shown.forEach(function (b) {
-        const li = el('li', { class: 'bill' });
-        li.appendChild(takeStaticLink(b.url, 'bill-name', b.name));
-        const meta = el('div', { class: 'bill-meta' });
-        if (cfg.badge && b.result) {
-          meta.appendChild(el('span', { class: 'bill-badge', 'data-result': b.result, text: b.result }));
-        }
-        if (cfg.stage && b.stage) {
-          meta.appendChild(el('span', { class: 'bill-stage', text: b.stage }));
-        }
-        const p = b.pid != null ? BY_ID.get(b.pid) : null;
-        if (p) {
-          const btn = el('button', { class: 'bill-proposer', type: 'button', text: p.name });
-          btn.addEventListener('click', function () { openPerson(p.id); });
-          meta.appendChild(btn);
-        } else if (b.proposer) {
-          meta.appendChild(el('span', { class: 'bill-proposer plain', text: b.proposer }));
-        }
-        meta.appendChild(el('span', { class: 'bill-dot', text: '·' }));
-        const when = cfg.resultDate && b.resultDate ? b.resultDate : b.date;
-        meta.appendChild(el('span', { class: 'bill-date',
-          text: dotted(when) + (cfg.resultDate && b.resultDate ? ' 의결' : '') }));
-        if (b.committee) {
-          meta.appendChild(el('span', { class: 'bill-dot', text: '·' }));
-          meta.appendChild(el('span', { class: 'bill-cmt', text: b.committee }));
-        }
-        li.appendChild(meta);
-        listEl.appendChild(li);
+      items.slice(0, BILL_PREVIEW).forEach(function (b) {
+        listEl.appendChild(billItemNode(cfg, b));
       });
-      if (linkNoteEl) {
-        const someUnpooled = IS_MINI_APP && shown.some(function (b) { return !STATIC_LINKS.has(b.url); });
-        linkNoteEl.hidden = !someUnpooled;
-        linkNoteEl.textContent = someUnpooled ? BILL_LINK_NOTE : '';
-      }
-      if (footEl) footEl.classList.toggle('is-open', open);
       if (toggleEl) {
         toggleEl.hidden = items.length <= BILL_PREVIEW;
-        toggleEl.setAttribute('aria-expanded', open ? 'true' : 'false');
-        toggleEl.textContent = open
-          ? '접기'
-          : '더 보기 (' + nf.format(items.length - BILL_PREVIEW) + '건)';
+        toggleEl.setAttribute('aria-haspopup', 'dialog');
+        toggleEl.setAttribute('aria-controls', 'bill-modal');
+        toggleEl.setAttribute('aria-expanded', 'false');
+        toggleEl.textContent = '더 보기 (' + nf.format(items.length - BILL_PREVIEW) + '건)';
       }
-    }
+    };
 
     if (noteEl) noteEl.textContent = cfg.noteText(items);
     if (toggleEl) {
-      toggleEl.addEventListener('click', function () {
-        open = !open;
-        paint();
-      });
+      toggleEl.addEventListener('click', function () { openBillModal(cfg); });
     }
-    paint();
+    cfg.paintPreview();
   }
 
   billSection({
     sec: billsSecEl, list: billsListEl, note: billsNoteEl, toggle: billsToggleEl,
-    items: BILLS,
+    items: BILLS, label: '주요 입법 내역', modalTitle: '주요 입법 내역',
     noteText: function (items) {
       return nf.format(items.length) + '건 · ' + (COLLECTED_AT ? COLLECTED_AT + ' 기준' : '최근 수집');
     }
@@ -821,7 +941,7 @@
 
   billSection({
     sec: pendingSecEl, list: pendingListEl, note: pendingNoteEl, toggle: pendingToggleEl,
-    items: PENDING_BILLS, stage: true,
+    items: PENDING_BILLS, stage: true, label: '계류 중인 입법 내역', modalTitle: '계류 중인 입법 내역',
     noteText: function (items) {
       const oldest = items.map(function (b) { return b.date; }).sort()[0];
       return nf.format(items.length) + '건 · ' + (oldest ? dotted(oldest) + ' 발의분부터 계류' : '계류 중');
@@ -831,6 +951,7 @@
   billSection({
     sec: rejectedSecEl, list: rejectedListEl, note: rejectedNoteEl, toggle: rejectedToggleEl,
     items: REJECTED_BILLS, badge: true, resultDate: true,
+    label: '부결/철회된 입법 내역', modalTitle: '부결/철회된 입법 내역',
     noteText: function (items) {
       return nf.format(items.length) + '건 · 의결일 최신순';
     }
