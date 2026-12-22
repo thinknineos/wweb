@@ -751,6 +751,21 @@ section[hidden] { display: none !important; }
 .bill-date { font-family: var(--num); font-size: 12.5px; color: var(--ink-3); letter-spacing: 0.02em; }
 .bill-cmt { color: var(--ink-2); font-weight: 600; }
 .bills-foot { margin-top: auto; padding-top: 8px; text-align: center; }
+.bills-foot.is-open {
+  position: sticky;
+  bottom: env(safe-area-inset-bottom, 0px);
+  padding-bottom: 6px;
+  background: linear-gradient(to bottom, transparent, var(--card) 45%);
+  z-index: 2;
+}
+.bills-link-note {
+  margin: 0 0 6px;
+  font-size: 11px; line-height: 1.5;
+  color: var(--ink-3);
+  word-break: keep-all;
+  text-align: left;
+}
+.bills-link-note[hidden] { display: none !important; }
 .bills-more {
   padding: 7px 18px;
   font-size: 12.5px;

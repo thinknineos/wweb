@@ -730,6 +730,10 @@
   const REJECTED_BILLS = PN_BILLS.rejectedBills || [];
   const BILL_PREVIEW = 5;
   const COLLECTED_AT = String((PN_BILLS.meta && PN_BILLS.meta.collectedAt) || '').replace(/-/g, '.');
+  // 피클 미니앱 판별 — GitHub Pages판은 정적 링크 풀을 빼고 빌드되어 STATIC_LINK_BOX 가 없다.
+  const IS_MINI_APP = typeof STATIC_LINK_BOX !== 'undefined' && !!STATIC_LINK_BOX;
+  // 미니앱은 페이지당 서로 다른 링크 100개까지만 클릭 이동이 허용된다 — 풀에 없는 링크를 펼졌을 때 안내.
+  const BILL_LINK_NOTE = '※ 피클 미니앱에서는 각 목록의 맨 위 15건까지 원문이 바로 열리고, 나머지는 웹사이트(thinknineos.github.io/wweb/politician)에서 열립니다.';
 
   function dotted(d) { return String(d || '').replace(/-/g, '.'); }
 
@@ -740,6 +744,14 @@
     if (!secEl || !listEl) return;
     if (!items.length) { secEl.hidden = true; return; }
     secEl.hidden = false;
+
+    const footEl = toggleEl ? toggleEl.parentNode : null;
+    let linkNoteEl = null;
+    if (footEl) {
+      linkNoteEl = el('p', { class: 'bills-link-note' });
+      linkNoteEl.hidden = true;
+      footEl.insertBefore(linkNoteEl, toggleEl);
+    }
 
     function paint() {
       parkStaticLinks(listEl);
@@ -774,8 +786,15 @@
         li.appendChild(meta);
         listEl.appendChild(li);
       });
+      if (linkNoteEl) {
+        const someUnpooled = IS_MINI_APP && shown.some(function (b) { return !STATIC_LINKS.has(b.url); });
+        linkNoteEl.hidden = !someUnpooled;
+        linkNoteEl.textContent = someUnpooled ? BILL_LINK_NOTE : '';
+      }
+      if (footEl) footEl.classList.toggle('is-open', open);
       if (toggleEl) {
         toggleEl.hidden = items.length <= BILL_PREVIEW;
+        toggleEl.setAttribute('aria-expanded', open ? 'true' : 'false');
         toggleEl.textContent = open
           ? '접기'
           : '더 보기 (' + nf.format(items.length - BILL_PREVIEW) + '건)';
