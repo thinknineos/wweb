@@ -1194,3 +1194,268 @@ button:focus-visible, input:focus-visible, a:focus-visible {
 @media (max-height: 520px) {
   #era-badge-note { display: none; }
 }
+
+/* ---------- 도시 검색 별칭 · 이름 이력 타임라인 · 도시 팝업 ---------- */
+.res-alias {
+  font-weight: 700;
+  color: var(--amber-deep);
+  font-size: 12.5px;
+}
+.res-hist {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  background: #f7eedc;
+  border-left: 3px solid var(--amber);
+  border-radius: 4px;
+  padding: 3px 7px;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+.panel-then {
+  margin: 6px 0 8px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  background: #f7eedc;
+  border: 1px solid var(--sand-2);
+  border-radius: 8px;
+  padding: 6px 9px;
+  line-height: 1.45;
+}
+.panel-then strong {
+  color: var(--amber-deep);
+  font-size: 14px;
+}
+.panel-then-sub {
+  display: inline-block;
+  margin-left: 7px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.extra-city-note {
+  background: #fbf3e2;
+  border: 1px dashed var(--sand);
+  border-radius: 8px;
+  padding: 5px 8px;
+  margin: 6px 0 8px;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.city-history-summary {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: #f6ecd8;
+  border-radius: 8px;
+  padding: 5px 9px;
+  margin: 2px 0 8px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.name-timeline {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.nt-item {
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+}
+.nt-rail {
+  flex: none;
+  width: 16px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.nt-rail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 7px;
+  width: 2px;
+  background: var(--sand-2);
+}
+.nt-item:first-child .nt-rail::before { top: 9px; }
+.nt-item:last-child .nt-rail::before { bottom: calc(100% - 10px); }
+.nt-dot {
+  position: relative;
+  z-index: 1;
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--amber);
+}
+.nt-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 1px solid var(--sand-2);
+  border-radius: 8px;
+  padding: 5px 8px 6px;
+  background: var(--paper);
+}
+.nt-item.is-current .nt-body {
+  background: #fdf1d8;
+  border-color: var(--amber);
+  box-shadow: 0 0 0 1px rgba(208, 138, 78, 0.4);
+}
+.nt-item.is-current .nt-dot {
+  background: var(--amber-deep);
+  border-color: var(--amber-deep);
+}
+.nt-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nt-period {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--amber-deep);
+  background: #f3e6cf;
+  border: 1px solid var(--sand-2);
+  border-radius: 999px;
+  padding: 1px 7px;
+  line-height: 1.4;
+}
+.nt-now {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fffdf8;
+  background: var(--amber-deep);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+.nt-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 2px;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.nt-years {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+.nt-note {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.panel-aliases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 9px;
+}
+.alias-chip {
+  font-size: 11px;
+  color: var(--ink-soft);
+  background: var(--paper-2);
+  border: 1px solid var(--sand-2);
+  border-radius: 999px;
+  padding: 1px 7px;
+  line-height: 1.5;
+}
+
+/* Leaflet 도시 팝업 (소형 카드) */
+.city-detail-pop .leaflet-popup-content-wrapper {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 12px;
+  border: 1px solid var(--sand);
+  box-shadow: 0 8px 24px rgba(40, 26, 8, 0.28);
+}
+.city-detail-pop .leaflet-popup-tip {
+  background: var(--paper);
+}
+.city-detail-pop .leaflet-popup-content {
+  margin: 9px 11px 10px;
+  line-height: 1.4;
+  min-width: 205px;
+}
+.city-detail-pop .leaflet-popup-close-button {
+  color: var(--muted);
+}
+.city-pop .cp-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--amber-deep);
+  letter-spacing: 0.01em;
+}
+.city-pop .cp-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-top: 1px;
+}
+.city-pop .cp-en {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-left: 5px;
+}
+.city-pop .cp-then {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 3px;
+}
+.city-pop .cp-then strong {
+  color: var(--amber-deep);
+  font-size: 13px;
+}
+.city-pop .cp-hist {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  background: #f7eedc;
+  border-left: 3px solid var(--amber);
+  border-radius: 4px;
+  padding: 4px 7px;
+  margin-top: 5px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.city-pop .cp-hist-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--amber-deep);
+  margin-bottom: 1px;
+}
+.city-pop .cp-hint {
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-top: 5px;
+  line-height: 1.4;
+}
+.city-pop .cp-more {
+  margin-top: 6px;
+  width: 100%;
+  border: 1px solid var(--amber);
+  background: #fdf1d8;
+  color: var(--amber-deep);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+.city-pop .cp-more:hover { background: #f6dfba; }
+
+@media (max-width: 760px) {
+  .nt-name { font-size: 12.5px; }
+  .nt-note { font-size: 11px; }
+  .city-history-summary { font-size: 12px; }
+}

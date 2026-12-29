@@ -8,7 +8,8 @@
     markers: 'data/markers.json',
     cities: 'data/cities.json',
     searchIndex: 'data/search_index.json',
-    events: 'data/events.json'
+    events: 'data/events.json',
+    cityProfiles: 'data/city_profiles.json'
   };
 
   var state = {
@@ -16,6 +17,9 @@
     aliases: [],
     markers: [],
     cities: { by_year: {} },
+    cityProfiles: {},
+    extraCities: [],
+    cityProfileMeta: {},
     searchIndex: [],
     events: [],
     eventItems: [],
@@ -461,12 +465,144 @@
     });
   }
 
-  function selectCity(c, era) {
+  /* ---------------- 도시 이름 이력 프로필 ---------------- */
+  function cityProfileFor(c) {
+    if (!c) return null;
+    var id = c.id;
+    return (id && state.cityProfiles[id]) || null;
+  }
+
+  function shortCityName(name) {
+    var s = String(name == null ? '' : name).split(' (')[0].trim();
+    return s.replace(/\s*·\s*/g, '·');
+  }
+
+  function fmtRange(from, to) {
+    if (from == null && to == null) return '';
+    if (to == null) return fmtYear(from) + ' ~ 현재';
+    if (from == null) return '~ ' + fmtYear(to);
+    return fmtYear(from) + ' ~ ' + fmtYear(to);
+  }
+
+  function historyMatchesYear(h, year) {
+    if (!h) return false;
+    if (h.from != null && year < h.from) return false;
+    if (h.to != null && year > h.to) return false;
+    return true;
+  }
+
+  // 현재 보고 있는 시대에 해당하는 시대별 도시명 항목
+  function currentHistoryEntry(profile, year) {
+    if (!profile || !profile.name_history) return null;
+    for (var i = 0; i < profile.name_history.length; i++) {
+      var h = profile.name_history[i];
+      if (historyMatchesYear(h, year)) return { idx: i, item: h, text: shortCityName(h.name) };
+    }
+    return null;
+  }
+
+  function historyNameTokens(name) {
+    var out = [];
+    var s = String(name == null ? '' : name).trim();
+    if (!s) return out;
+    out.push(s);
+    var m = /^(.*?)\s*\((.*?)\)(.*)$/.exec(s);
+    if (m) {
+      [m[1], m[2], m[3].replace(/^[\s·]+|[\s·]+$/g, '')].forEach(function (p) {
+        if (p && p.trim()) out.push(p.trim());
+      });
+      m[2].split(/[·\/;,]/).forEach(function (p) { if (p.trim()) out.push(p.trim()); });
+    }
+    s.replace(/\([^)]*\)/g, '').split(/[·\/;,]/).forEach(function (p) { if (p.trim()) out.push(p.trim()); });
+    var seen = {}, res = [];
+    out.forEach(function (t) {
+      var k = t.toLowerCase();
+      if (k && !seen[k]) { seen[k] = true; res.push(t); }
+    });
+    return res;
+  }
+
+  function cityHistoryTimelineHtml(profile, year) {
+    if (!profile || !profile.name_history || !profile.name_history.length) return '';
+    var cur = currentHistoryEntry(profile, year);
+    var items = profile.name_history.map(function (h, i) {
+      var isCur = !!(cur && cur.idx === i);
+      var range = fmtRange(h.from, h.to);
+      return '<li class="nt-item' + (isCur ? ' is-current' : '') + '" data-cur="' + (isCur ? '1' : '0') + '">' +
+        '<div class="nt-rail"><span class="nt-dot"></span></div>' +
+        '<div class="nt-body">' +
+          '<div class="nt-head"><span class="nt-period">' + escapeHtml(h.period || '') + '</span>' +
+            (isCur ? '<em class="nt-now">지금 보는 시대</em>' : '') + '</div>' +
+          '<div class="nt-name">' + escapeHtml(h.name || '') + '</div>' +
+          (range ? '<div class="nt-years">' + escapeHtml(range) + '</div>' : '') +
+          (h.note ? '<div class="nt-note">' + escapeHtml(h.note) + '</div>' : '') +
+        '</div>' +
+      '</li>';
+    }).join('');
+    return '' +
+      '<div class="panel-sec-title">🏛 시대별 도시명 이력</div>' +
+      '<div class="city-history-summary">' + escapeHtml(profile.summary || '') + '</div>' +
+      '<ol class="name-timeline">' + items + '</ol>';
+  }
+
+  function cityAliasesHtml(profile) {
+    if (!profile || !profile.aliases || !profile.aliases.length) return '';
+    var chips = profile.aliases.map(function (a) {
+      return '<span class="alias-chip">' + escapeHtml(a) + '</span>';
+    }).join('');
+    return '<div class="panel-sec-title">검색 별칭</div><div class="panel-aliases">' + chips + '</div>';
+  }
+
+  function citySourcesHtml(c, profile) {
+    var html = '';
+    var base = (c && c.sources) || [];
+    if (base.length) {
+      html += '<div class="panel-sec-title">검증 출처 (인구 데이터)</div>' +
+        '<ul class="panel-sources">' + base.map(function (s) {
+          return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.label) + '</a></li>';
+        }).join('') + '</ul>';
+    }
+    var extra = (profile && profile.sources) || [];
+    if (extra.length) {
+      html += '<div class="panel-sec-title">도시명 이력 출처</div>' +
+        '<ul class="panel-sources history-sources">' + extra.map(function (s) {
+          return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.label) + '</a></li>';
+        }).join('') + '</ul>';
+    }
+    return html;
+  }
+
+  function openCityPopup(c, era) {
+    if (isMobileLayout()) return;   // 모바일에서는 「시기 설명」 드로어가 상세 카드를 바로 펼침
+    var mk = null;
+    for (var i = 0; i < state.cityItems.length; i++) {
+      var it = state.cityItems[i];
+      if (it.city.id === c.id || (it.city.ko === c.ko && it.city.en === c.en)) { mk = it.mk; break; }
+    }
+    if (!mk || !mk.bindPopup) return;
+    var prof = cityProfileFor(c);
+    var cur = prof ? currentHistoryEntry(prof, era.year) : null;
+    var html = '<div class="city-pop">' +
+      '<div class="cp-kicker">' + escapeHtml(era.label) + ' · ' + escapeHtml(era.title) + '</div>' +
+      '<div class="cp-title">' + escapeHtml(c.ko) + '<span class="cp-en">' + escapeHtml(c.en) + '</span></div>' +
+      (cur && cur.text && cur.text !== c.ko ? '<div class="cp-then">당시 이름 <strong>' + escapeHtml(cur.text) + '</strong></div>' : '') +
+      (prof ? '<div class="cp-hist"><span class="cp-hist-label">🏛 시대별 이름</span>' + escapeHtml(prof.summary) + '</div>' : '') +
+      '<div class="cp-hint">전체 이력과 출처는 오른쪽 상세 카드에서 볼 수 있습니다.</div>' +
+      '<button type="button" class="cp-more" data-city-id="' + escapeHtml(c.id || '') + '">상세 이력 보기 →</button>' +
+      '</div>';
+    mk.unbindPopup();
+    mk.bindPopup(html, { className: 'city-detail-pop', maxWidth: 280, minWidth: 220, offset: [0, -2], autoPan: false, closeButton: true });
+    mk.openPopup();
+  }
+
+  function selectCity(c, era, opts) {
+    opts = opts || {};
     clearSelection();
     setActiveMarker(null);
     ensureCitiesVisible();
     setActiveCity(cityKey(c, era.year));
     showCityPanel(c, era);
+    if (opts.popup !== false) openCityPopup(c, era);
   }
 
   function showCityPanel(c, era) {
@@ -475,6 +611,18 @@
       polityText = c.polity.ko + (c.polity.en && c.polity.en !== c.polity.ko ? ' (' + c.polity.en + ')' : '') + ' · 현대 ' + c.country_ko;
     } else {
       polityText = '경계 내 정치체 없음 · 현대 ' + c.country_ko;
+    }
+    var prof = cityProfileFor(c);
+    var cur = prof ? currentHistoryEntry(prof, era.year) : null;
+    var thenHtml = '';
+    if (prof) {
+      if (cur && cur.text && cur.text !== c.ko) {
+        thenHtml = '<div class="panel-then">이 시대의 이름 <strong>' + escapeHtml(cur.text) + '</strong>' +
+          '<span class="panel-then-sub">현재 표기: ' + escapeHtml(c.ko) + '</span></div>';
+      } else {
+        thenHtml = '<div class="panel-then">이 시대의 이름 <strong>' + escapeHtml(c.ko) + '</strong>' +
+          '<span class="panel-then-sub">시대별 변천은 아래 이력 참고</span></div>';
+      }
     }
     var html = '' +
       '<div class="panel-kicker">시대별 주요 도시 · ' + escapeHtml(era.label) + ' ' + escapeHtml(era.title) + '</div>' +
@@ -485,6 +633,7 @@
           '<div class="panel-en">' + escapeHtml(c.en) + '</div>' +
         '</div>' +
       '</div>' +
+      thenHtml +
       '<span class="panel-era">' + escapeHtml(era.label) + ' · ' + escapeHtml(era.title) + '</span>' +
       '<dl class="panel-meta">' +
         '<dt>소속 정체/지역</dt><dd>' + escapeHtml(polityText) + '</dd>' +
@@ -493,16 +642,45 @@
         '<dt>위경도</dt><dd>' + escapeHtml(fmtLatLon(c.lat, c.lon)) + '</dd>' +
       '</dl>' +
       '<p class="panel-desc">' + escapeHtml(c.desc || '') + '</p>' +
-      '<div class="panel-sec-title">검증 출처</div>' +
-      '<ul class="panel-sources">' +
-        (c.sources || []).map(function (s) {
-          return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.label) + '</a></li>';
-        }).join('') +
-      '</ul>' +
-      '<p class="panel-note">※ 인구는 사료·연구에 따른 추정치이며 집계 기준이 시대와 자료마다 다릅니다. 도시 위치는 각 데이터셋이 제시한 좌표를 따랐습니다.</p>' +
+      cityHistoryTimelineHtml(prof, era.year) +
+      cityAliasesHtml(prof) +
+      citySourcesHtml(c, prof) +
+      '<p class="panel-note">※ 인구는 사료·연구에 따른 추정치이며 집계 기준이 시대와 자료마다 다릅니다. 도시 위치는 각 데이터셋이 제시한 좌표를 따랐습니다. 시대별 이름 이력은 주요 왕조·시대 구분을 요약한 것으로, 연대와 명칭은 사료에 따라 차이가 있을 수 있습니다.</p>' +
       (era.source === 'approx-bc5000' ? '<p class="panel-note">※ 이 시대는 별도 경계·도시 자료가 없어 근접 기준 시점(기원전 5,000년)의 슬라이스·도시 정보를 참고용으로 표시합니다.</p>' : '');
     openPanel(html, 'city', c.ko);
     updateHash('');
+  }
+
+  // 시대별 상위 5개 도시 자료에 없는 참고 도시(서울·평양·개성·경주 등) 상세 카드
+  function showExtraCityPanel(profile, opts) {
+    opts = opts || {};
+    var era = state.eras[state.eraIndex];
+    var year = era ? era.year : null;
+    var cur = year != null ? currentHistoryEntry(profile, year) : null;
+    var thenHtml = '<div class="panel-then">' + (cur && cur.text ? '지금 보는 시대의 이름 <strong>' + escapeHtml(cur.text) + '</strong>' : '시대별 이름 이력은 아래 참고') + '</div>';
+    var html = '' +
+      '<div class="panel-kicker">참고 도시 · 시대별 도시명 이력</div>' +
+      '<div class="panel-title-row">' +
+        '<span class="panel-swatch city-swatch"></span>' +
+        '<div>' +
+          '<h2 class="panel-name">' + escapeHtml(profile.ko) + '</h2>' +
+          '<div class="panel-en">' + escapeHtml(profile.en) + '</div>' +
+        '</div>' +
+      '</div>' +
+      thenHtml +
+      (era ? '<span class="panel-era">' + escapeHtml(era.label) + ' · ' + escapeHtml(era.title) + '</span>' : '') +
+      '<dl class="panel-meta">' +
+        '<dt>위치</dt><dd>' + escapeHtml(fmtLatLon(profile.lat, profile.lon)) + '</dd>' +
+        '<dt>현대</dt><dd>' + escapeHtml(profile.ko) + ' (' + escapeHtml(profile.en) + ')</dd>' +
+      '</dl>' +
+      (profile.note ? '<p class="panel-note extra-city-note">※ ' + escapeHtml(profile.note) + '</p>' : '') +
+      cityHistoryTimelineHtml(profile, year) +
+      cityAliasesHtml(profile) +
+      citySourcesHtml(null, profile) +
+      '<p class="panel-note">※ 시대별 이름 이력은 주요 왕조·시대 구분을 요약한 것으로, 연대와 명칭은 사료에 따라 차이가 있을 수 있습니다.</p>';
+    openPanel(html, 'city', profile.ko);
+    updateHash('');
+    if (opts.fly) map.flyTo([profile.lat, profile.lon], profile.zoom || 4.5, { duration: 0.8 });
   }
 
   function ensureCitiesVisible() {
@@ -709,6 +887,7 @@
     opts = opts || {};
     idx = Math.max(0, Math.min(state.eras.length - 1, idx));
     state.eraIndex = idx;
+    map.closePopup();
     clearSelection();
     closePanel();
     setActiveMarker(null);
@@ -1028,17 +1207,31 @@
   function buildSearchBase() {
     var items = [];
     var nameKeys = {};
+    var cityGroups = {};
     state.searchIndex.forEach(function (n) {
       if (n.kind === 'city') {
-        var cidx = getEraIndexByYear(n.year);
-        var cera = cidx >= 0 ? state.eras[cidx] : null;
-        items.push({
-          kind: 'city',
-          main: n.ko,
-          sub: n.en + ' · ' + (n.country_ko || '') + ' · 주요 도시' + (cera ? ' · ' + cera.label + ' · ' + cera.title : ''),
-          tag: '주요 도시',
-          keys: [n.ko.toLowerCase(), n.en.toLowerCase(), String(n.country_ko || '').toLowerCase()],
-          data: n
+        // 같은 도시가 여러 시대에 중복 수록되어 있어도 검색 결과에는 도시당 한 줄로 묶는다.
+        var gid = n.id || (n.ko + '|' + n.en);
+        var g = cityGroups[gid];
+        if (!g) {
+          g = cityGroups[gid] = {
+            kind: 'city',
+            main: n.ko,
+            sub: n.en + ' · ' + (n.country_ko || '') + ' · 주요 도시',
+            tag: '주요 도시',
+            citySummary: n.summary || '',
+            keys: [],
+            keySeen: {},
+            data: { id: n.id || '', ko: n.ko, en: n.en, country_ko: n.country_ko || '', years: [], aliases: n.aliases || [], extra: false }
+          };
+          items.push(g);
+        }
+        g.data.years.push(n.year);
+        var extraKeys = (n.keys || []).concat(n.aliases || [], [n.ko, n.en, n.country_ko || '']);
+        extraKeys.forEach(function (k) {
+          if (!k) return;
+          var kl = String(k).toLowerCase();
+          if (!g.keySeen[kl]) { g.keySeen[kl] = true; g.keys.push(kl); }
         });
         return;
       }
@@ -1052,6 +1245,26 @@
         tag: '시대 이동',
         keys: [n.ko.toLowerCase(), n.en.toLowerCase(), (n.type_ko || '').toLowerCase()],
         data: n
+      });
+    });
+    // 시대별 상위 5개 도시 자료에 없는 참고 도시(서울·평양·개성·경주 등)도 검색 가능
+    state.extraCities.forEach(function (p) {
+      var keys = [], seen = {};
+      function addKey(k) {
+        if (!k) return;
+        var kl = String(k).toLowerCase();
+        if (!seen[kl]) { seen[kl] = true; keys.push(kl); }
+      }
+      (p.aliases || []).concat([p.ko, p.en]).forEach(addKey);
+      (p.name_history || []).forEach(function (h) { historyNameTokens(h.name).forEach(addKey); });
+      items.push({
+        kind: 'city',
+        main: p.ko,
+        sub: p.en + ' · 참고 도시 (지도 마커 없음)',
+        tag: '참고 도시',
+        citySummary: p.summary || '',
+        keys: keys,
+        data: { id: p.id, ko: p.ko, en: p.en, country_ko: '', years: [], aliases: p.aliases || [], extra: true, profile: p }
       });
     });
     state.aliases.forEach(function (a) {
@@ -1097,6 +1310,30 @@
     return -1;
   }
 
+  function aliasForDisplay(item, q) {
+    var al = (item.data && item.data.aliases) || [];
+    for (var i = 0; i < al.length; i++) {
+      var a = String(al[i]);
+      if (a.toLowerCase() === q) {
+        var ml = String(item.main).toLowerCase();
+        var el = String(item.data && item.data.en || '').toLowerCase();
+        if (a.toLowerCase() === ml || a.toLowerCase() === el) return null;
+        return a;
+      }
+    }
+    return null;
+  }
+
+  function matchedKeyFor(keys, q) {
+    var sub = null;
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (k === q) return k;
+      if (!sub && k.indexOf(q) >= 0) sub = k;
+    }
+    return sub;
+  }
+
   function runSearch(q) {
     q = q.trim().toLowerCase();
     state.searchActive = -1;
@@ -1110,12 +1347,24 @@
       var sc = scoreItem(q, item.main, item.keys);
       if (sc < 0) return;
       var it = item;
-      if (item.kind === 'name' || item.kind === 'city') {
+      var alias = null;
+      if (item.kind === 'city') {
+        alias = aliasForDisplay(item, q);
+        if (!alias) {
+          var mk = matchedKeyFor(item.keys, q);
+          if (mk && mk !== String(item.main).toLowerCase() && mk !== String(item.data.en || '').toLowerCase()) alias = mk;
+        }
+        if (item.data.extra) sc += 0.15;   // 같은 점수면 지도에 있는 도시를 먼저
+        it = {
+          kind: 'city', main: item.main, sub: item.sub, tag: item.tag,
+          citySummary: item.citySummary, keys: item.keys, data: item.data, alias: alias, query: q
+        };
+      } else if (item.kind === 'name') {
         var inEra = !!(era && item.data.year === era.year);
         if (inEra) sc -= 0.25;
         it = {
           kind: item.kind, main: item.main, sub: item.sub,
-          tag: inEra ? '지금 시대' : (item.kind === 'city' ? '주요 도시' : '시대 이동'), keys: item.keys, data: item.data
+          tag: inEra ? '지금 시대' : '시대 이동', keys: item.keys, data: item.data
         };
       } else if (item.kind === 'alias' && era && item.data.year === era.year) {
         sc -= 0.1;
@@ -1144,15 +1393,18 @@
 
   function renderSearchResults(q) {
     if (!state.searchItems.length) {
-      els.searchResults.innerHTML = '<li class="search-empty">‘' + escapeHtml(q) + '’에 맞는 지역·국가·시대가 없습니다. 다른 이름(예: 고조선, 로마, 조선)으로 검색해 보세요.</li>';
+      els.searchResults.innerHTML = '<li class="search-empty">‘' + escapeHtml(q) + '’에 맞는 지역·국가·시대가 없습니다. 다른 이름(예: 낙양, 장안, 고조선, 로마)으로 검색해 보세요.</li>';
       els.searchResults.hidden = false;
       els.searchInput.setAttribute('aria-expanded', 'true');
       return;
     }
     els.searchResults.innerHTML = state.searchItems.map(function (it, i) {
+      var mainHtml = escapeHtml(it.main);
+      if (it.alias) mainHtml += ' <span class="res-alias">(' + escapeHtml(it.alias) + ')</span>';
       return '<li class="search-item' + (i === state.searchActive ? ' active' : '') + '" role="option" data-idx="' + i + '">' +
-        '<span class="res-main">' + escapeHtml(it.main) + '<em class="res-tag">' + escapeHtml(it.tag) + '</em></span>' +
+        '<span class="res-main">' + mainHtml + '<em class="res-tag">' + escapeHtml(it.tag) + '</em></span>' +
         '<span class="res-sub">' + escapeHtml(it.sub) + '</span>' +
+        (it.citySummary ? '<span class="res-hist">🏛 시대별: ' + escapeHtml(it.citySummary) + '</span>' : '') +
       '</li>';
     }).join('');
     els.searchResults.hidden = false;
@@ -1177,7 +1429,8 @@
     } else if (item.kind === 'marker') {
       goToMarker(item.data);
     } else if (item.kind === 'city') {
-      goToCity(item.data);
+      if (item.data && item.data.extra) goToCitySearch(item.data, item.query || item.main);
+      else goToCitySearch(item.data, item.query || item.alias || item.main);
     } else if (item.kind === 'name') {
       goToName(item.data);
     } else if (item.kind === 'feature') {
@@ -1238,6 +1491,129 @@
     });
   }
 
+  // 검색어가 쓰이던 시기(시대별 도시명 이력)에 맞춰 이동할 시대를 고른다.
+  function tokenMatchScore(q, token) {
+    var a = String(token == null ? '' : token).toLowerCase().trim();
+    if (!a) return 0;
+    if (a === q) return 3;
+    if (q.length >= 2 && a.indexOf(q) >= 0) return 2;
+    return 0;
+  }
+
+  function matchedHistoryFor(profile, q) {
+    var matched = [];
+    if (!profile || !profile.name_history) return matched;
+    profile.name_history.forEach(function (h, i) {
+      var name = String(h.name || '');
+      var primary = name.split(' (')[0].trim();
+      var segs = primary.split(/\s*·\s*/);
+      var sc = 0;
+      // 1순위: 괄호 앞 대표 이름(또는 · 로 나눈 이름 조각)이 검색어와 정확히 같음
+      if (primary.toLowerCase() === q) sc = 4;
+      else {
+        for (var si = 0; si < segs.length; si++) {
+          if (segs[si].trim().toLowerCase() === q) { sc = 4; break; }
+        }
+      }
+      if (!sc) {
+        historyNameTokens(name).forEach(function (t) {
+          var ts = tokenMatchScore(q, t);
+          if (ts === 3) sc = Math.max(sc, 3);
+          else if (ts === 2) sc = Math.max(sc, 2);
+        });
+      }
+      if (sc >= 2) matched.push({ i: i, h: h, sc: sc });
+    });
+    matched.sort(function (a, b) { return b.sc - a.sc || a.i - b.i; });
+    return matched;
+  }
+
+  function pickCityYearForQuery(data, profile, q) {
+    var years = (data.years || []).slice().sort(function (a, b) { return a - b; });
+    if (!years.length) return null;
+    var era = state.eras[state.eraIndex];
+    var curYear = era ? era.year : null;
+    var matched = matchedHistoryFor(profile, q);
+    // 지금 보고 있는 시대가 검색어가 쓰이던 시기와 겹치고, 그 시대에 이 도시가 있으면 그대로 둔다.
+    if (curYear != null && years.indexOf(curYear) >= 0) {
+      if (!matched.length || matched.some(function (m) { return historyMatchesYear(m.h, curYear); })) return curYear;
+    }
+    if (matched.length) {
+      var topSc = matched[0].sc;
+      var top = matched.filter(function (m) { return m.sc === topSc; });
+      var inSpan = years.filter(function (y) {
+        return top.some(function (m) { return historyMatchesYear(m.h, y); });
+      });
+      if (inSpan.length) return inSpan[inSpan.length - 1];   // 그 이름이 쓰이던 시대 중 가장 늦은 시기
+      var ref = top[0].h;
+      var best = null, bd = Infinity;
+      years.forEach(function (y) {
+        var d = 0;
+        if (ref.from != null && y < ref.from) d = ref.from - y;
+        if (ref.to != null && y > ref.to) d = y - ref.to;
+        if (d < bd) { bd = d; best = y; }
+      });
+      if (best != null) return best;
+    }
+    return years[years.length - 1];   // 최근 대표 시대
+  }
+
+  function pickEraYearForExtra(profile, q) {
+    var matched = matchedHistoryFor(profile, q);
+    var ref = matched.length ? matched[0].h : (profile.name_history || [])[0];
+    if (!ref) return state.eras.length ? state.eras[state.eras.length - 1].year : null;
+    var from = ref.from != null ? ref.from : (ref.to != null ? ref.to : 0);
+    if (ref.to == null) {
+      // 현재까지 이어지는 이름이면 가장 최근 시대
+      var latestEra = null;
+      state.eras.forEach(function (e) { if (e.year >= from) latestEra = e.year; });
+      if (latestEra != null) return latestEra;
+    }
+    var to = ref.to != null ? ref.to : from;
+    var mid = from + (to - from) / 2;
+    var best = null, bd = Infinity;
+    state.eras.forEach(function (e) {
+      var d = Math.abs(e.year - mid);
+      if (d < bd) { bd = d; best = e.year; }
+    });
+    return best;
+  }
+
+  function goToCitySearch(data, q) {
+    var ql = String(q || '').toLowerCase().trim();
+    if (data.extra && data.profile) {
+      var p = data.profile;
+      var ey = pickEraYearForExtra(p, ql);
+      var eidx = ey != null ? getEraIndexByYear(ey) : -1;
+      var ep = eidx >= 0 ? setEra(eidx) : Promise.resolve();
+      return ep.then(function () {
+        map.flyTo([p.lat, p.lon], p.zoom || 4.5, { duration: 0.8 });
+        showExtraCityPanel(p);
+      });
+    }
+    var prof = state.cityProfiles[data.id] || null;
+    var year = pickCityYearForQuery(data, prof, ql);
+    if (year == null) {
+      var ys = (data.years || []).slice().sort(function (a, b) { return a - b; });
+      year = ys.length ? ys[ys.length - 1] : state.eras[state.eraIndex].year;
+    }
+    var idx = getEraIndexByYear(year);
+    var p2 = idx >= 0 ? setEra(idx) : Promise.resolve();
+    return p2.then(function () {
+      ensureCitiesVisible();
+      var era = state.eras[state.eraIndex];
+      if (!era) return;
+      var list = (state.cities.by_year && state.cities.by_year[String(era.year)]) || [];
+      var full = null;
+      for (var i = 0; i < list.length; i++) {
+        if ((data.id && list[i].id === data.id) || (list[i].ko === data.ko && list[i].en === data.en)) { full = list[i]; break; }
+      }
+      if (!full) return;
+      map.flyTo([full.lat, full.lon], 4.5, { duration: 0.8 });
+      selectCity(full, era);
+    });
+  }
+
   function goToCity(c) {
     var idx = getEraIndexByYear(c.year);
     var p = idx >= 0 ? setEra(idx) : Promise.resolve();
@@ -1249,7 +1625,7 @@
       var list = (state.cities.by_year && state.cities.by_year[String(c.year)]) || [];
       var full = null;
       for (var i = 0; i < list.length; i++) {
-        if (list[i].ko === c.ko && list[i].en === c.en) { full = list[i]; break; }
+        if ((c.id && list[i].id === c.id) || (list[i].ko === c.ko && list[i].en === c.en)) { full = list[i]; break; }
       }
       selectCity(full || c, era);
     });
@@ -1420,6 +1796,25 @@
   document.addEventListener('click', function (e) {
     if (!e.target.closest || !e.target.closest('.search-wrap')) closeSearch();
   });
+  // 도시 팝업의 「상세 이력 보기」 버튼: 데스크톱은 카드 상단으로, 모바일은 「시기 설명」 드로어를 다시 연다.
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.cp-more') : null;
+    if (!btn) return;
+    e.preventDefault();
+    map.closePopup();
+    var id = btn.getAttribute('data-city-id');
+    if (isMobileLayout()) {
+      for (var i = 0; i < state.cityItems.length; i++) {
+        if (state.cityItems[i].city.id === id) {
+          selectCity(state.cityItems[i].city, state.eras[state.eraIndex]);
+          break;
+        }
+      }
+    } else if (els.sidebar) {
+      els.sidebar.scrollTop = 0;
+      if (els.panel) els.panel.scrollTop = 0;
+    }
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       if (!els.aboutModal.hidden) { els.aboutModal.hidden = true; return; }
@@ -1463,7 +1858,8 @@
     fetchJson(DATA.markers),
     fetchJson(DATA.searchIndex),
     fetchJson(DATA.cities),
-    fetchJson(DATA.events)
+    fetchJson(DATA.events),
+    fetchJson(DATA.cityProfiles)
   ]).then(function (res) {
     state.eras = res[0];
     state.aliases = res[1];
@@ -1471,6 +1867,11 @@
     state.searchIndex = res[3];
     state.cities = res[4];
     state.events = (res[5] && res[5].events) || [];
+    state.cityProfiles = (res[6] && res[6].cities) || {};
+    state.cityProfileMeta = (res[6] && res[6].meta) || {};
+    state.extraCities = Object.keys(state.cityProfiles).map(function (k) {
+      return state.cityProfiles[k];
+    }).filter(function (p) { return p && p.map === false; });
     state.yearToEraIndex = {};
     state.eras.forEach(function (e, i) { state.yearToEraIndex[String(e.year)] = i; });
     state.eventServerMeta = (res[5] && res[5].meta) || {};
@@ -1516,6 +1917,9 @@
     goToName: goToName,
     goToMarker: goToMarker,
     goToCity: goToCity,
+    goToCitySearch: goToCitySearch,
+    showExtraCityPanel: showExtraCityPanel,
+    cityProfileFor: cityProfileFor,
     selectCity: selectCity,
     selectEventsForEra: selectEventsForEra,
     renderEvents: renderEvents,
