@@ -149,31 +149,43 @@
   map.createPane('basemapPane');
   map.getPane('basemapPane').style.zIndex = 250;
 
-  // 고해상도 지형도: 16200×8100 원본을 512px WebP 타일 682장(z=0..4)으로 잘라 두었습니다.
+  // EPSG:4326 세계 지도 타일 레이어(512px WebP, z=0..4 = 2×1 ~ 32×16).
   // Leaflet EPSG:4326 배율은 256·2^zoom 이므로 tileSize 512 + zoomOffset -1 이면
   // 지도 zoom 1 → 타일 z=0(2×1, 1024×512), 지도 zoom 5 → 타일 z=4(32×16, 16384×8192)입니다.
-  var terrainLayer = L.tileLayer('tiles/v3/{z}/{x}/{y}.webp', {
-    pane: 'basemapPane',
-    tileSize: 512,
-    zoomOffset: -1,
-    minNativeZoom: 1,
-    maxNativeZoom: 5,
-    minZoom: -1,   // 지도 minZoom(-1)·모바일 초기 줌(-0.39)에서도 타일이 지워지지 않도록
-    maxZoom: 6,
-    bounds: [[-90, -180], [90, 180]],
-    noWrap: true,
-    keepBuffer: 2,
-    updateWhenIdle: false,
-    className: 'terrain-tiles',
-    attribution: '고해상도 지형도: 사용자 제작 16,200×8,100 지형도'
-  });
+  function makeWorldTileLayer(dir, className, attribution) {
+    return L.tileLayer(dir + '/{z}/{x}/{y}.webp', {
+      pane: 'basemapPane',
+      tileSize: 512,
+      zoomOffset: -1,
+      minNativeZoom: 1,
+      maxNativeZoom: 5,
+      minZoom: -1,   // 지도 minZoom(-1)·모바일 초기 줌(-0.39)에서도 타일이 지워지지 않도록
+      maxZoom: 6,
+      bounds: [[-90, -180], [90, 180]],
+      noWrap: true,
+      keepBuffer: 2,
+      updateWhenIdle: false,
+      className: className,
+      attribution: attribution
+    });
+  }
 
-  var iceLayer = L.imageOverlay('assets/ice-age-world.jpg', [[-90, -180], [90, 180]], {
-    pane: 'basemapPane',
-    interactive: false,
-    className: 'ice-overlay',
-    alt: '빙하기 해안선 세계 지형도'
-  });
+  // 고해상도 지형도: 16200×8100 원본을 512px WebP 타일 682장(z=0..4)으로 잘라 두었습니다.
+  var terrainLayer = makeWorldTileLayer('tiles/v3', 'terrain-tiles', '고해상도 지형도: 사용자 제작 16,200×8,100 지형도');
+
+  // 빙하기 해안선: 지금은 2048×1024 축소본 이미지.
+  // 빙하기 원본(16200×8100)을 받으면
+  //   python3 work/history-atlas-build/build_tiles.py <빙하기_원본.jpg> work/history-atlas-site/tiles/ice --clean
+  // 로 타일을 만든 뒤 아래 ICE_TILES_DIR 을 'tiles/ice' 로만 바꾸면 고해상도 타일로 전환됩니다.
+  var ICE_TILES_DIR = null;
+  var iceLayer = ICE_TILES_DIR
+    ? makeWorldTileLayer(ICE_TILES_DIR, 'ice-tiles', '빙하기 해안선: 사용자 제작 지형도')
+    : L.imageOverlay('assets/ice-age-world.jpg', [[-90, -180], [90, 180]], {
+        pane: 'basemapPane',
+        interactive: false,
+        className: 'ice-overlay',
+        alt: '빙하기 해안선 세계 지형도'
+      });
 
   var BASEMAP_TEXT = {
     terrain: {
