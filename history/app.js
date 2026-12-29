@@ -679,7 +679,9 @@
   /* ---------------- 검색 ---------------- */
   function buildSearchBase() {
     var items = [];
+    var nameKeys = {};
     state.searchIndex.forEach(function (n) {
+      nameKeys[n.ko + '|' + n.en + '|' + n.year] = true;
       var idx = getEraIndexByYear(n.year);
       var era = idx >= 0 ? state.eras[idx] : null;
       items.push({
@@ -692,6 +694,8 @@
       });
     });
     state.aliases.forEach(function (a) {
+      // name_ko 검색 결과와 완전히 같은 별칭은 중복 줄을 만들지 않음
+      if (nameKeys[a.ko + '|' + a.en + '|' + a.year]) return;
       var idx = getEraIndexByYear(a.year);
       var era = idx >= 0 ? state.eras[idx] : null;
       items.push({
