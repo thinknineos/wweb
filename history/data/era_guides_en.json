@@ -1,0 +1,1219 @@
+{
+"meta": {
+"generated": "2026-12-30",
+"note": "English translations of era_guides.json (guides by id, regional_notes by id). URLs come from the Korean file."
+},
+"guides": {
+"g01": {
+"title": "Last Glacial Maximum — A World of Hunter-Gatherers",
+"range_label": "c. 20,000 yrs ago (20,000–13,001 BCE)",
+"politics": "A time with neither states nor cities. Bands of a few dozen mobile hunter-gatherers formed wide networks through kinship and marriage, establishing temporary camps wherever coastal and river resources were rich.",
+"culture": "Bone and antler tools, stone tools (hand axes, scrapers), cave paintings and carvings, and burial rites. People used needles, hide clothing and fire, spreading along coastal and inland routes as far as the Americas and Oceania.",
+"events": [
+"Last Glacial Maximum — sea level about 120 m lower than today, exposing the Bering Land Bridge and the Sahul Shelf",
+"People lived on land that is now sea, such as Doggerland and Sundaland/Sahul",
+"Ice sheets reached their greatest extent about 20,000 years ago, then began to melt slowly"
+],
+"source_labels": [
+"U.S. National Park Service (NPS) · Beringia",
+"NOAA Climate.gov · Climate change and global sea level",
+"Nature Communications · Batchelor et al. 2019 (ice-sheet reconstruction)"
+]
+},
+"g02": {
+"title": "Late Paleolithic · Glacial Retreat and the Dawn of the Neolithic",
+"range_label": "c. 15,000–10,000 yrs ago",
+"politics": "Still clan communities before states and writing. Groups resettling the lands left by retreating glaciers reduced seasonal movement, while late Paleolithic hunters migrated and spread tools and techniques.",
+"culture": "Blade and microlith tools, bows and spears, bone needles, the first domestication (dogs), graves and rituals. In East Asia regional pottery traditions such as Jomon and comb-pattern pottery began to appear.",
+"events": [
+"About 15,000 years ago, the end of the Ice Age — sea levels rose rapidly",
+"About 12,000–11,000 years ago, farming and herding began in the Fertile Crescent",
+"Around 10,000 BCE, pottery and settled cultures appeared across Eurasia"
+],
+"source_labels": [
+"UNESCO World Heritage · Sites of Human Evolution at Mount Carmel (Nahal Me'arot Caves)",
+"UNESCO World Heritage · Jomon Prehistoric Sites in Northern Japan",
+"University of Bradford (UK) · The Final Days of Doggerland"
+]
+},
+"g03": {
+"title": "Neolithic Revolution — Farming and Settlement",
+"range_label": "8000–6001 BCE",
+"politics": "Village communities of hundreds to thousands of people and their alliances. As food surpluses appeared, ritual leaders and chiefs emerged, sowing the seeds of social hierarchy.",
+"culture": "Cultivation of wheat, barley and rice; herding of goats, sheep and pigs; pottery, weaving and polished stone tools. Great sanctuaries and wall paintings such as Göbekli Tepe, Jericho and Çatalhöyük remain, along with skull rituals.",
+"events": [
+"About 8000 BCE, farming and herding settlements in the Fertile Crescent",
+"About 7100 BCE, the large farming village of Çatalhöyük (Anatolia)",
+"About 7000 BCE, millet and rice farming began in the Yellow and Yangtze River basins"
+],
+"source_labels": [
+"UNESCO World Heritage · Göbekli Tepe",
+"UNESCO World Heritage · Ancient Jericho/Tell es-Sultan",
+"UNESCO World Heritage · Neolithic Site of Çatalhöyük"
+]
+},
+"g04": {
+"title": "Spread of the Neolithic — Early Settlements and Trade",
+"range_label": "6000–3501 BCE",
+"politics": "Village alliances and chiefdoms. Community leaders who managed irrigation and storage grew in power, and trade and conflict between groups became more frequent.",
+"culture": "Ubaid pottery and irrigated farming (Mesopotamia), textiles and sacrifice rituals, long-distance trade in obsidian and shell ornaments. Comb-pattern pottery flourished on the Korean Peninsula and the Yangshao culture in China.",
+"events": [
+"6000–4000 BCE, the Ubaid culture and irrigated agriculture in Mesopotamia",
+"About 5000 BCE, the foundations of early settlements such as Uruk and Eridu",
+"About 4000 BCE, millet farming and painted pottery of the Yangshao culture in China"
+],
+"source_labels": [
+"The Metropolitan Museum of Art · Ubaid period (c. 5500–4000 BCE)",
+"Encyclopedia of Korean Culture · Neolithic Age"
+]
+},
+"g05": {
+"title": "Mesopotamia · Egypt — Birth of the First Civilizations",
+"range_label": "3500–2001 BCE",
+"politics": "Kings and temples ruled the Sumerian city-states (Uruk, Ur, Umma), walled cities with their own rulers. After Narmer's unification (c. 3100 BCE), Egypt built the Old Kingdom on the sacred kingship of the pharaoh and a bureaucracy.",
+"culture": "Cuneiform and hieroglyphs, ziggurats and the pyramids of Giza, the sexagesimal system, calendars and astronomy, temple economies and accounts. Bronze metallurgy, the wheel and the sail spread.",
+"events": [
+"About 3200 BCE, Uruk urban civilization and the appearance of cuneiform",
+"About 2600–2500 BCE, the Great Pyramid of Giza and the Sphinx",
+"2334 BCE, Sargon of Akkad builds the first empire"
+],
+"source_labels": [
+"The Metropolitan Museum of Art · Uruk: The First City",
+"The Metropolitan Museum of Art · The Origins of Writing",
+"UNESCO World Heritage · Memphis and its Necropolis (Pyramids of Giza)"
+]
+},
+"g06": {
+"title": "Bronze Age · Ancient Kingdoms",
+"range_label": "2000–1201 BCE",
+"politics": "Hammurabi's Babylonia, the Hittite capital Hattusa, Shang kingship, Mycenaean palace kingdoms, and Egypt's Middle and New Kingdoms. A stratified society of kings, priests, scribes and nobles took shape.",
+"culture": "Bronze weapons and ritual vessels, the Code of Hammurabi (c. 1754 BCE), Shang oracle bones, Cretan and Mycenaean scripts, Hittite diplomatic archives and iron, glass and weaving.",
+"events": [
+"About 1754 BCE, the Code of Hammurabi",
+"1274 BCE, the Battle of Kadesh (Egypt and the Hittites)",
+"About 1200 BCE, the invasions of the 'Sea Peoples' and the Late Bronze Age collapse in the eastern Mediterranean"
+],
+"source_labels": [
+"UNESCO World Heritage · Yinxu",
+"UNESCO World Heritage · Hattusha: the Hittite Capital",
+"The Metropolitan Museum of Art · Babylon"
+]
+},
+"g07": {
+"title": "Iron Age · Early Empires",
+"range_label": "1200–601 BCE",
+"politics": "The spread of iron; the Neo-Assyrian Empire (Assur, Nineveh); the kingdoms of Egypt, Phoenicia, Israel and Judah. In 550 BCE the Achaemenid Persian Empire united Eurasia in the largest empire yet seen.",
+"culture": "Iron farm tools and weapons (raising agricultural productivity), the alphabet and Phoenician script, Aramaic as a lingua franca, Olmec colossal heads in Mesoamerica, Zoroastrianism and monotheistic ideas.",
+"events": [
+"About 1200 BCE, iron spreads and the eastern Mediterranean and Shang dynasty are reshaped",
+"722 and 586 BCE, Assyria takes Samaria and Babylon destroys Jerusalem",
+"550 and 539 BCE, Cyrus founds the Persian Empire and conquers Babylon"
+],
+"source_labels": [
+"UNESCO World Heritage · Ashur (Qal'at Sherqat)",
+"UNESCO World Heritage · Persepolis",
+"UNESCO World Heritage · Pasargadae"
+]
+},
+"g08": {
+"title": "Spring and Autumn / Warring States · Classical Age · Gojoseon",
+"range_label": "600–201 BCE",
+"politics": "China's Five Hegemons of the Spring and Autumn period and Seven Warring States, and Qin's unification (221 BCE); Greek city-state democracy; Achaemenid Persia; the growth of Gojoseon; Magadha and Maurya in India.",
+"culture": "The Hundred Schools of Thought (Confucius, Laozi, Han Feizi), Greek philosophy, theater and history (Socrates, Plato), the founding of Buddhism, mandolin-shaped bronze daggers and dolmens.",
+"events": [
+"594 BCE, Solon's reforms; 508 BCE, Cleisthenes' democracy",
+"551 BCE, birth of Confucius; the Buddha's activity in the 5th century BCE",
+"221 BCE, Qin Shi Huang unifies China"
+],
+"source_labels": [
+"Encyclopedia of Korean Culture · Gojoseon",
+"Korean History On-line, New Korean History 「Culture, Society and Economy of Gojoseon」 · National Institute of Korean History",
+"Encyclopædia Britannica · Ancient Greek civilization"
+]
+},
+"g09": {
+"title": "Imperial Unification — Han, Rome and Maurya",
+"range_label": "200 BCE – 199 CE",
+"politics": "The Han (Former and Later Han) imperial and commandery system; Rome's shift from republic to principate (Augustus, 27 BCE); Maurya and Kushan in India; Parthia. An 'imperial order' took hold across Eurasia.",
+"culture": "Confucianism as state doctrine (Emperor Wu of Han), the opening of the Silk Road, Roman law and Latin literature, the rise of Mahayana Buddhism and Gandhara art.",
+"events": [
+"202 BCE, founding of Han; 108 BCE, the Han commanderies are established",
+"27 BCE, Augustus begins the Roman Principate",
+"2nd–1st century BCE, Silk Road trade expands; 79 CE, Pompeii is destroyed"
+],
+"source_labels": [
+"Encyclopædia Britannica · Han dynasty",
+"UNESCO World Heritage · Historic Centre of Rome",
+"UNESCO World Heritage · Silk Roads: the Chang'an–Tianshan Corridor"
+]
+},
+"g10": {
+"title": "Reshaping of Ancient Empires · Three Kingdoms Period",
+"range_label": "200–399",
+"politics": "Fall of the Later Han and the Three Kingdoms of Wei, Shu and Wu (220) → Western Jin reunification (280) → Eastern Jin and the Sixteen Kingdoms; Rome's 3rd-century crisis, Constantine (324) and the east–west division (395); Sasanian Persia. On the Korean Peninsula Goguryeo, Baekje and Silla grew.",
+"culture": "Buddhism spreads to East Asia and the Longmen and Yungang grottoes begin; Rome legalizes Christianity (313); Neoplatonism; the Three Kingdoms adopt Buddhism (Goguryeo 372, Baekje 384).",
+"events": [
+"220, fall of the Later Han and the Three Kingdoms are established",
+"313, Constantine's Edict of Milan",
+"372, Goguryeo adopts Buddhism; 395, the Roman Empire is divided into East and West"
+],
+"source_labels": [
+"Encyclopedia of Korean Culture · Goguryeo",
+"Encyclopædia Britannica · Three Kingdoms (China)",
+"Encyclopædia Britannica · Roman Empire"
+]
+},
+"g11": {
+"title": "Great Migrations · Byzantium · North–South States",
+"range_label": "400–599",
+"politics": "Hunnic movements and the fall of the Western Roman Empire (476), the Germanic kingdoms, the Byzantine Empire (Justinian 527–565), Sasanian Persia, and Sui China's reunification (589). In Korea, Goguryeo's golden age coexisted with Baekje, Silla and Gaya.",
+"culture": "Byzantium's Hagia Sophia and Justinian's code, Western European monastic culture, the Longmen and Yungang grottoes, Silla gold crowns and the Tomb of King Muryeong of Baekje, the spread of Buddhism and Confucianism.",
+"events": [
+"476, fall of the Western Roman Empire",
+"527–565, the Byzantine golden age under Justinian I (Hagia Sophia, 537)",
+"589, Sui reunifies China"
+],
+"source_labels": [
+"Encyclopedia of Korean Culture · King Gwanggaeto",
+"Encyclopædia Britannica · Byzantine Empire",
+"UNESCO World Heritage · Historic Areas of Istanbul"
+]
+},
+"g12": {
+"title": "Sui–Tang, Unified Silla and the Rise of the Islamic Caliphate",
+"range_label": "600–799",
+"politics": "Tang law codes, civil examinations and the fubing militia; Unified Silla and Balhae (698); the Umayyad (661) → Abbasid (750) caliphates; Byzantium and the Frankish kingdom (Charlemagne 800).",
+"culture": "Tang poetry (Li Bai, Du Fu) and Buddhism (Xuanzang), the Islamic translation movement and Arabic, Bulguksa and Seokguram of Silla, the Carolingian Renaissance.",
+"events": [
+"618, founding of Tang; 661, Umayyad Caliphate; 698, founding of Balhae",
+"751, Battle of Talas; 755–763, the An Lushan Rebellion",
+"800, Charlemagne crowned Emperor of the Romans"
+],
+"source_labels": [
+"Encyclopædia Britannica · Tang dynasty",
+"Encyclopedia of Korean Culture · Unification of the Three Kingdoms",
+"UNESCO World Heritage · Gyeongju Historic Areas"
+]
+},
+"g13": {
+"title": "Fall of Tang · Founding of Goryeo · Islamic Golden Age",
+"range_label": "800–999",
+"politics": "Fall of Tang (907) and the Five Dynasties and Ten Kingdoms, founding of Song (960), founding of Goryeo (918) and unification of the Later Three Kingdoms (936), decentralization of the Abbasid Caliphate, the Holy Roman Empire (962), the Byzantine Macedonian dynasty.",
+"culture": "The Islamic Golden Age (al-Khwarizmi, al-Razi), woodblock printing and the spread of knowledge, Tang–Song literati culture, Goryeo Buddhism and celadon, the Viking expansion.",
+"events": [
+"907, fall of Tang; 918, founding of Goryeo",
+"936, Goryeo unifies the Later Three Kingdoms; 960, founding of Song",
+"962, establishment of the Holy Roman Empire"
+],
+"source_labels": [
+"Encyclopedia of Korean Culture · Goryeo",
+"Encyclopædia Britannica · Song dynasty",
+"UNESCO World Heritage · Aachen Cathedral"
+]
+},
+"g14": {
+"title": "Song · Goryeo · Crusades · Medieval Europe",
+"range_label": "1000–1299",
+"politics": "Song's civil-official bureaucracy; Goryeo's aristocratic clans → military rule (1170); Japan's Kamakura Shogunate (1192); European feudalism and papal power; the Crusades (1096–1291); Mongol invasions from 1206.",
+"culture": "Neo-Confucianism (Zhu Xi), printing, gunpowder and the compass; the Goryeo Tripitaka, celadon and metal movable type; Gothic cathedrals, scholasticism and universities; East–West exchange through the Crusades.",
+"events": [
+"1096–1291, the Crusades",
+"1170, Goryeo military coup; 1215, Magna Carta",
+"1206, Genghis Khan unifies the Mongols; 1259, Goryeo–Mongol peace"
+],
+"source_labels": [
+"Encyclopedia of Korean Culture · Goryeo",
+"The National Archives (UK) · Magna Carta",
+"UNESCO World Heritage · Crac des Chevaliers"
+]
+},
+"g15": {
+"title": "Yuan · Mongol Empire · Late Goryeo and Early Joseon",
+"range_label": "1300–1449",
+"politics": "Yuan rule over China (1271–1368) and the Mongol khanates, founding of Ming (1368), the feudal crisis after the Hundred Years' War (1337–1453) and the Black Death (1347–), Ottoman expansion in the Balkans. At the end of Goryeo, the new scholar-officials founded Joseon (1392).",
+"culture": "Yuan zaju drama and blue-and-white porcelain, East–West exchange (Marco Polo), the early Ming Forbidden City and Zheng He's voyages, the dawn of the European Renaissance (Dante, Petrarch), Joseon Neo-Confucianism and the Hanyang capital.",
+"events": [
+"1337–1453, Hundred Years' War; 1347, the Black Death",
+"1368, founding of Ming and Yuan's retreat to the north",
+"1392, founding of Joseon; 1394, capital moved to Hanyang; 1443 and 1446, Hangul created and promulgated"
+],
+"source_labels": [
+"Encyclopedia of Korean Culture · Joseon",
+"UNESCO World Heritage · Imperial Palaces of the Ming and Qing Dynasties in Beijing and Shenyang",
+"Encyclopædia Britannica · Yuan dynasty"
+]
+},
+"g16": {
+"title": "Renaissance · Age of Exploration · Sengoku Period · Early Joseon",
+"range_label": "1450–1599",
+"politics": "Emerging absolute dynasties in Europe, Italian city-states, the Ottoman conquest of Constantinople (1453), Japan's shift from Muromachi to the Sengoku period (1467–1603) with daimyo fighting for supremacy, and Ming imperial autocracy. Joseon built a Confucian centralized state.",
+"culture": "Renaissance humanism (Leonardo, Michelangelo), printing (Gutenberg), the Reformation (1517), the Age of Exploration, Sengoku tea culture, castles and Nanban (Christian) culture, and Joseon's Hangul, Neo-Confucianism and buncheong ware.",
+"events": [
+"1453, Ottoman conquest of Constantinople; 1492, Columbus reaches the Americas",
+"1467, the Onin War — entry into the Sengoku period; 1517, Luther's Reformation",
+"1543, firearms introduced to Japan; 1592–1598, the Imjin War (Joseon, Ming and Japan)"
+],
+"source_labels": [
+"Encyclopædia Britannica · Sengoku period",
+"Encyclopædia Britannica · Renaissance",
+"Encyclopedia of Korean Culture · Imjin War"
+]
+},
+"g17": {
+"title": "Edo Shogunate · Qing · Absolute Monarchy · Late Joseon",
+"range_label": "1600–1749",
+"politics": "The Edo Shogunate's bakuhan system and seclusion (1603–1868), Manchu Qing rule and the heyday of Kangxi, Yongzheng and Qianlong, absolutism in Europe, the sovereign-state system after the Thirty Years' War (1618–48) and the Peace of Westphalia (1648), and Ottoman stagnation. Joseon went through factional politics, the Yesong debates and Tangpyeong.",
+"culture": "The Scientific Revolution (Galileo, Newton), Baroque and classical art, the dawn of Enlightenment thought, Edo commoner culture (kabuki, ukiyo-e, haikai), Qing's Complete Library of the Four Treasuries and Peking opera, Joseon's Silhak, pansori and true-view landscape painting.",
+"events": [
+"1603, Tokugawa Ieyasu founds the Edo Shogunate; 1639, Japan closes its borders",
+"1644, Qing enters Beijing; 1648, Peace of Westphalia",
+"1687, Newton's Principia; 1751, publication of the Encyclopédie begins"
+],
+"source_labels": [
+"Encyclopædia Britannica · Tokugawa period (Edo Shogunate)",
+"Encyclopædia Britannica · Qing dynasty",
+"Encyclopedia of Korean Culture · King Jeongjo"
+]
+},
+"g18": {
+"title": "Industrial Revolution · Enlightenment · Democratic Revolutions",
+"range_label": "1750–1849",
+"politics": "Britain's constitutional monarchy and industrial capital, American independence (1776) and the French Revolution (1789), the Napoleonic Wars and the Concert of Vienna (1815), the Revolutions of 1848. Latin American independence followed.",
+"culture": "The Enlightenment (Voltaire, Rousseau, Kant), the Encyclopédie, steam engines, spinning machines and railways, ideas of liberty, human rights and nationalism, Romanticism, declarations of rights and the abolitionist movement.",
+"events": [
+"1769, Watt patents the steam engine; 1776, American Declaration of Independence",
+"1789, French Revolution and the Declaration of the Rights of Man",
+"1815, Congress of Vienna; 1848, waves of revolution and the Communist Manifesto"
+],
+"source_labels": [
+"Encyclopædia Britannica · Enlightenment",
+"Encyclopædia Britannica · Industrial Revolution",
+"Encyclopædia Britannica · French Revolution"
+]
+},
+"g19": {
+"title": "Imperialism · Modernization",
+"range_label": "1850–1913",
+"politics": "The partition of Africa and Asia by the Western powers and their colonial empires, Meiji Japan's modernization, Qing's Opium Wars and Taiping Rebellion, and Korea's Ganghwa Treaty (1876), Gabo Reform and Korean Empire.",
+"culture": "Steamships, railways, telegraph, telephone, automobiles and airplanes; evolution, Marxism and nationalism; socialism and the labor movement; modern literature, newspapers and schools.",
+"events": [
+"1853–54, Perry's arrival; 1859, Darwin's Origin of Species; 1868, Meiji Restoration",
+"1876, Treaty of Ganghwa; 1884–85, Berlin Conference (partition of Africa)",
+"1894–95, First Sino-Japanese War; 1910, Japan–Korea annexation; 1911, Xinhai Revolution"
+],
+"source_labels": [
+"Encyclopædia Britannica · Meiji Restoration",
+"Encyclopedia of Korean Culture · Treaty of Ganghwa",
+"UNESCO World Heritage · Sites of Japan's Meiji Industrial Revolution"
+]
+},
+"g20": {
+"title": "World Wars · Colonial Rule",
+"range_label": "1914–1945",
+"politics": "World War I (1914–18) and the Versailles system, the Russian Revolution (1917) and the Soviet Union, the Great Depression (1929), fascism and World War II (1939–45), colonial rule and anti-Japanese and national liberation movements.",
+"culture": "Modernism, cinema and jazz, radio and mass consumption, totalitarian propaganda, Korea's March 1st Movement, Provisional Government and modern literature, the Hiroshima atomic bombing and the postwar birth of human rights and the United Nations.",
+"events": [
+"1914–1918, World War I",
+"1917, Russian Revolution; 1919, Treaty of Versailles and the March 1st Movement",
+"1929, Great Depression; 1939, World War II begins; 1945, atomic bombs, Japan's surrender and the founding of the UN"
+],
+"source_labels": [
+"U.S. Department of State, Office of the Historian · World War I",
+"U.S. Department of State, Office of the Historian · World War II",
+"Encyclopedia of Korean Culture · Japanese Colonial Period"
+]
+},
+"g21": {
+"title": "Cold War · Economic Growth · Post–Cold War",
+"range_label": "1946–1999",
+"politics": "The US–Soviet Cold War and NATO versus the Warsaw Pact, decolonization and the Third World, the Korean War (1950–53) and division, the European Community and EU (1993), and the order after the dissolution of the USSR (1991). Korea went through war, industrialization and democratization.",
+"culture": "Television, popular music and the space race (Apollo 11, 1969), computers and the internet, Cold War deterrence culture, Korea's 'Miracle on the Han River', the 1988 Seoul Olympics and the IMF crisis.",
+"events": [
+"1947–49, Truman Doctrine, Marshall Plan and founding of NATO",
+"1950–1953, the Korean War",
+"1969, Apollo 11 lands on the Moon; 1989, fall of the Berlin Wall; 1991, dissolution of the USSR; 1997, Asian financial crisis"
+],
+"source_labels": [
+"Encyclopædia Britannica · Cold War",
+"Encyclopedia of Korean Culture · Korean War",
+"United Nations (UN) · History of the United Nations"
+]
+},
+"g22": {
+"title": "21st Century — Digital Age · Multipolarity",
+"range_label": "2000–2020",
+"politics": "A US-centered order and the rise of China and Russia (multipolarity), the 9/11 attacks and the War on Terror, the 2008 global financial crisis, the Arab Spring (2011), EU enlargement and Brexit (2016), inter-Korean summits (2000, 2007, 2018).",
+"culture": "The internet, smartphones, social media and artificial intelligence; globalization and the Korean Wave of K-pop and dramas; climate action (Paris Agreement 2015); the COVID-19 pandemic (2019–) and digital transformation.",
+"events": [
+"2001, 9/11 attacks; 2008, global financial crisis",
+"2011, Arab Spring; 2015, Paris Climate Agreement",
+"2016, Brexit; 2020, COVID-19 pandemic"
+],
+"source_labels": [
+"World Health Organization (WHO) · COVID-19",
+"Federal Reserve History · The Great Recession (2007–2009)",
+"UNFCCC · The Paris Agreement"
+]
+}
+},
+"regional_notes": {
+"wa-neolithic": {
+"region": "Western Asia",
+"title": "Early Farming and the Neolithic Revolution",
+"range_label": "9500–3501 BCE",
+"politics": "Village communities before the state. Chiefs who managed grain storage and irrigation emerged, and social stratification began.",
+"culture": "Wheat and barley cultivation and animal herding, pottery, textiles and polished stone tools, the great sanctuaries and settlements of Göbekli Tepe, Jericho and Çatalhöyük.",
+"events": [
+"c. 9500 BCE, Göbekli Tepe sanctuaries built by hunter-gatherers",
+"c. 9000 BCE, the settled village of Jericho; c. 8000 BCE, its walls and tower",
+"c. 7100 BCE, the large farming settlement of Çatalhöyük"
+],
+"source_labels": [
+"UNESCO World Heritage · Göbekli Tepe",
+"UNESCO World Heritage · Ancient Jericho/Tell es-Sultan",
+"UNESCO World Heritage · Neolithic Site of Çatalhöyük"
+]
+},
+"wa-mesopotamia": {
+"region": "Western Asia",
+"title": "Mesopotamian Civilization",
+"range_label": "3500–539 BCE",
+"politics": "From rule by kings and priests in Sumerian city-states to unification under the Akkadian, Babylonian and Assyrian empires. The Code of Hammurabi (c. 1754 BCE) is famous.",
+"culture": "Cuneiform writing, ziggurats and temples, the sexagesimal system, astronomy and mathematics, the Epic of Gilgamesh, the Code of Hammurabi.",
+"events": [
+"c. 3200 BCE, the first urban civilization at Uruk",
+"2334 BCE, Sargon's empire of Akkad",
+"c. 1754 BCE, the Code of Hammurabi",
+"539 BCE, Persia conquers Babylon"
+],
+"source_labels": [
+"Encyclopædia Britannica · Mesopotamia",
+"The Metropolitan Museum of Art · Uruk: The First City",
+"The Metropolitan Museum of Art · The Origins of Writing"
+]
+},
+"wa-egypt": {
+"region": "Western Asia",
+"title": "Ancient Egyptian Civilization",
+"range_label": "3100–30 BCE",
+"politics": "The sacred kingship of the pharaoh and a bureaucracy (nomes). Through the Old, Middle and New Kingdoms and the Late Period, Egypt was conquered by the Hyksos, Hittites, Persians and Alexander.",
+"culture": "Hieroglyphs, pyramids, temples and the Sphinx, mummies and beliefs about the afterlife (Osiris), Nile agriculture, the 365-day solar calendar.",
+"events": [
+"c. 3100 BCE, Narmer unifies Upper and Lower Egypt",
+"c. 2560 BCE, the Great Pyramid of Giza (Khufu)",
+"1274 BCE, the Battle of Kadesh (Ramesses II and the Hittites)",
+"30 BCE, Cleopatra VII dies and Egypt becomes a Roman province"
+],
+"source_labels": [
+"UNESCO World Heritage · Memphis and its Necropolis (Pyramids of Giza)",
+"The Metropolitan Museum of Art · Kings and Queens of Egypt",
+"UNESCO World Heritage · Nubian Monuments from Abu Simbel to Philae"
+]
+},
+"wa-persia": {
+"region": "Western Asia",
+"title": "Persian Empire (Achaemenid)",
+"range_label": "550–330 BCE",
+"politics": "A multi-ethnic empire founded by Cyrus II and organized by Darius I with a satrapy (provincial) system, a royal capital at Persepolis and the Royal Road with its relay stations.",
+"culture": "Zoroastrianism (Ahura Mazda), Aramaic as the lingua franca, the reliefs of Persepolis, and a policy of tolerance that respected the cultures of subject peoples.",
+"events": [
+"550 BCE, Cyrus II conquers Media",
+"539 BCE, Babylon is taken and the Jews are allowed to return",
+"490 and 480 BCE, campaigns against Greece (Marathon, Salamis)",
+"330 BCE, Alexander captures Persepolis"
+],
+"source_labels": [
+"UNESCO World Heritage · Persepolis",
+"UNESCO World Heritage · Pasargadae",
+"Encyclopædia Britannica · Greco-Persian Wars"
+]
+},
+"wa-sasanian": {
+"region": "Western Asia",
+"title": "Sasanian Persia",
+"range_label": "224–651",
+"politics": "Ardashir I overthrew Parthia and founded the dynasty. Nobles and priests were bound together under the Shahanshah (King of Kings), who waged a long war with Byzantium.",
+"culture": "Zoroastrianism (Avesta), the Pahlavi script, Sasanian silver coins and rock reliefs, and a role as middleman in Silk Road trade between East and West.",
+"events": [
+"224, Ardashir I founds the Sasanian dynasty",
+"531–579, reforms and golden age under Khosrow I",
+"642, defeat by the Muslim armies at the Battle of Nahavand",
+"651, the empire falls with the death of Yazdegerd III"
+],
+"source_labels": [
+"UNESCO World Heritage · Sassanid Archaeological Landscape of Fars Region",
+"Encyclopædia Britannica · Byzantine Empire"
+]
+},
+"wa-parthia": {
+"region": "Western Asia",
+"title": "Seleucids and Parthia",
+"range_label": "330–224 BCE",
+"politics": "After the Hellenistic kingdom of the Seleucids that followed the breakup of Alexander's empire, Parthia, founded by Arsaces, ruled Iran and Mesopotamia and stood against Rome.",
+"culture": "Fusion of Greek and Iranian culture, Zoroastrianism, relay trade along the Silk Road, Parthian silver coins and mounted-warrior culture.",
+"events": [
+"330 BCE, Alexander captures Persepolis",
+"c. 247 BCE, Arsaces founds Parthia",
+"53 BCE, the Roman army is defeated at Carrhae",
+"224, Parthia falls to the Sasanian dynasty"
+],
+"source_labels": [
+"Encyclopædia Britannica · Hellenistic Age",
+"Encyclopædia Britannica · Battle of Carrhae"
+]
+},
+"wa-caliphate": {
+"region": "Western Asia",
+"title": "Islamic Caliphate",
+"range_label": "632–1258",
+"politics": "Rashidun (632–661) → Umayyad (661–750) → Abbasid (750–1258) caliphates. Amirs, diwans, Islamic coinage and Arabic spread through the conquered lands, and in 1258 the Mongols took Baghdad.",
+"culture": "The Quran and hadith, Islamic jurisprudence and theology, the Bayt al-Hikma translation movement, mathematics, astronomy and medicine (Ibn Sina), ceramics, textiles and arabesque — the Islamic Golden Age.",
+"events": [
+"632, the death of Muhammad and the beginning of the Rashidun Caliphate",
+"661, the Umayyad dynasty (Damascus)",
+"750, the Abbasid Revolution; 762, Baghdad founded",
+"1258, the Mongols sack Baghdad"
+],
+"source_labels": [
+"The Met, Heilbrunn Timeline · The Arabian Peninsula, 500–1000 CE",
+"UNESCO World Heritage · Historic Jeddah, the Gate to Makkah"
+]
+},
+"wa-ottoman": {
+"region": "Western Asia",
+"title": "Ottoman Empire",
+"range_label": "1299–1922",
+"politics": "Expanding into the Balkans and Anatolia from Osman I, the Ottomans took Constantinople under Mehmed II (1453) and reached their greatest extent across three continents under Suleiman I. Sultan, grand vizier and the millet system; Tanzimat reforms in the 19th century; dissolution after defeat in World War I.",
+"culture": "Fusion of Islamic, Persian and Byzantine cultures: miniature painting, Iznik ceramics, mosque architecture (Sinan), madrasas and Islamic law, coffee culture, millet autonomy.",
+"events": [
+"1299, the principality of Osman I is founded",
+"1453, conquest of Constantinople",
+"1520–66, the golden age of Suleiman I",
+"1683, failure at the second siege of Vienna; 1839, Tanzimat reforms; 1922, abolition of the sultanate"
+],
+"source_labels": [
+"Encyclopædia Britannica · Ottoman Empire",
+"Encyclopædia Britannica · Fall of Constantinople (1453)",
+"UNESCO World Heritage · Historic Areas of Istanbul"
+]
+},
+"jp-jomon": {
+"region": "Japan",
+"title": "Jomon Period",
+"range_label": "14,000–301 BCE",
+"politics": "Clan societies of hunter-gatherers and fishers with neither farming nor the state. Moated settlements and communal storage bound communities together.",
+"culture": "Jomon pottery, shell mounds, moated settlements and animistic nature worship. In the later period rice farming and metal tools were introduced from the Korean Peninsula.",
+"events": [
+"c. 14,000 BCE, Jomon pottery production begins",
+"c. 3900 BCE, the large moated settlement of Sannai-Maruyama",
+"c. 10th century BCE, rice farming is introduced"
+],
+"source_labels": [
+"UNESCO World Heritage · Jomon Prehistoric Sites in Northern Japan"
+]
+},
+"jp-kofun": {
+"region": "Japan",
+"title": "Kofun Period",
+"range_label": "300–537",
+"politics": "Rise of the Yamato polity and a confederation-style kingship, with the uji (clan) and kabane (title) systems. In the 5th century there was close exchange with powers on the Korean Peninsula.",
+"culture": "Keyhole-shaped tumuli and haniwa figures, the introduction of iron tools and writing, and the arrival of Buddhism in 538. Monks and craftsmen from Baekje transmitted culture.",
+"events": [
+"4th–5th century, construction of keyhole-shaped tumuli spreads",
+"5th century, the Five Kings of Wa exchange envoys with the Chinese Southern Dynasties",
+"538, Buddhism is introduced from Baekje"
+],
+"source_labels": [
+"UNESCO World Heritage · Mozu-Furuichi Kofun Group"
+]
+},
+"jp-asuka": {
+"region": "Japan",
+"title": "Asuka Period",
+"range_label": "538–709",
+"politics": "Centralizing reforms led by the Soga clan and the emperor (the Taika Reform of 645) laid the foundation of the ritsuryō state. The Taihō Code was issued in 701.",
+"culture": "Adoption of Buddhism and construction of temples (Hōryū-ji), Prince Shōtoku's Buddhist and Confucian policies, the compilation of the Nihon Shoki, and the work of monks and craftsmen from Baekje and Goguryeo.",
+"events": [
+"538, Buddhism is introduced",
+"645, the Taika Reform",
+"701, the Taihō Code is promulgated"
+],
+"source_labels": [
+"UNESCO World Heritage · Buddhist Monuments in the Hōryū-ji Area"
+]
+},
+"jp-nara": {
+"region": "Japan",
+"title": "Nara Period",
+"range_label": "710–793",
+"politics": "The capital moved to Heijō-kyō in 710. The ritsuryō state was completed and a centralized system centered on the emperor took hold.",
+"culture": "Compilation of the Kojiki and Nihon Shoki, the Man'yōshū, Tenpyō culture, and the Great Buddha of Tōdai-ji (eye-opening ceremony in 752).",
+"events": [
+"710, capital moved to Heijō-kyō",
+"743, vow to cast the Great Buddha of Tōdai-ji",
+"752, eye-opening ceremony of the Great Buddha"
+],
+"source_labels": [
+"UNESCO World Heritage · Historic Monuments of Ancient Nara"
+]
+},
+"jp-heian": {
+"region": "Japan",
+"title": "Heian Period",
+"range_label": "794–1184",
+"politics": "The capital moved to Heian-kyō in 794. The warrior class grew through imperial, regent (Fujiwara clan) and cloistered (insei) politics, and through the expansion of private estates.",
+"culture": "Kana script and a native court culture (The Tale of Genji, The Pillow Book), esoteric Buddhism and Pure Land thought, aristocratic culture.",
+"events": [
+"794, capital moved to Heian-kyō",
+"894, missions to Tang China are discontinued",
+"1051–62, the Former Nine Years' War"
+],
+"source_labels": [
+"UNESCO World Heritage · Historic Monuments of Ancient Kyoto"
+]
+},
+"jp-kamakura": {
+"region": "Japan",
+"title": "Kamakura Shogunate",
+"range_label": "1185–1332",
+"politics": "A warrior regime standing above the emperor and the court nobility. Politics of the shikken (Hōjō clan), the gokenin lord–vassal system, and response to two Mongol invasions.",
+"culture": "Kamakura culture (Pure Land faith, Kamakura Buddhism), The Tale of the Heike, the Shin Kokin Wakashū, and warrior etiquette.",
+"events": [
+"1185, Minamoto no Yoritomo establishes the Kamakura Shogunate",
+"1192, Yoritomo is appointed shogun",
+"1274 and 1281, the Mongol invasions of Japan"
+],
+"source_labels": [
+"Encyclopædia Britannica · Kamakura period",
+"Encyclopædia Britannica · Minamoto Yoritomo"
+]
+},
+"jp-muromachi": {
+"region": "Japan",
+"title": "Muromachi Shogunate",
+"range_label": "1336–1573",
+"politics": "Politics of the Ashikaga shoguns and the shugo daimyo, and the tally trade with Ming China. After the Ōnin War (1467), daimyo fought for supremacy across the country.",
+"culture": "Kitayama and Higashiyama culture (Kinkaku-ji, Ginkaku-ji), Noh, renga and gardens, the tea ceremony (Murata Jukō), waka and Zen culture.",
+"events": [
+"1338, Ashikaga Takauji becomes shogun",
+"1392, the Northern and Southern Courts are united",
+"1467, the Ōnin War",
+"1543, firearms are introduced at Tanegashima"
+],
+"source_labels": [
+"Encyclopædia Britannica · Muromachi period",
+"Encyclopædia Britannica · Ōnin War",
+"UNESCO World Heritage · Historic Monuments of Ancient Kyoto"
+]
+},
+"jp-sengoku": {
+"region": "Japan",
+"title": "Sengoku period",
+"range_label": "1467–1603",
+"politics": "After the Ōnin War (1467), 'bunkoku' (provincial) daimyo ruled their territories directly and fought one another for supremacy. Gekokujō (vassals overthrowing superiors) was widespread, and the three unifiers Oda Nobunaga, Toyotomi Hideyoshi and Tokugawa Ieyasu unified the country in 1590 and founded the Edo Shogunate in 1603.",
+"culture": "Castles and castle towns, chanoyu (Sen no Rikyū), the roots of Japanese painting, Noh and kabuki, Nanban (Christian, firearm and Western) culture, renga and waka, and self-governing commoner organizations (sōgō, jishu).",
+"events": [
+"1467, the Ōnin War — beginning of the Sengoku period",
+"1543, Portuguese introduce firearms at Tanegashima",
+"1560 Battle of Okehazama, 1575 Battle of Nagashino, 1582 Honnō-ji Incident, 1590 unification of the country",
+"1592 and 1597, the Imjin War; 1600, the Battle of Sekigahara"
+],
+"source_labels": [
+"Encyclopædia Britannica · Sengoku period",
+"Encyclopædia Britannica · Ōnin War",
+"Encyclopædia Britannica · Battle of Sekigahara"
+]
+},
+"jp-edo": {
+"region": "Japan",
+"title": "Edo Shogunate",
+"range_label": "1603–1867",
+"politics": "The bakuhan system (shogunate and domains), national seclusion (sakoku), the warrior–farmer–artisan–merchant status order, and sankin-kōtai (alternate attendance). After Perry's arrival in 1853 the country opened its ports, and the shogunate ended in 1867.",
+"culture": "Genroku culture (kabuki, ukiyo-e, haikai, Ihara Saikaku), Kokugaku and Rangaku (Dutch learning), Confucianism and commoner education (terakoya).",
+"events": [
+"1603, Tokugawa Ieyasu founds the Edo Shogunate",
+"1635, sankin-kōtai is institutionalized; 1639, seclusion completed",
+"1853, Perry's arrival; 1867, restoration of imperial rule"
+],
+"source_labels": [
+"Encyclopædia Britannica · Tokugawa period (Edo Shogunate)",
+"Encyclopædia Britannica · Sakoku (national seclusion)",
+"UNESCO World Heritage · Shrines and Temples of Nikkō"
+]
+},
+"jp-meiji": {
+"region": "Japan",
+"title": "Meiji Period",
+"range_label": "1868–1911",
+"politics": "The Meiji government's reforms: abolition of the domains, conscription, education and taxation; the 1889 Constitution of the Empire of Japan and the 1890 Imperial Diet; a modern state under the emperor.",
+"culture": "Bunmei-kaika (civilization and enlightenment) and the adoption of Western learning, the Iwakura Mission, the Freedom and People's Rights Movement, modern education, newspapers and literature.",
+"events": [
+"1868, Meiji Restoration",
+"1871, abolition of the domains; 1889, Constitution of the Empire of Japan",
+"1894–95, First Sino-Japanese War; 1904–05, Russo-Japanese War",
+"1910, Japan–Korea annexation"
+],
+"source_labels": [
+"Encyclopædia Britannica · Meiji Restoration",
+"Encyclopædia Britannica · First Sino-Japanese War",
+"UNESCO World Heritage · Sites of Japan's Meiji Industrial Revolution"
+]
+},
+"jp-showa": {
+"region": "Japan",
+"title": "Showa Period",
+"range_label": "1926–1989",
+"politics": "Militarism and a wartime system; Allied occupation (GHQ) after the 1945 defeat; the 1947 peace constitution; the postwar '1955 system' centered on the Liberal Democratic Party and Japan's rise as an economic power.",
+"culture": "From wartime propaganda to postwar popular culture, TV and mass consumer society, the 1964 Tokyo Olympics, and the 1980s bubble economy.",
+"events": [
+"1931, Mukden Incident; 1937, Second Sino-Japanese War",
+"1941, attack on Pearl Harbor; 1945, atomic bombs on Hiroshima and Nagasaki, and surrender",
+"1947, the peace constitution takes effect; 1964, Tokyo Olympics"
+],
+"source_labels": [
+"U.S. Department of State, Office of the Historian · World War II",
+"Encyclopædia Britannica · World War II",
+"UNESCO World Heritage · Hiroshima Peace Memorial (Genbaku Dome)"
+]
+},
+"kr-neolithic": {
+"region": "Korea",
+"title": "Neolithic Period",
+"range_label": "6000–1501 BCE",
+"politics": "Clan and tribal communities before the state. They formed settled villages along rivers and coasts and hunted, gathered and farmed in common.",
+"culture": "Comb-pattern pottery, polished stone tools, farming of wheat, millet and foxtail millet, shell mounds, shell masks and clay figurines.",
+"events": [
+"c. 6000 BCE, comb-pattern pottery culture begins",
+"c. 4000 BCE, large settlements such as Osan-ri in Yangyang and Amsa-dong in Seoul",
+"c. 1500 BCE, transition to Bronze Age culture"
+],
+"source_labels": [
+"Encyclopedia of Korean Culture · Neolithic Age",
+"Encyclopedia of Korean Culture · Comb-pattern pottery"
+]
+},
+"kr-gojoseon": {
+"region": "Korea",
+"title": "Gojoseon",
+"range_label": "2333–108 BCE",
+"politics": "From the traditional founding by Dangun (2333 BCE), it developed from a society of military leaders into an early state. According to tradition, offices such as sang, daebu and janggun served under the king.",
+"culture": "Mandolin-shaped bronze daggers, table-style dolmens, Misong-ri pottery, rituals of martial prowess and heaven worship, and the Dangun myth recorded in the Samguk Yusa.",
+"events": [
+"2333 BCE, traditional founding by Dangun (Samguk Yusa)",
+"4th–3rd century BCE, Bronze Age culture from Liaodong to the northwestern Korean Peninsula",
+"108 BCE, the capital of Wiman Joseon falls (Han commanderies established)"
+],
+"source_labels": [
+"Encyclopedia of Korean Culture · Gojoseon",
+"Korean History On-line, New Korean History 「Culture, Society and Economy of Gojoseon」 · National Institute of Korean History",
+"Northeast Asia History Network 「The Roots of Gojoseon」 · Northeast Asian History Foundation"
+]
+},
+"kr-threekingdoms": {
+"region": "Korea",
+"title": "Three Kingdoms Period",
+"range_label": "57 BCE – 676 CE",
+"politics": "Goguryeo, Baekje and Silla strengthened royal authority and grew into centralized states. The Gaya confederacy held the southern coast, and in the late 6th century the kingdoms fought over the Han River basin.",
+"culture": "The spread of Buddhism (372 Goguryeo, 384 Baekje, 527 Silla), temples and pagodas, Chinese characters and Confucianism, Goguryeo tomb murals, Silla gold crowns and the Tomb of King Muryeong of Baekje.",
+"events": [
+"57 BCE Silla, 37 BCE Goguryeo, 18 BCE Baekje founded (traditional dates)",
+"372, Goguryeo adopts Buddhism; 427, capital moved to Pyongyang",
+"552, Baekje transmits Buddhism to Japan",
+"660 and 668, fall of Baekje and Goguryeo"
+],
+"source_labels": [
+"Encyclopedia of Korean Culture · Goguryeo",
+"Encyclopedia of Korean Culture · Baekje",
+"Encyclopedia of Korean Culture · Silla"
+]
+},
+"kr-nambukguk": {
+"region": "Korea",
+"title": "North–South States Period",
+"range_label": "676–926",
+"politics": "Unified Silla's royal absolutism and the jipsabu council with its 9 provinces and 5 secondary capitals; Balhae's 3 departments, 6 ministries and 5 capitals, 15 provinces and 62 prefectures. Balhae was called 'Haedong Seongguk' (a prosperous land east of the sea).",
+"culture": "Hwaeom and Pure Land thought, Wonhyo and Uisang, Bulguksa and Seokguram, Balhae's Sanggyeong capital and stone lanterns, and exchange with China and Japan through Silla communities (Sillabang, Sillawon).",
+"events": [
+"676, Silla unifies the Three Kingdoms",
+"698, Dae Jo-yeong founds Balhae",
+"751–774, Bulguksa and Seokguram constructed; 828, Jang Bogo establishes Cheonghaejin",
+"926, the Khitan invade and destroy Balhae"
+],
+"source_labels": [
+"Encyclopedia of Korean Culture · Unification of the Three Kingdoms",
+"Encyclopedia of Korean Culture · Balhae",
+"UNESCO World Heritage · Gyeongju Historic Areas"
+]
+},
+"kr-goryeo": {
+"region": "Korea",
+"title": "Goryeo",
+"range_label": "918–1392",
+"politics": "Taejo's incorporation of local strongmen and the sasim-gwan system, Seongjong's two departments and six ministries with twelve mok, and Gwangjong's civil examinations and the slave status inspection act (nobi-angeombeop). Aristocratic clans → military rule (1170–1270) → Yuan domination → King Gongmin's reforms.",
+"culture": "Buddhism as the state religion and Confucian policy, the Goryeo Tripitaka (Palman Daejanggyeong), Goryeo celadon, metal movable type (Jikji), and local-clerk and official culture.",
+"events": [
+"918, Wang Geon founds Goryeo; 936, unification of the Later Three Kingdoms",
+"993–1019, Goryeo–Khitan Wars (Battle of Kuju, 1019)",
+"1170, military coup; 1231–1259, Mongol invasions",
+"1392, Yi Seong-gye founds Joseon"
+],
+"source_labels": [
+"Encyclopedia of Korean Culture · Goryeo",
+"Encyclopedia of Korean Culture · Military Regime",
+"UNESCO World Heritage · Haeinsa Temple Janggyeong Panjeon (Tripitaka Koreana)"
+]
+},
+"kr-joseon-early": {
+"region": "Korea",
+"title": "Early Joseon",
+"range_label": "1392–1591",
+"politics": "A centralized state with Neo-Confucianism as its national ideology: the State Council, Six Ministries and Three Offices, the civil examination system, the completion of the Gyeongguk Daejeon (1485), the strengthening of royal power (Taejong, Sejo), and conflicts between the Hungu and Sarim factions from the 15th century.",
+"culture": "Creation and promulgation of Hangul (1443, 1446), compilation of the Veritable Records of the Joseon Dynasty and the Dongguk Tonggam, buncheong ware and white porcelain, and a policy of promoting Confucianism and restraining Buddhism.",
+"events": [
+"1392, founding of Joseon; 1394, capital moved to Hanyang",
+"1446, promulgation of Hunminjeongeum",
+"1453, Gyeyu Coup; 1498–1506, the Muo, Gapja and Gimyosahwa purges",
+"1592, outbreak of the Imjin War"
+],
+"source_labels": [
+"Encyclopedia of Korean Culture · Joseon",
+"Encyclopedia of Korean Culture · Hunminjeongeum",
+"UNESCO World Heritage · Changdeokgung Palace Complex"
+]
+},
+"kr-joseon-late": {
+"region": "Korea",
+"title": "Late Joseon",
+"range_label": "1592–1896",
+"politics": "Factional politics → changes of government and Tangpyeong (Yeongjo and Jeongjo); 19th-century in-law family rule (sedo) and the breakdown of the three taxes. After the opening of ports in 1876, reformist and anti-foreign factions clashed, and modern reform began with the Gabo Reform of 1894.",
+"culture": "Silhak (Yu Hyeong-won, Yi Ik, Bak Ji-won, Hong Dae-yong), Korean studies and evidential scholarship, pansori, Korean-language novels, folk and genre painting, true-view landscape painting, Catholicism (Western learning) and Donghak.",
+"events": [
+"1592–1598, the Imjin War; 1627 and 1636, the First and Second Manchu Invasions",
+"1724–1800, Tangpyeong politics under Yeongjo and Jeongjo",
+"1791 and 1801, the Sinhae and Sinyu persecutions",
+"1862, the Imsul peasant uprising; 1876, Treaty of Ganghwa"
+],
+"source_labels": [
+"Encyclopedia of Korean Culture · Manchu War",
+"Encyclopedia of Korean Culture · King Jeongjo",
+"UNESCO World Heritage · Suwon Hwaseong Fortress"
+]
+},
+"kr-daehanjeguk": {
+"region": "Korea",
+"title": "Korean Empire",
+"range_label": "1897–1910",
+"politics": "In 1897 Gojong ascended the imperial throne and proclaimed the Korean Empire, with imperial autocracy and the Gwangmu Reform. Amid the rivalry of Russia and Japan, concessions were lost, followed by the Eulsa Treaty (1905) and the Japan–Korea annexation (1910).",
+"culture": "Modern schools, post offices and hospitals; the Hwangseong Sinmun and Daehan Maeil Sinbo; the National Debt Repayment Movement (1907); and the Patriotic Enlightenment Movement.",
+"events": [
+"1897, proclamation of the Korean Empire",
+"1905, the Eulsa Treaty (loss of diplomatic rights)",
+"1907, National Debt Repayment Movement and the Hague Secret Emissary Affair",
+"1910, Japan–Korea annexation"
+],
+"source_labels": [
+"Encyclopedia of Korean Culture · Gyecheon Giwonjeol (proclamation of the Korean Empire)",
+"Encyclopedia of Korean Culture · Japan–Korea annexation",
+"Encyclopedia of Korean Culture · Treaty of Ganghwa"
+]
+},
+"kr-colonial": {
+"region": "Korea",
+"title": "Japanese Colonial Period",
+"range_label": "1910–1945",
+"politics": "Military rule by the Japanese Government-General of Korea (1910–1919) → cultural rule → rule for the annihilation of the Korean nation (1938–1945). Land surveys, the Rice Production Increase Plan, and conversion into a supply base for war.",
+"culture": "The March 1st Movement (1919) and the Provisional Government of the Republic of Korea, armed resistance of the Uiyeoldan and at Bongo-dong and Cheongsan-ri (1920), Singanhoe (1927), modern literature and art, and the Gwangju Student Movement (1929).",
+"events": [
+"1910, Japan–Korea annexation",
+"1919, March 1st Movement and the Provisional Government of the Republic of Korea",
+"1920, Battles of Bongo-dong and Cheongsan-ri; 1929, Gwangju Student Anti-Japanese Movement",
+"1945, August 15 Liberation"
+],
+"source_labels": [
+"Encyclopedia of Korean Culture · Japanese Colonial Period",
+"Encyclopedia of Korean Culture · March 1st Movement",
+"Encyclopedia of Korean Culture · Provisional Government of the Republic of Korea"
+]
+},
+"kr-industry": {
+"region": "Korea",
+"title": "Republic of Korea · Industrialization Era",
+"range_label": "1948–1987",
+"politics": "Foundation of the South Korean government in 1948, the Korean War of 1950–53 and the hardening of the division. Long-term rule and the struggle for democracy (April 19 Revolution, 1960), the May 16 Military Coup (1961), and the Yushin system.",
+"culture": "The drive for education amid the ruins of war, the Five-Year Economic Development Plans (from 1962) and export-led industrialization, the Saemaeul Movement, and changes in urban and family culture.",
+"events": [
+"1948, establishment of the government and promulgation of the Constitution",
+"1950–1953, the Korean War",
+"1960, April 19 Revolution; 1962, First Five-Year Economic Development Plan",
+"1972, Yushin Constitution; 1980, May 18 Gwangju Democratization Movement"
+],
+"source_labels": [
+"Encyclopedia of Korean Culture · Korean War",
+"Encyclopedia of Korean Culture · April 19 Revolution",
+"Encyclopedia of Korean Culture · May 18 Gwangju Democratization Movement"
+]
+},
+"kr-democracy": {
+"region": "Korea",
+"title": "Republic of Korea · Democratization and Globalization",
+"range_label": "1988–2020",
+"politics": "The June Democratic Struggle of 1987 and the revision of the Constitution of the Sixth Republic (direct presidential elections, single five-year term), the revival of local autonomy (1995), the 1997 IMF crisis and recovery, and the inter-Korean summits of 2000, 2007 and 2018.",
+"culture": "Democratization and the growth of civil society, the 1988 Seoul Olympics and the 2002 Korea–Japan World Cup, leadership in IT and the internet, and the Korean Wave of K-pop and TV dramas.",
+"events": [
+"1987, June Democratic Struggle",
+"1988, Seoul Olympics",
+"1997, Asian financial crisis",
+"2000, Pyongyang inter-Korean summit; 2002, Korea–Japan World Cup semi-finals"
+],
+"source_labels": [
+"Encyclopedia of Korean Culture · June Democratic Struggle",
+"Encyclopedia of Korean Culture · Foreign Exchange Crisis",
+"Encyclopedia of Korean Culture · Inter-Korean Summit"
+]
+},
+"cn-springautumn": {
+"region": "China",
+"title": "Spring and Autumn and Warring States Periods",
+"range_label": "770–222 BCE",
+"politics": "An age of the Five Hegemons of the Spring and Autumn period and the Seven Warring States, when the Zhou royal house weakened and the lords fought for supremacy. Reforms of the commandery system and Legalism transformed the states into warring powers.",
+"culture": "The Hundred Schools of Thought — Confucius, Laozi, Mozi, Han Feizi; Confucianism, Daoism and Legalism; iron farm tools, crafts and commerce; the Classic of Poetry (Shijing) and the Songs of Chu (Chu Ci).",
+"events": [
+"770 BCE, the Eastern Zhou begins",
+"551 BCE, birth of Confucius",
+"356 BCE, Shang Yang's reforms",
+"221 BCE, Qin unifies China"
+],
+"source_labels": [
+"Encyclopædia Britannica · Zhou dynasty",
+"UNESCO World Heritage · Temple and Cemetery of Confucius and the Kong Family Mansion in Qufu"
+]
+},
+"cn-qinhan": {
+"region": "China",
+"title": "Qin and Han",
+"range_label": "221 BCE – 220 CE",
+"politics": "Qin's commandery system and emperorship; Han's Confucian bureaucracy alongside commanderies and fiefs; confrontation with the Xiongnu. The Later Han fell amid the Yellow Turban Rebellion.",
+"culture": "Unification of the writing system (small seal and clerical script), Confucianism as state doctrine (Emperor Wu of Han), Sima Qian's Records of the Grand Historian, the invention of paper, Silk Road trade and the introduction of Buddhism.",
+"events": [
+"221 BCE, Qin unifies China",
+"206 BCE, founding of Han; 108 BCE, Han commanderies established",
+"25 CE, founding of the Later Han",
+"220, fall of Han"
+],
+"source_labels": [
+"Encyclopædia Britannica · Han dynasty",
+"Encyclopædia Britannica · Qin dynasty",
+"UNESCO World Heritage · Silk Roads: the Chang'an–Tianshan Corridor"
+]
+},
+"cn-sixdynasties": {
+"region": "China",
+"title": "Wei, Jin, Northern and Southern Dynasties",
+"range_label": "220–589",
+"politics": "The Three Kingdoms of Wei, Shu and Wu → Western Jin reunification (280) → Eastern Jin and the Sixteen Kingdoms → division into Southern and Northern Dynasties. Aristocratic clans (shizu) dominated politics.",
+"culture": "Xuanxue (Neo-Daoist) thought and qingtan (pure conversation), the flourishing of Buddhism (Dunhuang, Longmen and Yungang grottoes), the systematization of Daoism, Wang Xizhi's calligraphy, Tao Yuanming's poetry, and the Records of the Three Kingdoms.",
+"events": [
+"220, fall of the Later Han and rise of the Three Kingdoms",
+"280, Western Jin reunifies China",
+"311, Yongjia Rebellion; 494, Northern Wei moves its capital to Luoyang (Longmen Grottoes)",
+"589, Sui reunifies China"
+],
+"source_labels": [
+"Encyclopædia Britannica · Six Dynasties",
+"Encyclopædia Britannica · Three Kingdoms (China)",
+"UNESCO World Heritage · Longmen Grottoes"
+]
+},
+"cn-suitang": {
+"region": "China",
+"title": "Sui and Tang",
+"range_label": "581–907",
+"politics": "Sui's Grand Canal and reorganization of commanderies and counties; Tang's law codes, civil examinations (jinshi), fubing militia and equal-field system. After the An Lushan Rebellion, regional military governors (fanzhen) became autonomous, and the dynasty fell after the Huang Chao Rebellion.",
+"culture": "Tang poetry (Li Bai, Du Fu), Buddhism (Xuanzang, Chan), the formation of the East Asian cultural sphere, Silk Road exchange, and the compilation of official histories.",
+"events": [
+"581, founding of Sui; 589, reunification of China",
+"618, founding of Tang",
+"755–763, the An Lushan Rebellion",
+"907, fall of Tang"
+],
+"source_labels": [
+"Encyclopædia Britannica · Tang dynasty",
+"Encyclopædia Britannica · Sui dynasty",
+"UNESCO World Heritage · Silk Roads: the Chang'an–Tianshan Corridor"
+]
+},
+"cn-song": {
+"region": "China",
+"title": "Song",
+"range_label": "960–1279",
+"politics": "Rule by civil officials with an expanded examination system and stronger centralization. In 1127 the Jingkang Incident led to the founding of the Southern Song, which made peace with Jin.",
+"culture": "Neo-Confucianism (Zhu Xi), woodblock printing, the compass and gunpowder, ci poetry and landscape painting, celadon and ceramics, and commoner culture.",
+"events": [
+"960, founding of the Northern Song",
+"1127, the Jingkang Incident and founding of the Southern Song",
+"1279, fall of the Southern Song (Yuan reunifies China)"
+],
+"source_labels": [
+"Encyclopædia Britannica · Song dynasty",
+"Encyclopædia Britannica · Printing",
+"Encyclopædia Britannica · Zhu Xi"
+]
+},
+"cn-yuan": {
+"region": "China",
+"title": "Yuan",
+"range_label": "1271–1368",
+"politics": "Kublai Khan founds the Yuan as successor to the Mongol Empire, ruling over Mongols, Semu, Han and Nan peoples, with the province (xingsheng) system.",
+"culture": "Zaju drama and Yuan songs, blue-and-white porcelain, Tibetan Buddhism, East–West exchange such as Marco Polo, and the Mongol script.",
+"events": [
+"1206, Genghis Khan unifies the Mongols",
+"1271, founding of Yuan; 1279, fall of the Southern Song",
+"1368, the Yuan are expelled by the Ming"
+],
+"source_labels": [
+"Encyclopædia Britannica · Yuan dynasty",
+"Encyclopædia Britannica · Genghis Khan",
+"Encyclopædia Britannica · Kublai Khan"
+]
+},
+"cn-ming": {
+"region": "China",
+"title": "Ming",
+"range_label": "1368–1644",
+"politics": "The Hongwu Emperor's autocracy (abolition of the chancellorship), the Grand Secretariat and eunuchs, the weisuo military colony system, Zheng He's voyages, and the Great Wall and northern defense.",
+"culture": "Neo-Confucian examinations, the Yongle Encyclopedia, novels (Water Margin, Romance of the Three Kingdoms, Journey to the West), Jingdezhen blue-and-white porcelain, and literati painting.",
+"events": [
+"1368, founding of Ming",
+"1405–33, Zheng He's maritime expeditions",
+"1644, Li Zicheng's rebellion and the Qing entry into Beijing"
+],
+"source_labels": [
+"Encyclopædia Britannica · Ming dynasty",
+"UNESCO World Heritage · Imperial Palaces of the Ming and Qing Dynasties in Beijing and Shenyang",
+"Encyclopædia Britannica · Zheng He"
+]
+},
+"cn-qing": {
+"region": "China",
+"title": "Qing",
+"range_label": "1644–1912",
+"politics": "The Manchu Qing dynasty, at its height under Kangxi, Yongzheng and Qianlong, with migration controls and the tribute system. In the 19th century the Opium Wars and the Taiping Rebellion pushed China toward semi-colonial status.",
+"culture": "Compilation of the Complete Library of the Four Treasuries (Siku Quanshu), evidential scholarship, Peking opera and Dream of the Red Chamber, Western science brought by Jesuit missionaries, and a dual Manchu–Chinese culture.",
+"events": [
+"1644, Qing enters Beijing",
+"1689, Treaty of Nerchinsk; 1793, Macartney Mission",
+"1840–42, Opium War; 1850–64, Taiping Rebellion",
+"1894–95, First Sino-Japanese War; 1900, Boxer Rebellion; 1911, Xinhai Revolution"
+],
+"source_labels": [
+"Encyclopædia Britannica · Qing dynasty",
+"Encyclopædia Britannica · Opium Wars",
+"UNESCO World Heritage · Imperial Palaces of the Ming and Qing Dynasties in Beijing and Shenyang"
+]
+},
+"cn-republic": {
+"region": "China",
+"title": "Republic of China",
+"range_label": "1912–1949",
+"politics": "The republic was founded by the Xinhai Revolution in 1912. After warlord fragmentation and the Nationalist government (from 1928), the Chinese Civil War ended with the Nationalist government moving to Taiwan in 1949.",
+"culture": "The New Culture Movement and the May Fourth Movement (1919), the influence of the Russian Revolution and Marxism, and the modern urban culture of Shanghai.",
+"events": [
+"1912, founding of the Republic of China",
+"1919, May Fourth Movement",
+"1937–45, Second Sino-Japanese War",
+"1949, Chinese Civil War and the Nationalist government's move to Taiwan"
+],
+"source_labels": [
+"Encyclopædia Britannica · China"
+]
+},
+"cn-prc": {
+"region": "China",
+"title": "People's Republic of China",
+"range_label": "1949–2020",
+"politics": "One-party rule by the Chinese Communist Party, the introduction of reform and opening-up and a market economy in 1978, the 'One China' and Taiwan issue, and ascent to the world's second-largest economy.",
+"culture": "Socialist education and propaganda, the scars of the Cultural Revolution (1966–76), and urbanization, the internet and consumer culture after reform and opening-up.",
+"events": [
+"1949, founding of the People's Republic of China",
+"1978, reform and opening-up begins",
+"1997, return of Hong Kong; 2001, WTO accession",
+"2008, Beijing Olympics"
+],
+"source_labels": [
+"Encyclopædia Britannica · China"
+]
+},
+"eu-greece": {
+"region": "Europe",
+"title": "Classical Greece",
+"range_label": "800–323 BCE",
+"politics": "The formation of the polis (city-state), Athenian democracy and Spartan oligarchy, the Persian and Peloponnesian Wars, and Alexander's empire.",
+"culture": "Socrates, Plato and Aristotle, Greek theater and mythology, the Parthenon, the Olympic Games, and historiography (Herodotus, Thucydides).",
+"events": [
+"776 BCE, first Olympic Games",
+"508 BCE, Cleisthenes' democratic reforms",
+"490 and 480 BCE, Persian Wars",
+"431–404 BCE, Peloponnesian War"
+],
+"source_labels": [
+"Encyclopædia Britannica · Ancient Greek civilization",
+"UNESCO World Heritage · Acropolis, Athens"
+]
+},
+"eu-romanrep": {
+"region": "Europe",
+"title": "Roman Republic",
+"range_label": "509–27 BCE",
+"politics": "A republic of patricians and plebeians, the Senate, consuls and tribunes; the Punic Wars and Mediterranean hegemony; the shift to the principate at the end of the civil wars.",
+"culture": "Roman law (the Twelve Tables), Latin literature, the adoption of Greek culture, and the organization of roads, aqueducts and legions.",
+"events": [
+"509 BCE, the republic is established",
+"264–146 BCE, the Punic Wars",
+"44 BCE, assassination of Caesar",
+"27 BCE, Augustus begins the principate"
+],
+"source_labels": [
+"Encyclopædia Britannica · Roman Republic",
+"Encyclopædia Britannica · Punic Wars"
+]
+},
+"eu-romanemp": {
+"region": "Europe",
+"title": "Roman Empire",
+"range_label": "27 BCE – 476 CE",
+"politics": "The imperial system since Augustus and the Pax Romana, the east–west division (395) after the 3rd-century crisis, and the fall of the Western Roman Empire in 476.",
+"culture": "Roman law and Latin, the Colosseum and the Pantheon, the growth of Christianity and its legalization (313), and the fusion of Greco-Roman culture.",
+"events": [
+"27 BCE, Augustus begins the Roman Principate",
+"79, eruption of Vesuvius and destruction of Pompeii",
+"313, Constantine's Edict of Milan",
+"476, fall of the Western Roman Empire"
+],
+"source_labels": [
+"Encyclopædia Britannica · Roman Empire",
+"Encyclopædia Britannica · Augustus",
+"UNESCO World Heritage · Historic Centre of Rome"
+]
+},
+"eu-byzantine": {
+"region": "Europe",
+"title": "Byzantine Empire",
+"range_label": "330–1453",
+"politics": "The Eastern Roman Empire with Constantinople as its capital. It lasted a thousand years — Justinian's reconquest and law code, Heraclius' reforms — until the Ottoman conquest.",
+"culture": "Hagia Sophia, the Code of Justinian, Greek Orthodoxy and icons, Byzantine painting, and the preservation of classical learning.",
+"events": [
+"330, capital moved to Constantinople",
+"527–565, golden age of Justinian I",
+"537, completion of Hagia Sophia",
+"1453, Ottoman conquest of Constantinople"
+],
+"source_labels": [
+"Encyclopædia Britannica · Byzantine Empire",
+"UNESCO World Heritage · Historic Areas of Istanbul"
+]
+},
+"eu-medieval": {
+"region": "Europe",
+"title": "Medieval Feudalism",
+"range_label": "476–1453",
+"politics": "Feudal lord–vassal relations and manorialism, the power struggle between pope and emperor, the Crusades, the growth of towns and guilds, and the Black Death and feudal crisis of the 14th century.",
+"culture": "Catholic monasteries and universities, Gothic cathedrals, scholasticism, chivalric and court culture, Magna Carta and the beginnings of parliaments.",
+"events": [
+"800, Charlemagne crowned Emperor of the Romans",
+"1096–1291, the Crusades",
+"1215, Magna Carta",
+"1347, the Black Death"
+],
+"source_labels": [
+"Encyclopædia Britannica · Middle Ages",
+"Encyclopædia Britannica · Feudalism",
+"The National Archives (UK) · Magna Carta"
+]
+},
+"eu-renaissance": {
+"region": "Europe",
+"title": "Renaissance",
+"range_label": "1400–1559",
+"politics": "Italian city-states (Florence, Venice, Milan) and emerging absolute dynasties, patronage of humanists and artists (the Medici family), and the challenge of the Reformation.",
+"culture": "Humanism and the classical revival, Leonardo, Michelangelo and Raphael, printing, the Age of Exploration (Columbus, Magellan), and the Reformation (1517).",
+"events": [
+"1453, fall of Constantinople and migration of classical scholars to Western Europe",
+"1492, Columbus reaches the Americas",
+"1517, Luther's Reformation; 1543, Copernicus' On the Revolutions of the Heavenly Spheres"
+],
+"source_labels": [
+"Encyclopædia Britannica · Renaissance",
+"Encyclopædia Britannica · Leonardo da Vinci",
+"Encyclopædia Britannica · Humanism"
+]
+},
+"eu-absolutism": {
+"region": "Europe",
+"title": "Absolute Monarchy",
+"range_label": "1560–1789",
+"politics": "Absolute monarchy based on the divine right of kings (Louis XIV), bureaucracy, standing armies and mercantilism; the sovereign-state system after the Thirty Years' War and the Peace of Westphalia (1648).",
+"culture": "Baroque and classical art, the Palace of Versailles, salons and Enlightenment thought, the Scientific Revolution (Newton, Galileo).",
+"events": [
+"1648, Peace of Westphalia",
+"1682, the court moves to Versailles",
+"1687, Newton's Principia",
+"1789, the French Revolution ends absolute monarchy"
+],
+"source_labels": [
+"Encyclopædia Britannica · Divine right of kings",
+"Encyclopædia Britannica · Enlightened despotism",
+"UNESCO World Heritage · Palace and Park of Versailles"
+]
+},
+"eu-industrial": {
+"region": "Europe",
+"title": "Industrial Revolution",
+"range_label": "1760–1850",
+"politics": "British parliamentary politics and the rise of industrial capitalists, laissez-faire and the Factory Acts, the rise of the labor movement and socialism, and urbanization.",
+"culture": "Steam engines, spinning machines and railways; the Enlightenment and Romanticism; the spread of newspapers and publishing; the formation of class society.",
+"events": [
+"1769, Watt patents the steam engine",
+"1825, the Stockton and Darlington Railway opens",
+"1830 and 1848, waves of revolution across Europe"
+],
+"source_labels": [
+"Encyclopædia Britannica · Industrial Revolution",
+"UNESCO World Heritage · Ironbridge Gorge",
+"Encyclopædia Britannica · Steam engine"
+]
+},
+"eu-coldwar": {
+"region": "Europe",
+"title": "Cold War Europe",
+"range_label": "1945–1991",
+"politics": "Division between Western Europe (NATO, Marshall Plan) and Eastern Europe (Warsaw Pact) during the US–Soviet Cold War, European Community integration, the fall of the Berlin Wall in 1989 and the dissolution of the Soviet Union.",
+"culture": "The welfare state and mass consumer society, popular music and film, the Iron Curtain and democratization movements in Eastern Europe (Hungary 1956, Prague Spring 1968).",
+"events": [
+"1948–49, Berlin Blockade and founding of NATO",
+"1961, construction of the Berlin Wall",
+"1989, fall of the Berlin Wall; 1991, dissolution of the Soviet Union"
+],
+"source_labels": [
+"Encyclopædia Britannica · Cold War",
+"Encyclopædia Britannica · NATO",
+"Encyclopædia Britannica · Marshall Plan"
+]
+},
+"eu-eu": {
+"region": "Europe",
+"title": "European Union",
+"range_label": "1993–2020",
+"politics": "The European Union, launched by the Maastricht Treaty (1993): the single market and the euro (1999, 2002), enlargement to Eastern Europe, and Brexit in 2016.",
+"culture": "Border-free movement and academic and cultural exchange (Erasmus), European citizenship, multicultural society and the immigration debate.",
+"events": [
+"1993, the European Union is launched",
+"1999 and 2002, introduction of the euro",
+"2004 and 2007, enlargement to Eastern Europe",
+"2016, Brexit referendum"
+],
+"source_labels": [
+"European Union (EU) official · Principles, countries, history"
+]
+}
+}
+}

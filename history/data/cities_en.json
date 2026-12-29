@@ -1,0 +1,630 @@
+{
+"meta": {
+"generated": "2026-12-30",
+"note": "English city descriptions keyed by city id. English names/country/polity come from cities.json (en, country_en, polity.en)."
+},
+"by_id": {
+"jericho": {
+"desc": "It is one of the oldest cities in the world and has been a fortified settlement since around 9000 BCE. The ruins of Tell es-Sultan in the Jordan Valley north of the Dead Sea were listed as a UNESCO World Heritage Site in 2023.",
+"pop_text": "",
+"source_labels": [
+"UNESCO World Heritage — Ancient Jericho/Tell es-Sultan"
+]
+},
+"catalhöyuk": {
+"desc": "It is a large Neolithic farming colony established on the plains of central Anatolia around 7100-5700 BCE. It was filled with mud-walled houses with open roofs, and it became a UNESCO World Heritage Site in 2012.",
+"pop_text": "",
+"source_labels": [
+"UNESCO World Heritage — Neolithic Site of Çatalhöyük"
+]
+},
+"eridu": {
+"desc": "This is the ruins of a castle (Tell Abu Shahrein) in southern Mesopotamia, called the ‘first city’ in Sumerian legend. Built around 5400 BCE during the Ubaid Culture, the Temple of Enki was renovated several times.",
+"pop_text": "",
+"source_labels": [
+"National Geographic (2025) — How archaeologists found one of the oldest cities on earth",
+"The Metropolitan Museum of Art — The Ubaid Period (5500–4000 BCE.)"
+]
+},
+"uruk": {
+"desc": "It is a Sumerian city that started out as a settlement during the Ubaid cultural period around 5000 BCE and grew into humanity's first large city in the 4000 BCE. It is also the setting for cuneiform writing and the Epic of Gilgamesh.",
+"pop_text": "",
+"source_labels": [
+"German Archaeological Institute (DAI) — Uruk (Warka)",
+"The Metropolitan Museum of Art — The Ubaid Period (5500–4000 BCE.)"
+]
+},
+"yangshao": {
+"desc": "The Banpo site is a representative example of the Neolithic culture that flourished in the middle Yellow River basin around 5000-3000 BCE. It is characterized by Yangshao saturation, which depicts black geometric patterns on red earthenware.",
+"pop_text": "",
+"source_labels": [
+"The Field Museum — Cyrus Tang Hall of China: Banpo phase Yangshao pottery",
+"Minneapolis Institute of Art — Bowl, Yangshao artist (c. 4500 BCE)"
+]
+},
+"girsu": {
+"desc": "It is the central city of the Sumerian city-state of Lagash, and remains of a temple from the Gudean era.",
+"pop_text": "~40,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"isin": {
+"desc": "It was a city-state from the late Sumerian period and was the center of the Isin Dynasty.",
+"pop_text": "~40,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"larsa": {
+"desc": "A city-state in southern Sumer, it was the center of the Larsa Dynasty from the 19th to 18th centuries BCE.",
+"pop_text": "~40,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"mari": {
+"desc": "It is an ancient city-state in the middle Euphrates and was one of the largest cities in Western Asia in the early 2nd millennium BCE.",
+"pop_text": "~30,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"nippur": {
+"desc": "It is the religious center of Sumer and is an ancient city where the Temple of Enlil was located.",
+"pop_text": "~30,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"umma": {
+"desc": "A city-state in southern Sumer, it had a long conflict with Lagash.",
+"pop_text": "~40,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"memphis": {
+"desc": "It is the capital of Egypt from the Old Kingdom to the New Kingdom, and is the largest ancient city on the lower Nile River.",
+"pop_text": "~30,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"avaris": {
+"desc": "It was the capital of the Hyksos in the eastern Nile Delta and the center of Egypt's 15th Dynasty around 1600 BCE. It continues to Pyramses, the capital of the 19th Dynasty.",
+"pop_text": "~20,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"babylon": {
+"desc": "It is the capital of Babylonia on the Euphrates River and is known for the Code of Hammurabi and the Hanging Gardens of Babylon. It was one of the largest cities in Western Asia between the 2nd and 1st millennium BCE.",
+"pop_text": "~60,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"erlitou": {
+"desc": "The Erlitou site in Yanshi, Henan Province, is discussed as the center of the Bronze Age culture of the early Shang Dynasty along with the capital theory of the late Xia Dynasty.",
+"pop_text": "~40,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"qatna": {
+"desc": "It is a Bronze Age city-state on the Orontes River basin in western Syria.",
+"pop_text": "~20,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"elephantine": {
+"desc": "It is an island city on the first rapid of the Nile River and was a trading base on the southern border of ancient Egypt.",
+"pop_text": "~20,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"hattusa": {
+"desc": "The capital of the Hittite Empire, it is a city on the Anatolian Plateau known for the Boazköy ruins.",
+"pop_text": "~30,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"bo": {
+"desc": "It is a city in the Yellow River basin that is believed to be the capital of the early Shang Dynasty, and is discussed in relation to the Shang Dynasty ruins in the Henan Province area.",
+"pop_text": "~20,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"carchemish": {
+"desc": "It was an ancient city on the upper reaches of the Euphrates River and was the Hittite stronghold in Syria.",
+"pop_text": "~20,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"thebes": {
+"desc": "It is the capital of the New Kingdom of Egypt, a large city on the upper Nile River with the temples of Karnak and Luxor.",
+"pop_text": "~60,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"knossos": {
+"desc": "It is the largest palace ruins of the Minoan civilization and was the center of Crete's Bronze Age.",
+"pop_text": "~50,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"akrotiri": {
+"desc": "It is a Bronze Age settlement on the island of Santorini in the Aegean Sea, and is a well-preserved port town of the Minoan civilization that was covered with volcanic ash after a volcanic eruption.",
+"pop_text": "~20,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"assur": {
+"desc": "It is the old capital of Assyria on the west bank of the Tigris River, and is the site of the Ashur Temple. It was the military and trade center of the Assyrian Empire.",
+"pop_text": "~10,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"ao": {
+"desc": "It is a city on the Yellow River basin that is considered the capital of the middle Shang Dynasty. It is discussed in relation to Shang Dynasty ruins in the Zhengzhou area of ​​Henan Province.",
+"pop_text": "~30,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"heliopolis": {
+"desc": "This city was home to the temple of Ra, the sun god of ancient Egypt, and was the religious center of the southern Delta.",
+"pop_text": "~30,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"kition": {
+"desc": "It is a Bronze and Iron Age port city (now Larnaca) on the south coast of Cyprus.",
+"pop_text": "~30,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"yin": {
+"desc": "It was the capital of the late Shang Dynasty (currently Anyang) and contains the Huanhe ruins where oracle bone inscriptions were excavated.",
+"pop_text": "~120,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"sapinuwa": {
+"desc": "It was the northern administrative and religious center of the Hittite Empire (now Ortaköy, Turkiye Chorum Province).",
+"pop_text": "~80,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"pi-ramesses": {
+"desc": "It is the capital of the 19th Dynasty of Egypt, founded by Ramses II, and is a large city in the eastern Nile Delta.",
+"pop_text": "~160,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"tanis": {
+"desc": "It is the capital of Egypt's 21st and 22nd Dynasties and is an ancient city in the eastern Nile Delta.",
+"pop_text": "~40,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"caracol": {
+"desc": "It is the remains of a large city in the Maya region of Belize, and is believed to be one of the largest Mayan cities in the Classic Period.",
+"pop_text": "~100,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"teotihuacan": {
+"desc": "It is a huge city in the Mexico Basin from the 1st century BCE to the 7th century CE and is the largest ancient city in Central America, home to the Pyramid of the Sun.",
+"pop_text": "~100,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"linzi": {
+"desc": "It was the capital of the State of Qi during the Warring States Period and was one of the largest cities in East Asia in the 1st millennium BCE.",
+"pop_text": "~100,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"luoyang": {
+"desc": "It was a city in the middle of the Yellow River that became the capital of the Eastern Zhou, Later Han, Northern Wei, and Tang Dynasties, and was the political center of several dynasties.",
+"pop_text": "~100,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"carthage": {
+"desc": "It was the capital of a maritime empire in North Africa founded by the Phoenicians, and was one of the largest cities in the western Mediterranean.",
+"pop_text": "~100,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"kaifeng": {
+"desc": "Tokyo, the capital of the Northern Song Dynasty, was one of the world's largest cities in the 11th century.",
+"pop_text": "~200,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"pataliputra": {
+"desc": "It was the capital of the Magadha-Mauryan Empire (now Patna) and was one of the largest cities in South Asia in the 3rd century BCE.",
+"pop_text": "~400,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"alexandria": {
+"desc": "It is a city founded by Alexander the Great on the coast of Egypt in 331 BCE. It is the largest port city of the Hellenistic and Roman periods, with the Library of Alexandria and the Pharos Lighthouse.",
+"pop_text": "~300,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"rome": {
+"desc": "It was the capital of the Roman Republic and Roman Empire, and was the largest city in the Mediterranean world between the 1st and 3rd centuries.",
+"pop_text": "~210,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"xian": {
+"desc": "It was the capital (Chang'an) of the Han and Tang Dynasties, the eastern starting point of the Silk Road, and one of the largest cities in the world.",
+"pop_text": "~400,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"seleucia": {
+"desc": "It was the capital city built by the Seleucid Dynasty on the banks of the Tigris River and was the largest city in Mesopotamia during the Hellenistic period.",
+"pop_text": "~300,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"antioch": {
+"desc": "It was the capital along the Orontes River founded by the Seleucid dynasty, and was considered one of the three largest cities of the empire, along with Alexandria and Rome, during the Roman Empire.",
+"pop_text": "~270,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"capua": {
+"desc": "As the central city of the Campania region, it occupied a large part of the southern Italian peninsula of the Roman Empire and played an important role during the Hannibal War.",
+"pop_text": "~240,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"istanbul": {
+"desc": "It is a metropolis at the crossroads of Eurasia, connected to Constantinople, the capital of the Eastern Roman Empire, and Istanbul, the capital of the Ottoman Empire.",
+"pop_text": "~400,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"nanjing": {
+"desc": "It was the capital of the Six Dynasties and the early Ming Dynasty, and was one of the largest cities in the world when the Ming Dynasty was founded in the late 14th century.",
+"pop_text": "~300,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"ctesiphon": {
+"desc": "It was the capital of the Parthian-Sasanian dynasties and a large city in Mesopotamia located along the Tigris River.",
+"pop_text": "~400,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"kanauji-kanauj": {
+"desc": "It is an ancient city that flourished as the capital of several dynasties in northern India between the 7th and 11th centuries.",
+"pop_text": "~200,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"damascus": {
+"desc": "It is an old city in Syria that was the capital of the Umayyad Caliphate.",
+"pop_text": "~300,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"basra": {
+"desc": "A port city in southern Iraq founded in the 7th century, it was a center of Indian Ocean trade and Islamic learning.",
+"pop_text": "~200,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"baghdad": {
+"desc": "It was a circular capital city built by the Abbasid Caliphate in 756, and was one of the largest cities in the Islamic world and the world during the 9th and 10th centuries.",
+"pop_text": "~700,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"guangzhou": {
+"desc": "It is a South Sea trade port in southern China and was the center of maritime trade during the Tang and Song dynasties.",
+"pop_text": "~200,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"cordoba": {
+"desc": "It was the capital of Iberia during the Umayyad period in the 10th century and was one of the largest cities in Western Europe.",
+"pop_text": "~200,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"kyoto": {
+"desc": "Heian Kyo, the capital of the Japanese emperor since 794, was one of Japan's largest cities from the 9th to the 13th centuries.",
+"pop_text": "~200,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"angkor": {
+"desc": "It was the capital of the Khmer Empire from the 9th to the 15th centuries, and is the largest ancient city in Southeast Asia, including Angkor Wat and Angkor Thom.",
+"pop_text": "~200,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Modelski ancient city population data (figshare, CC BY 4.0)"
+]
+},
+"cairo": {
+"desc": "It is the capital of Egypt, founded by the Fatima Caliphate in 969, and has been one of the largest cities in the Islamic world since the 10th century.",
+"pop_text": "~150,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Chandler city population data (figshare, CC BY 4.0)"
+]
+},
+"kalyan": {
+"desc": "It was a port city on the west coast of India and a hub for maritime trade in the Indian Ocean.",
+"pop_text": "~150,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Chandler city population data (figshare, CC BY 4.0)"
+]
+},
+"hangzhou": {
+"desc": "This city was Lin'an, the capital of the Southern Song Dynasty, and flourished as one of the world's largest cities in the 12th and 13th centuries.",
+"pop_text": "~260,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Chandler city population data (figshare, CC BY 4.0)"
+]
+},
+"fez": {
+"desc": "It is a city in Morocco founded by the Idris dynasty in the 9th century and was the center of the Qarawiyin Mosque and Islamic learning.",
+"pop_text": "~200,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Chandler city population data (figshare, CC BY 4.0)"
+]
+},
+"bagan": {
+"desc": "It was the capital of the Pagan Kingdom from the 11th to the 13th centuries, and is a Buddhist city with thousands of Buddhist pagodas remaining in central Myanmar.",
+"pop_text": "~180,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Chandler city population data (figshare, CC BY 4.0)"
+]
+},
+"kamakura": {
+"desc": "It was the capital of the Kamakura Shogunate and the political center of Japan in the 13th and 14th centuries.",
+"pop_text": "~180,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Chandler city population data (figshare, CC BY 4.0)"
+]
+},
+"beijing": {
+"desc": "It was the capital of the Yuan, Ming, and Qing dynasties, and has grown into one of the largest cities in East Asia since the 13th century.",
+"pop_text": "~400,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Chandler city population data (figshare, CC BY 4.0)"
+]
+},
+"paris": {
+"desc": "It was the capital of the Kingdom of France and one of the largest cities in Europe in the 13th and 14th centuries.",
+"pop_text": "~230,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Chandler city population data (figshare, CC BY 4.0)"
+]
+},
+"vijayanagar": {
+"desc": "It was the capital of the Vijayanagara Empire in South India from the 14th to the 16th centuries, and was once one of the world's largest cities.",
+"pop_text": "~400,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Chandler city population data (figshare, CC BY 4.0)"
+]
+},
+"tabriz": {
+"desc": "A trading city in northwestern Iran, it was the capital of the Il Khanate and the Safavid dynasty.",
+"pop_text": "~250,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Chandler city population data (figshare, CC BY 4.0)"
+]
+},
+"agra": {
+"desc": "It was the capital of the Mughal Empire in the 16th and 17th centuries and is where the Taj Mahal was built. It was one of the world's largest cities around 1600.",
+"pop_text": "~500,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Chandler city population data (figshare, CC BY 4.0)"
+]
+},
+"osaka": {
+"desc": "It flourished as a commercial city with Toyotomi Hideyoshi's Osaka Castle, and was one of Japan's largest cities in the 17th century.",
+"pop_text": "~360,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Chandler city population data (figshare, CC BY 4.0)"
+]
+},
+"tokyo": {
+"desc": "It started as Edo, the capital of the Edo Shogunate, and became the capital of Japan after the Meiji period in the 19th century. It has become the world's largest metropolitan area since the late 20th century.",
+"pop_text": "~690,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Chandler city population data (figshare, CC BY 4.0)"
+]
+},
+"london": {
+"desc": "It has been the central city of Britain since Londinium during the Roman era, and as the capital of the British Empire in the 19th century, it became the world's largest city.",
+"pop_text": "~550,000",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Chandler city population data (figshare, CC BY 4.0)"
+]
+},
+"new-york": {
+"desc": "It is the largest city in the United States, growing rapidly through immigration, industry, and trade in the 19th century, and became one of the world's largest cities in the early 20th century.",
+"pop_text": "~4.24 million",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Chandler city population data (figshare, CC BY 4.0)"
+]
+},
+"berlin": {
+"desc": "It was a city that grew from the capital of the Kingdom of Prussia to the capital of the German Empire, and was one of the largest industrial and population centers in Europe around 1900.",
+"pop_text": "~2.71 million",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Chandler city population data (figshare, CC BY 4.0)"
+]
+},
+"chicago": {
+"desc": "It grew rapidly as a center of railroads, livestock farming, and industry in the 19th century, becoming one of the largest cities in the United States in 1900.",
+"pop_text": "~1.72 million",
+"source_labels": [
+"Reba·Reitsma·Seto 2016, Scientific Data 3:160034 (DOI 10.1038/sdata.2016.34)",
+"Chandler city population data (figshare, CC BY 4.0)"
+]
+},
+"kinki-m.m.a.-osaka": {
+"desc": "It flourished as a commercial city with Toyotomi Hideyoshi's Osaka Castle, and today it is the center of the Kinki (Osaka) metropolitan area.",
+"pop_text": "~18.66 million",
+"source_labels": [
+"UN DESA, World Urbanization Prospects: The 2018 Revision (Online Edition)",
+"WUP 2018 Highlights (PDF)"
+]
+},
+"ciudad-de-mexico-mexico-city": {
+"desc": "It is the capital of Mexico, built on the site of the Aztec capital Tenochtitlan, and has grown into the largest city in the Americas since the 16th century.",
+"pop_text": "~18.46 million",
+"source_labels": [
+"UN DESA, World Urbanization Prospects: The 2018 Revision (Online Edition)",
+"WUP 2018 Highlights (PDF)"
+]
+},
+"new-york-newark": {
+"desc": "It is the largest city in the United States that grew rapidly through immigration, industry, and trade in the 19th century, and was one of the largest urban areas in the world in 2000.",
+"pop_text": "~17.81 million",
+"source_labels": [
+"UN DESA, World Urbanization Prospects: The 2018 Revision (Online Edition)",
+"WUP 2018 Highlights (PDF)"
+]
+},
+"sao-paulo": {
+"desc": "It is the largest city in Brazil and grew rapidly due to coffee trade and immigration in the 19th century, becoming the largest urban area in the Southern Hemisphere in the late 20th century.",
+"pop_text": "~17.01 million",
+"source_labels": [
+"UN DESA, World Urbanization Prospects: The 2018 Revision (Online Edition)",
+"WUP 2018 Highlights (PDF)"
+]
+},
+"delhi": {
+"desc": "It is a city in northern India that served as the capital of the Delhi Sultanate and the Mughal Empire since the 12th century, and as of 2020, it has become the world's second-largest metropolitan area.",
+"pop_text": "~30.29 million",
+"source_labels": [
+"UN DESA, World Urbanization Prospects: The 2018 Revision (Online Edition)",
+"WUP 2018 Highlights (PDF)"
+]
+},
+"shanghai": {
+"desc": "It is China's largest port city that developed after the opening of ports in the 19th century, and became the world's third-largest metropolitan area in 2020.",
+"pop_text": "~27.06 million",
+"source_labels": [
+"UN DESA, World Urbanization Prospects: The 2018 Revision (Online Edition)",
+"WUP 2018 Highlights (PDF)"
+]
+}
+}
+}

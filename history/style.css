@@ -268,6 +268,37 @@ button:focus-visible, input:focus-visible, a:focus-visible {
 }
 .bm-short { display: none; }
 
+/* 언어 전환 (한국어 | EN) */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  background: #3a2e21;
+  border: 1px solid #6b5a44;
+  flex: none;
+}
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: #e6d7bd;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.2;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.lang-btn:hover { background: #4b3b2a; }
+.lang-btn.active {
+  background: var(--amber);
+  color: #2b2118;
+  font-weight: 800;
+}
+.lang-sep { color: #8a775d; font-size: 11px; padding: 0 1px; user-select: none; }
+
 /* ---------- 지도 ---------- */
 #map-wrap {
   position: relative;
@@ -1129,20 +1160,25 @@ button:focus-visible, input:focus-visible, a:focus-visible {
 
 @media (max-width: 760px) {
   #topbar {
-    gap: 6px 10px;
+    gap: 6px 8px;
     padding: 6px 10px;
   }
-  .brand { order: 1; }
-  .brand h1 { font-size: 15px; }
-  .basemap-switch { order: 2; margin-left: auto; }
-  .controls { order: 3; margin-left: 0; flex: 1 1 100%; gap: 6px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 1px; }
+  .brand { order: 1; min-width: 0; }
+  .brand h1 { font-size: 14px; }
+  /* 모바일: compact 언어 토글 — 현재 언어는 숨기고 다른 언어 버튼 하나만 표시 (예: 한국어 화면에서는 「EN」) */
+  .lang-switch { order: 2; margin-left: auto; padding: 1px; }
+  .lang-btn { padding: 5px 9px; font-size: 11.5px; }
+  .lang-switch .lang-sep { display: none; }
+  .lang-switch .lang-btn.active { display: none; }
+  .basemap-switch { order: 3; margin-left: 0; }
+  .controls { order: 4; margin-left: 0; flex: 1 1 100%; gap: 6px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 1px; }
   .toggle { font-size: 11.5px; gap: 4px; }
   .switch { width: 26px; height: 15px; }
   .switch::after { width: 11px; height: 11px; }
   .toggle input:checked + .switch::after { transform: translateX(11px); }
   .btn-ghost { padding: 5px 9px; font-size: 11.5px; }
   .search-wrap {
-    order: 4;
+    order: 5;
     flex: 1 1 100%;
     max-width: none;
   }

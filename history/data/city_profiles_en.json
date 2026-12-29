@@ -1,0 +1,2193 @@
+{
+"meta": {
+"generated": "2026-12-30",
+"note": "English city name-history profiles keyed by city id."
+},
+"cities": {
+"jericho": {
+"summary": "Jericho → Ariha",
+"note": "",
+"name_history": [
+{
+"period": "Neolithic ~ Bronze Age",
+"name": "Jericho",
+"note": "Ruins of Tell es-Sultan. Neolithic settlements and Bronze Age Canaanite city-states, 9th to 8th millennium BCE"
+},
+{
+"period": "Kingdom of Israel and Judah",
+"name": "Jericho",
+"note": "A city that appears in the Bible"
+},
+{
+"period": "Hellenism, Rome, Byzantine",
+"name": "Jericho (Ἱεριχώ · Hiericho)",
+"note": ""
+},
+{
+"period": "Modern (Palestine)",
+"name": "Ariha (أريحا) · Jericho",
+"note": "Jordan Valley, West Bank"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Ancient Jericho/Tell es-Sultan"
+]
+},
+"catalhöyuk": {
+"summary": "Çatalhöyük",
+"note": "",
+"name_history": [
+{
+"period": "Neolithic",
+"name": "Çatalhöyük",
+"note": "Neolithic agricultural settlement on the Konya Plain. Earthen houses are densely packed on both the eastern and western hills."
+},
+{
+"period": "Modern era",
+"name": "Çatalhöyük · Archaeological Site",
+"note": "Konya Province, Türkiye"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Neolithic Site of Çatalhöyük"
+]
+},
+"eridu": {
+"summary": "Eridu → Tell Abu Shahrain",
+"note": "",
+"name_history": [
+{
+"period": "Early Sumerian Period",
+"name": "Eridu",
+"note": "'The First City' in the Sumerian King List. Ziggurat of the Temple of Enki (Ea)"
+},
+{
+"period": "Babylonia and Assyria",
+"name": "Eridu",
+"note": "Also known as Irîtu in Akkadian"
+},
+{
+"period": "Modern era",
+"name": "Tall Abū Shahrayn",
+"note": "Dhi Qar Governorate, Iraq"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Eridu",
+"The Metropolitan Museum of Art — The Ubaid Period (5500–4000 BCE.)"
+]
+},
+"uruk": {
+"summary": "Uruk → Erech → Al-Warka",
+"note": "",
+"name_history": [
+{
+"period": "Sumer",
+"name": "Uruk (Unug, Sumerian)",
+"note": "One of the world's first cities. The setting of cuneiform and the Epic of Gilgamesh"
+},
+{
+"period": "Akkad and Babylonia",
+"name": "Uruk (Akkadian)",
+"note": ""
+},
+{
+"period": "Biblical, Greek and Roman",
+"name": "Erech · Orchoē",
+"note": ""
+},
+{
+"period": "Modern era",
+"name": "Al-Warka (الوركاء, Warka) · Uruk Ruins",
+"note": ""
+}
+],
+"source_labels": [
+"German Archaeological Institute (DAI) — Uruk (Warka)",
+"Encyclopedia Britannica — Erech (Uruk)"
+]
+},
+"yangshao": {
+"summary": "Yangshao Culture → Yangshao",
+"note": "",
+"name_history": [
+{
+"period": "Neolithic",
+"name": "Yangshao Culture (仰韶文化)",
+"note": "Painted pottery agricultural culture in the middle reaches of the Yellow River. The representative archaeological site is Banpo in Xi'an."
+},
+{
+"period": "Modern era",
+"name": "Yangshao (仰韶) · Banpo Ruins",
+"note": "Painted pottery remains discovered in Yangshao Village, Mianchi County, Henan Province in 1921"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Yangshao culture",
+"Field Museum — Banpo phase Yangshao pottery",
+"Minneapolis Institute of Art — Bowl, Yangshao artist (c. 4500 BCE)"
+]
+},
+"girsu": {
+"summary": "Girsu → Telloh",
+"note": "",
+"name_history": [
+{
+"period": "Early Sumerian Dynasty",
+"name": "Girsu (Ĝirsu)",
+"note": "The center of the city-state of Lagash. The Eninnu, the temple of Ningirsu. The capital during the reign of Gudea."
+},
+{
+"period": "Third Dynasty of Ur and Old Babylonian Empire",
+"name": "Girsu",
+"note": "The main administrative center of the Third Dynasty of Ur"
+},
+{
+"period": "Modern era",
+"name": "Tello · Girsu Ruins",
+"note": "Dhi Qar Governorate, Iraq. Approximately 50,000 cuneiform documents unearthed by French excavations since 1877."
+}
+],
+"source_labels": [
+"British Museum — Tello (Iraq Collection)"
+]
+},
+"isin": {
+"summary": "Ishin → Ishan Al-Bariyat",
+"note": "",
+"name_history": [
+{
+"period": "Sumerian-Isin First Dynasty",
+"name": "Isin",
+"note": "The capital of the First Dynasty of Isin, founded by Ishbi-Erra after the collapse of the Third Dynasty of Ur. Near Nippur."
+},
+{
+"period": "Kassites • Neo-Babylonians • Persians",
+"name": "Isin",
+"note": "It continued as a religious city where the Temple of the Goddess Gula was located."
+},
+{
+"period": "Modern era",
+"name": "Ishan al-Bahriyat",
+"note": "Qadisiyah Governorate, Iraq. Identified as Tell Isin in 1924, excavated by the University of Munich (1973–1989)"
+}
+],
+"source_labels": [
+"LMU Munich, Vorderasiatische Archäologie — Isin/Iraq (1973–1989)"
+]
+},
+"larsa": {
+"summary": "Larsa → Tell es-Senkereh",
+"note": "",
+"name_history": [
+{
+"period": "Early Sumerian Dynasty",
+"name": "Larsa",
+"note": "The city-state where the Ebabbar temple of Utu (Shamash) was located"
+},
+{
+"period": "Isin–Larsa period",
+"name": "Larsa",
+"note": "The capital of the Larsa Dynasty founded by Kungunum. Hegemony over southern Mesopotamia during the reign of Rim-Sin I"
+},
+{
+"period": "Babylonian, Persian, Hellenistic",
+"name": "Larsa",
+"note": "After being annexed by Hammurabi, it became a small town and was ruined during the Hellenistic period."
+},
+{
+"period": "Modern era",
+"name": "Tell as-Senkereh",
+"note": "Dhi Qar Governorate, Iraq. A French archaeological team has been conducting excavations since 1933, and resumed work in 2019."
+}
+],
+"source_labels": [
+"CNRS UMR Temps — Larsa (Tell as-Senkereh) Excavation"
+]
+},
+"mari": {
+"summary": "Mari → Tell Hariri",
+"note": "",
+"name_history": [
+{
+"period": "Early to Middle Bronze Age",
+"name": "Mari",
+"note": "An Amorite city-state in the middle reaches of the Euphrates River. Center of trade and metalwork. Destroyed by Hammurabi around 1761 BCE."
+},
+{
+"period": "Modern era",
+"name": "Tall al-Ḥarīrī",
+"note": "Deir ez-Zor Governorate, Syria. Excavations began in 1933, and the royal palace archives were unearthed."
+}
+],
+"source_labels": [
+"Getty Thesaurus of Geographic Names — Tall al-Ḥarīrī (Mari)"
+]
+},
+"nippur": {
+"summary": "Nippur → Nupar",
+"note": "",
+"name_history": [
+{
+"period": "Sumer",
+"name": "Nippur (Nibru)",
+"note": "The religious center of Sumer, where the E-kur, the temple of Enlil, the god of air, is located. A city recognized for the legitimacy of its monarchy"
+},
+{
+"period": "Babylonia, Assyria, Persia",
+"name": "Nippur",
+"note": "Numerous scholars and scribes were trained. It flourished until the Parthian period."
+},
+{
+"period": "Modern era",
+"name": "Nuffar · Nippur Ruins",
+"note": "Qadisiyah Governorate, Iraq. Excavation by the Oriental Institute (OI) of the University of Chicago"
+}
+],
+"source_labels": [
+"Oriental Institute, University of Chicago (archive) — The Nippur Expedition",
+"Encyclopædia Britannica — Nippur"
+]
+},
+"umma": {
+"summary": "Umma → Tell Jokha",
+"note": "",
+"name_history": [
+{
+"period": "Early Sumerian Dynasty",
+"name": "Umma",
+"note": "A long-standing border dispute with Lagash. During the reign of Lugalzagesi, it ruled over Ur and Uruk."
+},
+{
+"period": "Akkad · Third Dynasty of Ur · Old Babylonian Empire",
+"name": "Umma",
+"note": "A major administrative province where the temple of the patron god Shara was located during the Third Dynasty of Ur."
+},
+{
+"period": "Modern era",
+"name": "Tell Jokha · Uma Ruins",
+"note": "Dhi Qar Governorate, Iraq. There is debate over which archaeological site is ancient Ur, with theories such as the Umm al-Aqarib theory."
+}
+],
+"source_labels": [
+"International Association for Assyriology — Project SAHI: Tell Jokha (Umma)"
+]
+},
+"memphis": {
+"summary": "Ineb-hedj → Memphis → Mit Rahina",
+"note": "",
+"name_history": [
+{
+"period": "Old Kingdom and Middle Kingdom",
+"name": "Ineb-Hedj ('White Walls') · Men-nefer",
+"note": "The capital of the Old Kingdom, which unified Upper and Lower Egypt. Western bank of the lower Nile River (Royal Necropolis of Saqqara, south of Memphis)"
+},
+{
+"period": "New Kingdom • Greece • Rome",
+"name": "Memphis (Μέμφις, Memphis)",
+"note": "The Greeks called 'Mennefer' Memphis."
+},
+{
+"period": "Modern era",
+"name": "Mit Rahina (ميت رهينة)",
+"note": "Giza Governorate, south of Cairo"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Memphis and its Necropolis",
+"Pleiades — Memphis"
+]
+},
+"avaris": {
+"summary": "Hutwaret → Pi-Ramesses → Tell el-Dabaa",
+"note": "",
+"name_history": [
+{
+"period": "Middle Kingdom and Second Intermediate Period",
+"name": "Hutwaret · Avaris",
+"note": "A port in the eastern Nile Delta. Capital of the 15th Dynasty of the Hyksos (c. 1630–1530 BCE)"
+},
+{
+"period": "New Kingdom",
+"name": "Rebuilt as Pi-Ramesses",
+"note": "Ramses II's new capital was built on the same site (Tel el-Dab'a–Kantir)."
+},
+{
+"period": "Modern era",
+"name": "Tall al-Dabʿa · Avaris Ruins",
+"note": "Dakahlia Governorate, Egypt. An Austrian archaeological team has been conducting excavations since 1966."
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Hyksos",
+"Encyclopædia Britannica — Per Ramessu (Pi-Ramesse, Tall al-Dabʿa)"
+]
+},
+"babylon": {
+"summary": "Babilim → Babylon → Babil",
+"note": "",
+"name_history": [
+{
+"period": "Old Babylonian",
+"name": "Bābilim ('Gate of the Gods')",
+"note": "The capital of the Hammurabi dynasty. The Code of Hammurabi"
+},
+{
+"period": "Kassites and Neo-Babylonians",
+"name": "Babylon",
+"note": "The Hanging Gardens and the Ishtar Gate during the reign of Nebuchadnezzar II. Conquered by Persia in 539 BCE"
+},
+{
+"period": "Persian, Hellenistic, Parthian",
+"name": "Babylon (Βαβυλών, Babylon)",
+"note": "Alexander the Great died here in 323 BCE."
+},
+{
+"period": "Modern era",
+"name": "Babil (بابل) · Babylonian Ruins",
+"note": "Babylon Governorate, Iraq, south of Baghdad"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Babylon",
+"Pleiades — Babylon"
+]
+},
+"erlitou": {
+"summary": "Erlitou → Erlitou Site",
+"note": "",
+"name_history": [
+{
+"period": "Early Bronze Age",
+"name": "Erlitou (二里頭)",
+"note": "Archaeological site with a theory that it was the capital of the late Xia Dynasty. Palaces, bronze workshops, and roads. Interpreted as China's first state-level society."
+},
+{
+"period": "Modern era",
+"name": "Erlitou Site (二里頭遺跡)",
+"note": "Yanshan District, Henan Province. Discovered in 1959."
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Erlitou culture",
+"Encyclopædia Britannica — Chinese bronzes (Shang dynasty)"
+]
+},
+"qatna": {
+"summary": "Katna → Al-Mashrafa",
+"note": "",
+"name_history": [
+{
+"period": "Middle to Late Bronze Age",
+"name": "Qatna · Qatanum",
+"note": "An Amorite city-state in the Orontes River basin of Syria. It appears as 'Katanum' in the Mari archives. Conquered by Hittite King Suppiluliuma I around 1375 BCE"
+},
+{
+"period": "Modern era",
+"name": "Al-Mashrafah · Tell Mishrifé",
+"note": "Homs Governorate, Syria. Excavated between 1924 and 1929"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Katna (Qatna)"
+]
+},
+"elephantine": {
+"summary": "Abu → Elephantine → Jazirat Aswan",
+"note": "",
+"name_history": [
+{
+"period": "Old Kingdom and Middle Kingdom",
+"name": "Abu (ꜣbw) · 'Gate of the South'",
+"note": "An island city in the First Cataract of the Nile. The southernmost border of Egypt and the starting point of trade with Sudan. The Temple of Khnum"
+},
+{
+"period": "New Kingdom, Persia, Greece, Rome",
+"name": "Elephantine (Ἐλεφαντίνη, 'Ivory') · Yeb",
+"note": "The Greeks called it 'Elephantine' because of the ivory trade. Ruins of a Jewish colony"
+},
+{
+"period": "Modern era",
+"name": "Jazirat Aswan (جزيرة أسوان) · Elephantine Island",
+"note": "Aswan Governorate, Egypt"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Elephantine"
+]
+},
+"hattusa": {
+"summary": "Hattusa → Boğazkale",
+"note": "",
+"name_history": [
+{
+"period": "Hittite Empire",
+"name": "Hattusa (Ḫattuša)",
+"note": "Capital of the Hittite Empire. UNESCO World Heritage Site in 1986. Hittite cuneiform archives."
+},
+{
+"period": "Modern era",
+"name": "Boğazkale · Hattusa Ruins",
+"note": "Çorum Province, Türkiye. Excavated by Hugo Winckler in 1906"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Hattusa: The Hittite Capital"
+]
+},
+"bo": {
+"summary": "Bo → Bo (亳) — Identified as the Zhengzhou and Yanshi Shangcheng sites, etc.",
+"note": "",
+"name_history": [
+{
+"period": "Early Shang Dynasty",
+"name": "Bo (亳)",
+"note": "It is said to be the first capital established by King Tang of the Shang Dynasty. There are various theories about its location, including Zhengzhou Shangcheng, Yanshi, and Shangqiu."
+},
+{
+"period": "Modern era",
+"name": "Bo (亳) — Identified as the Zhengzhou and Yanshi Shangcheng sites, etc.",
+"note": "Henan Province. Early Shang Dynasty palace and bronze age remains identified through excavation."
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Chinese bronzes (The Shang dynasty)"
+]
+},
+"carchemish": {
+"summary": "Karkamış → Karkemish·Europos → Karkamış",
+"note": "",
+"name_history": [
+{
+"period": "Bronze Age (Hittites, Mitanni)",
+"name": "Karkamiš",
+"note": "A key trading hub in the upper Euphrates. The Syrian stronghold of the Hittite Empire"
+},
+{
+"period": "Neo-Hittite, Neo-Assyrian, Roman",
+"name": "Carchemish · Europus",
+"note": "The center of the Neo-Hittite city-state. In 605 BCE, Nebuchadnezzar II defeated the Egyptian army here."
+},
+{
+"period": "Modern era",
+"name": "Karkamış · Jarābulus",
+"note": "Turkish-Syrian border, west bank of the Euphrates"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Carchemish"
+]
+},
+"thebes": {
+"summary": "Waset → Thebes → Luxor",
+"note": "",
+"name_history": [
+{
+"period": "Middle Kingdom and New Kingdom",
+"name": "Waset ('City of Amun')",
+"note": "Capital of New Kingdom Egypt. Karnak and Luxor Temples and the Valley of the Kings"
+},
+{
+"period": "Greek and Roman",
+"name": "Thebes (Θῆβαι, Thebai) · Diospolis Magna (Διόσπολις Μεγάλη)",
+"note": "The Greeks called it Diospolis, meaning 'City of the Gods'."
+},
+{
+"period": "Modern era",
+"name": "Luxor (الأقصر, Luxor, 'Palaces')",
+"note": "Luxor Governorate, Egypt"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Ancient Thebes with its Necropolis"
+]
+},
+"knossos": {
+"summary": "Knossos",
+"note": "",
+"name_history": [
+{
+"period": "Minoan civilization",
+"name": "Knossos",
+"note": "The largest Minoan palace city. Recorded as 'ko-no-so' on a Linear B clay tablet"
+},
+{
+"period": "Greek and Roman",
+"name": "Knossos (Κνωσός) · Cnossus",
+"note": ""
+},
+{
+"period": "Modern era",
+"name": "Knossos (Κνωσός) · South of Heraklion",
+"note": "Crete, Greece. Excavated by Arthur Evans in 1900."
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Knossos"
+]
+},
+"akrotiri": {
+"summary": "Akrotiri",
+"note": "",
+"name_history": [
+{
+"period": "Bronze Age (Minoan Civilization)",
+"name": "Akrotiri (Ἀκρωτήρι)",
+"note": "A port settlement on the island of Thera (Santorini). Buried under volcanic ash due to a massive volcanic eruption in the 17th–16th centuries BCE"
+},
+{
+"period": "Modern era",
+"name": "Akrotiri (Ακρωτήρι) · Santorini",
+"note": "A volcanic island in the South Aegean Region of Greece. Excavated by Spyridon Marinatos in 1967."
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Thera (Santorini)",
+"Encyclopædia Britannica — Aegean civilizations"
+]
+},
+"assur": {
+"summary": "Ashur → Kalat Sherqat",
+"note": "",
+"name_history": [
+{
+"period": "Ancient Assyria",
+"name": "Aššur",
+"note": "The center of the Temple of Ashur and the Assyrian Merchant Trade Network (Kanesh/Kultepe)"
+},
+{
+"period": "Middle and Neo-Assyrian Empire",
+"name": "Aššur",
+"note": "The religious center of the Assyrian Empire. Destroyed by the Medes in 614 BCE"
+},
+{
+"period": "Modern era",
+"name": "Qal'at Sharqat (قلعة الشرقاط)",
+"note": "Salah al-Din Governorate, Iraq. UNESCO World Heritage Site (Heritage in Danger)"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Ashur (Qal'at Sherqat)"
+]
+},
+"ao": {
+"summary": "Eoo → Eoo(隞) — Identified as the Shangcheng site in Zhengzhou, etc.",
+"note": "",
+"name_history": [
+{
+"period": "Mid-Shang Dynasty",
+"name": "Ao (隞) · Xiao (囂)",
+"note": "It is said to be the capital that King Jungjeong (仲丁) relocated to. The location is still under debate, with theories suggesting Zhengzhou Shangcheng (Yilijiang Culture) and Shandong."
+},
+{
+"period": "Modern era",
+"name": "Ao (隞) — identified with the Zhengzhou Shang city site, etc.",
+"note": "Large Shang Dynasty city wall ruins discovered in the Zhengzhou area of Henan Province"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — History of China (The Shang Dynasty)",
+"Encyclopædia Britannica — Chinese bronzes (The Shang dynasty)"
+]
+},
+"heliopolis": {
+"summary": "Iunu → Heliopolis → Ain Shams",
+"note": "",
+"name_history": [
+{
+"period": "Old Kingdom • Middle Kingdom • New Kingdom",
+"name": "Iunu ('City of Pillars') · Biblical On",
+"note": "The foremost religious city in Egypt, where the Temple of Ra, the sun god, was located. During the Fifth Dynasty, the worship of Ra was the state religion."
+},
+{
+"period": "Greek and Roman",
+"name": "Heliopolis (Ἡλιούπολις, 'City of the Sun')",
+"note": ""
+},
+{
+"period": "Modern era",
+"name": "Ain Shams · Northeastern Cairo",
+"note": "Most of the ancient ruins have disappeared, leaving only the Obelisk of Sesostris I."
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Heliopolis"
+]
+},
+"kition": {
+"summary": "Kition → Larnaca",
+"note": "",
+"name_history": [
+{
+"period": "Late Bronze Age ~ Phoenician Period",
+"name": "Kition",
+"note": "From a Mycenaean port on the southern coast of Cyprus to a Phoenician city. The biblical 'Kittim.'"
+},
+{
+"period": "Greek and Roman",
+"name": "Kition (Κίτιον) · Citium",
+"note": ""
+},
+{
+"period": "Modern era",
+"name": "Larnaca",
+"note": "Larnaca District, Cyprus. Formed when the medieval port was blocked and people moved away."
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Citium (Kition)"
+]
+},
+"yin": {
+"summary": "Eun → Eunheo → Anyang Eunheo",
+"note": "",
+"name_history": [
+{
+"period": "Late Shang Dynasty",
+"name": "Yin (殷) · Dayi Shang (大邑商)",
+"note": "The late Shang Dynasty capital relocated by King Pangeng. Palaces, royal tombs, and oracle bone inscriptions in Yinxu, Anyang."
+},
+{
+"period": "After Zhou and Han",
+"name": "Yinxu (殷墟) · The Shang Dynasty is generally referred to as 'Yin (殷).'",
+"note": ""
+},
+{
+"period": "Modern era",
+"name": "Yin Ruins of Anyang (安陽 殷墟)",
+"note": "Anyang City, Henan Province. Oracle bone script discovered in 1899, excavated since 1928."
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Yin Ruins",
+"Encyclopædia Britannica — Anyang (Yin)"
+]
+},
+"sapinuwa": {
+"summary": "Šapinuwa → Ortaköy",
+"note": "",
+"name_history": [
+{
+"period": "Hittite Empire",
+"name": "Šapinuwa",
+"note": "The royal capital and religious center of northern Hittite. The Great King resided here during the reign of Tudhaliya II, and the Ortaköy Archives (over 4,000 items) were unearthed."
+},
+{
+"period": "Modern era",
+"name": "Ortaköy (Çorum Province) · Sapinuwa Ruins",
+"note": "Çorum Province, Türkiye. Excavations since 1990"
+}
+],
+"source_labels": [
+"Hitit University — Ortaköy–Şapinuva Archaeological Excavation Project"
+]
+},
+"pi-ramesses": {
+"summary": "Pi-Ramesses → The capital was moved to Tanis and declined → Qantir",
+"note": "",
+"name_history": [
+{
+"period": "New Kingdom, 19th–20th Dynasties",
+"name": "Pi-Ramesses ('House of Ramesses') · Biblical Raamses",
+"note": "The capital of Egypt founded by Ramesses II. Qantir, East Nile Delta (Tel el-Dab'a area)"
+},
+{
+"period": "After the 21st Dynasty",
+"name": "The capital was moved to Tanis, leading to its decline.",
+"note": "The Temple of Tanis was built using stones from Pi-Ramesses."
+},
+{
+"period": "Modern era",
+"name": "Qantīr · Ruins of Pi-Ramesses",
+"note": "Sharqia Governorate, Egypt"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Per Ramessu (Pi Ramesse)"
+]
+},
+"tanis": {
+"summary": "Djanet → Tanis → Ṣān al-Ḥajar",
+"note": "",
+"name_history": [
+{
+"period": "21st–22nd Dynasties",
+"name": "Djanet · Tanis · Biblical Zoan",
+"note": "The capital of Egypt from the time the pharaohs of the 21st Dynasty moved the capital until the 22nd Dynasty (Libyan Dynasty)"
+},
+{
+"period": "Greek and Roman",
+"name": "Tanis (Τάνις)",
+"note": ""
+},
+{
+"period": "Modern era",
+"name": "Ṣān al-Ḥajar al-Qibliyyah",
+"note": "Sharqia Governorate, Egypt. Excavation of the tombs of the 21st and 22nd Dynasties in 1939"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Tanis"
+]
+},
+"caracol": {
+"summary": "Caracol",
+"note": "",
+"name_history": [
+{
+"period": "Maya Classic Period",
+"name": "Caracol",
+"note": "Modern Spanish name ('snail'). The ancient Mayan name is unknown. In the mid-6th century, it defeated Tikal and became the regional hegemon, and it experienced a revival around 800."
+},
+{
+"period": "Modern era",
+"name": "Caracol · Cayo District, Belize",
+"note": "Discovered by a lumberjack in 1938, and full-scale excavation began in 1985"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Caracol"
+]
+},
+"teotihuacan": {
+"summary": "Teotihuacan",
+"note": "",
+"name_history": [
+{
+"period": "Classic Period Central America",
+"name": "Teotihuacan",
+"note": "In Nahuatl, it means \"the place where the gods were created\" — a name later given by the Aztecs. The original name of the ancient city is unknown. Pyramids of the Sun and Moon"
+},
+{
+"period": "Modern era",
+"name": "Teotihuacán · State of Mexico",
+"note": "Northeast of Mexico City. UNESCO World Heritage Site"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Pre-Hispanic City of Teotihuacán"
+]
+},
+"linzi": {
+"summary": "Yingqiu → Linzi → Linzi",
+"note": "",
+"name_history": [
+{
+"period": "Western Zhou",
+"name": "Yingqiu (營丘)",
+"note": "It is said to have been the first capital of the state of Qi. There is also a theory that Yeonggu is the same as Imchi."
+},
+{
+"period": "Spring and Autumn Period and Warring States Period",
+"name": "Linzi",
+"note": "In 859 BCE, King Xian of Qi relocated the capital to Linzi. A metropolis of '700,000 households' as the capital of the State of Qi during the Spring and Autumn and Warring States periods. Fell to the Qin Dynasty in 221 BCE"
+},
+{
+"period": "Han",
+"name": "Linzi · Capital of the Han Empire",
+"note": "Emperor Gaozu enfeoffed his son Liu Fei as the King of Yan and made this place the capital."
+},
+{
+"period": "Modern era",
+"name": "Linzi · Linzi District, Zibo City, Shandong Province",
+"note": "Incorporated into Tsubo-shi in 1955 and became Linzi-gu in 1969"
+}
+],
+"source_labels": [
+"China Culture (en.chinaculture.org) — Ancient City of Qi State in Linzi",
+"Shandong Chorography — Linzi Qi State Ancient City"
+]
+},
+"luoyang": {
+"summary": "Luoyi → Seongju · Luoyi → Luoyang → Eastern Capital Luoyang → Luoyang · Henan Prefecture → Luoyang",
+"note": "",
+"name_history": [
+{
+"period": "Western Zhou",
+"name": "Luoyi (洛邑)",
+"note": "The eastern capital founded by the Duke of Zhou. It was also called Seongju (成周)."
+},
+{
+"period": "Eastern Zhou",
+"name": "Seongju · Luoyi (洛邑)",
+"note": "After the invasion of the Quanrong in 771 BCE, the Zhou Dynasty relocated its capital to this location."
+},
+{
+"period": "Later Han, Wei, Western Jin, Northern Wei",
+"name": "Luoyang",
+"note": "'Luoyang' is named after its location north of the Luo River. The capital of the Later Han, Wei, Western Jin, and Northern Wei dynasties. It flourished during the reign of Emperor Xiaowen of Northern Wei in 495."
+},
+{
+"period": "Sui–Tang",
+"name": "Eastern Capital Luoyang (東都 洛陽) · Divine Capital (神都)",
+"note": "Emperor Yang of Sui built the Eastern Capital. Empress Wu Zetian called it 'Xindu.' The eastern capital of the Tang Dynasty."
+},
+{
+"period": "Five Dynasties, Song, Jin, Ming, Qing",
+"name": "Luoyang · Henan Prefecture",
+"note": "The capital of the Five Dynasties, including Later Liang, Later Jin, and Later Han. Since then, it has maintained its historical continuity by alternating its name between Henan Prefecture and Luoyang."
+},
+{
+"period": "Modern era",
+"name": "Luoyang · Henan Province",
+"note": "Written according to the Chinese Standard Mandarin pronunciation of the Chinese character 'Luoyang'. The traditional Korean pronunciation of the Chinese characters is 'Nakyang.'"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Luoyang",
+"UNESCO World Heritage — Longmen Grottoes (Luoyang)"
+]
+},
+"carthage": {
+"summary": "Qart-ḥadašt → Carthage → Qartāj",
+"note": "",
+"name_history": [
+{
+"period": "Phoenician/Punic",
+"name": "Qart-ḥadašt ('New City')",
+"note": "Legendary founding in 814 BCE. The dominant city in the western Mediterranean. Conquered by Rome in 146 BCE"
+},
+{
+"period": "Roman Empire",
+"name": "Carthage",
+"note": "Rebuilt under the colonization plan of the Gracchi brothers, the capital of the province of Africa"
+},
+{
+"period": "Vandals · Byzantine",
+"name": "Carthage (Καρχηδών)",
+"note": "The capital of the Vandal Kingdom was recaptured by the Byzantine Empire and then fell to the Arab army in 698."
+},
+{
+"period": "Modern era",
+"name": "Carthage (قرطاج, Qartāj) · Tunisia",
+"note": "Near Tunis. UNESCO World Heritage Site"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Archaeological Site of Carthage",
+"Pleiades — Carthago"
+]
+},
+"kaifeng": {
+"summary": "Daliang → Bianzhou → Dongjing (Bianjing) → Kaifeng Prefecture → Kaifeng",
+"note": "",
+"name_history": [
+{
+"period": "Wei (魏) of the Warring States period",
+"name": "Daliang (大梁)",
+"note": "The place where the state of Wei relocated its capital. Opening of the Langtangqu (狼湯渠) Canal. Fell to Qin around 225 BCE and became ruins."
+},
+{
+"period": "Sui, Tang, and Five Dynasties",
+"name": "Bianzhou (汴州)",
+"note": "Revival as a key hub for land and water transportation following the opening of the Grand Canal"
+},
+{
+"period": "Northern Song Dynasty",
+"name": "Dongjing · Bianjing (東京 汴京)",
+"note": "The capital of the Northern Song Dynasty. One of the largest cities in the world in the 11th century. The setting of Along the River During the Qingming Festival (清明上河圖)"
+},
+{
+"period": "Jin, Yuan, Ming, and Qing Dynasties",
+"name": "Kaifeng Prefecture (開封府) · Bianjing (汴京)",
+"note": ""
+},
+{
+"period": "Modern era",
+"name": "Kaifeng · Henan Province",
+"note": "Until 1954, it was the capital of Henan Province, and then the capital was moved to Zhengzhou."
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Kaifeng"
+]
+},
+"pataliputra": {
+"summary": "Pataligama → Pataliputra → Patna",
+"note": "",
+"name_history": [
+{
+"period": "Kingdom of Magadha",
+"name": "Pāṭaligāma → Pāṭaliputra",
+"note": "Founded by Ajatashatru in the 5th century BCE, and his son made it the capital of Magadha."
+},
+{
+"period": "Maurya-Shunga",
+"name": "Pāṭaliputra · Kusumapura",
+"note": "The capital of the Mauryan Empire (Ashoka). Megasthenes referred to it as 'Palibothra.'"
+},
+{
+"period": "Gupta Empire",
+"name": "Pāṭaliputra",
+"note": "As the capital of the Gupta Dynasty, it was once again a center of scholarship and art. It declined after the 7th century."
+},
+{
+"period": "Mughal · Modern era",
+"name": "Patna · Azimabad",
+"note": "Rebuilt as Patna by an Afghan ruler in 1541; Azimabad during the Mughal era"
+},
+{
+"period": "Modern era",
+"name": "Patna · Capital of Bihar",
+"note": "Bihar, India"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Patna (ancient Pataliputra)"
+]
+},
+"alexandria": {
+"summary": "Alexandreia → Alexandria → Al-Iskandariyya",
+"note": "",
+"name_history": [
+{
+"period": "Late Egyptian Period/Ptolemaic Period",
+"name": "Alexandria (Ἀλεξάνδρεια, Alexandreia)",
+"note": "Built by Alexander the Great in 331 BCE. Library of Alexandria and Lighthouse of Pharos. Capital of the Ptolemaic Dynasty (former settlement of Rhakotis)"
+},
+{
+"period": "Roman · Byzantine",
+"name": "Alexandria · Coptic Rakotē (ⲣⲁⲕⲟⲧⲉ)",
+"note": "The center of the Roman Empire's Egyptian province. The center of early Christian theology"
+},
+{
+"period": "Arab, Ottoman, Modern era",
+"name": "Alexandria (الإسكندرية, al-Iskandariyya)",
+"note": "Alexandria Governorate, Egypt"
+}
+],
+"source_labels": [
+"Pleiades — Alexandria (Egypt)"
+]
+},
+"rome": {
+"summary": "rome",
+"note": "",
+"name_history": [
+{
+"period": "Monarchy and Republic",
+"name": "Rome",
+"note": "Legendary founding in 753 BCE. Establishment of the Republic in 509 BCE"
+},
+{
+"period": "Roman Empire",
+"name": "Rome",
+"note": "The capital of the empire since Augustus. The largest city in the Mediterranean with a population of around 1 million"
+},
+{
+"period": "Medieval, Modern, Contemporary",
+"name": "Rome (Roma) · Seat of the Holy See · Capital of Italy",
+"note": "Capital of the Kingdom of Italy in 1871. The Vatican City State was established in 1929 through the Lateran Treaty."
+}
+],
+"source_labels": [
+"Pleiades — Rome",
+"UNESCO World Heritage — Historic Center of Rome"
+]
+},
+"xian": {
+"summary": "Haojing → Chang'an → Daxing → Chang'an → Xi'an",
+"note": "",
+"name_history": [
+{
+"period": "Western Zhou",
+"name": "Haojing",
+"note": "The capital of the Seoju Dynasty"
+},
+{
+"period": "Han",
+"name": "Chang'an",
+"note": "The capital founded by Emperor Gaozu of Han. The eastern starting point of the Silk Road. The name of the city means 'Eternal Peace.'"
+},
+{
+"period": "Sui",
+"name": "Daxing",
+"note": "The Sui Dynasty built a new fortress, Daeseong Fortress, in the southeast of Jangan."
+},
+{
+"period": "Tang",
+"name": "Chang'an",
+"note": "The Tang Dynasty took over and renamed Daexing to Chang'an. One of the largest cities in the world in the 8th century"
+},
+{
+"period": "Ming and Qing Dynasties",
+"name": "Xi'an",
+"note": "In 1369, the Ming Dynasty changed the name of Fengyuan Prefecture to Xianyang Prefecture, and 'Xi'an' became the official name instead of Chang'an."
+},
+{
+"period": "Modern era",
+"name": "Xi'an · Capital of Shaanxi Province",
+"note": ""
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Chang'an",
+"UNESCO World Heritage — Silk Roads: Chang'an–Tianshan Corridor"
+]
+},
+"seleucia": {
+"summary": "Seleucia → Ruins of Seleucia, southeast of Baghdad, Iraq",
+"note": "",
+"name_history": [
+{
+"period": "Seleucid Dynasty",
+"name": "Seleucia (Σελεύκεια, Seleukeia)",
+"note": "The eastern capital founded by Seleucus I on the banks of the Tigris River. It grew to become the largest city in Mesopotamia, surpassing Babylon. Pliny recorded its population as 600,000."
+},
+{
+"period": "Parthia and Sassanid",
+"name": "Seleucia",
+"note": "Even under Parthian rule, it was the largest trading city in the East. After being destroyed by the Roman army in 165 CE, it declined, overshadowed by Ctesiphon."
+},
+{
+"period": "Modern era",
+"name": "Seleucia Ruins · Southeast of Baghdad, Iraq",
+"note": "West bank of the Tigris River, opposite Ctesiphon"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Seleucia on the Tigris"
+]
+},
+"antioch": {
+"summary": "Antioch → Theopolis → Antakya",
+"note": "",
+"name_history": [
+{
+"period": "Seleucids and Rome",
+"name": "Antioch (Ἀντιόχεια ἡ ἐπὶ Ὀρόντου, 'The city of Antioch on the Orontes River')",
+"note": "The capital founded by Seleucus I. During the Roman Empire, it was one of the three major cities of the empire along with Rome and Alexandria. It was the base of the Church of Antioch."
+},
+{
+"period": "Byzantine",
+"name": "Theoupolis (Θεούπολις, 'City of God')",
+"note": "After being destroyed by an earthquake in 528, Justinian I rebuilt it and gave it a new name."
+},
+{
+"period": "Islamic, Ottoman, Modern era",
+"name": "Antakya (أنطاكية)",
+"note": "Hatay Province, Türkiye. Severely damaged by the 2023 Türkiye-Syria earthquake"
+}
+],
+"source_labels": [
+"Pleiades — Antiochia/Theoupolis"
+]
+},
+"capua": {
+"summary": "Capua",
+"note": "",
+"name_history": [
+{
+"period": "Etruria, Samnium, Rome",
+"name": "Capua",
+"note": "Built by the Etruscans around 600 BCE. The largest city in Campania. Hannibal stationed here from 216 to 211 BCE during the Hannibalic War."
+},
+{
+"period": "Middle Ages",
+"name": "Capua — Lombard-Norman Principality",
+"note": "Destroyed by Saracen looting in 841"
+},
+{
+"period": "Post-medieval and Modern era",
+"name": "Capua (New Town, formerly Casilinum) · Santa Maria Capua Vetere (Ancient Capua)",
+"note": "In 856, a new Capua was built on the site of the old Casilinum, and the site of ancient Capua became Santa Maria Capua Vetere."
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Capua"
+]
+},
+"istanbul": {
+"summary": "Byzantium → Constantinople → Konstantinye → Istanbul",
+"note": "",
+"name_history": [
+{
+"period": "Ancient Greece",
+"name": "Byzantion (Βυζάντιον)",
+"note": "A legendary founding in 667 BCE, a colony of Megara. A trading hub in the Bosphorus Strait"
+},
+{
+"period": "Byzantine Empire",
+"name": "Constantinople (Κωνσταντινούπολις, Constantinopolis)",
+"note": "In 330, Constantine I declared it the 'New Rome.' It became the capital of the Eastern Roman Empire."
+},
+{
+"period": "Ottoman Empire",
+"name": "Constantinople (قسطنطينية) · Istanbul (İstanbul)",
+"note": "In 1453, Mehmed II conquered the city and made it the capital of the Ottoman Empire. The name 'Istanbul' is believed to have originated from the Greek phrase 'to the city (εἰς τὴν πόλιν).'"
+},
+{
+"period": "Modern era",
+"name": "Istanbul · Turkey's largest city",
+"note": "In 1923, the capital was moved to Ankara. In 1930, 'Istanbul' became the official name under the Postal Law."
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Historic Areas of Istanbul",
+"Encyclopædia Britannica — Istanbul"
+]
+},
+"nanjing": {
+"summary": "Jianye → Yingtian Prefecture → Jiangning Prefecture → Nanjing",
+"note": "",
+"name_history": [
+{
+"period": "Three Kingdoms and Six Dynasties",
+"name": "Jianye · Jiankang",
+"note": "Starting from Jianye, the capital of Sun Wu. Known as the 'Capital of the Six Dynasties' as the capital of Eastern Jin, Song, Qi, Liang, and Chen Dynasties."
+},
+{
+"period": "Early Ming Dynasty",
+"name": "Yingtian Prefecture (應天府) · Nanjing (南京, 'Southern Capital')",
+"note": "The capital of Ming Taizu, Zhu Yuanzhang. In 1421, the Yongle Emperor moved the capital to Beijing."
+},
+{
+"period": "Qing · Modern era",
+"name": "Jiangning Prefecture · Nanjing · Nanjing",
+"note": "Qing Dynasty's Jiangning Prefecture, the Heavenly Capital of the Taiping Heavenly Kingdom (1853–1864), and the capital of the Republic of China from 1927 to 1949"
+},
+{
+"period": "Modern era",
+"name": "Nanjing (南京) · Capital of Jiangsu Province",
+"note": ""
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Nanjing",
+"UNESCO World Heritage — Imperial Tombs of the Ming and Qing Dynasties"
+]
+},
+"ctesiphon": {
+"summary": "Ctesiphon → Al-Mada'in",
+"note": "",
+"name_history": [
+{
+"period": "Parthia",
+"name": "Ctesiphon (Κτησιφῶν · Taysafun)",
+"note": "The winter capital of the Parthian Empire, built opposite Seleucia"
+},
+{
+"period": "Sassanid Dynasty",
+"name": "Ctesiphon",
+"note": "The capital of the Sassanid Empire. The massive arch \"Taq-e Kasra\" remains on the banks of the Tigris River. It fell to the Arab army in 637."
+},
+{
+"period": "Post-Islamic · Modern era",
+"name": "Al-Mada'in (المدائن, 'The Cities')",
+"note": "The name given by the Arabs to the area around Ctesiphon and Seleucia. Southeast of Baghdad, Iraq."
+}
+],
+"source_labels": [
+"Encyclopaedia Iranica — CTESIPHON"
+]
+},
+"kanauji-kanauj": {
+"summary": "Kanyakubja → Kannauj → Kannauj",
+"note": "",
+"name_history": [
+{
+"period": "Gupta Empire – 7th century",
+"name": "Kānyakubja (Kanyakubja)",
+"note": "An ancient city that became important during the Gupta Empire. The legend of 'The City of the Hunchback Girl'"
+},
+{
+"period": "Harsha Empire",
+"name": "Kannauj · Capital of Harshavardhana",
+"note": "In the early 7th century, Harsha Vardhana ruled most of North India, and this was the capital of his empire. Visited by Chinese monk Xuanzang"
+},
+{
+"period": "9th–12th centuries",
+"name": "Kanauj",
+"note": "The \"Battle of Kannauj,\" where several dynasties vied for supremacy in the 9th and 10th centuries. Destroyed by Mahmud of Ghazni in 1018 and Muhammad Ghori in 1194"
+},
+{
+"period": "Modern era",
+"name": "Kannauj (कन्नौज) · Uttar Pradesh",
+"note": "Famous for being a perfume-producing region"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Kannauj"
+]
+},
+"damascus": {
+"summary": "Dimashk",
+"note": "",
+"name_history": [
+{
+"period": "Ancient era",
+"name": "Dimashq (دمشق) · Damaskos (Δαμασκός)",
+"note": "One of the longest continuously inhabited cities in the world. It has gone through the Bronze Age, the Aramean, Israelite, Assyrian, and Roman eras."
+},
+{
+"period": "Umayyad Caliphate",
+"name": "Damascus (دمشق) · Capital of the Umayyad Caliphate",
+"note": "Construction of the Great Mosque (Umayyad Mosque)"
+},
+{
+"period": "Ayyubid, Mamluk, Ottoman, Modern era",
+"name": "Damascus (دمشق) · Capital of Syria",
+"note": "UNESCO World Heritage Site 'Ancient City of Damascus'"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Ancient City of Damascus",
+"Pleiades — Damascus"
+]
+},
+"basra": {
+"summary": "Albasra → Basra",
+"note": "",
+"name_history": [
+{
+"period": "Rashidun, Umayyad, Abbasid",
+"name": "Basra (البصرة, al-Baṣrah)",
+"note": "In 638, the second caliph, Umar I, established it as a military garrison. A strategic point for water transportation in the Persian Gulf, Tigris, and Euphrates. In 665, the first full-scale mosque in Islam was built."
+},
+{
+"period": "Ottoman and Modern era",
+"name": "Basra · The largest port in southern Iraq",
+"note": "Basra Governorate, Iraq. West Bank of Shatt al-Arab"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Basra"
+]
+},
+"baghdad": {
+"summary": "Madinat Al Salam → Baghdad",
+"note": "",
+"name_history": [
+{
+"period": "Abbasid Caliphate",
+"name": "Madinat al-Salam (مدينة السلام, 'City of Peace') · Baghdad",
+"note": "A circular capital founded by Caliph Al-Mansur in 762. For 500 years, it was the largest cultural center in the Islamic world. It fell to the Mongol army in 1258."
+},
+{
+"period": "Ilkhanate · Ottoman · Modern era",
+"name": "Baghdad (بغداد, Baghdād) · Capital of Iraq",
+"note": "Capital with the establishment of the Kingdom of Iraq in 1921"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Baghdad"
+]
+},
+"guangzhou": {
+"summary": "Panyu → Guangzhou",
+"note": "",
+"name_history": [
+{
+"period": "Qin–Han",
+"name": "Panyu",
+"note": "The South Sea Port, established after Qin Shi Huang's conquest of Yeongnam. The starting point of maritime trade during the Han Dynasty"
+},
+{
+"period": "Tang and Song Dynasties",
+"name": "Guangzhou (廣州, Guangzhou) Port written by Arab merchants as 'Khanfu'",
+"note": "The counterpart of the Tang and Song maritime Silk Roads. Establishment of City Baksa (市舶司)"
+},
+{
+"period": "Ming and Qing Dynasties",
+"name": "Guangzhou (廣州) · Canton",
+"note": "Qing foreign trade port (Guangzhou Thirteenth Line). European merchants called it 'Canton'"
+},
+{
+"period": "Modern era",
+"name": "Guangzhou (广州, Guangzhou), capital of Guangdong Province",
+"note": ""
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Guangzhou"
+]
+},
+"cordoba": {
+"summary": "Cordova → Curtuba → Cordoba",
+"note": "",
+"name_history": [
+{
+"period": "Roman · Visigothic",
+"name": "Corduba",
+"note": "A city founded by the Romans around 169 BCE. Capital of the province of Hispania Baitica"
+},
+{
+"period": "Islam (Umayyad)",
+"name": "Qurtuba (قرطبة, Qurtuba)",
+"note": "Córdoba, the capital of the Umayyad dynasty, founded by Abd Allahman I in 756. Largest city in Western Europe in the 10th century"
+},
+{
+"period": "Modern era",
+"name": "Córdoba · Andalusia, Spain",
+"note": "Conquered by the Kingdom of Castile in 1236. Mezquita Temple is a UNESCO World Heritage Site"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Historic Center of Cordoba"
+]
+},
+"kyoto": {
+"summary": "Heian-kyō → Kyoto",
+"note": "",
+"name_history": [
+{
+"period": "Heian period to Edo",
+"name": "Heian-kyō (平安京, Heian-kyō, 'Capital of Peace')",
+"note": "In 794, Emperor Kanmu moved the capital to Heian-kyo. The capital of the Japanese emperor for approximately 1,074 years until 1868. The city within the capital was called ‘Kyoto (京都)’."
+},
+{
+"period": "Post-Meiji · Modern era",
+"name": "Kyoto (京都, Kyōto) · Kyoto Prefecture",
+"note": "Even after the Meiji government moved the capital to Tokyo in 1868, the name 'Kyoto' became the official name as the former capital."
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Historic Monuments of Ancient Kyoto"
+]
+},
+"angkor": {
+"summary": "Yashodarapura → Angkor",
+"note": "",
+"name_history": [
+{
+"period": "Khmer Empire",
+"name": "Yasodharapura (यशोधरपुर, Yasodharapura) · Angkor (អង្គរ, 'city')",
+"note": "The capital of the Khmer Empire since 802, when Jayavarman II reigned. Large group of temples including Angkor Wat (early 12th century) and Angkor Thom (late 12th century)"
+},
+{
+"period": "Modern era",
+"name": "Angkor (អង្គរ) · Siem Reap Province, Cambodia",
+"note": "It was buried in the jungle after the capital was relocated in the 15th century, but was rediscovered in the 19th century. UNESCO World Heritage in 1992"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Angkor"
+]
+},
+"cairo": {
+"summary": "Fustat → Al Qahira → Cairo",
+"note": "",
+"name_history": [
+{
+"period": "Early Arab Conquest",
+"name": "Fustat (الفسطاط, Fusṭāṭ)",
+"note": "Egypt's first Islamic capital, founded by Amr ibn al-As in 641. Expansion to Alaska and Alqatay"
+},
+{
+"period": "Fatima, Ayyubid, Mamluk, Ottoman",
+"name": "al-Qāhira (القاهرة, al-Qāhira, 'the victorious city')",
+"note": "Built in 969 by the Fatimid Caliphate north of Fustat. It grew into the largest city in the Islamic world during the Ayyubid and Mamluk eras."
+},
+{
+"period": "Modern (Egyptian capital)",
+"name": "Cairo (القاهرة, Cairo)",
+"note": "Egyptian capital. UNESCO World Heritage ‘Historic City of Cairo’"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Historic Cairo"
+]
+},
+"kalyan": {
+"summary": "Kalyan",
+"note": "",
+"name_history": [
+{
+"period": "Ancient to Medieval",
+"name": "Kalyān",
+"note": "A port and trading city in the Konkan region on the west coast of India. A relatively small trading center during the Roman period, a fortress was built by Shah Jahan during the Mughal period."
+},
+{
+"period": "Maratha/British territory",
+"name": "Kalyan",
+"note": "Bijapur Sultanate → Maratha in 1662 → British territory in 1780"
+},
+{
+"period": "Modern era",
+"name": "Kalyan · Mumbai metropolitan area, Maharashtra",
+"note": "Northeast of Mumbai, along the Ulhas River"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Kalyan"
+]
+},
+"hangzhou": {
+"summary": "Zhentang → Hangzhou → Lin'an → Hangzhou",
+"note": "",
+"name_history": [
+{
+"period": "Qin to Sui–Tang",
+"name": "Qiantang → Hangzhou",
+"note": "During the Jin Dynasty, Jeontanghyeon was established. In 589, the name of the Sui Dynasty was established over Hangzhou. After the opening of the Grand Canal (Gangnam River) in 609, it grew into a port city."
+},
+{
+"period": "Five Dynasties, Wuyue kingdom",
+"name": "Hangzhou (杭州), the capital of the Wuyue State",
+"note": ""
+},
+{
+"period": "Southern Song",
+"name": "Lin'an (臨安, Lin'an), capital of the Southern Song Dynasty",
+"note": "After the founding of the Southern Song Dynasty in 1127, the capital was moved to Lin'an. One of the world's largest cities in the 13th century. Reported by Marco Polo as ‘Quinsai’"
+},
+{
+"period": "Modern era",
+"name": "Hangzhou, capital of Zhejiang Province",
+"note": "West Lake Cultural Landscape is a UNESCO World Heritage Site"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Hangzhou",
+"UNESCO World Heritage — West Lake Cultural Landscape of Hangzhou"
+]
+},
+"fez": {
+"summary": "Pas → Fes",
+"note": "",
+"name_history": [
+{
+"period": "Idris Dynasty",
+"name": "Fās (فاس, Fās) · Fez",
+"note": "The western city founded by Idris I in 789 and the eastern city founded by Idris II in 809 were merged. 859 Qarawiyin Mosque and University"
+},
+{
+"period": "Marinid Dynasty",
+"name": "Fès · Capital of the Marinid Dynasty",
+"note": "Flourished in the 13th and 14th centuries. From 1465 to 1549 there was chaos due to the Marinid struggle for power."
+},
+{
+"period": "Modern era",
+"name": "Fès · Fès-Meknes Region, Morocco",
+"note": "Capital of Morocco until 1912. Old city of Fes el Baliga UNESCO World Heritage Site"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Medina of Fez"
+]
+},
+"bagan": {
+"summary": "bagan",
+"note": "",
+"name_history": [
+{
+"period": "Pagan Kingdom",
+"name": "Bagan (Pagan, ပုဂံ) · Arimaddanapura ('City of Trampling Enemies')",
+"note": "The capital of the Pagan Kingdom from the 11th to the 13th centuries. Thousands of pagodas were built after Anoyata (1044-1077). Decline after Yuan invasion in 1287"
+},
+{
+"period": "Modern era",
+"name": "Bagan · Mandalay Naypyidong Province, Myanmar",
+"note": "2019 UNESCO World Heritage Site"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Pagan (Bagan)",
+"UNESCO World Heritage — Bagan"
+]
+},
+"kamakura": {
+"summary": "Kamakura",
+"note": "",
+"name_history": [
+{
+"period": "Kamakura Shogunate",
+"name": "Kamakura (鎌倉, Kamakura)",
+"note": "Minamoto no Yoritomo opened the shogunate in 1185, became the great shogun in 1192, and was the capital of the samurai regime until 1333."
+},
+{
+"period": "Modern era",
+"name": "Kamakura (鎌倉) · Kanagawa Prefecture",
+"note": "A tourist city along the coast of Sagami Bay, southwest of Tokyo"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Kamakura period"
+]
+},
+"beijing": {
+"summary": "Ji → Namgyeong (Zhongdu) → Dadu → Beiping → Beijing",
+"note": "",
+"name_history": [
+{
+"period": "Yan and Qin",
+"name": "Ji (薊)",
+"note": "The capital of Yan Dynasty"
+},
+{
+"period": "Liao and Jin",
+"name": "Namgyeong (南京) · Yanjing (燕京) · Zhongdu (中都)",
+"note": "Nanjing of the Liao Dynasty, Zhongdu, the capital of the Jin Dynasty. Fall to the Mongols in 1215"
+},
+{
+"period": "Yuan",
+"name": "Dadu (大都, Dadu)",
+"note": "Yuan capital founded by Kublai Khan. Reported by Marco Polo as ‘Khanbalik’"
+},
+{
+"period": "Ming and Qing Dynasties",
+"name": "Beijing (北京, 'Northern Capital') · Beiping (北平)",
+"note": "In 1403, the Yongle Emperor moved the capital to Beijing. From 1928 to 1949, it was called Bukpyeong."
+},
+{
+"period": "Modern era",
+"name": "Beijing (北京), capital of the People's Republic of China",
+"note": "UNESCO World Heritage Sites such as Forbidden City and Temple of Heaven"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Imperial Palaces of the Ming and Qing Dynasties in Beijing and Shenyang"
+]
+},
+"paris": {
+"summary": "Lutetia → Paris",
+"note": "",
+"name_history": [
+{
+"period": "Roman",
+"name": "Lutetia (Lutetia Parisiorum)",
+"note": "Land of the Parisii tribe. A city was formed on an island in the Seine River (Ile de la Cite) during the Roman rule."
+},
+{
+"period": "Merovingian and Carolingian",
+"name": "Paris",
+"note": "It became the central city of the Frankish Kingdom after Clovis I established his capital here in 508."
+},
+{
+"period": "Capetian dynasty · Modern era",
+"name": "Paris · Capital of France",
+"note": "The capital of the Kingdom of France after the Capetian dynasty. 12th century Notre Dame Cathedral, 14th century Louvre Castle"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Paris, Banks of the Seine"
+]
+},
+"vijayanagar": {
+"summary": "Vijayanagara → Hampi",
+"note": "",
+"name_history": [
+{
+"period": "Vijayanagara Empire",
+"name": "Vijayanagara (विजयनगर, 'City of Victory')",
+"note": "Founded in 1336 by brothers Harihara and Buka, sons of Sangama. The capital of South India's largest empire. Captured after the Battle of Talicota in 1565."
+},
+{
+"period": "Modern era",
+"name": "Hampi · Karnataka",
+"note": "1986 UNESCO World Heritage Site ‘Hampi Monuments’"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Group of Monuments at Hampi",
+"Encyclopædia Britannica — Vijayanagara"
+]
+},
+"tabriz": {
+"summary": "Tabriz",
+"note": "",
+"name_history": [
+{
+"period": "Ilkhanate",
+"name": "Tabriz (تبریز, Tabriz)",
+"note": "After becoming the capital of the Ilkhanate in 1265, it became the center of Silk Road trade and learning."
+},
+{
+"period": "Aq Qoyunlu and Safavid",
+"name": "Tabriz",
+"note": "Akkoyunlu and the capital of the early Safavid Dynasty. Occupied by the Ottomans in 1514, it remained the Safavid capital until 1555."
+},
+{
+"period": "Modern era",
+"name": "Tabriz · East Azerbaijan Province, Iran",
+"note": "Tabriz Historical Bazaar is a UNESCO World Heritage Site"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Tabriz Historic Bazaar Complex"
+]
+},
+"agra": {
+"summary": "Akbarabad → Agra",
+"note": "",
+"name_history": [
+{
+"period": "Lodi and Mughal Empire",
+"name": "Akbarabad · Agra",
+"note": "Capital of the Lodi Dynasty in 1504, and capital of the Mughal Empire from 1556 to 1571 and 1598 to 1648. Emperor Akbar changed the name to Akbarabad. Taj Mahal (1632-1653), Agra Castle"
+},
+{
+"period": "Modern era",
+"name": "Agra · Uttar Pradesh, India",
+"note": "Taj Mahal and Agra Castle are UNESCO World Heritage Sites"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Taj Mahal",
+"UNESCO World Heritage — Agra Fort"
+]
+},
+"osaka": {
+"summary": "Namba → Osaka",
+"note": "",
+"name_history": [
+{
+"period": "Ancient era",
+"name": "Naniwa",
+"note": "An ancient Japanese port. Naniwa Kofun and Namba Palace were built in the first half of the 7th century."
+},
+{
+"period": "Edo period",
+"name": "Osaka (大坂, Ōsaka)",
+"note": "Osaka Castle (1583) was built and flourished as a commercial city. Called ‘the world’s kitchen’"
+},
+{
+"period": "Post-Meiji",
+"name": "Osaka (大阪, Osaka)",
+"note": "Osaka Prefecture established in 1878, city system established in 1889. The central metropolis of the Kansai region"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Ōsaka-Kōbe metropolitan area"
+]
+},
+"tokyo": {
+"summary": "Edo → Tokyo",
+"note": "",
+"name_history": [
+{
+"period": "Edo Shogunate",
+"name": "Edo (江戸, Edo)",
+"note": "When Tokugawa Ieyasu opened the shogunate in 1603, it grew rapidly as the capital of the Tokugawa shogunate. Estimated to be the world's largest city in the 18th century"
+},
+{
+"period": "Post-Meiji",
+"name": "Tokyo (東京, Tōkyō, 'Capital of the East')",
+"note": "In 1868, Emperor Meiji moved the capital to Edo and renamed it Tokyo. Establishment of Tokyo in 1943"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Tokyo"
+]
+},
+"london": {
+"summary": "Londinium → Lundenwick → London",
+"note": "",
+"name_history": [
+{
+"period": "Roman Britannia",
+"name": "Londinium",
+"note": "The trade and administrative center of Britannia during the Roman era. Construction of a port on the north bank of the Thames River"
+},
+{
+"period": "Anglo-Saxon",
+"name": "Lundenwic · London",
+"note": "The new settlement at Westminster, rebuilt within the old Roman walls by Alfred the Great in the late 9th century"
+},
+{
+"period": "After the Norman Conquest · Modern era",
+"name": "London · Capital of England",
+"note": "Established as the capital of England after the Norman Conquest in 1066. Center of the British Empire in the 19th century"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Palace of Westminster and Westminster Abbey",
+"UNESCO World Heritage — Tower of London"
+]
+},
+"new-york": {
+"summary": "New Amsterdam → New York",
+"note": "",
+"name_history": [
+{
+"period": "Dutch colony",
+"name": "New Amsterdam",
+"note": "A Dutch West India Company colony established on the southern tip of Manhattan Island. Manhattan originates from ‘Mannahata’ of the Lento people."
+},
+{
+"period": "UK/USA",
+"name": "New York",
+"note": "It was taken over by England in 1664 and renamed New York after the Duke of York. Consolidated into five boroughs in 1898"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — New York City"
+]
+},
+"berlin": {
+"summary": "Berlin · Cölln → Berlin",
+"note": "",
+"name_history": [
+{
+"period": "Middle Ages",
+"name": "Berlin · Cölln",
+"note": "Depart for the Twin Cities on the Spree River. The two cities united in 1307 and officially merged in 1709."
+},
+{
+"period": "Prussia/German Empire",
+"name": "Berlin",
+"note": "Capital of the Kingdom of Prussia (1701~), capital of the German Empire in 1871"
+},
+{
+"period": "Modern era",
+"name": "Berlin · Capital of Germany",
+"note": "Capital of the Weimar Republic in 1918, divided from 1949 to 1990, and capital after unification in 1990. In 1991, the Federal Assembly decided to return to Berlin."
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Berlin"
+]
+},
+"chicago": {
+"summary": "Chicago",
+"note": "",
+"name_history": [
+{
+"period": "19th century to modern times",
+"name": "Chicago",
+"note": "Depart from a small settlement at the mouth of the Chicago River. There is a strong theory that the city's name comes from the Algonquian word 'shikaakwa', which means 'wild onion/garlic'. Elevated to city status in 1837"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Chicago"
+]
+},
+"kinki-m.m.a.-osaka": {
+"summary": "Kinki multi-city area",
+"note": "",
+"name_history": [
+{
+"period": "Modern era (2000–)",
+"name": "Kinki Major Metropolitan Area — Central city Osaka",
+"note": "Keihanshin metropolitan area encompasses Osaka, Kyoto, and Kobe. UN DESA metropolitan area population counting unit"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Ōsaka-Kōbe metropolitan area"
+]
+},
+"ciudad-de-mexico-mexico-city": {
+"summary": "Mexico - Tenochtitlan → Mexico City",
+"note": "",
+"name_history": [
+{
+"period": "Aztec (Mexica)",
+"name": "Mēxihco-Tenōchtitlan",
+"note": "The capital of the Aztec Empire built on an island in Lake Texcoco. Conquered by Spain in 1521"
+},
+{
+"period": "Spanish colony",
+"name": "Mexico City",
+"note": "Built by Hernan Cortés on the site of Tenochtitlan. Capital of the Viceroyalty of New Spain"
+},
+{
+"period": "Modern era",
+"name": "Mexico City (Ciudad de México) · Capital of Mexico",
+"note": "Historic center and Xochimilco are UNESCO World Heritage Sites"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Historic Center of Mexico City and Xochimilco"
+]
+},
+"new-york-newark": {
+"summary": "New York-Newark metropolitan area",
+"note": "",
+"name_history": [
+{
+"period": "Modern era (2000–)",
+"name": "New York-Newark metropolitan area",
+"note": "A metropolitan area encompassing New York City and Newark, New Jersey. UN DESA metropolitan area population counting unit"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — New York City"
+]
+},
+"sao-paulo": {
+"summary": "São Paulo dos Campos de Piratininga → São Paulo",
+"note": "",
+"name_history": [
+{
+"period": "Portuguese colony",
+"name": "São Paulo dos Campos de Piratininga",
+"note": "A village founded by Jesuit missionaries on January 25, 1554. Originates from the feast day of St. Paul"
+},
+{
+"period": "Brazilian Empire to Modern era",
+"name": "São Paulo · Brazil's largest city",
+"note": "Rapid growth due to coffee trade and immigration in the 19th century"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — São Paulo"
+]
+},
+"delhi": {
+"summary": "Indraprastha → Delhi → Shahjahanabad → New Delhi",
+"note": "",
+"name_history": [
+{
+"period": "Ancient tradition",
+"name": "Indraprastha",
+"note": "It is said to be the capital of the Pandava kingdom in the epic Mahabharata. Early castle towns, including Kila Rai Pitora (11th century)"
+},
+{
+"period": "Delhi Sultanate",
+"name": "Delhi (दिल्ली, Delhi) — Siri, Tughlakabad, Firozabad and other cities",
+"note": "The capital of the Delhi Sultanate founded by Aibach. Qutb Minar Ruins"
+},
+{
+"period": "Mughal Empire",
+"name": "Shahjahanabad (شاه‌جهان‌آباد) — today's Old Delhi",
+"note": "A walled city completed by Shah Jahan in 1648. red fortress"
+},
+{
+"period": "Modern era",
+"name": "New Delhi · Delhi",
+"note": "Decided to be the capital of British India in 1911, New Delhi built in 1931. Capital of independent India in 1947"
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Delhi",
+"UNESCO World Heritage — Qutb Minar and its Monuments"
+]
+},
+"shanghai": {
+"summary": "Huating → Shanghai",
+"note": "",
+"name_history": [
+{
+"period": "Ancient to Medieval",
+"name": "Hwajeong (華亭) · Songjiang (松江) · Xin (申)",
+"note": "The nickname originates from ‘Shin (申)’, the title of Chunshingun during the Warring States Period. In 1292, Yuan established Shanghai County."
+},
+{
+"period": "Modern era",
+"name": "Shanghai — Open port",
+"note": "Opened with the Treaty of Nanjing in 1843. East Asia's largest international city in the early 20th century"
+},
+{
+"period": "Modern era",
+"name": "Shanghai (上海, Shanghai), a city directly under the central government of the People's Republic of China",
+"note": ""
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Shanghai"
+]
+},
+"seoul": {
+"summary": "Wiryeseong → Namgyeong → Hanyang → Gyeongseong → Seoul",
+"note": "This city is not included in the top 5 city population data by era (cities.json), so no map marker is displayed. Name history by search and era can be viewed on this card.",
+"name_history": [
+{
+"period": "Baekje (traditional)",
+"name": "Wiryeseong (慰禮城) · Hanseong (漢城)",
+"note": "The early capital of Baekje as reported in Samguk sagi (History of the Three Kingdoms). Han River Basin"
+},
+{
+"period": "Goryeo",
+"name": "Namgyeong (南京) · Hanyang (漢陽)",
+"note": "Established as Namgyeong, one of Goryeo's three capitals, in 1067 under King Munjong"
+},
+{
+"period": "Joseon",
+"name": "Hanyang (漢陽) · Hanseongbu (漢城府)",
+"note": "In 1394, King Taejo Lee Seong-gye transferred the capital, and in 1395, Hanseongbu. Construction of Hanyangdoseong"
+},
+{
+"period": "Japanese colonial period",
+"name": "Gyeongseong (京城, Gyeongseong) · Gyeongseongbu",
+"note": "In 1910, Hanseong-bu was renamed Gyeongseong-bu."
+},
+{
+"period": "Modern era",
+"name": "Seoul · Seoul, capital of South Korea",
+"note": "In 1946, Gyeongseong-bu was renamed Seoul Metropolitan City. ‘Seoul’ is ‘capital’ in pure Korean."
+}
+],
+"source_labels": [
+"Encyclopedia of Korean Culture — Seoul",
+"Encyclopedia of Korean Culture — Hanseongbu"
+]
+},
+"pyongyang": {
+"summary": "Wanggeomseong → Pyongyangseong → Seogyeong → Pyongyang",
+"note": "This city is not included in the top 5 city population data by era (cities.json), so no map marker is displayed. Name history by search and era can be viewed on this card.",
+"name_history": [
+{
+"period": "Gojoseon (traditional)",
+"name": "Wanggeomseong (王儉城)",
+"note": "Traditionally the capital of Gojoseon; fell to the Han invasion under Emperor Wu in 108 BCE"
+},
+{
+"period": "Goguryeo",
+"name": "Pyongyangseong (平壤城)",
+"note": "King Jangsu moved the capital here from Gungnae Fortress in 427; late Goguryeo capital"
+},
+{
+"period": "Goryeo",
+"name": "Seogyeong (西京) · Seodo",
+"note": "One of Goryeo's three capitals"
+},
+{
+"period": "Joseon to modern times",
+"name": "Pyongyang (平壤) · Pyongyang-bu → Pyongyang Directly Governed City",
+"note": "Designated as the capital (directly controlled city) of the North Korean regime in September 1946"
+}
+],
+"source_labels": [
+"Encyclopedia of Korean Culture — Pyongyang",
+"Encyclopedia of Korean Culture — Pyongyang Transfer",
+"Encyclopedia of Korean Culture — Pyongyang Castle"
+]
+},
+"kaesong": {
+"summary": "Songak → Gaegyeong → Gaeseong",
+"note": "This city is not included in the top 5 city population data by era (cities.json), so no map marker is displayed. Name history by search and era can be viewed on this card.",
+"name_history": [
+{
+"period": "Late Silla",
+"name": "Songak (松嶽)",
+"note": "Songak-gun. Wang Geon's base"
+},
+{
+"period": "Goryeo",
+"name": "Gaegyeong (開京) · Songdo (松都)",
+"note": "The capital of Goryeo, established by King Taejo Wang Geon in 919. Manwoldae Palace and Kaesong Fortress"
+},
+{
+"period": "Joseon to modern times",
+"name": "Kaesong (開城) · Kaesong-bu → Kaesong Special City",
+"note": "In 1394, Joseon moved the capital to Hanyang. Today, Kaesong Special City, North Hwanghae Province, North Korea"
+}
+],
+"source_labels": [
+"Encyclopedia of Korean Culture — Kaesong",
+"Encyclopedia of Korean Culture — Gaegyeong",
+"UNESCO World Heritage — Historic Monuments and Sites in Kaesong"
+]
+},
+"gyeongju": {
+"summary": "Seorabeol → Geumseong → Donggyeong → Gyeongju",
+"note": "This city is not included in the top 5 city population data by era (cities.json), so no map marker is displayed. Name history by search and era can be viewed on this card.",
+"name_history": [
+{
+"period": "Early Silla",
+"name": "Seorabeol (徐羅伐) · Saroguk",
+"note": "The capital of Silla during the founding of Park Hyeokgeose. ‘Seorabeol’ is a native word meaning ‘capital’"
+},
+{
+"period": "Middle to late Silla period",
+"name": "Geumseong (金城) · Wanggyeong",
+"note": "Translated into Korean as ‘Geumseong’ during the reign of King Beopheung. Bulguksa Temple and Seokguram Grotto as the capital of Unified Silla"
+},
+{
+"period": "Goryeo·Joseon",
+"name": "Donggyeong (東京) → Gyeongju (慶州)",
+"note": "It was called Donggyeong during the reign of King Taejo of Goryeo, but became Gyeongju during the Goryeo and Joseon Dynasties."
+},
+{
+"period": "Modern era",
+"name": "Gyeongju · Gyeongsangbuk-do",
+"note": "Gyeongju Historic District is a UNESCO World Heritage Site"
+}
+],
+"source_labels": [
+"Encyclopedia of Korean Culture — Gyeongju City",
+"Encyclopedia of Korean Culture — Tokyo (Samgyeong of Goryeo)",
+"UNESCO World Heritage — Gyeongju Historic Areas"
+]
+},
+"athens": {
+"summary": "Athenai → Athens",
+"note": "This city is not included in the top 5 city population data by era (cities.json), so no map marker is displayed. Name history by search and era can be viewed on this card.",
+"name_history": [
+{
+"period": "Mycenaean · Ancient",
+"name": "Athens (Ἀθῆναι, Athēnai)",
+"note": "Polis departed from the Mycenaean fortress of the Acropolis. temple of goddess athena"
+},
+{
+"period": "Classical period",
+"name": "Athens (Ἀθῆναι, Athenae)",
+"note": "Athenian democracy after the Cleisthenean reform (508 BCE). Construction of the Parthenon during the Pericles era"
+},
+{
+"period": "Hellenism, Rome, Byzantine",
+"name": "Athens (Ἀθῆναι) · Athens (Athenae)",
+"note": "An academic city during the Roman period and a small episcopal city during the Byzantine period."
+},
+{
+"period": "Ottoman and Modern era",
+"name": "Athens (Αθήνα, Athina) · Capital of Greece",
+"note": "Ottoman rule from 1458 to 1832. Capital of the Kingdom of Greece in 1834"
+}
+],
+"source_labels": [
+"Pleiades — Athens (Athens)",
+"UNESCO World Heritage — Acropolis, Athens"
+]
+},
+"nineveh": {
+"summary": "Nineveh → Nineveh Ruins, Mosul, Iraq",
+"note": "This city is not included in the top 5 city population data by era (cities.json), so no map marker is displayed. Name history by search and era can be viewed on this card.",
+"name_history": [
+{
+"period": "Neo-Assyrian Empire",
+"name": "Nineveh, capital of the Assyrian Empire",
+"note": "Sennacherib expands the royal capital. Ashurbanipal's clay tablet library. It fell to the combined forces of Media and Babylonia in 612 BCE."
+},
+{
+"period": "Achaemenid, Parthian, post-Islamic",
+"name": "Nineveh",
+"note": "It lost its status as the capital of the empire and remained a small city."
+},
+{
+"period": "Modern era",
+"name": "Nineveh ruins east of Mosul, Iraq",
+"note": "During the Tigris River. Assyrian palace reliefs were discovered through layered excavations between 1845 and 1851."
+}
+],
+"source_labels": [
+"Encyclopædia Britannica — Nineveh"
+]
+},
+"jerusalem": {
+"summary": "Jerusalem → Al-Qud → Jerusalem",
+"note": "This city is not included in the top 5 city population data by era (cities.json), so no map marker is displayed. Name history by search and era can be viewed on this card.",
+"name_history": [
+{
+"period": "Kingdom of Israel and Judah",
+"name": "Jerusalem (Yerushalayim), the temple city of David and Solomon",
+"note": "David conquered it and made it the capital, and Solomon built the first temple. Fall to Babylon in 586 BCE"
+},
+{
+"period": "Persian, Hellenistic, Roman",
+"name": "Jerusalem (יְרוּשָׁלַיִם · Ἱεροσόλυμα) · Roman-era Aelia Capitolina",
+"note": "Second Temple (516 BCE – 70 CE). In 135, Hadrian changed the name to Elia Capitolina."
+},
+{
+"period": "Islam, Crusaders, Ottoman",
+"name": "Al-Quds (القدس, al-Quds, 'the Holy')",
+"note": "In 691, Umayyad Caliph Abd al-Malik built the 'Dome of the Rock.'"
+},
+{
+"period": "Modern era",
+"name": "Jerusalem · Old City UNESCO World Heritage Site",
+"note": "City at the center of the Israeli-Palestinian conflict"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Old City of Jerusalem and its Walls"
+]
+},
+"seville": {
+"summary": "Hispalis → Ishbiliya → Seville",
+"note": "This city is not included in the top 5 city population data by era (cities.json), so no map marker is displayed. Name history by search and era can be viewed on this card.",
+"name_history": [
+{
+"period": "Roman · Visigothic",
+"name": "Hispalis",
+"note": "The main city of the Roman province of Hispania Baetica. The center of the Visigothic Kingdom."
+},
+{
+"period": "Islam (Al-Andalus)",
+"name": "Ishbīliya (إشبيلية)",
+"note": "The capital of the Abbadid dynasty in the 11th century. Construction of the Lahira Tower (now the Giralda Tower)"
+},
+{
+"period": "Castile and the Spanish Empire",
+"name": "Seville · The exclusive port for trade with India",
+"note": "The location of the \"Casa de Contratación\" (House of Trade), which held a monopoly on trade with the New World from 1503 to 1717. The Golden Age of the 16th and 17th centuries."
+},
+{
+"period": "Modern era",
+"name": "Seville · Andalusia, Spain",
+"note": "The Cathedral, the Alcázar, and the General Archive of the Indies are UNESCO World Heritage Sites."
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Cathedral, Alcázar, and Archivo de Indias in Seville"
+]
+},
+"moscow": {
+"summary": "Moscow",
+"note": "This city is not included in the top 5 city population data by era (cities.json), so no map marker is displayed. Name history by search and era can be viewed on this card.",
+"name_history": [
+{
+"period": "Muscovy",
+"name": "Moscow (Москва, Moskva)",
+"note": "First mentioned in the chronicles in 1147. The rise of the Kremlin and the Grand Duchy of Moscow. Residence of the Metropolitan of Vladimir since 1328"
+},
+{
+"period": "Tsardom of Russia",
+"name": "Moscow · The Tsar's Capital",
+"note": "In 1547, Ivan IV ascended to the throne as Tsar. In 1712, Peter the Great moved the capital to St. Petersburg."
+},
+{
+"period": "Empire, Soviet Union, Modern era",
+"name": "Moscow · Capital of Russia",
+"note": "In 1918, the Soviet government moved the capital back to Moscow. Capital of the Russian Federation since 1991. The Kremlin and Red Square are UNESCO World Heritage Sites."
+}
+],
+"source_labels": [
+"UNESCO World Heritage — The Kremlin and Red Square, Moscow"
+]
+},
+"vienna": {
+"summary": "Vindobona → Vienna",
+"note": "This city is not included in the top 5 city population data by era (cities.json), so no map marker is displayed. Name history by search and era can be viewed on this card.",
+"name_history": [
+{
+"period": "Roman",
+"name": "Vindobona",
+"note": "Roman legion fortress on the banks of the Danube River. Legend has it that Marcus Aurelius died here."
+},
+{
+"period": "Middle Ages",
+"name": "Vienna (Wien, Vienna)",
+"note": "In 976, it became the stronghold of the Babenberg Margraves. In 1156, it became the capital of the Duchy of Austria. In 1278, the Habsburgs began their rule."
+},
+{
+"period": "Habsburg Empire",
+"name": "Vienna (Wien) · Capital of the Holy Roman Empire, Austrian Empire, and Austria-Hungary",
+"note": "Capital of the Habsburg Empire since 1526. Repelled the second Ottoman siege in 1683"
+},
+{
+"period": "Modern era",
+"name": "Vienna · Capital of Austria",
+"note": "Historic District is a UNESCO World Heritage Site (listed on the List of World Heritage in Danger)"
+}
+],
+"source_labels": [
+"UNESCO World Heritage — Historic Center of Vienna"
+]
+},
+"cusco": {
+"summary": "Cusco → Cusco",
+"note": "This city is not included in the top 5 city population data by era (cities.json), so no map marker is displayed. Name history by search and era can be viewed on this card.",
+"name_history": [
+{
+"period": "Inca Empire",
+"name": "Cusco (Qusqu, Qosqo, 'Navel of the World')",
+"note": "The capital of the Inca Empire, built by Manco Capac in the 13th century. Conquered by Francisco Pizarro in 1533"
+},
+{
+"period": "Spanish colony",
+"name": "Cusco · A city in the Viceroyalty of Peru",
+"note": "Construction of Spanish cathedrals and mansions on the site of Inca palaces"
+},
+{
+"period": "Modern era",
+"name": "Cusco · Cusco Region, Peru",
+"note": "Population of 270,000 in 1997. The city and nearby historical sites are UNESCO World Heritage Sites."
+}
+],
+"source_labels": [
+"UNESCO World Heritage — City of Cusco"
+]
+}
+}
+}

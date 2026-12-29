@@ -7,48 +7,54 @@
   <meta name="description" content="고해상도 세계 지형도와 빙하기 해안선 지도 위에서 시대별 국가·지역 경계와 주요 도시, 주요 역사 사건을 찾아보는 인터랙티브 지도. 약 2만 년 전부터 2020년까지, 100년 간격 시간축 위에서 1·10·50·100·1000년 단위로 이동.">
   <title>🌍 시대별 세계 지도 탐색</title>
   <link rel="stylesheet" href="assets/leaflet/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=20261230">
+  <link rel="stylesheet" href="style.css?v=20261230b">
 </head>
 <body>
   <header id="topbar">
     <div class="brand">
-      <h1>🌍 시대별 세계 지도 탐색</h1>
-      <span class="brand-sub">고해상도 지형도·빙하기 해안선 위에 얹은 역사 경계와 주요 사건</span>
+      <h1 data-i18n="siteTitle">🌍 시대별 세계 지도 탐색</h1>
+      <span class="brand-sub" data-i18n="siteSub">고해상도 지형도·빙하기 해안선 위에 얹은 역사 경계와 주요 사건</span>
     </div>
 
-    <div class="basemap-switch" role="group" aria-label="배경 지도 전환">
-      <span class="basemap-label">배경 지도</span>
-      <button type="button" id="bm-terrain" class="bm-btn active" data-basemap="terrain" aria-pressed="true" title="16,200×8,100 고해상도 지형도 (현재의 해안선·국경선)"><span class="bm-full">고해상도 지형도</span><span class="bm-short">지형도</span></button>
-      <button type="button" id="bm-ice" class="bm-btn" data-basemap="ice" aria-pressed="false" title="빙하기 해안선 지도 (약 2만 년 전~기원전 5000년경 해안선)"><span class="bm-full">빙하기 해안선</span><span class="bm-short">빙하기</span></button>
+    <div class="basemap-switch" role="group" aria-label="배경 지도 전환" data-i18n-aria="basemapGroup">
+      <span class="basemap-label" data-i18n="basemapLabel">배경 지도</span>
+      <button type="button" id="bm-terrain" class="bm-btn active" data-basemap="terrain" aria-pressed="true" title="16,200×8,100 고해상도 지형도 (현재의 해안선·국경선)" data-i18n-title="bmTerrainTitle"><span class="bm-full" data-i18n="bmTerrainFull">고해상도 지형도</span><span class="bm-short" data-i18n="bmTerrainShort">지형도</span></button>
+      <button type="button" id="bm-ice" class="bm-btn" data-basemap="ice" aria-pressed="false" title="빙하기 해안선 지도 (약 2만 년 전~기원전 5000년경 해안선)" data-i18n-title="bmIceTitle"><span class="bm-full" data-i18n="bmIceFull">빙하기 해안선</span><span class="bm-short" data-i18n="bmIceShort">빙하기</span></button>
     </div>
 
     <div class="search-wrap" role="search">
-      <input id="search-input" type="search" placeholder="지역·국가·도시·시대 검색 (예: 낙양, 장안, 고조선, 로마 · 영문 가능)" autocomplete="off" spellcheck="false" aria-label="지역·국가·도시·시대 검색" aria-controls="search-results" aria-expanded="false">
+      <input id="search-input" type="search" placeholder="지역·국가·도시·시대 검색 (예: 낙양, 장안, 고조선, 로마 · 영문 가능)" data-i18n-placeholder="searchPlaceholder" autocomplete="off" spellcheck="false" aria-label="지역·국가·도시·시대 검색" data-i18n-aria="searchAria" aria-controls="search-results" aria-expanded="false">
       <ul id="search-results" class="search-results" role="listbox" hidden></ul>
     </div>
 
     <div class="controls">
-      <label class="toggle" title="빙하기~기원전 5000년 핵심 지역 마커를 보여 줍니다">
+      <label class="toggle" title="빙하기~기원전 5000년 핵심 지역 마커를 보여 줍니다" data-i18n-title="toggleMarkersTitle">
         <input type="checkbox" id="toggle-markers" checked>
         <span class="switch"></span>
-        <span class="toggle-label">빙하기 지역 보기</span>
+        <span class="toggle-label" data-i18n="toggleMarkers">빙하기 지역 보기</span>
       </label>
-      <label class="toggle" title="선택한 시대의 세계 주요 도시 5곳을 보여 줍니다">
+      <label class="toggle" title="선택한 시대의 세계 주요 도시 5곳을 보여 줍니다" data-i18n-title="toggleCitiesTitle">
         <input type="checkbox" id="toggle-cities" checked>
         <span class="switch"></span>
-        <span class="toggle-label">주요 도시</span>
+        <span class="toggle-label" data-i18n="toggleCities">주요 도시</span>
       </label>
-      <label class="toggle" title="선택한 시대의 역사 경계(폴리곤)를 보여 줍니다">
+      <label class="toggle" title="선택한 시대의 역사 경계(폴리곤)를 보여 줍니다" data-i18n-title="toggleBordersTitle">
         <input type="checkbox" id="toggle-borders" checked>
         <span class="switch"></span>
-        <span class="toggle-label">경계 표시</span>
+        <span class="toggle-label" data-i18n="toggleBorders">경계 표시</span>
       </label>
-      <button id="btn-about" class="btn-ghost" type="button">출처·안내</button>
+      <button id="btn-about" class="btn-ghost" type="button" data-i18n="btnAbout">출처·안내</button>
+    </div>
+
+    <div class="lang-switch" id="lang-switch" role="group" aria-label="언어 전환" data-i18n-aria="langSwitchAria">
+      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true" lang="ko">한국어</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
     </div>
   </header>
 
   <main id="map-wrap">
-    <div id="map" aria-label="시대별 세계 지도"></div>
+    <div id="map" aria-label="시대별 세계 지도" data-i18n-aria="mapAria"></div>
 
     <section id="era-badge" aria-live="polite">
       <div class="era-badge-head">
@@ -61,36 +67,36 @@
       <div id="basemap-badge" class="basemap-badge" aria-live="polite"></div>
     </section>
 
-    <div id="coords" aria-hidden="true">위도 · 경도</div>
-    <div id="loading" hidden>불러오는 중…</div>
+    <div id="coords" aria-hidden="true" data-i18n="coordsInit">위도 · 경도</div>
+    <div id="loading" hidden data-i18n="loading">불러오는 중…</div>
 
     <!-- 모바일 전용: 지도 상단 접기/펼치기 버튼 바 (데스크톱에서는 숨김) -->
-    <nav id="m-tabbar" aria-label="지도 정보 접기·펼치기">
+    <nav id="m-tabbar" aria-label="지도 정보 접기·펼치기" data-i18n-aria="mTabbarAria">
       <button type="button" id="m-toggle-desc" class="m-toggle" aria-expanded="false" aria-controls="panel" aria-label="시기 설명 펼치기">
         <span class="m-dot" aria-hidden="true"></span>
-        <span class="m-toggle-label">시기 설명</span>
+        <span class="m-toggle-label" data-i18n="mDescLabel">시기 설명</span>
         <span id="m-desc-sub" class="m-sub" hidden></span>
         <span id="m-desc-arrow" class="m-arrow" aria-hidden="true">▾</span>
       </button>
       <button type="button" id="m-toggle-events" class="m-toggle" aria-expanded="false" aria-controls="events-panel" aria-label="주요 사건 펼치기">
-        <span class="m-toggle-label">주요 사건</span>
+        <span class="m-toggle-label" data-i18n="mEventsLabel">주요 사건</span>
         <span id="m-events-arrow" class="m-arrow" aria-hidden="true">▾</span>
       </button>
     </nav>
 
-    <aside id="sidebar" aria-label="시대 상세 정보와 주요 사건" data-open="">
-      <section id="panel" data-kind="era" aria-label="선택한 지역 상세 정보">
-        <button id="panel-close" class="panel-close" type="button" aria-label="시기 설명 닫기">×</button>
+    <aside id="sidebar" aria-label="시대 상세 정보와 주요 사건" data-i18n-aria="sidebarAria" data-open="">
+      <section id="panel" data-kind="era" aria-label="선택한 지역 상세 정보" data-i18n-aria="panelAria">
+        <button id="panel-close" class="panel-close" type="button" aria-label="시기 설명 닫기" data-i18n-aria="panelCloseAria">×</button>
         <div id="panel-body"></div>
       </section>
-      <section id="events-panel" aria-label="주요 사건">
-        <button id="events-close" class="panel-close events-close" type="button" aria-label="주요 사건 닫기">×</button>
+      <section id="events-panel" aria-label="주요 사건" data-i18n-aria="eventsPanelAria">
+        <button id="events-close" class="panel-close events-close" type="button" aria-label="주요 사건 닫기" data-i18n-aria="eventsCloseAria">×</button>
         <header class="events-head">
-          <h2 class="events-title">📌 주요 사건</h2>
+          <h2 class="events-title" data-i18n="eventsTitle">📌 주요 사건</h2>
           <span id="events-era" class="events-era"></span>
         </header>
         <ol id="events-list" class="events-list"></ol>
-        <p class="events-note">사건 카드를 누르면 관련 지역으로 지도가 이동합니다. 출처는 카드의 링크를 참고하세요.</p>
+        <p class="events-note" data-i18n="eventsNote">사건 카드를 누르면 관련 지역으로 지도가 이동합니다. 출처는 카드의 링크를 참고하세요.</p>
       </section>
     </aside>
   </main>
@@ -105,13 +111,13 @@
       <button id="next-era" class="era-step next" type="button" aria-label="100년 다음 시대로 이동">100년 ▶</button>
     </div>
     <div class="slider-row">
-      <span class="slider-end">약 2만 년 전</span>
-      <input id="year-slider" type="range" min="0" max="152" step="1" value="0" aria-label="시대 슬라이더 (100년 간격 시대 이동)">
-      <span class="slider-end">2020년</span>
+      <span class="slider-end" data-i18n="sliderStart">약 2만 년 전</span>
+      <input id="year-slider" type="range" min="0" max="152" step="1" value="0" aria-label="시대 슬라이더 (100년 간격 시대 이동)" data-i18n-aria="sliderAria">
+      <span class="slider-end" data-i18n="sliderEnd">2020년</span>
       <div class="step-unit-wrap">
-        <label class="step-unit-label" for="step-unit">이동 단위</label>
+        <label class="step-unit-label" for="step-unit" data-i18n="stepLabel">이동 단위</label>
         <span class="step-unit-box">
-          <select id="step-unit" aria-label="연도 이동 단위 선택">
+          <select id="step-unit" aria-label="연도 이동 단위 선택" data-i18n-aria="stepAria">
             <option value="1">1년</option>
             <option value="10">10년</option>
             <option value="50">50년</option>
@@ -121,14 +127,14 @@
         </span>
       </div>
     </div>
-    <div id="quick-buttons" class="quick-buttons" role="tablist" aria-label="시대 빠른 이동"></div>
+    <div id="quick-buttons" class="quick-buttons" role="tablist" aria-label="시대 빠른 이동" data-i18n-aria="quickAria"></div>
   </footer>
 
   <div id="about-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="about-title">
     <div class="modal-card">
-      <button id="about-close" class="panel-close" type="button" aria-label="닫기">×</button>
-      <h2 id="about-title">출처·안내</h2>
-      <div class="about-body">
+      <button id="about-close" class="panel-close" type="button" aria-label="닫기" data-i18n-aria="aboutCloseAria">×</button>
+      <h2 id="about-title" data-i18n="aboutTitle">출처·안내</h2>
+      <div class="about-body" id="about-body-ko">
         <h3>연대 표기 안내 (100년 간격 시간축 · 이동 단위 1·10·50·100·1000년)</h3>
         <ul>
           <li><strong>시간축</strong>: <strong>빙하기 극대기(약 2만 년 전)</strong> → <strong>1만 5천 년 전</strong>부터 <strong>기원전 3,500년</strong> 직전까지 100년 간격 → <strong>기원전 3,500년</strong>부터 <strong>기원전 100년</strong>까지 100년 간격 → <strong>기원후 1년</strong> → 100년~2000년(100년 간격) → <strong>2020년</strong>. 타임라인은 총 <strong>153개 스텝</strong>입니다.</li>
@@ -179,12 +185,63 @@
         <h3>꼭 읽어 주세요</h3>
         <p class="notice">역사 경계는 역사학자들의 해석에 따른 <strong>근사 경계</strong>이며 학계에서도 논쟁이 있습니다. 위치와 경계, 사건 연대는 참고용으로만 봐 주세요. 기원전 5000년 슬라이스는 historical-basemaps의 문화권 구분으로, 토폴로지가 겹치거나 이름이 없는 영역이 일부 있습니다(이름 없는 영역은 제외했습니다). 기원전 600~200년의 고조선 경계는 기관 자료를 토대로 그린 학술 근사 경계입니다. 기원전 5,900년~기원전 2,100년의 100년 스텝은 별도 경계 자료가 없어 기원전 5,000년 슬라이스를 근접 기준으로 재사용합니다.</p>
       </div>
+      <div class="about-body" id="about-body-en" hidden lang="en">
+        <h3>Timeline &amp; Date Notation (100-year timeline · step 1 / 10 / 50 / 100 / 1000 yr)</h3>
+        <ul>
+          <li><strong>Timeline</strong>: <strong>Last Glacial Maximum (c. 20,000 yrs ago)</strong> → from <strong>15,000 yrs ago</strong> to just before <strong>3500 BCE</strong> in 100-year steps → from <strong>3500 BCE</strong> to <strong>100 BCE</strong> in 100-year steps → <strong>1 CE</strong> → 100–2000 CE (100-year steps) → <strong>2020 CE</strong>. The timeline has <strong>153 steps</strong> in total.</li>
+          <li><strong>Date notation</strong>: years before 3500 BCE are shown <strong>as years before 2000 CE</strong> (<code>yrs ago = 2000 − year</code>), e.g. <strong>“15,000 yrs ago”, “14,950 yrs ago”, “5,600 yrs ago”</strong> (e.g. 15,000 yrs ago = 13000 BCE, 5,600 yrs ago = 3600 BCE). <strong>3500 BCE</strong> is the starting point for <strong>BCE dates</strong>, when Mesopotamian urban civilization (Uruk, Sumer, early cuneiform) begins.</li>
+          <li><strong>◀ / ▶ buttons</strong> move from the current year by the selected <strong>step</strong> (1, 10, 50, 100 or 1000 yr; default 100 yr). There is no year 0 between BCE and CE, so one year is skipped at the boundary (e.g. 1 BCE is followed by 1 CE). After the Last Glacial Maximum (c. 20,000 yrs ago) comes 15,000 yrs ago; 2020 CE is the end.</li>
+          <li><strong>Intermediate years</strong>: moving to a year between 100-year steps reuses the slice and cities of the nearest border/city reference point, and notes it beside the era badge, e.g. <em>(nearest border/city reference: 500 BCE)</em>. Key events show those covering that year or the nearest 2–4.</li>
+          <li><strong>Finding the first appearance by search</strong>: searching a country or city name jumps to the year that name first appears in history (e.g. Gojoseon → 600 BCE, Wanggeomseong → 1122 BCE of the Gojoseon tradition, Luoyang → 25 CE, Eastern Han). The <em>First seen</em> label on a search result previews the year it will jump to.</li>
+          <li><strong>Periods without border/city data</strong>: from 15,000 yrs ago to 6000 BCE only the base map and Ice Age site pins are shown; 5900–2100 BCE has no separate border data, so the <strong>nearest reference slice (5000 BCE) of Neolithic cultural regions and cities</strong> is reused for reference (noted on the badge). From 2000 BCE to 2020 CE, the 100-year border slices are used as they are.</li>
+        </ul>
+        <h3>Period Guide — Era Features (politics · ideas · culture · key events)</h3>
+        <ul>
+          <li>The default <strong>Period Guide</strong> panel briefly summarizes the selected year’s <strong>🏛 Politics &amp; Society</strong>, <strong>📚 Ideas &amp; Culture</strong> and <strong>⚡ Key Developments</strong>; it covers 20,000 BCE (Last Glacial Maximum) to 2020 CE without gaps in 22 period blocks.</li>
+          <li><strong>🌏 Regional Highlights in This Period</strong> shows cards for representative eras of Korea, China, Japan, Europe and Western Asia (e.g. <strong>Japan · Sengoku period</strong> in 1500 and 1550, <strong>Korea · Gojoseon</strong> and <strong>China · Spring and Autumn / Warring States</strong> in 500 BCE); expand a card for its politics, culture and key events. Up to five cards with the highest priority are shown when eras overlap.</li>
+          <li>The data is in <code>data/era_guides.json</code> (English: <code>data/era_guides_en.json</code>), compiled from authoritative sources such as <strong>UNESCO World Heritage</strong>, the <strong>Encyclopedia of Korean Culture</strong> (Academy of Korean Studies), <strong>Korean History On-line</strong> (National Institute of Korean History), the <strong>Northeast Asian History Foundation</strong>, <strong>The Metropolitan Museum of Art</strong>, <strong>Encyclopædia Britannica</strong>, the U.S. Department of State Office of the Historian, NARA, NASA, the UN and WHO, with source links on each card. Openly user-edited encyclopedia sites and their identifiers are not used as sources.</li>
+        </ul>
+        <h3>Key Events data</h3>
+        <ul>
+          <li>The <strong>📌 Key Events</strong> block shows 2–4 core events for the selected era below the sidebar. Event dates are approximate values following scholarly consensus or estimates, and each card carries a link to its original source.</li>
+          <li><strong>Institutions used</strong>: UNESCO World Heritage (whc.unesco.org), The Met Heilbrunn Timeline of Art History, the German Archaeological Institute (DAI), U.S. National Park Service (NPS) · National Science Foundation (NSF) · U.S. Geological Survey (USGS) · NOAA · NASA · WHO · UN, NARA · Office of the Historian, The National Archives (UK) · English Heritage, Federal Reserve History, Encyclopedia of Korean Culture (Academy of Korean Studies), Korean History On-line (National Institute of Korean History), Northeast Asian History Foundation, Field Museum, Minneapolis Institute of Art, Smithsonian Magazine, University of Bradford · University of Birmingham · Griffith University · National Museum of Australia and other authoritative institutions only.</li>
+          <li>The event list is in <code>data/events.json</code> (English: <code>data/events_en.json</code>), covering world history together with Korean history so that no single continent or country dominates.</li>
+        </ul>
+        <h3>Border data</h3>
+        <ul>
+          <li><strong>Cliopatria</strong> — Seshat Global History Databank, <em>CC BY 4.0</em>. Bennett et al. 2025, <em>Scientific Data</em>, DOI <a href="https://doi.org/10.1038/s41597-025-04516-9" target="_blank" rel="noopener">10.1038/s41597-025-04516-9</a> · <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">github.com/Seshat-Global-History-Databank/cliopatria</a></li>
+          <li><strong>historical-basemaps</strong> — A. Ourednik, <em>GPL-3.0</em> (5000 BCE slice). <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">github.com/aourednik/historical-basemaps</a></li>
+          <li><strong>Gojoseon (600 · 500 · 400 · 300 · 200 BCE slices)</strong> — these datasets do not include Gojoseon, so a scholarly approximate border was drawn from authoritative institutional sources: <a href="https://encykorea.aks.ac.kr/Article/E0003937" target="_blank" rel="noopener">Encyclopedia of Korean Culture “Gojoseon”</a> · <a href="https://contents.history.go.kr/front/nh/view.do?levelId=nh_004_0030_0030" target="_blank" rel="noopener">National Institute of Korean History, Korean History On-line (New Korean History)</a> · <a href="https://contents.history.go.kr/front/ta/view.do?levelId=ta_m71_0020_0020_0010_0020" target="_blank" rel="noopener">National History Textbooks “The Growth and Changes of Gojoseon”</a> · <a href="https://encykorea.aks.ac.kr/Article/E0056357" target="_blank" rel="noopener">“Bronze Age”</a> · <a href="https://contents.nahf.or.kr/item/level.do?levelId=iscd.d_0003_0010_0010" target="_blank" rel="noopener">Northeast Asian History Foundation “The Roots of Gojoseon”</a>. Its extent and center are debated (Liaodong, Pyongyang and migration theories), so this is a reference approximation.</li>
+        </ul>
+        <h3>Major Cities by Era</h3>
+        <ul>
+          <li>2000 BCE–1000 CE: <strong>Modelski ancient city population data</strong>; 1100–1900 CE: <strong>Chandler city population data</strong> — based on Reba, Reitsma &amp; Seto 2016, <em>Scientific Data</em> 3:160034, DOI <a href="https://doi.org/10.1038/sdata.2016.34" target="_blank" rel="noopener">10.1038/sdata.2016.34</a> (figshare, CC BY 4.0), showing the top five population estimates for each era.</li>
+          <li>2000 and 2020 CE: the top five urban agglomerations in <strong>UN DESA, World Urbanization Prospects: The 2018 Revision</strong> (<a href="https://population.un.org/wup/" target="_blank" rel="noopener">population.un.org/wup</a>, File 12, CC BY 3.0 IGO).</li>
+          <li>5000 BCE: five early settlements (e.g. Jericho, Çatalhöyük, Eridu, Uruk, Yangshao) — with reference to <a href="https://whc.unesco.org/en/list/1687/" target="_blank" rel="noopener">UNESCO World Heritage (Ancient Jericho)</a>, <a href="https://whc.unesco.org/en/list/1405/" target="_blank" rel="noopener">Çatalhöyük</a>, DAI, The Metropolitan Museum of Art, National Geographic, Field Museum and Minneapolis Institute of Art materials.</li>
+          <li>All population figures are <strong>estimates</strong>, and counting bases differ by era and source. “Polity / region” is calculated within the border slice of that era.</li>
+          <li><strong>City name history</strong>: clicking a city marker or searching shows its name in the current era together with the <strong>🏛 City Name History</strong> (including former names such as Luoyang, Chang’an and Edo), search aliases and institutional sources in the card and small popup. The data is in <code>data/city_profiles.json</code> (English: <code>data/city_profiles_en.json</code>), compiled from Encyclopædia Britannica, UNESCO World Heritage Centre, Pleiades, Encyclopaedia Iranica, Encyclopedia of Korean Culture, The Metropolitan Museum of Art, DAI, Hitit University, CNRS, LMU München, British Museum, Getty Research Institute and other authoritative institutions and encyclopedias. Encyclopedias and databases open to anonymous editing are not used. Korean historical cities not in the top-five city lists (Seoul, Pyongyang, Kaesong, Gyeongju) and major reference cities can also be searched and viewed in detail cards.</li>
+        </ul>
+        <h3>Base maps and Ice Age data</h3>
+        <ul>
+          <li>The user-made <strong>high-resolution world relief map</strong> (WGS84 equirectangular, 16,200×8,100 original; modern coastlines, borders, elevation and rivers) is cut into 682 WebP tiles of 512×512 (up to a 32×16 grid, max resolution 16,384×8,192) and used as the default background. Switch with the <strong>Base map</strong> buttons at the top.</li>
+          <li>The user-made <strong>Ice Age coastline world map</strong> (WGS84 equirectangular, 16,384×8,192 original) is cut into the same 682 WebP tiles (z=0–4) and used as the Ice Age background. Sources: Natural Earth; NOAA <strong>ETOPO 2022 60s</strong> (−120 m coastline); ice-sheet reconstruction <strong>Batchelor et al. 2019</strong> (<em>CC BY 4.0</em>, <a href="https://doi.org/10.1038/s41467-019-11601-2" target="_blank" rel="noopener">DOI 10.1038/s41467-019-11601-2</a>); southern-hemisphere ice sheets <strong>ICE-6G_C</strong> (Peltier); c. 5000 BCE sea-level rise areas <strong>ICE-7G_NA</strong>.</li>
+          <li>Ice Age and ancient region descriptions: see the links on each region card — NPS, USGS, NSF, University of Bradford, Field Museum, Griffith University, University of Birmingham, National Museum of Australia, The Met, NOAA Ocean Explorer and others.</li>
+        </ul>
+        <h3>Map technology</h3>
+        <ul>
+          <li><strong>Leaflet 1.9.4</strong> (BSD-2-Clause) · coordinate system <strong>EPSG:4326 (equirectangular)</strong> — map images, tiles and historical borders align exactly in the same coordinate system.</li>
+          <li>High-resolution relief and Ice Age coastline tiles: 512×512 WebP, quality 84, z=0 (2×1) to z=4 (32×16) — 682 tiles each, max resolution 16,384×8,192.</li>
+          <li>Border files were reduced in size by rounding coordinates to two decimals and simplifying geometry. The timeline has the 153 steps above, and only the border file of the selected era is loaded when needed. Openly user-edited encyclopedia sites and their identifiers are not used in the data.</li>
+        </ul>
+        <h3>Please note</h3>
+        <p class="notice">Historical borders are <strong>approximate borders</strong> based on historians’ interpretations and are debated in scholarship. Please use locations, borders and event dates for reference only. The 5000 BCE slice uses historical-basemaps cultural regions, so some areas overlap topologically or have no name (unnamed areas were excluded). The Gojoseon borders of 600–200 BCE are scholarly approximations drawn from institutional sources. The 5900–2100 BCE 100-year steps have no separate border data and reuse the 5000 BCE slice as the nearest reference. English text is translated from the Korean originals; in case of discrepancy, the Korean original takes precedence.</p>
+      </div>
     </div>
   </div>
 
   <div id="toast" hidden></div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261230"></script>
+  <script src="app.js?v=20261230b"></script>
 </body>
 </html>

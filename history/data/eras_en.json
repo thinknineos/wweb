@@ -1,0 +1,1078 @@
+{
+"meta": {
+"note": "English era labels and notes. Generated from eras.json; labels follow the 'N yrs ago / N BCE / N CE' format."
+},
+"by_year": {
+"-20000": {
+"label": "LGM · ~20,000 yrs ago",
+"short": "LGM",
+"title": "",
+"note": "The last ice age maximum about 20,000 years ago. The sea level was about 120 meters lower, exposing land bridges and a wide continental shelf. Note the ice sheet (dotted line), orange land, and dark gray ocean on the background map.",
+"approx_note": ""
+},
+"-13000": {
+"label": "15,000 yrs ago",
+"short": "15k ago",
+"title": "Late Paleolithic · End of the Ice Age",
+"note": "Immediately after the last Ice Age Maximum. As the ice sheets slowly retreated, hunter-gatherers moved along the coasts and rivers, continuing the Upper Paleolithic culture.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-12900": {
+"label": "14,900 yrs ago",
+"short": "14,900 yrs ago",
+"title": "Late Paleolithic · End of the Ice Age",
+"note": "Immediately after the last Ice Age Maximum. As the ice sheets slowly retreated, hunter-gatherers moved along the coasts and rivers, continuing the Upper Paleolithic culture.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-12800": {
+"label": "14,800 yrs ago",
+"short": "14,800 yrs ago",
+"title": "Late Paleolithic · End of the Ice Age",
+"note": "Immediately after the last Ice Age Maximum. As the ice sheets slowly retreated, hunter-gatherers moved along the coasts and rivers, continuing the Upper Paleolithic culture.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-12700": {
+"label": "14,700 yrs ago",
+"short": "14,700 yrs ago",
+"title": "Late Paleolithic · End of the Ice Age",
+"note": "Immediately after the last Ice Age Maximum. As the ice sheets slowly retreated, hunter-gatherers moved along the coasts and rivers, continuing the Upper Paleolithic culture.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-12600": {
+"label": "14,600 yrs ago",
+"short": "14,600 yrs ago",
+"title": "Late Paleolithic · Rising Sea Levels",
+"note": "As the ice sheets melted, sea levels began to rise rapidly. This was the time when land bridges such as Beringia, Doggerland, and Sundaland gradually began to be submerged in sea water.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-12500": {
+"label": "14,500 yrs ago",
+"short": "14,500 yrs ago",
+"title": "Late Paleolithic · Rising Sea Levels",
+"note": "As the ice sheets melted, sea levels began to rise rapidly. This was the time when land bridges such as Beringia, Doggerland, and Sundaland gradually began to be submerged in sea water.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-12400": {
+"label": "14,400 yrs ago",
+"short": "14,400 yrs ago",
+"title": "Late Paleolithic · Rising Sea Levels",
+"note": "As the ice sheets melted, sea levels began to rise rapidly. This was the time when land bridges such as Beringia, Doggerland, and Sundaland gradually began to be submerged in sea water.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-12300": {
+"label": "14,300 yrs ago",
+"short": "14,300 yrs ago",
+"title": "Late Paleolithic · Rising Sea Levels",
+"note": "As the ice sheets melted, sea levels began to rise rapidly. This was the time when land bridges such as Beringia, Doggerland, and Sundaland gradually began to be submerged in sea water.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-12200": {
+"label": "14,200 yrs ago",
+"short": "14,200 yrs ago",
+"title": "Late Paleolithic · Rising Sea Levels",
+"note": "As the ice sheets melted, sea levels began to rise rapidly. This was the time when land bridges such as Beringia, Doggerland, and Sundaland gradually began to be submerged in sea water.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-12100": {
+"label": "14,100 yrs ago",
+"short": "14,100 yrs ago",
+"title": "Late Paleolithic · Rising Sea Levels",
+"note": "As the ice sheets melted, sea levels began to rise rapidly. This was the time when land bridges such as Beringia, Doggerland, and Sundaland gradually began to be submerged in sea water.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-12000": {
+"label": "14,000 yrs ago",
+"short": "14k ago",
+"title": "Late Paleolithic · Rising Sea Levels",
+"note": "As the ice sheets melted, sea levels began to rise rapidly. This was the time when land bridges such as Beringia, Doggerland, and Sundaland gradually began to be submerged in sea water.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-11900": {
+"label": "13,900 yrs ago",
+"short": "13,900 yrs ago",
+"title": "Late Paleolithic · Rising Sea Levels",
+"note": "As the ice sheets melted, sea levels began to rise rapidly. This was the time when land bridges such as Beringia, Doggerland, and Sundaland gradually began to be submerged in sea water.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-11800": {
+"label": "13,800 yrs ago",
+"short": "13,800 yrs ago",
+"title": "End of the Late Paleolithic · Migration of Hunter-Gatherers",
+"note": "It was a time when hunter-gatherer cultures in Europe and Asia continued, and humans migrated to the Americas along the Ice Age coastline.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-11700": {
+"label": "13,700 yrs ago",
+"short": "13,700 yrs ago",
+"title": "End of the Late Paleolithic · Migration of Hunter-Gatherers",
+"note": "It was a time when hunter-gatherer cultures in Europe and Asia continued, and humans migrated to the Americas along the Ice Age coastline.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-11600": {
+"label": "13,600 yrs ago",
+"short": "13,600 yrs ago",
+"title": "End of the Late Paleolithic · Migration of Hunter-Gatherers",
+"note": "It was a time when hunter-gatherer cultures in Europe and Asia continued, and humans migrated to the Americas along the Ice Age coastline.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-11500": {
+"label": "13,500 yrs ago",
+"short": "13,500 yrs ago",
+"title": "End of the Late Paleolithic · Migration of Hunter-Gatherers",
+"note": "It was a time when hunter-gatherer cultures in Europe and Asia continued, and humans migrated to the Americas along the Ice Age coastline.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-11400": {
+"label": "13,400 yrs ago",
+"short": "13,400 yrs ago",
+"title": "End of the Late Paleolithic · Migration of Hunter-Gatherers",
+"note": "It was a time when hunter-gatherer cultures in Europe and Asia continued, and humans migrated to the Americas along the Ice Age coastline.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-11300": {
+"label": "13,300 yrs ago",
+"short": "13,300 yrs ago",
+"title": "End of the Late Paleolithic · Migration of Hunter-Gatherers",
+"note": "It was a time when hunter-gatherer cultures in Europe and Asia continued, and humans migrated to the Americas along the Ice Age coastline.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-11200": {
+"label": "13,200 yrs ago",
+"short": "13,200 yrs ago",
+"title": "End of the Late Paleolithic · Migration of Hunter-Gatherers",
+"note": "It was a time when hunter-gatherer cultures in Europe and Asia continued, and humans migrated to the Americas along the Ice Age coastline.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-11100": {
+"label": "13,100 yrs ago",
+"short": "13,100 yrs ago",
+"title": "End of the Late Paleolithic · Migration of Hunter-Gatherers",
+"note": "It was a time when hunter-gatherer cultures in Europe and Asia continued, and humans migrated to the Americas along the Ice Age coastline.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-11000": {
+"label": "13,000 yrs ago",
+"short": "13k ago",
+"title": "End of the Late Paleolithic · Migration of Hunter-Gatherers",
+"note": "It was a time when hunter-gatherer cultures in Europe and Asia continued, and humans migrated to the Americas along the Ice Age coastline.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-10900": {
+"label": "12,900 yrs ago",
+"short": "12,900 yrs ago",
+"title": "End of the Late Paleolithic · Dawn of the Neolithic Revolution",
+"note": "The sudden cold period of the Younger Dryas. In the Levant, the Natufian culture begins to take root, and in East Asia, early pottery cultures such as comb pattern pottery and Jomon pottery appear.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-10800": {
+"label": "12,800 yrs ago",
+"short": "12,800 yrs ago",
+"title": "End of the Late Paleolithic · Dawn of the Neolithic Revolution",
+"note": "The sudden cold period of the Younger Dryas. In the Levant, the Natufian culture begins to take root, and in East Asia, early pottery cultures such as comb pattern pottery and Jomon pottery appear.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-10700": {
+"label": "12,700 yrs ago",
+"short": "12,700 yrs ago",
+"title": "End of the Late Paleolithic · Dawn of the Neolithic Revolution",
+"note": "The sudden cold period of the Younger Dryas. In the Levant, the Natufian culture begins to take root, and in East Asia, early pottery cultures such as comb pattern pottery and Jomon pottery appear.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-10600": {
+"label": "12,600 yrs ago",
+"short": "12,600 yrs ago",
+"title": "End of the Late Paleolithic · Dawn of the Neolithic Revolution",
+"note": "The sudden cold period of the Younger Dryas. In the Levant, the Natufian culture begins to take root, and in East Asia, early pottery cultures such as comb pattern pottery and Jomon pottery appear.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-10500": {
+"label": "12,500 yrs ago",
+"short": "12,500 yrs ago",
+"title": "End of the Late Paleolithic · Dawn of the Neolithic Revolution",
+"note": "The sudden cold period of the Younger Dryas. In the Levant, the Natufian culture begins to take root, and in East Asia, early pottery cultures such as comb pattern pottery and Jomon pottery appear.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-10400": {
+"label": "12,400 yrs ago",
+"short": "12,400 yrs ago",
+"title": "End of the Late Paleolithic · Dawn of the Neolithic Revolution",
+"note": "The sudden cold period of the Younger Dryas. In the Levant, the Natufian culture begins to take root, and in East Asia, early pottery cultures such as comb pattern pottery and Jomon pottery appear.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-10300": {
+"label": "12,300 yrs ago",
+"short": "12,300 yrs ago",
+"title": "End of the Late Paleolithic · Dawn of the Neolithic Revolution",
+"note": "The sudden cold period of the Younger Dryas. In the Levant, the Natufian culture begins to take root, and in East Asia, early pottery cultures such as comb pattern pottery and Jomon pottery appear.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-10200": {
+"label": "12,200 yrs ago",
+"short": "12,200 yrs ago",
+"title": "Neolithic Transition · First Settled Villages",
+"note": "The New Leaf Period ended, the Holocene began, and the climate became warmer. Early settlements such as Jericho and Gobekli Tepe appear.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-10100": {
+"label": "12,100 yrs ago",
+"short": "12,100 yrs ago",
+"title": "Neolithic Transition · First Settled Villages",
+"note": "The New Leaf Period ended, the Holocene began, and the climate became warmer. Early settlements such as Jericho and Gobekli Tepe appear.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-10000": {
+"label": "12,000 yrs ago",
+"short": "12k ago",
+"title": "Neolithic Transition · First Settled Villages",
+"note": "The New Leaf Period ended, the Holocene began, and the climate became warmer. Early settlements such as Jericho and Gobekli Tepe appear.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-9900": {
+"label": "11,900 yrs ago",
+"short": "11,900 yrs ago",
+"title": "Neolithic Transition · First Settled Villages",
+"note": "The New Leaf Period ended, the Holocene began, and the climate became warmer. Early settlements such as Jericho and Gobekli Tepe appear.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-9800": {
+"label": "11,800 yrs ago",
+"short": "11,800 yrs ago",
+"title": "Neolithic Transition · First Settled Villages",
+"note": "The New Leaf Period ended, the Holocene began, and the climate became warmer. Early settlements such as Jericho and Gobekli Tepe appear.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-9700": {
+"label": "11,700 yrs ago",
+"short": "11,700 yrs ago",
+"title": "Neolithic Transition · First Settled Villages",
+"note": "The New Leaf Period ended, the Holocene began, and the climate became warmer. Early settlements such as Jericho and Gobekli Tepe appear.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-9600": {
+"label": "11,600 yrs ago",
+"short": "11,600 yrs ago",
+"title": "Early Neolithic · Beginnings of Farming and Herding",
+"note": "In the Levant and northern Mesopotamia, wheat and barley farming and goat and sheep herding began, and settled villages spread.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-9500": {
+"label": "11,500 yrs ago",
+"short": "11,500 yrs ago",
+"title": "Early Neolithic · Beginnings of Farming and Herding",
+"note": "In the Levant and northern Mesopotamia, wheat and barley farming and goat and sheep herding began, and settled villages spread.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-9400": {
+"label": "11,400 yrs ago",
+"short": "11,400 yrs ago",
+"title": "Early Neolithic · Beginnings of Farming and Herding",
+"note": "In the Levant and northern Mesopotamia, wheat and barley farming and goat and sheep herding began, and settled villages spread.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-9300": {
+"label": "11,300 yrs ago",
+"short": "11,300 yrs ago",
+"title": "Early Neolithic · Beginnings of Farming and Herding",
+"note": "In the Levant and northern Mesopotamia, wheat and barley farming and goat and sheep herding began, and settled villages spread.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-9200": {
+"label": "11,200 yrs ago",
+"short": "11,200 yrs ago",
+"title": "Early Neolithic · Beginnings of Farming and Herding",
+"note": "In the Levant and northern Mesopotamia, wheat and barley farming and goat and sheep herding began, and settled villages spread.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-9100": {
+"label": "11,100 yrs ago",
+"short": "11,100 yrs ago",
+"title": "Early Neolithic · Beginnings of Farming and Herding",
+"note": "In the Levant and northern Mesopotamia, wheat and barley farming and goat and sheep herding began, and settled villages spread.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-9000": {
+"label": "11,000 yrs ago",
+"short": "11k ago",
+"title": "Early Neolithic · Beginnings of Farming and Herding",
+"note": "In the Levant and northern Mesopotamia, wheat and barley farming and goat and sheep herding began, and settled villages spread.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-8900": {
+"label": "10,900 yrs ago",
+"short": "10,900 yrs ago",
+"title": "Spread of Farming · Establishment of Agricultural Societies",
+"note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-8800": {
+"label": "10,800 yrs ago",
+"short": "10,800 yrs ago",
+"title": "Spread of Farming · Establishment of Agricultural Societies",
+"note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-8700": {
+"label": "10,700 yrs ago",
+"short": "10,700 yrs ago",
+"title": "Spread of Farming · Establishment of Agricultural Societies",
+"note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-8600": {
+"label": "10,600 yrs ago",
+"short": "10,600 yrs ago",
+"title": "Spread of Farming · Establishment of Agricultural Societies",
+"note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-8500": {
+"label": "10,500 yrs ago",
+"short": "10,500 yrs ago",
+"title": "Spread of Farming · Establishment of Agricultural Societies",
+"note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-8400": {
+"label": "10,400 yrs ago",
+"short": "10,400 yrs ago",
+"title": "Spread of Farming · Establishment of Agricultural Societies",
+"note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-8300": {
+"label": "10,300 yrs ago",
+"short": "10,300 yrs ago",
+"title": "Spread of Farming · Establishment of Agricultural Societies",
+"note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-8200": {
+"label": "10,200 yrs ago",
+"short": "10,200 yrs ago",
+"title": "Spread of Farming · Establishment of Agricultural Societies",
+"note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-8100": {
+"label": "10,100 yrs ago",
+"short": "10,100 yrs ago",
+"title": "Spread of Farming · Establishment of Agricultural Societies",
+"note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-8000": {
+"label": "10,000 yrs ago",
+"short": "10k ago",
+"title": "Spread of Farming · Establishment of Agricultural Societies",
+"note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-7900": {
+"label": "9,900 yrs ago",
+"short": "9,900 yrs ago",
+"title": "Middle Neolithic · Villages and Pottery Culture",
+"note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-7800": {
+"label": "9,800 yrs ago",
+"short": "9,800 yrs ago",
+"title": "Middle Neolithic · Villages and Pottery Culture",
+"note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-7700": {
+"label": "9,700 yrs ago",
+"short": "9,700 yrs ago",
+"title": "Middle Neolithic · Villages and Pottery Culture",
+"note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-7600": {
+"label": "9,600 yrs ago",
+"short": "9,600 yrs ago",
+"title": "Middle Neolithic · Villages and Pottery Culture",
+"note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-7500": {
+"label": "9,500 yrs ago",
+"short": "9,500 yrs ago",
+"title": "Middle Neolithic · Villages and Pottery Culture",
+"note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-7400": {
+"label": "9,400 yrs ago",
+"short": "9,400 yrs ago",
+"title": "Middle Neolithic · Villages and Pottery Culture",
+"note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-7300": {
+"label": "9,300 yrs ago",
+"short": "9,300 yrs ago",
+"title": "Middle Neolithic · Villages and Pottery Culture",
+"note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-7200": {
+"label": "9,200 yrs ago",
+"short": "9,200 yrs ago",
+"title": "Middle Neolithic · Villages and Pottery Culture",
+"note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-7100": {
+"label": "9,100 yrs ago",
+"short": "9,100 yrs ago",
+"title": "Middle Neolithic · Villages and Pottery Culture",
+"note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-7000": {
+"label": "9,000 yrs ago",
+"short": "9k ago",
+"title": "Middle Neolithic · Villages and Pottery Culture",
+"note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-6900": {
+"label": "8,900 yrs ago",
+"short": "8,900 yrs ago",
+"title": "Late Neolithic · Seeds of the First Cities",
+"note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-6800": {
+"label": "8,800 yrs ago",
+"short": "8,800 yrs ago",
+"title": "Late Neolithic · Seeds of the First Cities",
+"note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-6700": {
+"label": "8,700 yrs ago",
+"short": "8,700 yrs ago",
+"title": "Late Neolithic · Seeds of the First Cities",
+"note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-6600": {
+"label": "8,600 yrs ago",
+"short": "8,600 yrs ago",
+"title": "Late Neolithic · Seeds of the First Cities",
+"note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-6500": {
+"label": "8,500 yrs ago",
+"short": "8,500 yrs ago",
+"title": "Late Neolithic · Seeds of the First Cities",
+"note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-6400": {
+"label": "8,400 yrs ago",
+"short": "8,400 yrs ago",
+"title": "Late Neolithic · Seeds of the First Cities",
+"note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-6300": {
+"label": "8,300 yrs ago",
+"short": "8,300 yrs ago",
+"title": "Late Neolithic · Seeds of the First Cities",
+"note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-6200": {
+"label": "8,200 yrs ago",
+"short": "8,200 yrs ago",
+"title": "Late Neolithic · Seeds of the First Cities",
+"note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-6100": {
+"label": "8,100 yrs ago",
+"short": "8,100 yrs ago",
+"title": "Late Neolithic · Seeds of the First Cities",
+"note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-6000": {
+"label": "8,000 yrs ago",
+"short": "8k ago",
+"title": "Late Neolithic · Seeds of the First Cities",
+"note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established.",
+"approx_note": "Polity borders: nearest reference shown — no border data exists for this period; the closest border data is from 5000 BCE (7,000 yrs ago)."
+},
+"-5900": {
+"label": "7,900 yrs ago",
+"short": "7,900 yrs ago",
+"title": "Final Neolithic · Ubaid Culture and Spread of Farming",
+"note": "Early settlements such as Eridu and Uruk in southern Mesopotamia grew, and the Naqada culture was formed in Egypt.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-5800": {
+"label": "7,800 yrs ago",
+"short": "7,800 yrs ago",
+"title": "Final Neolithic · Ubaid Culture and Spread of Farming",
+"note": "Early settlements such as Eridu and Uruk in southern Mesopotamia grew, and the Naqada culture was formed in Egypt.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-5700": {
+"label": "7,700 yrs ago",
+"short": "7,700 yrs ago",
+"title": "Final Neolithic · Ubaid Culture and Spread of Farming",
+"note": "Early settlements such as Eridu and Uruk in southern Mesopotamia grew, and the Naqada culture was formed in Egypt.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-5600": {
+"label": "7,600 yrs ago",
+"short": "7,600 yrs ago",
+"title": "Final Neolithic · Ubaid Culture and Spread of Farming",
+"note": "Early settlements such as Eridu and Uruk in southern Mesopotamia grew, and the Naqada culture was formed in Egypt.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-5500": {
+"label": "7,500 yrs ago",
+"short": "7,500 yrs ago",
+"title": "Final Neolithic · Ubaid Culture and Spread of Farming",
+"note": "Early settlements such as Eridu and Uruk in southern Mesopotamia grew, and the Naqada culture was formed in Egypt.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-5400": {
+"label": "7,400 yrs ago",
+"short": "7,400 yrs ago",
+"title": "Final Neolithic · Ubaid Culture and Spread of Farming",
+"note": "Early settlements such as Eridu and Uruk in southern Mesopotamia grew, and the Naqada culture was formed in Egypt.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-5300": {
+"label": "7,300 yrs ago",
+"short": "7,300 yrs ago",
+"title": "Final Neolithic · Ubaid Culture and Spread of Farming",
+"note": "Early settlements such as Eridu and Uruk in southern Mesopotamia grew, and the Naqada culture was formed in Egypt.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-5200": {
+"label": "7,200 yrs ago",
+"short": "7,200 yrs ago",
+"title": "Final Neolithic · Ubaid Culture and Spread of Farming",
+"note": "Early settlements such as Eridu and Uruk in southern Mesopotamia grew, and the Naqada culture was formed in Egypt.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-5100": {
+"label": "7,100 yrs ago",
+"short": "7,100 yrs ago",
+"title": "Final Neolithic · Ubaid Culture and Spread of Farming",
+"note": "Early settlements such as Eridu and Uruk in southern Mesopotamia grew, and the Naqada culture was formed in Egypt.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-5000": {
+"label": "7,000 yrs ago",
+"short": "7k ago",
+"title": "Neolithic Sea-Level Rise",
+"note": "About 7,000 years ago (about 5,000 BCE in academic chronology). It was a time when sea levels rose rapidly, land bridges were submerged, and farming and ranching expanded. Early settlements such as Jericho, Çatalhöyük, and Eridu and the Yangshao culture began to form.",
+"approx_note": ""
+},
+"-4900": {
+"label": "6,900 yrs ago",
+"short": "6,900 yrs ago",
+"title": "Metal Age Transition · Early Uruk and the First Cities",
+"note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-4800": {
+"label": "6,800 yrs ago",
+"short": "6,800 yrs ago",
+"title": "Metal Age Transition · Early Uruk and the First Cities",
+"note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-4700": {
+"label": "6,700 yrs ago",
+"short": "6,700 yrs ago",
+"title": "Metal Age Transition · Early Uruk and the First Cities",
+"note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-4600": {
+"label": "6,600 yrs ago",
+"short": "6,600 yrs ago",
+"title": "Metal Age Transition · Early Uruk and the First Cities",
+"note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-4500": {
+"label": "6,500 yrs ago",
+"short": "6,500 yrs ago",
+"title": "Metal Age Transition · Early Uruk and the First Cities",
+"note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-4400": {
+"label": "6,400 yrs ago",
+"short": "6,400 yrs ago",
+"title": "Metal Age Transition · Early Uruk and the First Cities",
+"note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-4300": {
+"label": "6,300 yrs ago",
+"short": "6,300 yrs ago",
+"title": "Metal Age Transition · Early Uruk and the First Cities",
+"note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-4200": {
+"label": "6,200 yrs ago",
+"short": "6,200 yrs ago",
+"title": "Metal Age Transition · Early Uruk and the First Cities",
+"note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-4100": {
+"label": "6,100 yrs ago",
+"short": "6,100 yrs ago",
+"title": "Metal Age Transition · Early Uruk and the First Cities",
+"note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-4000": {
+"label": "6,000 yrs ago",
+"short": "6k ago",
+"title": "Metal Age Transition · Early Uruk and the First Cities",
+"note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-3900": {
+"label": "5,900 yrs ago",
+"short": "5,900 yrs ago",
+"title": "The Uruk Period · On the Eve of Urban Civilization",
+"note": "Large-scale temples and urbanization progressed around Uruk, and soon the Mesopotamian urban civilization and recording system were born.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-3800": {
+"label": "5,800 yrs ago",
+"short": "5,800 yrs ago",
+"title": "The Uruk Period · On the Eve of Urban Civilization",
+"note": "Large-scale temples and urbanization progressed around Uruk, and soon the Mesopotamian urban civilization and recording system were born.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-3700": {
+"label": "5,700 yrs ago",
+"short": "5,700 yrs ago",
+"title": "The Uruk Period · On the Eve of Urban Civilization",
+"note": "Large-scale temples and urbanization progressed around Uruk, and soon the Mesopotamian urban civilization and recording system were born.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-3600": {
+"label": "5,600 yrs ago",
+"short": "5,600 yrs ago",
+"title": "The Uruk Period · On the Eve of Urban Civilization",
+"note": "Large-scale temples and urbanization progressed around Uruk, and soon the Mesopotamian urban civilization and recording system were born.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-3500": {
+"label": "3500 BCE",
+"short": "3500 BCE",
+"title": "Beginning of Mesopotamian Civilization (Uruk)",
+"note": "Around 3,500 BCE, Sumerian cities such as Uruk, Ur, and Eridu grew in southern Mesopotamia and early cuneiform writing began to appear. This map dates from the beginning of the Mesopotamian civilization (Uruk-Sumerian urban civilization, early cuneiform writing) to BCE.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-3400": {
+"label": "3400 BCE",
+"short": "3400 BCE",
+"title": "Uruk Urban Civilization and Early Writing",
+"note": "At Uruk, accounting pictographs (proto-cuneiform) began to be written on clay tablets. The Uruk period was a time when cities, temples, and administrative organizations expanded.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-3300": {
+"label": "3300 BCE",
+"short": "3300 BCE",
+"title": "Great Temples of Uruk and Urban Expansion",
+"note": "Uruk's large temples and urban areas expanded, and the Sumerian urban civilization spread to surrounding areas.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-3200": {
+"label": "3200 BCE",
+"short": "3200 BCE",
+"title": "Rise of Cuneiform and Egyptian Hieroglyphs",
+"note": "This was the period when the cuneiform writing system was established in Sumer, and early hieroglyphs began to be used in Egypt.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-3100": {
+"label": "3100 BCE",
+"short": "3100 BCE",
+"title": "Unification of Ancient Egypt",
+"note": "Narmer (Menes) unified Upper and Lower Egypt and established the First Dynasty, marking the beginning of the ancient Egyptian nation centered on Memphis.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-3000": {
+"label": "3000 BCE",
+"short": "3000 BCE",
+"title": "Early Dynastic City-States and the Indus Civilization",
+"note": "The Sumerian city-states grew, and urban civilizations such as Harappa and Mohenjo-Daro grew in the Indus River basin.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-2900": {
+"label": "2900 BCE",
+"short": "2900 BCE",
+"title": "Rivalry among Sumerian City-States",
+"note": "It is an early dynasty period in which Sumerian city-states such as Ur, Uruk, and Kish competed for supremacy.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-2800": {
+"label": "2800 BCE",
+"short": "2800 BCE",
+"title": "Old Kingdom Egypt and the Early Temple Economy",
+"note": "The Old Kingdom of Egypt emerged, and the Sumerian city-states developed irrigated agriculture and a temple economy.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-2700": {
+"label": "2700 BCE",
+"short": "2700 BCE",
+"title": "Step Pyramid and the Mature Indus Civilization",
+"note": "King Djoser's Step Pyramid was built at Saqqara, and the Indus Valley Civilization entered its mature phase.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-2600": {
+"label": "2600 BCE",
+"short": "2600 BCE",
+"title": "Great Pyramid of Giza and Harappan Cities",
+"note": "King Khufu's Great Pyramid of Giza was completed, and Mohenjodaro and Harappa flourished as planned cities.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-2500": {
+"label": "2500 BCE",
+"short": "2500 BCE",
+"title": "Sumerian City-States and Indus Trade",
+"note": "Sumerian city-states fought over Lagash and Uma, and maritime trade between the Indus Valley Civilization and Mesopotamia was active.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-2400": {
+"label": "2400 BCE",
+"short": "2400 BCE",
+"title": "Sargon and the Rise of the Akkadian Empire",
+"note": "Sargon founded the Akkadian Empire and first unified the Sumerian city-states.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-2300": {
+"label": "2300 BCE",
+"short": "2300 BCE",
+"title": "Peak of the Akkadian Empire",
+"note": "During the reign of Naram-Sin, the Akkadian Empire reached its greatest extent.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-2200": {
+"label": "2200 BCE",
+"short": "2200 BCE",
+"title": "Fall of Akkad and Rise of the Third Dynasty of Ur",
+"note": "The Akkadian Empire declined and the Third Dynasty of Ur reunified Mesopotamia.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-2100": {
+"label": "2100 BCE",
+"short": "2100 BCE",
+"title": "Third Dynasty of Ur and the Rise of Xia",
+"note": "It is said that the Third Dynasty of Ur built the Ur Ziggurat, and that the Xia Dynasty appeared in China.",
+"approx_note": "Polities and cities: nearest reference point, 5000 BCE"
+},
+"-2000": {
+"label": "2000 BCE",
+"short": "2000 BCE",
+"title": "Bronze Age Civilizations",
+"note": "It was the Bronze Age when the Sumerian city-states, the Middle Kingdom of Egypt, the Indus civilization, and the Lower and Elam coexisted.",
+"approx_note": ""
+},
+"-1900": {
+"label": "1900 BCE",
+"short": "1900 BCE",
+"title": "Bronze Age City-States",
+"note": "This was the time when the Indus Civilization, the Middle Kingdom of Egypt, the Lower and Sumerian city-states, and Elam were located.",
+"approx_note": ""
+},
+"-1800": {
+"label": "1800 BCE",
+"short": "1800 BCE",
+"title": "Middle Kingdom Egypt and the Indus",
+"note": "It was a time when the Middle Kingdom of Egypt and the Indus Civilization expanded greatly, and Elam, Assyria, Babylonia, and Hyxos grew in power.",
+"approx_note": ""
+},
+"-1700": {
+"label": "1700 BCE",
+"short": "1700 BCE",
+"title": "Middle Kingdom and Babylonia",
+"note": "It was a time when the Middle Kingdom of Egypt, Babylonia, Hyxos, Elam, Assyria, and Ha coexisted.",
+"approx_note": ""
+},
+"-1600": {
+"label": "1600 BCE",
+"short": "1600 BCE",
+"title": "Rise of Shang and the Hittites",
+"note": "It was the period of the Shang Dynasty, Hittites, Babylonians, Elamites, Assyrians, and the 15th and 17th dynasties of Egypt.",
+"approx_note": ""
+},
+"-1500": {
+"label": "1500 BCE",
+"short": "1500 BCE",
+"title": "Late Bronze Age",
+"note": "It was a time when the New Kingdom of Egypt, Mitanni, Shang Dynasty, Babylonia, Hittite, and Mycenaean Greece were competing.",
+"approx_note": ""
+},
+"-1400": {
+"label": "1400 BCE",
+"short": "1400 BCE",
+"title": "New Kingdom Egypt and Mitanni",
+"note": "It was a time when the New Kingdom of Egypt, Mitanni, Hittite, Babylonia, Shang Dynasty, and Mycenaean Greece were competing.",
+"approx_note": ""
+},
+"-1300": {
+"label": "1300 BCE",
+"short": "1300 BCE",
+"title": "New Kingdom Egypt and the Hittites",
+"note": "It was a time when the New Kingdom of Egypt, Hittite, Assyria, Babylonia, Shang Dynasty, and Mycenaean Greece were competing for power.",
+"approx_note": ""
+},
+"-1200": {
+"label": "1200 BCE",
+"short": "1200 BCE",
+"title": "Eve of the Late Bronze Age Collapse",
+"note": "It is the late Bronze Age, when the New Kingdom of Egypt, Assyria, Hittite, Babylonia, Shang Dynasty, and Mycenaean Greece were located.",
+"approx_note": ""
+},
+"-1100": {
+"label": "1100 BCE",
+"short": "1100 BCE",
+"title": "Bronze Age Collapse and a New Order",
+"note": "It was the time of the New Kingdom of Egypt, Assyria, Shang Dynasty, Babylonia, Elam, the Greek Dark Ages, and the Neo-Hittite Empire.",
+"approx_note": ""
+},
+"-1000": {
+"label": "1000 BCE",
+"short": "1000 BCE",
+"title": "Zhou Dynasty and Egypt’s 21st Dynasty",
+"note": "It was the period of the Zhou Dynasty, the 21st Dynasty of Egypt, the Kingdom of Kush, the Kingdom of Assyria, Babylonia, and the Kingdom of Israel.",
+"approx_note": ""
+},
+"-900": {
+"label": "900 BCE",
+"short": "900 BCE",
+"title": "Zhou Dynasty and the Neo-Assyrian Empire",
+"note": "It was the period of the Zhou Dynasty, the Neo-Assyrian Empire, the 22nd Dynasty of Egypt, the Kingdom of Kush, Babylonia, and Phrygia.",
+"approx_note": ""
+},
+"-800": {
+"label": "800 BCE",
+"short": "800 BCE",
+"title": "Expansion of Neo-Assyria",
+"note": "It was the period of the Zhou Dynasty, the Neo-Assyrian Empire, Urartu, the 22nd and 23rd Dynasties of Egypt, and the Greek city-states.",
+"approx_note": ""
+},
+"-700": {
+"label": "700 BCE",
+"short": "700 BCE",
+"title": "Spring and Autumn Period and Neo-Assyria",
+"note": "The Spring and Autumn Period was a time when there were princely states, the Neo-Assyrian Empire, the Kingdom of Kush, Phrygia, and Greek city-states.",
+"approx_note": ""
+},
+"-600": {
+"label": "600 BCE",
+"short": "600 BCE",
+"title": "Spring and Autumn Period, Media and Neo-Babylonia",
+"note": "It was the time of Media, Scythia, Spring and Autumn Period princes, Neo-Babylonia, Egypt's 26th Dynasty, and Lydia. It is discussed that Gojoseon existed as a political entity in southern Liaodong and Manchuria and northern Korea.",
+"approx_note": ""
+},
+"-500": {
+"label": "500 BCE",
+"short": "500 BCE",
+"title": "Ancient Empires and the Spring and Autumn / Warring States Periods",
+"note": "It was the time of Achaemenid Persia, Greek city-states, early Roman Republic, Spring and Autumn Period feudal lords, Magadha, and Olmec. Gojoseon was located in the northern part of the Korean Peninsula - Liaodong.",
+"approx_note": ""
+},
+"-400": {
+"label": "400 BCE",
+"short": "400 BCE",
+"title": "Warring States Period and the Achaemenids",
+"note": "This was the time when there were the Achaemenid Empire, the Warring States Period, the princely states of Magadha, Yuezhi, Scythia, and Carthage. Gojoseon remained a polity in Liaodong~northern Korean Peninsula.",
+"approx_note": ""
+},
+"-300": {
+"label": "300 BCE",
+"short": "300 BCE",
+"title": "Hellenistic World and the Warring States Period",
+"note": "It was a time when there were the Seleucid Empire, the Mauryan Empire, the Warring States Period, the Qin Dynasty, and the Ptolemaic Kingdom.",
+"approx_note": ""
+},
+"-200": {
+"label": "200 BCE",
+"short": "200 BCE",
+"title": "Founding of Han and the Xiongnu",
+"note": "It was a time when there were the Huns, the Han Dynasty, the Seleucid Empire, the Mauryan Empire, the Ptolemaic Kingdom, and the Roman Republic.",
+"approx_note": ""
+},
+"-100": {
+"label": "100 BCE",
+"short": "100 BCE",
+"title": "Roman Republic and Former Han",
+"note": "It was the time of the Roman Republic, Former Han, Gojoseon, Parthia, Ptolemaic Egypt, and Xiongnu.",
+"approx_note": ""
+},
+"1": {
+"label": "1 CE",
+"short": "1 CE",
+"title": "Roman Empire and Han China",
+"note": "It was a time when there were the Roman Empire, the Han Dynasty, the Parthian Empire, the Xiongnu, and Goguryeo and Jin Han on the Korean Peninsula.",
+"approx_note": ""
+},
+"100": {
+"label": "100 CE",
+"short": "100",
+"title": "Roman Empire and Later Han",
+"note": "It was a time when there were the Roman Empire, Later Han, Parthia, Kushan Empire, Goguryeo, Jin Han, and Teotihuacan in America.",
+"approx_note": ""
+},
+"200": {
+"label": "200 CE",
+"short": "200",
+"title": "Rise of the Three Kingdoms and Late Han",
+"note": "It was a time when there were the Xianbei, Roman Empire, Later Han, Parthian Empire, Kushan Empire, and Goguryeo and Jinhan on the Korean Peninsula.",
+"approx_note": ""
+},
+"300": {
+"label": "300 CE",
+"short": "300",
+"title": "Western Jin and the Sasanian Empire",
+"note": "It was a time when there were Western Jin, Roman Empire, Sasanian Empire, Goguryeo, Jinhan, Tamla, and Maya city-states in Central America.",
+"approx_note": ""
+},
+"400": {
+"label": "400 CE",
+"short": "400",
+"title": "Northern and Southern Dynasties and the Western Roman Empire",
+"note": "It was a time when there were the Sasanian Empire, Western Jin, Western Roman Empire, Eastern Roman Empire, Gupta Empire, Hun Empire, Goguryeo, Baekje, and Silla.",
+"approx_note": ""
+},
+"500": {
+"label": "500 CE",
+"short": "500",
+"title": "Northern and Southern Dynasties and the Three Kingdoms",
+"note": "It was a time when there were the Eastern Roman Empire, Sasanian Dynasty, Gupta Empire, Northern and Southern Dynasties, Goguryeo, Baekje, Silla, and Gaya.",
+"approx_note": ""
+},
+"600": {
+"label": "600 CE",
+"short": "600",
+"title": "Sui Dynasty and Eastern Turks",
+"note": "It was a time when there were the Sasanian Empire, the Sui Dynasty, the Western Turks, the Eastern Turks, the Eastern Roman Empire, the Avar Khaganate, Goguryeo, Baekje, and Silla.",
+"approx_note": ""
+},
+"700": {
+"label": "700 CE",
+"short": "700",
+"title": "Tang China and Unified Silla",
+"note": "It was the period of the Tang Dynasty, Unified Silla, before and after the establishment of Balhae, the Umayyad Caliphate, the Byzantine Empire, and the Tibetan Empire.",
+"approx_note": ""
+},
+"800": {
+"label": "800 CE",
+"short": "800",
+"title": "Abbasid Caliphate and the Carolingian Empire",
+"note": "It was a time when there were the Abbasid Caliphate, Carolingian Empire, Tang Dynasty, Balhae, Unified Silla, and Byzantine Empire.",
+"approx_note": ""
+},
+"900": {
+"label": "900 CE",
+"short": "900",
+"title": "Decline of Tang and Balhae",
+"note": "It was the time of the Tang Dynasty, Saman Empire, Abbasid Caliphate, Karahan Dynasty, Balhae, and Unified Silla.",
+"approx_note": ""
+},
+"1000": {
+"label": "1000 CE",
+"short": "1000",
+"title": "Song and Goryeo, Islamic Golden Age",
+"note": "It was a time when there were Northern Song, Goryeo, Byzantine Empire, Fatima Caliphate, Seljuk, Kievan Rus, Chola Empire, and Heian Japan.",
+"approx_note": ""
+},
+"1100": {
+"label": "1100 CE",
+"short": "1100",
+"title": "Seljuk Empire and Northern Song",
+"note": "It was the time of the Seljuk Empire, Northern Song Dynasty, Liao Dynasty, Almoravid Dynasty, Goryeo, and Byzantine Empire.",
+"approx_note": ""
+},
+"1200": {
+"label": "1200 CE",
+"short": "1200",
+"title": "Eve of the Mongol Empire",
+"note": "It was the period of the Jin Dynasty, Southern Song Dynasty, Western Xia Dynasty, Karakitai Dynasty, Goryeo Dynasty, Ayyubid Sultanate, and Khorazm Dynasty.",
+"approx_note": ""
+},
+"1300": {
+"label": "1300 CE",
+"short": "1300",
+"title": "Mongol Empire and Yuan Dynasty",
+"note": "It was the time of the Yuan Dynasty, Kipchak Khanate, Il Khanate, Chagatai Khanate, Mamluk Sultanate, Khmer Empire, Mali Empire, and Cuzco (Inca).",
+"approx_note": ""
+},
+"1400": {
+"label": "1400 CE",
+"short": "1400",
+"title": "Ming, Joseon and the Timurid Empire",
+"note": "It was the time of the Ming Dynasty, Joseon, Timurid Empire, Golden Horde, Northern Yuan, Ottoman Empire, and Ashikaga Shogunate.",
+"approx_note": ""
+},
+"1500": {
+"label": "1500 CE",
+"short": "1500",
+"title": "Joseon, Ming and the Age of Exploration",
+"note": "It was the time of the Joseon Dynasty, the Ming Dynasty, the Ottoman Empire, the Timurid Empire, the Aztec Triple Alliance, the Inca Empire, the Kingdom of Portugal, and the Republic of Venice.",
+"approx_note": ""
+},
+"1600": {
+"label": "1600 CE",
+"short": "1600",
+"title": "Edo Shogunate and Mughal Empire",
+"note": "It was a time when there were the Spanish Empire, the Russian Tsardom, the Ottoman Empire, the Ming Dynasty, the Mughal Empire, the Edo Shogunate, and the Joseon Dynasty.",
+"approx_note": ""
+},
+"1700": {
+"label": "1700 CE",
+"short": "1700",
+"title": "Qing, Mughal India and Peter’s Russia",
+"note": "It was a time when there were the Russian Tsardom, the Qing Dynasty, the Mughal Empire, the Ottoman Empire, the Safavid Dynasty, the Kingdom of Spain, and Joseon.",
+"approx_note": ""
+},
+"1800": {
+"label": "1800 CE",
+"short": "1800",
+"title": "Qing, Joseon and the Napoleonic Era",
+"note": "It was a time when there were the Qing Dynasty, Joseon, the French Consulate government, Britain, the Russian Empire, the Ottoman Empire, the United States, and the Mughal Empire.",
+"approx_note": ""
+},
+"1900": {
+"label": "1900 CE",
+"short": "1900",
+"title": "Age of Imperialism and the Korean Empire",
+"note": "It was a time when there were the British Empire, the Russian Empire, the Qing Dynasty, the United States, the Brazilian Republic, the French Third Republic, the German Empire, and the Korean Empire.",
+"approx_note": ""
+},
+"2000": {
+"label": "2000 CE",
+"short": "2000",
+"title": "Early 21st Century",
+"note": "It was a time when there were the Russian Federation, Canada, the United States, China, Brazil, Australia, India, and North and South Korea.",
+"approx_note": ""
+},
+"2020": {
+"label": "2020 CE",
+"short": "2020",
+"title": "Contemporary World",
+"note": "These are the countries as of the 2020s.",
+"approx_note": ""
+}
+}
+}

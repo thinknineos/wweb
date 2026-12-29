@@ -1,0 +1,1891 @@
+{
+"meta": {
+"generated": "2026-12-30",
+"note": "English translations of events.json by event id. URLs come from the Korean file."
+},
+"events": {
+"e001": {
+"date": "about 20,000 years ago",
+"title": "Last Ice Age Maximum — sea levels dropped by about 120 meters",
+"summary": "When the continental ice sheet reached its maximum, sea level was about 120 meters lower than it is now, and a wide continental shelf was exposed as land.",
+"source_labels": [
+"U.S. National Park Service (NPS) — Beringia",
+"NOAA Climate.gov — Climate change and global sea level"
+]
+},
+"e002": {
+"date": "about 20,000 years ago",
+"title": "Beringia Land Bridge — The Passage to the Americas",
+"summary": "Beringia, connecting Siberia and Alaska, was exposed as land, allowing humans and animals to travel back and forth.",
+"source_labels": [
+"U.S. National Park Service (NPS) — Beringia",
+"National Science Foundation (NSF) — Bering Land Bridge formed during the late Ice Age"
+]
+},
+"e003": {
+"date": "about 20,000 years ago",
+"title": "Doggerland — land exposed to the North Sea",
+"summary": "The bottom of what is now the North Sea was exposed as land, connecting Britain and the European continent.",
+"source_labels": [
+"University of Bradford, UK — The Last Days of Doggerland"
+]
+},
+"e004": {
+"date": "about 20,000 years ago",
+"title": "Sundaland/Sahul — expanded Southeast Asian landmass",
+"summary": "Due to lower sea levels, Java, Sumatra, and Borneo were connected to Asia, and the Sahul continent connected Australia and New Guinea.",
+"source_labels": [
+"National Museum of Australia - Migration to Sahullo",
+"Griffith University — Australia's Atlantis"
+]
+},
+"e005": {
+"date": "about 20,000 years ago",
+"title": "Persian Gulf Oasis",
+"summary": "The Persian Gulf area, now a sea, was exposed as land and an oasis.",
+"source_labels": [
+"University of Birmingham, UK — A lost civilization under the Persian Gulf?"
+]
+},
+"e006": {
+"date": "about 15,000 years ago",
+"title": "Shortly after the Ice Age Maximum — ice sheets begin to retreat",
+"summary": "After the last Ice Age Maximum, ice sheets began to slowly melt and sea levels began to rise.",
+"source_labels": [
+"NOAA Climate.gov — Climate change and global sea level",
+"NASA — Sea Level Change"
+]
+},
+"e007": {
+"date": "about 15,000 years ago",
+"title": "Migration of Late Paleolithic hunter-gatherers",
+"summary": "Humans moved along the coast and rivers and continued their lives by hunting, gathering, and fishing.",
+"source_labels": [
+"Smithsonian Magazine — How Humans Came to America"
+]
+},
+"e008": {
+"date": "About 14,700 to 11,700 years ago",
+"title": "Bølling–Allerød warming period",
+"summary": "The climate around the North Atlantic temporarily warmed, accelerating ice sheet retreat.",
+"source_labels": [
+"National Oceanic and Atmospheric Administration (NOAA) Ocean Explorer — Paleoclimate"
+]
+},
+"e009": {
+"date": "About 14,700 years ago~",
+"title": "Natufian culture — the beginning of settled hunting and gathering",
+"summary": "The Natufian culture of the Levant laid the foundations of a settled life by harvesting wild grains.",
+"source_labels": [
+"UNESCO World Heritage Site - Mount Carmel Human Evolution Site (Nahal Mearot Cave)"
+]
+},
+"e010": {
+"date": "About 14,600 years ago",
+"title": "Meltwater Pulse 1A — Sea level rise",
+"summary": "About 14,600 years ago, the ice sheet melted and sea levels rose tens of meters in a short period of time.",
+"source_labels": [
+"NOAA Climate.gov — Climate change and global sea level",
+"NASA — Sea Level Change"
+]
+},
+"e011": {
+"date": "About 14,500 years ago",
+"title": "Monteverde — Early humans in southern America",
+"summary": "The Monteverde site in Chile shows that humans reached southern South America about 14,500 years ago.",
+"source_labels": [
+"Smithsonian Magazine — How Humans Came to America"
+]
+},
+"e012": {
+"date": "About 14,200 years ago~",
+"title": "Follow the Ice Age coastline to America",
+"summary": "Humans spread across North and South America along coastal routes and inland corridors.",
+"source_labels": [
+"Smithsonian Magazine — How Humans Came to America",
+"U.S. National Park Service (NPS) — Beringia"
+]
+},
+"e013": {
+"date": "About 14,000 years ago~",
+"title": "The beginning of Jomon pottery culture",
+"summary": "In the Japanese archipelago, the hunting, fishing, and gathering culture using Jomon pottery has continued for a long time.",
+"source_labels": [
+"UNESCO World Heritage Site — Jomon Prehistoric Sites in Northern Japan"
+]
+},
+"e014": {
+"date": "About 13,900 years ago",
+"title": "Emergence of comb pattern pottery culture",
+"summary": "On the Korean Peninsula, a Neolithic culture using comb pattern pottery began to form around 10,000 BCE.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Comb Pattern Earthenware”",
+"Encyclopedia of Korean Culture “Neolithic Age”"
+]
+},
+"e015": {
+"date": "About 13,800 to 11,000 years ago",
+"title": "Ice sheet retreat and expansion of Eurasian grasslands",
+"summary": "As the ice sheets receded, the grasslands and forests of inland Eurasia expanded, and hunting and gathering cultures developed in each region.",
+"source_labels": [
+"United States Geological Survey (USGS) — Sea ice, ocean currents and early humans",
+"National Oceanic and Atmospheric Administration (NOAA) Ocean Explorer — Paleoclimate"
+]
+},
+"e016": {
+"date": "About 12,900 to 11,700 years ago",
+"title": "Younger Dryas Cold Period",
+"summary": "The climate suddenly became cold about 12,900 years ago and continued for over 1,000 years.",
+"source_labels": [
+"National Oceanic and Atmospheric Administration (NOAA) Ocean Explorer — Paleoclimate",
+"NOAA Climate.gov — Climate change and global sea level"
+]
+},
+"e017": {
+"date": "About 12,900 years ago~",
+"title": "Early East Asian pottery and food storage",
+"summary": "Early pottery appeared in many parts of East Asia between about 15,000 and 10,000 years ago, changing cooking and storage methods.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Neolithic Age”"
+]
+},
+"e018": {
+"date": "About 11,500 years ago~",
+"title": "PPNA, Levant — Emergence of settled villages",
+"summary": "Early Neolithic settlements were established in the Levant, including Jericho and Göbekli Tepe.",
+"source_labels": [
+"UNESCO World Heritage Site — Ancient Jericho/Tell es-Sultan",
+"UNESCO World Heritage Site — Gobekli Tepe"
+]
+},
+"e019": {
+"date": "About 12,000 years ago~",
+"title": "Jericho Tower and Defensive Wall",
+"summary": "At Jericho, the world's earliest stone towers and defensive walls were built.",
+"source_labels": [
+"UNESCO World Heritage Site — Ancient Jericho/Tell es-Sultan"
+]
+},
+"e020": {
+"date": "About 11,600 years ago",
+"title": "Gobekli Tepe — a massive megalithic temple",
+"summary": "Göbekli Tepe in southeastern Anatolia is home to a massive T-shaped stone pillar temple built by hunter-gatherers.",
+"source_labels": [
+"UNESCO World Heritage Site — Gobekli Tepe"
+]
+},
+"e021": {
+"date": "About 11,000 years ago~",
+"title": "The beginning of farming and animal husbandry — Neolithic Revolution",
+"summary": "Cultivation of wheat and barley and raising goats and sheep began in the Fertile Crescent.",
+"source_labels": [
+"UNESCO World Heritage Site — Ancient Jericho/Tell es-Sultan",
+"UNESCO World Heritage Site - Çatalhöyük Neolithic Site"
+]
+},
+"e022": {
+"date": "About 11,700 years ago",
+"title": "Beginning of the Holocene — warm and stable climate",
+"summary": "About 11,700 years ago, the New Leaf Period ended and the Holocene began, creating a climate similar to today's.",
+"source_labels": [
+"NOAA Climate.gov — Climate change and global sea level",
+"National Oceanic and Atmospheric Administration (NOAA) Ocean Explorer — Paleoclimate"
+]
+},
+"e023": {
+"date": "About 10,500 to 9,500 years ago",
+"title": "Çatalhöyük — large farming village",
+"summary": "At Çatalhöyük in Anatolia, a farming village was established with thousands of people living in adobe houses.",
+"source_labels": [
+"UNESCO World Heritage Site - Çatalhöyük Neolithic Site"
+]
+},
+"e024": {
+"date": "About 9,500 to 9,000 years ago",
+"title": "Spread of agriculture to Europe and the Mediterranean",
+"summary": "Farming and herding spread from Anatolia to Europe and the Mediterranean coast.",
+"source_labels": [
+"UNESCO World Heritage Site - Çatalhöyük Neolithic Site"
+]
+},
+"e025": {
+"date": "About 9,000 years ago~",
+"title": "Spread of comb pattern pottery culture",
+"summary": "Neolithic culture based on comb pattern pottery, fishing, gathering, and farming spread throughout the Korean Peninsula.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Neolithic Age”",
+"Encyclopedia of Korean Culture “Comb Pattern Earthenware”"
+]
+},
+"e026": {
+"date": "About 8,700 to 8,300 years ago",
+"title": "Growth and trade of Neolithic villages",
+"summary": "Farming villages grew, and goods such as obsidian and pottery were traded over long distances.",
+"source_labels": [
+"UNESCO World Heritage Site - Çatalhöyük Neolithic Site"
+]
+},
+"e027": {
+"date": "About 8,500 to 7,500 years ago",
+"title": "Ubaid culture — irrigated agriculture and temples",
+"summary": "The Ubaid culture began in southern Mesopotamia, with irrigated agriculture and temple-oriented villages flourishing.",
+"source_labels": [
+"Metropolitan Museum — Ubaid Period (5500-4000 BCE)"
+]
+},
+"e028": {
+"date": "About 7,000 years ago~",
+"title": "Yangshao Culture — Farming in the Yellow River Valley",
+"summary": "The Yangshao culture of China's Yellow River basin is a Neolithic agricultural culture that grew millet and millet and made colored earthenware.",
+"source_labels": [
+"Field Natural History Museum — Banpo Yangshao Culture Pottery",
+"Minneapolis Institute of Art — Yangshao Culture Pottery"
+]
+},
+"e029": {
+"date": "About 7,500 years ago~",
+"title": "Eridu — the first city in southern Mesopotamia",
+"summary": "Temples were built in Eridu around 6,000 BCE and became the roots of Sumerian urban civilization.",
+"source_labels": [
+"UNESCO World Heritage Site — Akhwar (Ur-Urk-Eridu) in southern Iraq",
+"National Geographic — Excavating Eridu (the first city)"
+]
+},
+"e030": {
+"date": "About 7,400 years ago~",
+"title": "Middle Neolithic period on the Korean Peninsula — Shell piles and fisheries",
+"summary": "As shell piles and comb pattern pottery relics increased along the coasts and rivers of the Korean Peninsula, fishing and gathering activities flourished.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Neolithic Age”",
+"Encyclopedia of Korean Culture “Comb Pattern Earthenware”"
+]
+},
+"e031": {
+"date": "About 7,300 years ago~",
+"title": "Farming society in the Nile Valley and the Naqada culture",
+"summary": "In the Nile Valley of Egypt, an agricultural society grew and the Naqada culture was formed.",
+"source_labels": [
+"UNESCO World Heritage Site — Memphis and its Necropolis (Pyramids of Giza)",
+"Metropolitan Museum — Kings and Queens of Egypt"
+]
+},
+"e032": {
+"date": "About 7,200 years ago~",
+"title": "Ubaid pottery and the Persian Gulf trade network",
+"summary": "Ubaid pottery spread throughout the Persian Gulf coast and Mesopotamia, expanding the trade network.",
+"source_labels": [
+"Metropolitan Museum — Ubaid Period (5500-4000 BCE)",
+"UNESCO World Heritage Site — Akhwar (Ur-Urk-Eridu) in southern Iraq"
+]
+},
+"e033": {
+"date": "About 7,000 to 6,400 years ago",
+"title": "The beginning of Mesopotamian urbanization",
+"summary": "Beginning in the late 5th millennium BCE, large settlements and temples began to appear in southern Mesopotamia.",
+"source_labels": [
+"Metropolitan Museum — Uruk: The First City",
+"German Archaeological Institute (DAI) — Uruk (Barka) excavations"
+]
+},
+"e034": {
+"date": "About 6,500 years ago~",
+"title": "The emergence of Sumerian temples",
+"summary": "The temples of Eridu and Uruk became centers for grain storage and redistribution.",
+"source_labels": [
+"German Archaeological Institute (DAI) — Uruk (Barka) excavations",
+"UNESCO World Heritage Site — Akhwar (Ur-Urk-Eridu) in southern Iraq"
+]
+},
+"e035": {
+"date": "About 6,400 years ago~",
+"title": "Neolithic spread in India, China, and Europe",
+"summary": "Farming villages spread west of the Indus, along the Yangtze and Yellow River basins in China, and throughout Europe.",
+"source_labels": [
+"UNESCO World Heritage Site - Mohenjodaro Archaeological Site",
+"Field Natural History Museum — Banpo Yangshao Culture Pottery"
+]
+},
+"e036": {
+"date": "About 6,200 years ago~",
+"title": "Development of comb pattern pottery culture",
+"summary": "On the Korean Peninsula, the comb-pattern pottery culture continued throughout the entire period, sharing fishing, gathering, and farming.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Neolithic Age”",
+"Encyclopedia of Korean Culture “Comb Pattern Earthenware”"
+]
+},
+"e037": {
+"date": "about 6,000 years ago",
+"title": "Beginning of the Uruk period (c. 4000 BCE ~)",
+"summary": "The Uruk period began with the development of large temples, administration, and long-distance trade centered around the city of Uruk.",
+"source_labels": [
+"Metropolitan Museum — Uruk: The First City",
+"German Archaeological Institute (DAI) — Uruk (Barka) excavations"
+]
+},
+"e038": {
+"date": "about 5,900 years ago",
+"title": "Uruk's large temple and city expansion",
+"summary": "Uruk grew into a city of 250 ha and became one of the largest cities in the world at the time.",
+"source_labels": [
+"Metropolitan Museum — Uruk: The First City",
+"German Archaeological Institute (DAI) — Uruk (Barka) excavations"
+]
+},
+"e039": {
+"date": "About 5,700 years ago~",
+"title": "Eve of the unification of Upper and Lower Egypt",
+"summary": "In Egypt, the Naqada culture encompassed Upper and Lower Egypt, and the foundations of writing and kingship were sprouting up.",
+"source_labels": [
+"Metropolitan Museum — Kings and Queens of Egypt",
+"UNESCO World Heritage Site — Memphis and its Necropolis (Pyramids of Giza)"
+]
+},
+"e040": {
+"date": "About 5,600 years ago~",
+"title": "Origins of Uruk administration and records",
+"summary": "Clay seals and early pictographs to record items began to be used in temple warehouses at Uruk.",
+"source_labels": [
+"Metropolitan Museum — The Origins of Writing",
+"Metropolitan Museum — Uruk: The First City"
+]
+},
+"e041": {
+"date": "about 5,400 years ago",
+"title": "Uruk city walls and temple area",
+"summary": "Uruk was built with a huge temple complex and walls surrounding the city.",
+"source_labels": [
+"Metropolitan Museum — Uruk: The First City"
+]
+},
+"e042": {
+"date": "About 5,300 years ago~",
+"title": "Late period of comb-patterned pottery — Late Neolithic period on the Korean Peninsula",
+"summary": "The Korean Peninsula's Neolithic culture passes the later stage of comb pattern pottery and prepares to move on to the Bronze Age culture.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Neolithic Age”"
+]
+},
+"e043": {
+"date": "about 7,000 years ago",
+"title": "Late Ubaid — Reconstruction of the Temple of Eridu",
+"summary": "The Temple of Eridu was rebuilt several times and became the center of southern Mesopotamian worship.",
+"source_labels": [
+"Metropolitan Museum — Ubaid Period (5500-4000 BCE)",
+"UNESCO World Heritage Site — Akhwar (Ur-Urk-Eridu) in southern Iraq"
+]
+},
+"e044": {
+"date": "about 7,000 years ago",
+"title": "Middle Uruk Period – Formation of city-states",
+"summary": "An early city-state was formed centered on Uruk and integrating surrounding villages.",
+"source_labels": [
+"Metropolitan Museum — Uruk: The First City",
+"German Archaeological Institute (DAI) — Uruk (Barka) excavations"
+]
+},
+"e045": {
+"date": "About 6,800 years ago~",
+"title": "Growth of Sumerian cities",
+"summary": "Sumerian cities such as Ur, Uruk, and Eridu grew in population and power centered on temples.",
+"source_labels": [
+"UNESCO World Heritage Site — Akhwar (Ur-Urk-Eridu) in southern Iraq"
+]
+},
+"e046": {
+"date": "About 6,600 years ago~",
+"title": "Pre-Harappan Indus farming society",
+"summary": "Agricultural villages grew in the Indus River basin and later became the foundation of the Harappan civilization.",
+"source_labels": [
+"UNESCO World Heritage Site - Mohenjodaro Archaeological Site",
+"UNESCO World Heritage Site — Dholavira: Harappan City"
+]
+},
+"e047": {
+"date": "About 6,400 years ago~",
+"title": "Naqada II in Egypt — growth of cities and kingship",
+"summary": "Cities and kingships grew in Upper and Lower Egypt, laying the foundation for a unified nation.",
+"source_labels": [
+"UNESCO World Heritage Site — Memphis and its Necropolis (Pyramids of Giza)",
+"Metropolitan Museum — Kings and Queens of Egypt"
+]
+},
+"e048": {
+"date": "About 6,200 years ago~",
+"title": "Late Uruk period — long-distance trade and colonial cities",
+"summary": "Uruk's pottery and culture spread to Syria, Anatolia, and Iran, expanding long-distance trade.",
+"source_labels": [
+"Metropolitan Museum — Uruk: The First City",
+"German Archaeological Institute (DAI) — Uruk (Barka) excavations"
+]
+},
+"e049": {
+"date": "about 6,000 years ago",
+"title": "Uruk Period IV — Temples and Bureaucracy",
+"summary": "Uruk's large temples and bureaucracy drove the city's economy.",
+"source_labels": [
+"German Archaeological Institute (DAI) — Uruk (Barka) excavations",
+"Metropolitan Museum — Uruk: The First City"
+]
+},
+"e050": {
+"date": "About 5,900 years ago~",
+"title": "Late Uruk — The peak of the urban revolution",
+"summary": "Uruk grew into a large city with a population of over 20,000, reaching the peak of the early urban revolution.",
+"source_labels": [
+"Metropolitan Museum — Uruk: The First City",
+"German Archaeological Institute (DAI) — Uruk (Barka) excavations"
+]
+},
+"e051": {
+"date": "About 5,800 years ago~",
+"title": "Egypt's Dynasty 0 and the dawn of hieroglyphs",
+"summary": "Early hieroglyphs and royal symbols appeared in Egypt, laying the foundation for a unified dynasty.",
+"source_labels": [
+"UNESCO World Heritage Site — Memphis and its Necropolis (Pyramids of Giza)",
+"Metropolitan Museum — Kings and Queens of Egypt"
+]
+},
+"e052": {
+"date": "About 5,700 years ago~",
+"title": "Uruk just before the Sumerian urban civilization",
+"summary": "A network of cities centered on Uruk connected all of southern Mesopotamia.",
+"source_labels": [
+"Metropolitan Museum — Uruk: The First City",
+"German Archaeological Institute (DAI) — Uruk (Barka) excavations"
+]
+},
+"e053": {
+"date": "about 5,600 years ago",
+"title": "Late Uruk — written culture immediately prior to protowriting",
+"summary": "Clay seals and pictographic records increased in the temple warehouses of Uruk, reaching a stage just before the birth of writing.",
+"source_labels": [
+"Metropolitan Museum — The Origins of Writing",
+"Metropolitan Museum — Uruk: The First City"
+]
+},
+"e054": {
+"date": "Around 3,500 BCE",
+"title": "Beginning of Mesopotamian urban civilization — Uruk",
+"summary": "Sumerian cities such as Uruk, Ur, and Eridu grew, and early cuneiform writing began to appear. This map is the starting point for notating BCE.",
+"source_labels": [
+"German Archaeological Institute (DAI) — Uruk (Barka) excavations",
+"UNESCO World Heritage Site — Akhwar (Ur-Urk-Eridu) in southern Iraq",
+"Metropolitan Museum — Uruk: The First City"
+]
+},
+"e055": {
+"date": "3,500-3,100 BCE",
+"title": "Formation of the Sumerian city-state",
+"summary": "Temple-centered city-states led to irrigated agriculture and long-distance trade.",
+"source_labels": [
+"Metropolitan Museum — Uruk: The First City",
+"UNESCO World Heritage Site — Akhwar (Ur-Urk-Eridu) in southern Iraq"
+]
+},
+"e056": {
+"date": "Around 3,400 BCE",
+"title": "The emergence of primitive cuneiform script (pictograms)",
+"summary": "Clay tablets recording items began to be created in the temple storehouses of Uruk.",
+"source_labels": [
+"Metropolitan Museum — The Origins of Writing",
+"Metropolitan Museum — Uruk: The First City"
+]
+},
+"e057": {
+"date": "3,400-3,200 BCE",
+"title": "Uruk's large temple and city expansion",
+"summary": "Uruk's large temples and urban areas expanded and Sumerian culture spread into the surrounding area.",
+"source_labels": [
+"Metropolitan Museum — Uruk: The First City",
+"German Archaeological Institute (DAI) — Uruk (Barka) excavations"
+]
+},
+"e058": {
+"date": "Around 3,300 BCE",
+"title": "Expansion of the temple and city area of ​​Uruk",
+"summary": "Uruk had a city section with large temples and wall decorations.",
+"source_labels": [
+"German Archaeological Institute (DAI) — Uruk (Barka) excavations",
+"Metropolitan Museum — Uruk: The First City"
+]
+},
+"e059": {
+"date": "3,300-3,100 BCE",
+"title": "Spread of Sumerian civilization nearby",
+"summary": "Mesopotamia's urban culture, pottery, and architectural styles spread to surrounding areas.",
+"source_labels": [
+"Metropolitan Museum — Uruk: The First City"
+]
+},
+"e060": {
+"date": "Around 3,200 BCE",
+"title": "Establishment of the cuneiform writing system",
+"summary": "Pictograms developed into wedge-shaped script and became the basis for administration and records.",
+"source_labels": [
+"Metropolitan Museum — The Origins of Writing"
+]
+},
+"e061": {
+"date": "Around 3,200 BCE",
+"title": "Use of early hieroglyphs in Egypt",
+"summary": "Early hieroglyphics began to be used in Egypt, leaving records of kingship and religion.",
+"source_labels": [
+"Metropolitan Museum — Kings and Queens of Egypt",
+"UNESCO World Heritage Site — Memphis and its Necropolis (Pyramids of Giza)"
+]
+},
+"e062": {
+"date": "Around 3,100 BCE",
+"title": "Unification and First Dynasty of Ancient Egypt",
+"summary": "Narmer (Menes) unified Upper and Lower Egypt and made Memphis his capital.",
+"source_labels": [
+"UNESCO World Heritage Site — Memphis and its Necropolis (Pyramids of Giza)",
+"Metropolitan Museum — Kings and Queens of Egypt"
+]
+},
+"e063": {
+"date": "3,100-2,800 BCE",
+"title": "Kingship in Early Dynastic Egypt",
+"summary": "As the authority of the pharaohs and the system of temples and tombs became established, hieroglyphic records increased.",
+"source_labels": [
+"Metropolitan Museum — Kings and Queens of Egypt",
+"UNESCO World Heritage Site — Memphis and its Necropolis (Pyramids of Giza)"
+]
+},
+"e064": {
+"date": "Around 3,000 BCE",
+"title": "Growth of the Indus Civilization — Harappa and Mohenjodaro",
+"summary": "In the Indus River Valley, the Harappan civilization grew, with planned cities and drainage systems.",
+"source_labels": [
+"UNESCO World Heritage Site - Mohenjodaro Archaeological Site",
+"UNESCO World Heritage Site — Dholavira: Harappan City"
+]
+},
+"e065": {
+"date": "Around 3,000 BCE",
+"title": "Sumer in the Early Dynastic Period",
+"summary": "The Sumerian city-states thrived on irrigated agriculture and a temple economy.",
+"source_labels": [
+"Metropolitan Museum — Art of early cities of the 3rd millennium BCE",
+"UNESCO World Heritage Site — Akhwar (Ur-Urk-Eridu) in southern Iraq"
+]
+},
+"e066": {
+"date": "3,000-2,600 BCE",
+"title": "Maturity of the Indus Civilization",
+"summary": "Harappa and Mohenjodaro grew into cities with planned towns and large granaries.",
+"source_labels": [
+"UNESCO World Heritage Site - Mohenjodaro Archaeological Site",
+"UNESCO World Heritage Site — Dholavira: Harappan City"
+]
+},
+"e067": {
+"date": "Around 2,900 BCE",
+"title": "The struggle for supremacy among the Sumerian city-states",
+"summary": "City-states such as Ur, Uruk, and Kish compete with each other, and the legend of Gilgamesh is set in this era.",
+"source_labels": [
+"Metropolitan Museum — Art of early cities of the 3rd millennium BCE",
+"Metropolitan Museum — Uruk: The First City"
+]
+},
+"e068": {
+"date": "2,900-2,600 BCE",
+"title": "Temples and Kings of the Early Dynastic Period",
+"summary": "The early state system was established, with kings and temples organizing the city's land and labor force.",
+"source_labels": [
+"Metropolitan Museum — Art of early cities of the 3rd millennium BCE",
+"UNESCO World Heritage Site — Akhwar (Ur-Urk-Eridu) in southern Iraq"
+]
+},
+"e069": {
+"date": "Around 2,800 BCE",
+"title": "Beginning of the Old Kingdom of Egypt",
+"summary": "With the rise of Egypt's Third Dynasty, powerful kingship and large-scale construction began.",
+"source_labels": [
+"UNESCO World Heritage Site — Memphis and its Necropolis (Pyramids of Giza)",
+"Metropolitan Museum — Kings and Queens of Egypt"
+]
+},
+"e070": {
+"date": "2,800-2,700 BCE",
+"title": "Growth of Mesopotamian city-states",
+"summary": "Sumerian city-states grew in power by competing for irrigation and trade routes.",
+"source_labels": [
+"Metropolitan Museum — Art of early cities of the 3rd millennium BCE"
+]
+},
+"e071": {
+"date": "Around 2,700 BCE",
+"title": "Djoser's Step Pyramid",
+"summary": "The world's first large stone pyramid was built at Saqqara.",
+"source_labels": [
+"UNESCO World Heritage Site — Memphis and its Necropolis (Pyramids of Giza)"
+]
+},
+"e072": {
+"date": "Around 2,700 BCE",
+"title": "Uruk in the Age of Gilgamesh",
+"summary": "According to legend, this was the time when Gilgamesh, King of Uruk, was active, and Uruk became a large city with walls.",
+"source_labels": [
+"Metropolitan Museum — Uruk: The First City"
+]
+},
+"e073": {
+"date": "Around 2,600 BCE",
+"title": "Great Pyramid of Giza and Khufu",
+"summary": "The completion of King Khufu's Great Pyramid represents the pinnacle of the Old Kingdom of Egypt.",
+"source_labels": [
+"UNESCO World Heritage Site — Memphis and its Necropolis (Pyramids of Giza)"
+]
+},
+"e074": {
+"date": "Around 2,600 BCE",
+"title": "The planned cities of Mohenjodaro and Harappa",
+"summary": "The cities of the Indus Valley Civilization flourished with grid-like roads, drainage ditches, and large baths.",
+"source_labels": [
+"UNESCO World Heritage Site - Mohenjodaro Archaeological Site",
+"UNESCO World Heritage Site — Dholavira: Harappan City"
+]
+},
+"e075": {
+"date": "2,600-2,300 BCE",
+"title": "The heyday of the Indus civilization",
+"summary": "The Indus Valley Civilization enjoyed its heyday through maritime trade with Mesopotamia.",
+"source_labels": [
+"UNESCO World Heritage Site - Mohenjodaro Archaeological Site",
+"UNESCO World Heritage Site — Dholavira: Harappan City"
+]
+},
+"e076": {
+"date": "Around 2,500 BCE",
+"title": "The struggle for supremacy between Ragashi and Uma",
+"summary": "The Sumerian city-states of Lagash and Uma fought for a long time over borders and waterways.",
+"source_labels": [
+"Metropolitan Museum — Art of early cities of the 3rd millennium BCE"
+]
+},
+"e077": {
+"date": "Around 2,500 BCE",
+"title": "Sumerian-Indus maritime trade",
+"summary": "Pottery from Mesopotamia and beads and ivory from the Indus traveled through the Persian Gulf.",
+"source_labels": [
+"UNESCO World Heritage Site — Akhwar (Ur-Urk-Eridu) in southern Iraq",
+"UNESCO World Heritage Site - Mohenjodaro Archaeological Site"
+]
+},
+"e078": {
+"date": "c. 2334 BCE.",
+"title": "Sargon's Akkad Empire",
+"summary": "Sargon conquered the Sumerian city-states and established the world's first empire.",
+"source_labels": [
+"Metropolitan Museum — Art of early cities of the 3rd millennium BCE"
+]
+},
+"e079": {
+"date": "2,400-2,200 BCE",
+"title": "Rule of the Akkadian Empire",
+"summary": "The kings of the Akkadian Empire ruled an empire that encompassed Mesopotamia and the surrounding region.",
+"source_labels": [
+"Metropolitan Museum — Art of early cities of the 3rd millennium BCE"
+]
+},
+"e080": {
+"date": "Around 2,300 BCE",
+"title": "Naram-Sin and the peak of the Akkadian Empire",
+"summary": "During the reign of Naram-Sin, the Akkadian Empire reached its greatest extent.",
+"source_labels": [
+"Metropolitan Museum — Art of early cities of the 3rd millennium BCE"
+]
+},
+"e081": {
+"date": "Around 2,200 BCE",
+"title": "Collapse of the Akkadian Empire",
+"summary": "Drought and civil war led to the decline of the Akkadian Empire and the return of competing city-states in Mesopotamia.",
+"source_labels": [
+"Metropolitan Museum — Art of early cities of the 3rd millennium BCE"
+]
+},
+"e082": {
+"date": "2,200-2,000 BCE",
+"title": "Rise of the Third Dynasty of Ur",
+"summary": "Ur-Nammu established the Third Dynasty of Ur and reunified Mesopotamia.",
+"source_labels": [
+"UNESCO World Heritage Site — Akhwar (Ur-Urk-Eridu) in southern Iraq"
+]
+},
+"e083": {
+"date": "Around 2,100 BCE",
+"title": "Ziggurat of the 3rd Dynasty of Ur",
+"summary": "The Great Ziggurat of Ur was built, symbolizing the last heyday of Sumerian urban civilization.",
+"source_labels": [
+"UNESCO World Heritage Site — Akhwar (Ur-Urk-Eridu) in southern Iraq"
+]
+},
+"e084": {
+"date": "Around 2,000 BCE",
+"title": "Revival of the Middle Kingdom of Egypt",
+"summary": "Mentuhotep II reunified Egypt and the Middle Kingdom began.",
+"source_labels": [
+"UNESCO World Heritage Site — Ancient Thebes and Necropolis",
+"Metropolitan Museum — Kings and Queens of Egypt"
+]
+},
+"e085": {
+"date": "Around 2,000 BCE",
+"title": "The collapse of the Third Dynasty of Ur and Isin and Larsa",
+"summary": "After the fall of the Third Dynasty of Ur, Amorite city-states such as Isin and Larsa divided and ruled Mesopotamia.",
+"source_labels": [
+"UNESCO World Heritage Site — Akhwar (Ur-Urk-Eridu) in southern Iraq"
+]
+},
+"e086": {
+"date": "2000-1800 BCE",
+"title": "Middle Kingdom Egypt and the Late Indus",
+"summary": "The Middle Kingdom of Egypt flourished and the Indus Valley Civilization entered its late Harappan phase.",
+"source_labels": [
+"UNESCO World Heritage Site — Ancient Thebes and Necropolis",
+"UNESCO World Heritage Site - Mohenjodaro Archaeological Site"
+]
+},
+"e087": {
+"date": "circa 1,900 BCE",
+"title": "Decline of the great cities of the Indus Civilization",
+"summary": "The great cities of Mohenjo-daro and Harappa declined, and the Indus Valley Civilization was divided into later regional stages.",
+"source_labels": [
+"UNESCO World Heritage Site - Mohenjodaro Archaeological Site"
+]
+},
+"e088": {
+"date": "circa 1,900 BCE",
+"title": "Nubian trade between the Middle Kingdom of Egypt",
+"summary": "The Middle Kingdom of Egypt extended trade routes to Nubia, Sinai, and the Levant.",
+"source_labels": [
+"UNESCO World Heritage Site — Ancient Thebes and Necropolis"
+]
+},
+"e089": {
+"date": "1,900-1,700 BCE",
+"title": "Competition between Amorite city-states",
+"summary": "Amorite city-states such as Isin, Larsa, and Babylon competed for hegemony in Mesopotamia.",
+"source_labels": [
+"UNESCO World Heritage Site — Akhwar (Ur-Urk-Eridu) in southern Iraq",
+"Metropolitan Museum — Babylon"
+]
+},
+"e090": {
+"date": "circa 1,750 BCE",
+"title": "Hammurabi's unification of Babylon and code of laws",
+"summary": "Hammurabi unified Mesopotamia and established a code of laws with 282 articles.",
+"source_labels": [
+"Metropolitan Museum — Babylon",
+"UNESCO World Heritage — Babylon"
+]
+},
+"e091": {
+"date": "1,800-1,700 BCE",
+"title": "Old Babylonian period",
+"summary": "Babylon emerged as the central city of Mesopotamia and its legal and administrative systems were established.",
+"source_labels": [
+"Metropolitan Museum — Babylon"
+]
+},
+"e092": {
+"date": "circa 1650 BCE.",
+"title": "Rise of the Hittite Old Kingdom",
+"summary": "The Hittites grew into a powerhouse in Anatolia with Hattusha as their capital.",
+"source_labels": [
+"UNESCO World Heritage Site — Hattusha: Hittite Capital"
+]
+},
+"e093": {
+"date": "1,700-1,550 BCE",
+"title": "Hyksos and the Second Intermediate Period of Egypt",
+"summary": "The Hyksos took control of the Nile Delta and Egypt entered the Second Intermediate Period.",
+"source_labels": [
+"Metropolitan Museum — Kings and Queens of Egypt",
+"UNESCO World Heritage Site — Memphis and its Necropolis (Pyramids of Giza)"
+]
+},
+"e094": {
+"date": "circa 1,600 BCE",
+"title": "Establishment of the Shang Dynasty",
+"summary": "The Shang Dynasty was established in the middle and lower reaches of the Yellow River, and the Bronze Age civilization flourished.",
+"source_labels": [
+"UNESCO World Heritage — Eunhe"
+]
+},
+"e095": {
+"date": "1,600-1,500 BCE",
+"title": "The eve of the Hittite Empire and the New Kingdom of Egypt",
+"summary": "The Hittites were growing into an empire and a new kingdom was approaching in Egypt.",
+"source_labels": [
+"UNESCO World Heritage Site — Hattusha: Hittite Capital"
+]
+},
+"e096": {
+"date": "circa 1,450 BCE.",
+"title": "New Kingdom of Egypt and Thutmose III",
+"summary": "The New Kingdom of Egypt expanded its influence into the Levant and Nubia, forming the largest territory in ancient Egypt.",
+"source_labels": [
+"UNESCO World Heritage Site — Ancient Thebes and Necropolis",
+"UNESCO World Heritage Site - Nubian ruins from Abu Simbel to Philae"
+]
+},
+"e097": {
+"date": "1,500-1,200 BCE",
+"title": "Rise of Mycenaean Greece",
+"summary": "Bronze Age Greek cities such as Mycenae and Tiryns grew into centers of Mediterranean trade.",
+"source_labels": [
+"UNESCO World Heritage Site - Archaeological Sites of Mycenae and Tiryns"
+]
+},
+"e098": {
+"date": "circa 1,350 BCE.",
+"title": "Reformation of Akhnaton of Amarna",
+"summary": "Akhnaton worshiped the god Aten as the sole god and built a new capital at Amarna.",
+"source_labels": [
+"Metropolitan Museum — Kings and Queens of Egypt",
+"UNESCO World Heritage Site — Ancient Thebes and Necropolis"
+]
+},
+"e099": {
+"date": "1,400-1,300 BCE",
+"title": "Competition between Mitanni, Hittites, and Egypt",
+"summary": "Mitanni, Hittite, and Egypt competed for supremacy over Syria and the Levant.",
+"source_labels": [
+"UNESCO World Heritage Site — Hattusha: Hittite Capital"
+]
+},
+"e100": {
+"date": "circa 1,274 BCE.",
+"title": "Battle of Kadesh and Egyptian-Hittite Peace Treaty",
+"summary": "After Ramesses II and the Hittites clashed at Kadesh, they signed the oldest known peace treaty.",
+"source_labels": [
+"UNESCO World Heritage Site - Nubian ruins from Abu Simbel to Philae",
+"UNESCO World Heritage Site — Hattusha: Hittite Capital"
+]
+},
+"e101": {
+"date": "Around 1,300 BCE",
+"title": "Yinxu, the Shang capital, and oracle bone inscriptions",
+"summary": "The Shang Dynasty moved the capital to Yinhe, and oracle bone inscriptions carved into turtle shells and bones remained.",
+"source_labels": [
+"UNESCO World Heritage — Eunhe"
+]
+},
+"e102": {
+"date": "1,300-1,200 BCE",
+"title": "Highest prosperity in the late Bronze Age",
+"summary": "Bronze Age civilizations in the Mediterranean and Near East prospered through active trade and diplomacy.",
+"source_labels": [
+"UNESCO World Heritage Site — Hattusha: Hittite Capital",
+"UNESCO World Heritage Site - Archaeological Sites of Mycenae and Tiryns"
+]
+},
+"e103": {
+"date": "circa 1,200 BCE",
+"title": "Late Bronze Age Collapse — Fall of the Hittites and the Sea Peoples",
+"summary": "Around 1,200 BCE, the Bronze Age civilization collapsed throughout the Eastern Mediterranean and the Hittite Empire collapsed.",
+"source_labels": [
+"UNESCO World Heritage Site — Hattusha: Hittite Capital"
+]
+},
+"e104": {
+"date": "circa 1,200 BCE",
+"title": "Tradition of the Trojan War",
+"summary": "The Trojan War, told in Homer's Iliad, has a historical background during the late Bronze Age collapse.",
+"source_labels": [
+"UNESCO World Heritage — Archaeological Sites of Troy"
+]
+},
+"e105": {
+"date": "1,200-1,100 BCE",
+"title": "Egypt's 20th Dynasty holds on",
+"summary": "Ramses III defeated the Sea Peoples and the New Kingdom of Egypt continued.",
+"source_labels": [
+"UNESCO World Heritage Site — Ancient Thebes and Necropolis"
+]
+},
+"e106": {
+"date": "1046 BCE.",
+"title": "The fall of Shang and the founding of the Zhou Dynasty",
+"summary": "King Wu of Zhou destroyed Shang and established the Zhou Dynasty, ushering in the feudal order.",
+"source_labels": [
+"UNESCO World Heritage — Eunhe"
+]
+},
+"e107": {
+"date": "1,100-800 BCE",
+"title": "Phoenician maritime trade",
+"summary": "Phoenician cities such as Tire and Byblos established colonial cities throughout the Mediterranean and spread the alphabet.",
+"source_labels": [
+"UNESCO World Heritage Site — Tire",
+"UNESCO World Heritage Site — Byblos"
+]
+},
+"e108": {
+"date": "circa 1,000 BCE",
+"title": "The prosperity of the Phoenician city-state",
+"summary": "Tire and Byblos flourished through Mediterranean trade and alphabet writing.",
+"source_labels": [
+"UNESCO World Heritage Site — Tire",
+"UNESCO World Heritage Site — Byblos"
+]
+},
+"e109": {
+"date": "1000-900 BCE",
+"title": "Iron Age in Mesopotamia and the Levant",
+"summary": "Ironware and alphabet writing became widespread, and new political entities emerged.",
+"source_labels": [
+"UNESCO World Heritage Site — Tire",
+"UNESCO World Heritage Site — Ashur (Kalat Shergat)"
+]
+},
+"e110": {
+"date": "circa 883 BCE.",
+"title": "Expansion of the Neo-Assyrian Empire",
+"summary": "Ashurnasirpal II established the foundation of the Neo-Assyrian Empire and ruled the Near East.",
+"source_labels": [
+"UNESCO World Heritage Site — Ashur (Kalat Shergat)"
+]
+},
+"e111": {
+"date": "900-700 BCE",
+"title": "Rule of the Neo-Assyrian Empire",
+"summary": "The Neo-Assyrian Empire implemented a large-scale migration policy encompassing all of Mesopotamia and the Levant.",
+"source_labels": [
+"UNESCO World Heritage Site — Ashur (Kalat Shergat)"
+]
+},
+"e112": {
+"date": "776 BCE.",
+"title": "The beginning of the ancient Olympics",
+"summary": "The first ancient Olympic Games were held in Olympia.",
+"source_labels": [
+"UNESCO World Heritage Site - Olympia Archaeological Site"
+]
+},
+"e113": {
+"date": "800-700 BCE",
+"title": "Formation of Greek city-states",
+"summary": "Polis were formed and Homeric epics and an alphabetic culture were established.",
+"source_labels": [
+"UNESCO World Heritage Site - Olympia Archaeological Site",
+"UNESCO World Heritage Site - Acropolis of Athens"
+]
+},
+"e114": {
+"date": "753 BCE.",
+"title": "Tradition of the founding of Rome",
+"summary": "This is the period when the legend goes that Romulus founded Rome.",
+"source_labels": [
+"UNESCO World Heritage Site - Historic Center of Rome"
+]
+},
+"e115": {
+"date": "700-600 BCE",
+"title": "Assyrian Empire and Neo-Babylonia",
+"summary": "Neo-Assyria ruled Mesopotamia, and then Neo-Babylonia arose around Babylon.",
+"source_labels": [
+"UNESCO World Heritage Site — Ashur (Kalat Shergat)",
+"Metropolitan Museum — Babylon"
+]
+},
+"e116": {
+"date": "6th century BCE",
+"title": "Establishment of Gojoseon — Liaodong and southern Manchuria",
+"summary": "It is discussed that Gojoseon emerged as a political entity against the background of the lute-shaped bronze sword culture in Liaodong and southern Manchuria.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Gojoseon” — Academy of Korean Studies",
+"Our History Network New Edition Korean History “Culture and Social Economy of Gojoseon” — Korean Historical Compilation Committee",
+"Encyclopedia of Korean Culture “Dolmen” — Academy of Korean Studies"
+]
+},
+"e117": {
+"date": "circa 600 BCE",
+"title": "Neo-Babylonia and the revival of Babylon",
+"summary": "Nebuchadnezzar II rebuilt Babylon into a great imperial capital.",
+"source_labels": [
+"UNESCO World Heritage — Babylon",
+"Metropolitan Museum — Babylon"
+]
+},
+"e118": {
+"date": "600-500 BCE",
+"title": "Spring and Autumn Period and Confucius Period",
+"summary": "Confucius lived during the Spring and Autumn Period in China, and ideologies such as Confucianism, Taoism, and Buddhism were born.",
+"source_labels": [
+"UNESCO World Heritage Site - Confucius Shrine, Tomb, and Study Site in Qubu"
+]
+},
+"e119": {
+"date": "circa 500 BCE",
+"title": "Growth of the Achaemenid Persian Empire",
+"summary": "Darius I reorganized the Achaemenid Empire and built Persepolis.",
+"source_labels": [
+"UNESCO World Heritage — Persepolis",
+"UNESCO World Heritage Site - Pasargada"
+]
+},
+"e120": {
+"date": "5th century BCE",
+"title": "Growth of Gojoseon — Northern Korean Peninsula and Liaodong",
+"summary": "Gojoseon grew into a political entity between Liaodong and the northern part of the Korean Peninsula, leaving behind a culture of lute-shaped bronze swords and dolmens.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Gojoseon” — Academy of Korean Studies",
+"Our History Net Previous Korean History Textbooks “Growth and Transformation of Gojoseon” — National History Compilation Committee",
+"Northeast Asian History Network “Roots of Gojoseon” — Northeast Asian History Foundation"
+]
+},
+"e121": {
+"date": "5th century BCE",
+"title": "Shakyamuni and the birth of Buddhism",
+"summary": "Buddha, born in Lumbini, founded Buddhism and spread it throughout Asia.",
+"source_labels": [
+"UNESCO World Heritage Site — Lumbini (birthplace of Buddha)"
+]
+},
+"e122": {
+"date": "447-432 BCE",
+"title": "Athens Parthenon",
+"summary": "The Parthenon on the Acropolis was built during the Athenian democracy.",
+"source_labels": [
+"UNESCO World Heritage Site - Acropolis of Athens"
+]
+},
+"e123": {
+"date": "334-323 BCE",
+"title": "Alexander's Eastern Expedition",
+"summary": "Alexander of Macedon conquered the Persian Empire and opened the Hellenistic world.",
+"source_labels": [
+"UNESCO World Heritage Site - Aigai (Vergina) Archaeological Site",
+"UNESCO World Heritage — Persepolis"
+]
+},
+"e124": {
+"date": "4th century BCE",
+"title": "Warring States Period and Greece and Persia",
+"summary": "China entered the Warring States Period, and Greece and Persia experienced upheaval.",
+"source_labels": [
+"UNESCO World Heritage Site - Acropolis of Athens",
+"UNESCO World Heritage — Persepolis"
+]
+},
+"e125": {
+"date": "221 BCE",
+"title": "Unification of the Qin Dynasty",
+"summary": "Emperor Qin Shi Huangdi ended the Warring States Period and unified China for the first time.",
+"source_labels": [
+"UNESCO World Heritage Site – Mausoleum of Qin Shi Huang"
+]
+},
+"e126": {
+"date": "268-232 BCE",
+"title": "Maurya Empire and King Ashoka",
+"summary": "King Ashoka ruled most of the Indian subcontinent, promoted Buddhism, and built a stupa at Sanchi.",
+"source_labels": [
+"UNESCO World Heritage Site - Buddhist Monuments of Sanchi"
+]
+},
+"e127": {
+"date": "300-200 BCE",
+"title": "Competition between Hellenistic kingdoms",
+"summary": "Hellenistic kingdoms such as Seleucus and Ptolemy ruled the Eastern Mediterranean and Western Asia.",
+"source_labels": [
+"UNESCO World Heritage Site - Aigai (Vergina) Archaeological Site"
+]
+},
+"e128": {
+"date": "202 BCE.",
+"title": "Founding of the Han Dynasty",
+"summary": "Liu Bang founded the Han Dynasty, made Chang'an its capital, and ushered in the Silk Road era.",
+"source_labels": [
+"UNESCO World Heritage Site — Silk Road: Changan-Tianshan Corridor"
+]
+},
+"e129": {
+"date": "194 BCE.",
+"title": "Establishment of Wiman Joseon",
+"summary": "Wiman ascended to the throne of Gojoseon and ruled the northern part of the Korean Peninsula and the Liaodong region.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Gojoseon” — Academy of Korean Studies",
+"Our History Network New Edition Korean History “Culture and Social Economy of Gojoseon” — Korean Historical Compilation Committee"
+]
+},
+"e130": {
+"date": "146 BCE.",
+"title": "Roman conquest of Carthage",
+"summary": "The Roman Republic destroyed Carthage and assumed hegemony in the western Mediterranean.",
+"source_labels": [
+"UNESCO World Heritage Site - Carthage Archaeological Sites"
+]
+},
+"e131": {
+"date": "108 BCE.",
+"title": "Establishment of the Han commanderies — fall of Gojoseon",
+"summary": "Due to the invasion of Emperor Wu of Han, Gojoseon was destroyed and Han military prefectures were established in the northern part of the Korean peninsula.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Gojoseon” — Academy of Korean Studies",
+"Our History Net Previous Korean History Textbooks “Growth and Transformation of Gojoseon” — National History Compilation Committee"
+]
+},
+"e132": {
+"date": "49-44 BCE",
+"title": "Caesar and the End of the Roman Republic",
+"summary": "Caesar's civil war and assassination led to the collapse of the Roman Republic and opened the way for the establishment of an empire.",
+"source_labels": [
+"UNESCO World Heritage Site - Historic Center of Rome"
+]
+},
+"e133": {
+"date": "1st century BCE",
+"title": "The heyday of the former Han Dynasty and the Silk Road",
+"summary": "As the former Han expanded its power to the west, the Silk Road trade route opened in earnest.",
+"source_labels": [
+"UNESCO World Heritage Site — Silk Road: Changan-Tianshan Corridor"
+]
+},
+"e134": {
+"date": "27 BCE - 14 CE",
+"title": "Augustus and the establishment of the Roman Empire",
+"summary": "Augustus ascended the throne as the first emperor of Rome and ushered in the ‘Roman Peace’ with the Roman Empire.",
+"source_labels": [
+"UNESCO World Heritage Site - Historic Center of Rome"
+]
+},
+"e135": {
+"date": "From 37 BCE",
+"title": "Founding of Goguryeo — Jumong",
+"summary": "Jumong established Goguryeo in Jolbon and grew into a political entity in the middle reaches of the Yalu River.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Dongmyeongseongwang”",
+"Encyclopedia of Korean Culture “Goguryeo”"
+]
+},
+"e136": {
+"date": "1st to 2nd century CE",
+"title": "The prosperity of Teotihuacan",
+"summary": "Teotihuacan, in Mexico's central highlands, has grown into the largest city in the Americas.",
+"source_labels": [
+"UNESCO World Heritage Site — Teotihuacan"
+]
+},
+"e137": {
+"date": "98-117 CE",
+"title": "Peak of the Roman Empire — Trajan",
+"summary": "The Roman Empire reached its peak under Trajan.",
+"source_labels": [
+"UNESCO World Heritage Site - Historic Center of Rome"
+]
+},
+"e138": {
+"date": "53-146 CE",
+"title": "The growth of King Taejo of Goguryeo",
+"summary": "King Taejo established the foundation of Goguryeo by uniting the surrounding small states and repelling the pressure of Later Han.",
+"source_labels": [
+"Encyclopedia of Korean Culture “King Taejo”",
+"Encyclopedia of Korean Culture “Goguryeo”"
+]
+},
+"e139": {
+"date": "1st to 2nd century CE",
+"title": "Kushan Empire and Gandhara Buddhist Art",
+"summary": "The Kushan Empire connected Central Asia and India, and Gandhara Buddhist art flourished.",
+"source_labels": [
+"UNESCO World Heritage Site — Takti-i-Bahi Buddhist Site"
+]
+},
+"e140": {
+"date": "2nd century CE",
+"title": "Exchanges between the Later Han and the Silk Road",
+"summary": "The economy and culture of East Asia expanded as the Later Han interacted with the West through the Silk Road.",
+"source_labels": [
+"UNESCO World Heritage Site — Silk Road: Changan-Tianshan Corridor"
+]
+},
+"e141": {
+"date": "220 CE",
+"title": "Fall of Later Han and development of the Three Kingdoms Period",
+"summary": "After the fall of the Later Han Dynasty, Goguryeo, Baekje, and Silla ushered in the Three Kingdoms era on the Korean Peninsula.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Goguryeo”",
+"Encyclopedia of Korean Culture 「Baekje」",
+"Encyclopedia of Korean Culture “Silla”"
+]
+},
+"e142": {
+"date": "224 CE",
+"title": "Founding of Sasanian Persia",
+"summary": "Ardashir I established the Sassanid Dynasty and destroyed Parthia.",
+"source_labels": [
+"UNESCO World Heritage Site - Sasanian Archaeological Landscape of the Fars Region"
+]
+},
+"e143": {
+"date": "3rd century CE",
+"title": "Crisis of the Roman Empire",
+"summary": "The Roman Empire suffered a long crisis due to the Rebellion of the Soldier Emperors and the invasion of the Germanic tribes.",
+"source_labels": [
+"UNESCO World Heritage Site - Historic Center of Rome"
+]
+},
+"e144": {
+"date": "313·330",
+"title": "Constantine legalizes Christianity and founds Constantinople",
+"summary": "Constantine recognized Christianity with the Edict of Milan and founded Constantinople.",
+"source_labels": [
+"UNESCO World Heritage Site - Istanbul Historic Center"
+]
+},
+"e145": {
+"date": "372 CE",
+"title": "Goguryeo King Sosurim’s promulgation of legal decrees",
+"summary": "King Sosurim accepted Buddhism and promulgated laws to reorganize Goguryeo's state system.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Goguryeo”"
+]
+},
+"e146": {
+"date": "4th century CE",
+"title": "The rise of the Sassanid Empire",
+"summary": "Sassanid Persia competed against the Roman Empire and reigned as a power in the Middle East.",
+"source_labels": [
+"UNESCO World Heritage Site - Sasanian Archaeological Landscape of the Fars Region"
+]
+},
+"e147": {
+"date": "476 CE",
+"title": "Fall of the Western Roman Empire",
+"summary": "The Western Roman Empire collapsed when the Germanic mercenary Odoacer deposed the Western Roman Emperor.",
+"source_labels": [
+"UNESCO World Heritage Site - Historic Center of Rome"
+]
+},
+"e148": {
+"date": "391-412",
+"title": "The golden age of Goguryeo under King Gwanggaeto",
+"summary": "King Gwanggaeto expanded Goguryeo's power against Baekje, Japan, and Later Yan, creating Goguryeo's greatest dominance.",
+"source_labels": [
+"Encyclopedia of Korean Culture “King Gwanggaeto”",
+"Encyclopedia of Korean Culture “Goguryeo”"
+]
+},
+"e149": {
+"date": "c. 493",
+"title": "Longmen Grottoes in Northern Wei",
+"summary": "Northern Wei moved the capital to Luoyang and carved large-scale Buddhist sculptures in the Longmen Grottoes.",
+"source_labels": [
+"UNESCO World Heritage Site — Longmen Grottoes"
+]
+},
+"e150": {
+"date": "5th century",
+"title": "The Northern and Southern Dynasties and the Eastern Roman and Sasanian Empires",
+"summary": "China was divided into the Northern and Southern Dynasties, and the Eastern Roman and Sasanian Empires divided Western Asia.",
+"source_labels": [
+"UNESCO World Heritage Site - Istanbul Historic Center",
+"UNESCO World Heritage Site - Sasanian Archaeological Landscape of the Fars Region"
+]
+},
+"e151": {
+"date": "538",
+"title": "Baekje's Sabi transfer to the capital and King Seong",
+"summary": "King Seong moved the capital to Sabi and adopted the Southern Dynasty culture, ushering in the heyday of Baekje culture.",
+"source_labels": [
+"UNESCO World Heritage — Baekje Historical Sites District",
+"Encyclopedia of Korean Culture 「Baekje」"
+]
+},
+"e152": {
+"date": "553·562",
+"title": "Silla’s occupation of the Han River basin and annexation of Gaya",
+"summary": "King Jinheung of Silla occupied the Han River basin and annexed Daegaya, laying the foundation for the unification of the three kingdoms.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Silla”",
+"Encyclopedia of Korean Culture 「Gaya」"
+]
+},
+"e153": {
+"date": "537",
+"title": "Justinian and Hagia Sophia",
+"summary": "The Eastern Roman Emperor Justinian built the Basilica of Hagia Sophia and established Roman law.",
+"source_labels": [
+"UNESCO World Heritage Site - Istanbul Historic Center"
+]
+},
+"e154": {
+"date": "300-900 CE",
+"title": "The prosperity of Mayan city-states during the Classic Period",
+"summary": "Maya city-states such as Tikal and Copán flourished and developed writing and astronomy.",
+"source_labels": [
+"UNESCO World Heritage Site - Tikal National Park"
+]
+},
+"e155": {
+"date": "589·612",
+"title": "Unification of the Sui Dynasty and Goguryeo-Sui War",
+"summary": "The Sui Dynasty unified China and invaded Goguryeo, but was repelled by Eulji Mundeok at Salsu.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Goguryeo”",
+"UNESCO World Heritage Site — Longmen Grottoes"
+]
+},
+"e156": {
+"date": "circa 610",
+"title": "Muhammad and the birth of Islam",
+"summary": "Muhammad received a revelation in Mecca and began preaching, and the Islamic community was born.",
+"source_labels": [
+"Metropolitan Museum Heilbrunn — Arabian Peninsula 500-1000 CE",
+"UNESCO World Heritage Site — Historic City of Jeddah — Gateway to Mecca"
+]
+},
+"e157": {
+"date": "7th century",
+"title": "Culture of Baekje, Goguryeo, and Silla",
+"summary": "The three kingdoms developed Buddhist and Confucian cultures and interacted with the Tang.",
+"source_labels": [
+"UNESCO World Heritage — Baekje Historical Sites District",
+"UNESCO World Heritage Site — Goguryeo Royal Castle and Ancient Tombs (China)"
+]
+},
+"e158": {
+"date": "676",
+"title": "Silla's unification of the three kingdoms",
+"summary": "Silla destroyed Baekje and Goguryeo, drove out the Tang army, and unified the Korean Peninsula.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Unification of the Three Kingdoms”",
+"UNESCO World Heritage — Gyeongju Historical Sites District"
+]
+},
+"e159": {
+"date": "698",
+"title": "Founding of Balhae — Dae Jo-yeong",
+"summary": "Dae Jo-yeong, a Goguryeo refugee, established Balhae at Dongmosan and ushered in the era of the North and South Koreas.",
+"source_labels": [
+"Encyclopedia of Korean Culture 「Balhae」",
+"Encyclopedia of Korean Culture 「Gowang」"
+]
+},
+"e160": {
+"date": "8th century",
+"title": "The period of Unified Silla and the North and South Kingdoms of Balhae",
+"summary": "Unified Silla and Balhae encompassed the Korean Peninsula and Manchuria, promoting Buddhist culture and trade.",
+"source_labels": [
+"UNESCO World Heritage — Gyeongju Historical Sites District",
+"Encyclopedia of Korean Culture 「Balhae」"
+]
+},
+"e161": {
+"date": "800 years",
+"title": "Charlemagne's Carolingian Empire",
+"summary": "Charlemagne was crowned emperor by the Pope and established the Carolingian Empire in Western Europe.",
+"source_labels": [
+"UNESCO World Heritage Site — Aachen Cathedral",
+"UNESCO World Heritage Sites — Carolingian Bestwalk and Korvai"
+]
+},
+"e162": {
+"date": "Around 830",
+"title": "The Abbasid Caliphate and the House of Wisdom in Baghdad",
+"summary": "During the Abbasid Caliphate, Greek, Persian, and Indian learning was translated into Arabic, ushering in the golden age of Islam.",
+"source_labels": [
+"UNESCO World Heritage Site — Samara Archaeological City"
+]
+},
+"e163": {
+"date": "8th-9th century",
+"title": "Balhae’s heyday — Haedongseongguk",
+"summary": "Balhae reached its largest territory during the reign of King Mun and King Seon and was called the 'Haedongseongguk'.",
+"source_labels": [
+"Encyclopedia of Korean Culture 「Balhae」"
+]
+},
+"e164": {
+"date": "918·936",
+"title": "Founding of Goryeo and unification of the Later Three Kingdoms",
+"summary": "Wang Geon established Goryeo and unified the Later Three Kingdoms by unifying Later Baekje and Silla.",
+"source_labels": [
+"Encyclopedia of Korean Culture 「Taejo (Goryeo)」",
+"Encyclopedia of Korean Culture 「Goryeo」",
+"UNESCO World Heritage Site - Historical Sites in Kaesong"
+]
+},
+"e165": {
+"date": "926",
+"title": "The fall of Balhae and the rise of the Khitan",
+"summary": "The Khitan destroyed Balhae and emerged as a new powerhouse in East Asia.",
+"source_labels": [
+"Encyclopedia of Korean Culture 「Balhae」",
+"Encyclopedia of Korean Culture 「Khitan」"
+]
+},
+"e166": {
+"date": "1019",
+"title": "Goryeo–Khitan Wars and the Battle of Kuju",
+"summary": "Gang Gam-chan defeated the Khitan army in Guizhou, ending the Goryeo-Khitan War.",
+"source_labels": [
+"Encyclopedia of Korean Culture 「Khitan」",
+"Encyclopedia of Korean Culture 「Goryeo」"
+]
+},
+"e167": {
+"date": "1096-1099",
+"title": "First Crusade and Jerusalem",
+"summary": "The European Crusaders occupied Jerusalem, changing the landscape of the Eastern Mediterranean.",
+"source_labels": [
+"UNESCO World Heritage Site - Jerusalem Old City and Walls",
+"UNESCO World Heritage Site - Istanbul Historic Center"
+]
+},
+"e168": {
+"date": "1107",
+"title": "Yun Gwan's Byeolmuban and the 9 Northeastern Provinces",
+"summary": "King Yejong of Goryeo drove out the Jurchen forces with Yun Gwan's byeolmu team and built the 9 northeastern fortresses.",
+"source_labels": [
+"Encyclopedia of Korean Culture 「Goryeo」"
+]
+},
+"e169": {
+"date": "1140s",
+"title": "Crusader citadel of Krak des Chevaliers",
+"summary": "The Hospitallers built the citadel of Krak des Chevaliers in a strategic location in Syria.",
+"source_labels": [
+"UNESCO World Heritage Site — Croc des Chevaliers"
+]
+},
+"e170": {
+"date": "12th century",
+"title": "Exchanges between Goryeo, Song and Jin",
+"summary": "Goryeo developed its own culture through cultural exchanges with Song and diplomacy with Jin and Khitan.",
+"source_labels": [
+"UNESCO World Heritage Site - Historical Sites in Kaesong",
+"Encyclopedia of Korean Culture 「Goryeo」"
+]
+},
+"e171": {
+"date": "1206",
+"title": "Genghis Khan's unification of Mongolia",
+"summary": "Temujin unified the Mongol tribes, became Genghis Khan, and set out to conquer the world.",
+"source_labels": [
+"UNESCO World Heritage Site - Orkhon Valley Cultural Landscape"
+]
+},
+"e172": {
+"date": "1232",
+"title": "Goryeo's resistance to the Mongols and transfer of the capital to Ganghwa",
+"summary": "Choi Woo moved the capital to Ganghwa Island and fought against Mongolia for nearly 30 years.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Mushin Regime”",
+"UNESCO World Heritage Site - Historical Sites in Kaesong"
+]
+},
+"e173": {
+"date": "1215",
+"title": "Magna Carta",
+"summary": "The English aristocracy received Magna Carta from King John, which placed legal limits on royal power.",
+"source_labels": [
+"The National Archives — Magna Carta"
+]
+},
+"e174": {
+"date": "1236-1251",
+"title": "Carving of the Tripitaka Koreana woodblocks",
+"summary": "Goryeo re-engraved the Tripitaka Koreana to overcome the Mongol invasion with the power of Buddhism.",
+"source_labels": [
+"UNESCO World Heritage — Haeinsa Temple Tripitaka Koreana (Tripitaka Koreana)",
+"Encyclopedia of Korean Culture 「Goryeo」"
+]
+},
+"e175": {
+"date": "1356",
+"title": "King Gongmin's anti-Yuan reforms",
+"summary": "To escape Yuan interference, King Gongmin purged pro-Yuan forces and reformed state affairs.",
+"source_labels": [
+"Encyclopedia of Korean Culture 「Goryeo」"
+]
+},
+"e176": {
+"date": "c. 1324",
+"title": "Mansa Musa and Timbuktu in the Empire of Mali",
+"summary": "Mansa Musa of the Mali Empire poured gold on his pilgrimage to Mecca, and Timbuktu became the center of Islamic learning.",
+"source_labels": [
+"UNESCO World Heritage — Timbuktu"
+]
+},
+"e177": {
+"date": "13th - 15th centuries",
+"title": "Cusco, capital of the Inca Empire",
+"summary": "The Inca Empire grew around Cuzco in the Andes.",
+"source_labels": [
+"UNESCO World Heritage — Cusco"
+]
+},
+"e178": {
+"date": "14th century",
+"title": "Yuan Intervention and Reorganization of East Asia",
+"summary": "With the decline of the Yuan Empire, a new political order arose in Goryeo, Japan, and China.",
+"source_labels": [
+"UNESCO World Heritage Site - Historical Sites in Kaesong",
+"Encyclopedia of Korean Culture 「Goryeo」"
+]
+},
+"e179": {
+"date": "1392·1394",
+"title": "Founding of Joseon and transfer of capital to Hanyang",
+"summary": "Yi Seong-gye founded Joseon and moved the capital to Hanyang, laying the foundation for a Confucian state.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Joseon”",
+"Encyclopedia of Korean Culture “Taejo (Joseon)”",
+"UNESCO World Heritage — Changdeokgung Palace"
+]
+},
+"e180": {
+"date": "1443·1446",
+"title": "King Sejong's creation and promulgation of Hunminjeongeum",
+"summary": "King Sejong created Hunminjeongeum in 1443 and published 『Hunminjeongeum』 in 1446.",
+"source_labels": [
+"Encyclopedia of Korean Culture 「Sejong」",
+"Encyclopedia of Korean Culture 「Hunminjeongeum」",
+"Encyclopedia of Korean Culture 「Hangeul」"
+]
+},
+"e181": {
+"date": "1405-1433",
+"title": "Zheng He's voyages for Ming China",
+"summary": "Ming Zheng He led a large fleet and sailed to Southeast Asia, India, and Africa.",
+"source_labels": [
+"UNESCO World Heritage — Ming and Qing imperial palaces in Beijing and Shenyang"
+]
+},
+"e182": {
+"date": "1370-1507",
+"title": "Timurid Empire and Samarkand",
+"summary": "Timur established a great empire in Central Asia and developed Samarkand into a cultural center.",
+"source_labels": [
+"UNESCO World Heritage Site — Samarkand: Crossroads of Cultures"
+]
+},
+"e183": {
+"date": "1492·1498",
+"title": "Voyages of Columbus and Vasco da Gama",
+"summary": "The Age of Exploration began in earnest when Columbus reached America and Vasco da Gama opened a route to India.",
+"source_labels": [
+"UNESCO World Heritage Site - Lisbon's Jerónimos Monastery and Belém Tower",
+"UNESCO World Heritage Site - Mexico City Historic Center"
+]
+},
+"e184": {
+"date": "1521",
+"title": "The fall of the Aztec Empire and Tenochtitlan",
+"summary": "Spain conquered the Aztecs and established Mexico City, beginning their colonial rule in the Americas.",
+"source_labels": [
+"UNESCO World Heritage Site - Mexico City Historic Center"
+]
+},
+"e185": {
+"date": "1517",
+"title": "Martin Luther's Reformation",
+"summary": "Luther published the 95 Theses, beginning the European Reformation.",
+"source_labels": [
+"UNESCO World Heritage Site — Luther Monument (Eisleben, Wittenberg)"
+]
+},
+"e186": {
+"date": "1592-1598",
+"title": "Imjin War and Admiral Yi Sun-sin's naval battles",
+"summary": "Against the Japanese invasion, Yi Sun-sin won at Hansando, Myeongryang, and Noryang, and the war ended after seven years.",
+"source_labels": [
+"Encyclopedia of Korean Culture 「Imjin War」",
+"Encyclopedia of Korean Culture “Yi Sun-sin”"
+]
+},
+"e187": {
+"date": "16th century",
+"title": "Joseon, Ming, Ottoman and Age of Exploration",
+"summary": "Europe stretched into the Atlantic and Indian Oceans, and the Ottomans, Ming, and Joseon established their own orders.",
+"source_labels": [
+"UNESCO World Heritage Site - Lisbon's Jerónimos Monastery and Belém Tower",
+"UNESCO World Heritage Site - Istanbul Historic Center"
+]
+},
+"e188": {
+"date": "1636-1637",
+"title": "The Manchu War and Qing hegemony",
+"summary": "Taizong of the Qing invaded Joseon, King Injo surrendered at Samjeondo, and Joseon became a subordinate state of the Qing.",
+"source_labels": [
+"Encyclopedia of Korean Culture 「Byeongjahoran」"
+]
+},
+"e189": {
+"date": "1603",
+"title": "Establishment of the Edo Shogunate",
+"summary": "Tokugawa Ieyasu opened the shogunate in Edo, ushering in an era of peace that lasted for over 260 years.",
+"source_labels": [
+"UNESCO World Heritage Site — Nikko’s Shrines and Temples",
+"UNESCO World Heritage Site - Historical Monuments of the Ancient City of Kyoto"
+]
+},
+"e190": {
+"date": "1632-1653",
+"title": "Taj Mahal of the Mughal Empire",
+"summary": "Mughal emperor Shah Jahan built the Taj Mahal for his wife Mumtaz Mahal.",
+"source_labels": [
+"UNESCO World Heritage — Taj Mahal"
+]
+},
+"e191": {
+"date": "17th century",
+"title": "Prosperity of Qing, Edo Japan and the Mughal Empire",
+"summary": "East Asia was in the golden age of the Edo shogunate, and India was in the golden age of the Mughal Empire.",
+"source_labels": [
+"UNESCO World Heritage — Ming and Qing imperial palaces in Beijing and Shenyang",
+"UNESCO World Heritage Site - Historical Monuments of the Ancient City of Kyoto"
+]
+},
+"e192": {
+"date": "1796",
+"title": "King Jeongjo’s reforms and Suwon Hwaseong Fortress",
+"summary": "King Jeongjo pursued reform politics centered on Kyujanggak and established Hwaseong, a new city in Suwon.",
+"source_labels": [
+"Encyclopedia of Korean Culture 「Jeongjo」",
+"Encyclopedia of Korean Culture 「Suwon Hwaseong」",
+"UNESCO World Heritage — Suwon Hwaseong"
+]
+},
+"e193": {
+"date": "1709",
+"title": "Beginning of the British Industrial Revolution — Ironbridge",
+"summary": "The Industrial Revolution began when Abraham Darby produced iron using coke at Ironbridge.",
+"source_labels": [
+"UNESCO World Heritage Site - Ironbridge Gorge"
+]
+},
+"e194": {
+"date": "1776",
+"title": "American Declaration of Independence",
+"summary": "The 13 colonies adopted the Declaration of Independence and the United States was born.",
+"source_labels": [
+"National Archives and Records Administration (NARA) — Declaration of Independence",
+"UNESCO World Heritage — Independence Hall (Philadelphia)"
+]
+},
+"e195": {
+"date": "1789",
+"title": "French Revolution",
+"summary": "The French Revolution, which began with the fall of the Bastille, ushered in the era of civil rights and republicanism.",
+"source_labels": [
+"UNESCO World Heritage Site - Versailles Palace and Gardens",
+"UNESCO World Heritage Site - Paris along the Seine River"
+]
+},
+"e196": {
+"date": "18th century",
+"title": "The Age of Enlightenment and the Atlantic Revolution",
+"summary": "The Enlightenment, the Industrial Revolution, and the Civil Revolution changed the order of Europe and America.",
+"source_labels": [
+"UNESCO World Heritage Site - Versailles Palace and Gardens",
+"UNESCO World Heritage Site - Paris along the Seine River"
+]
+},
+"e197": {
+"date": "1804",
+"title": "Napoleon becomes emperor",
+"summary": "Napoleon became emperor and spread the results of the French Revolution throughout Europe.",
+"source_labels": [
+"UNESCO World Heritage Site - Versailles Palace and Gardens",
+"UNESCO World Heritage Site - Paris along the Seine River"
+]
+},
+"e198": {
+"date": "1863",
+"title": "Lincoln's Emancipation Proclamation",
+"summary": "During the American Civil War, Lincoln issued the Emancipation Proclamation.",
+"source_labels": [
+"National Archives and Records Administration (NARA) — Emancipation Proclamation"
+]
+},
+"e199": {
+"date": "1868",
+"title": "Japan Meiji Restoration",
+"summary": "The Meiji government promoted modernization reforms that transformed Japan into an industrial nation.",
+"source_labels": [
+"UNESCO World Heritage Site – Heritage of Japan’s Meiji Industrial Revolution"
+]
+},
+"e200": {
+"date": "1876",
+"title": "Opening of Joseon’s Ports — Ganghwa Island Treaty",
+"summary": "Joseon signed the Ganghwa Island Treaty with Japan and opened the ports of Busan, Wonsan, and Incheon.",
+"source_labels": [
+"Encyclopedia of Korean Culture 「Ganghwa Island Treaty」",
+"Encyclopedia of Korean Culture 「Opening Port」"
+]
+},
+"e201": {
+"date": "1894",
+"title": "Gabo Reform",
+"summary": "Joseon reformed its political, economic, and social systems to advance toward becoming a modern nation.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Gabo Reform”"
+]
+},
+"e202": {
+"date": "1897",
+"title": "Establishment of the Korean Empire",
+"summary": "When Gojong became emperor, he named the country the Korean Empire and declared independence.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Gyecheon Foundation Day (Proclamation of the Korean Empire)”"
+]
+},
+"e203": {
+"date": "19th century",
+"title": "Industrial Revolution, Imperialism and the Opening of East Asia",
+"summary": "The Industrial Revolution and imperialism reorganized the world, and East Asia opened its ports.",
+"source_labels": [
+"UNESCO World Heritage Site - Ironbridge Gorge",
+"UNESCO World Heritage Site – Heritage of Japan’s Meiji Industrial Revolution"
+]
+},
+"e204": {
+"date": "1910",
+"title": "Japan-Korea merger – loss of national sovereignty",
+"summary": "Japan forcibly signed the Korea-Japan Annexation Treaty and took away Korea's national sovereignty.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Korea-Japan Merger”"
+]
+},
+"e205": {
+"date": "1919",
+"title": "March 1st Movement and the establishment of the Provisional Government of the Republic of Korea",
+"summary": "The March 1st Independence Movement took place across the country, and the Provisional Government of the Republic of Korea was established in Shanghai.",
+"source_labels": [
+"Encyclopedia of Korean Culture “March 1st Movement”",
+"Encyclopedia of Korean Culture “Provisional Government of the Republic of Korea”"
+]
+},
+"e206": {
+"date": "1914-1918",
+"title": "World War I",
+"summary": "The conflict between European powers led to a world war, the collapse of empires, and the opening of a new international order.",
+"source_labels": [
+"U.S. Department of State Historical Museum — World War I"
+]
+},
+"e207": {
+"date": "1945",
+"title": "End of World War II and liberation",
+"summary": "The Allied victory ended World War II and Korea was liberated from Japanese rule.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Japanese Colonial Period”",
+"U.S. Department of State Historical Museum — World War II",
+"UNESCO World Heritage — Hiroshima Peace Memorial (Atomic Bomb Dome)"
+]
+},
+"e208": {
+"date": "1950~1953",
+"title": "Korean War and Armistice Agreement",
+"summary": "The Korean War broke out due to North Korea's invasion of the South, and the fighting stopped with the Armistice Agreement in 1953.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Korean War”",
+"U.S. State Department Museum of History — Korean War"
+]
+},
+"e209": {
+"date": "1960",
+"title": "April 19 Revolution",
+"summary": "Students and citizens protested against election fraud and brought down the Syngman Rhee regime.",
+"source_labels": [
+"Encyclopedia of Korean Culture 「4·19 Revolution」"
+]
+},
+"e210": {
+"date": "1961",
+"title": "May 16 Military Coup",
+"summary": "Military forces including Park Chung-hee took over power through a coup, ushering in the era of military rule.",
+"source_labels": [
+"Encyclopedia of Korean Culture 「5·16」"
+]
+},
+"e211": {
+"date": "1969",
+"title": "Apollo 11 moon landing",
+"summary": "American astronauts Armstrong and Aldrin were the first humans to set foot on the moon.",
+"source_labels": [
+"NASA — Apollo 11"
+]
+},
+"e212": {
+"date": "1980",
+"title": "May 18 Gwangju Democratization Movement",
+"summary": "Gwangju citizens protested against the new military government's military suppression, demanding democratization.",
+"source_labels": [
+"Encyclopedia of Korean Culture “May 18 Gwangju Democratization Movement”"
+]
+},
+"e213": {
+"date": "1987",
+"title": "June Democratic Uprising",
+"summary": "After nationwide protests, the June 29 Declaration of Democracy was issued and the constitution was amended to allow for a direct presidential election.",
+"source_labels": [
+"Encyclopedia of Korean Culture “June Struggle”"
+]
+},
+"e214": {
+"date": "1997",
+"title": "Foreign exchange crisis and IMF bailout",
+"summary": "Due to depletion of foreign exchange reserves, the government requested a bailout from the IMF and economic restructuring began.",
+"source_labels": [
+"Encyclopedia of Korean Culture 「Foreign Exchange Crisis」"
+]
+},
+"e215": {
+"date": "20th century",
+"title": "Industrialization, World War, Cold War, and democratization",
+"summary": "The 20th century was a century of upheaval, with world wars, the Cold War, industrialization, and democratization.",
+"source_labels": [
+"United Nations (UN) — History of the United Nations"
+]
+},
+"e216": {
+"date": "2000",
+"title": "The 1st Inter-Korean Summit and the June 15 Joint Declaration",
+"summary": "Leaders Kim Dae-jung and Kim Jong-il met in Pyongyang and announced the June 15 Inter-Korean Joint Declaration.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Inter-Korean Summit”"
+]
+},
+"e217": {
+"date": "2008~2009",
+"title": "Global Financial Crisis (Great Recession)",
+"summary": "The US subprime crisis spread into a global financial crisis and led to the Great Recession of 2009.",
+"source_labels": [
+"History of the U.S. Federal Reserve System — Great Recession (2007-2009)"
+]
+},
+"e218": {
+"date": "2018",
+"title": "3rd Inter-Korean Summit — Panmunjom Declaration",
+"summary": "Leaders Moon Jae-in and Kim Jong-un met in Panmunjom and announced the Panmunjom Declaration.",
+"source_labels": [
+"Encyclopedia of Korean Culture “Inter-Korean Summit”"
+]
+},
+"e219": {
+"date": "2020~",
+"title": "COVID-19 global pandemic",
+"summary": "COVID-19 has spread around the world and the World Health Organization has declared it a pandemic.",
+"source_labels": [
+"World Health Organization (WHO) — COVID-19"
+]
+},
+"e220": {
+"date": "2022~",
+"title": "Russia's invasion of Ukraine",
+"summary": "Russia's full-scale invasion of Ukraine has resulted in international sanctions and war.",
+"source_labels": [
+"UN News — Report on invasion of Ukraine (2022)"
+]
+}
+}
+}

@@ -1,0 +1,79 @@
+{
+"meta": {
+"generated": "2026-12-30",
+"note": "English labels for the ice-age / ancient region markers."
+},
+"by_id": {
+"beringia": {
+"name": "Beringia",
+"desc": "This is a land bridge that emerged between Siberia and Alaska during the last glacial maximum (about 25,000 to 21,000 years ago) when the sea level was up to about 300 feet (about 91 meters) lower than it is today. The sea level began to rise and submerge the land bridge about 18,000 years ago, and it was completely submerged about 10,000 years ago. The study presented by the NSF also suggests that the land bridge was formed about 35,700 years ago.",
+"source_labels": [
+"NPS — Beringia",
+"USGS (2023) — Sea Ice, Ocean Currents, and Early Human Migration",
+"NSF (2023) — The Bering Land Bridge formed surprisingly late"
+]
+},
+"doggerland": {
+"name": "Doggerland",
+"desc": "The changes that occurred from 20,000 years ago to 5,000 years ago in the land that was located where the North Sea is now have been reconstructed in an interactive map by the University of Bradford. About 8,150 years ago, the Storegga tsunami struck, and some areas remained land until about 7,000 years ago. A study has also been published showing that temperate forests already existed earlier than 16,000 years ago.",
+"source_labels": [
+"University of Bradford (2025) — The Final Days of Doggerland",
+"EU CORDIS — Europe's Lost Frontiers (ERC 670518)",
+"University of Bradford (2026) — North Sea 'Lost World'"
+]
+},
+"sundaland": {
+"name": "Sundaland",
+"desc": "This is the continental shelf where Borneo, Sumatra, Java, and the Malay Peninsula were connected when the sea level was 120 meters lower than it is now. The Field Museum's Pleistocene Sea Level Maps show the land area from sea level −120 m to −10 m and coastline changes from 21 ka to 6 ka.",
+"source_labels": [
+"Field Museum — Pleistocene Sea Level Maps",
+"Voris 2000, J. Biogeography (DOI)",
+"Sathiamurthy & Voris, 2006 (DOI)"
+]
+},
+"sahul": {
+"name": "Sahul",
+"desc": "It is a continent where New Guinea, Australia, and Tasmania were connected as one landmass. Humans arrived in Sahul about 50,000–65,000 years ago, and the northwestern continental shelf was exposed during the Last Glacial Period (29–14 ka) and then rapidly submerged between 14.5–14.1 ka and 12–9 ka.",
+"source_labels": [
+"National Museum of Australia — Migration to Sahul",
+"Griffith University (2023) — Australian Atlantis",
+"UNESCO World Heritage — Willandra Lakes Region"
+]
+},
+"gulf_oasis": {
+"name": "Persian Gulf Oasis",
+"desc": "It is estimated that the maximum area of the land that was exposed in the Persian Gulf when the sea level was low was only as large as the island of Great Britain. A study by the University of Birmingham suggests that it may have been inhabited by humans until it was submerged by seawater about 8,000 years ago.",
+"source_labels": [
+"University of Birmingham (2010) — Lost civilization under the Persian Gulf?",
+"Rose 2010, Current Anthropology (DOI)"
+]
+},
+"yellow_sea": {
+"name": "Yellow Sea Land Bridge",
+"desc": "Research is being conducted on the possibility that the Yellow Sea continental shelf was exposed during the Last Glacial Maximum and became a passage connecting China, the Korean Peninsula, and Japan. There is research suggesting that the Paleo-Yellow River, Paleo-Han River, and Paleo-Geumgang River flowed into the East China Sea, and that grasslands and wetlands extended across the East China Sea continental shelf. The LGM sea level is estimated to have been about −130 m, and Jeju Island was also connected to the Korean Peninsula.",
+"source_labels": [
+"Lee et al. 2026, Econ. Environ. Geol. — Yellow Sea Basin",
+"Li et al. 2026, Quat. Sci. Rev. (DOI)",
+"Seong & Kim 2022, J. Anthropol. Archaeol. (DOI)"
+]
+},
+"nile_delta": {
+"name": "Nile Delta",
+"desc": "This is the delta that began to form about 8,000 years ago as the Nile River deposited sediment. A study that analyzed 1,640 core samples estimates the period of the delta's evolution to be approximately 8,000–4,500 cal BP, and the establishment of the ancient Egyptian state to be approximately 5,050 cal BP.",
+"source_labels": [
+"Pennington et al. 2017, Quat. Sci. Rev. (DOI)",
+"Stanley, McRea & Waldron 1996, Smithsonian Contrib. Marine Sci. 37 (DOI)",
+"Marriner et al., 2013, PLOS ONE (DOI)"
+]
+},
+"mesopotamia": {
+"name": "Mesopotamia Alluvial Plain",
+"desc": "This is the southern alluvial plain formed by the accumulation of soil carried by the Tigris and Euphrates Rivers. Around 5000 BCE, when the sea level was rising, irrigated agriculture and settled villages spread throughout the region, followed by the emergence of Sumerian city-states.",
+"source_labels": [
+"The Met — Heilbrunn Timeline of Art History",
+"NOAA Ocean Explorer — North Atlantic Stepping Stones (paleoclimate)",
+"Rose 2010, Current Anthropology (DOI)"
+]
+}
+}
+}

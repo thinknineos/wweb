@@ -10,7 +10,14 @@
     searchIndex: 'data/search_index.json',
     events: 'data/events.json',
     cityProfiles: 'data/city_profiles.json',
-    eraGuides: 'data/era_guides.json'
+    eraGuides: 'data/era_guides.json',
+    erasEn: 'data/eras_en.json',
+    eraGuidesEn: 'data/era_guides_en.json',
+    eventsEn: 'data/events_en.json',
+    citiesEn: 'data/cities_en.json',
+    cityProfilesEn: 'data/city_profiles_en.json',
+    markersEn: 'data/markers_en.json',
+    polyEn: 'data/poly_en.json'
   };
 
   var state = {
@@ -48,7 +55,10 @@
     loadToken: 0,
     rendered: false,
     mobileDrawer: null,   // 모바일 상단 드로어: null | 'panel' | 'events'
-    panelTitle: ''        // 현재 선택된 항목 이름 (모바일 「시기 설명」 버튼에 간략 표시)
+    panelTitle: '',       // 현재 선택된 항목 이름 (모바일 「시기 설명」 버튼에 간략 표시)
+    lang: 'ko',           // 'ko' | 'en' (localStorage 'atlas_lang' / ?lang=en)
+    en: null,             // English data bundle (lazy-loaded when EN is selected)
+    viewExact: true       // 현재 viewEra가 정확히 일치하는 시대인지
   };
 
   var SOURCE_CLIO = {
@@ -65,6 +75,164 @@
   };
 
   var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------------- 언어 (한국어 | EN) ---------------- */
+  // 우선순위: ?lang=en|ko 쿼리(저장됨) → localStorage 'atlas_lang' → 기본 ko
+  var initialLang = (function () {
+    var q = null;
+    try {
+      var m = /[?&]lang=(en|ko)(?:&|$)/i.exec(location.search || '');
+      if (m) q = m[1].toLowerCase();
+    } catch (e) { /* ignore */ }
+    if (q === 'en' || q === 'ko') {
+      try { localStorage.setItem('atlas_lang', q); } catch (e) { /* ignore */ }
+      return q;
+    }
+    try {
+      var s = localStorage.getItem('atlas_lang');
+      if (s === 'en' || s === 'ko') return s;
+    } catch (e) { /* ignore */ }
+    return 'ko';
+  })();
+  state.lang = initialLang;
+
+  function isEn() { return state.lang === 'en'; }
+  function tr(ko, en) { return state.lang === 'en' ? en : ko; }
+
+  // 화면 정적 문구(헤더·버튼·모달 등) 사전. index.html의 data-i18n* 속성으로 적용합니다.
+  var I18N = {
+    ko: {
+      siteTitle: '🌍 시대별 세계 지도 탐색',
+      siteSub: '고해상도 지형도·빙하기 해안선 위에 얹은 역사 경계와 주요 사건',
+      docTitleSuffix: ' · 🌍 시대별 세계 지도 탐색',
+      metaDesc: '고해상도 세계 지형도와 빙하기 해안선 지도 위에서 시대별 국가·지역 경계와 주요 도시, 주요 역사 사건을 찾아보는 인터랙티브 지도. 약 2만 년 전부터 2020년까지, 100년 간격 시간축 위에서 1·10·50·100·1000년 단위로 이동.',
+      basemapGroup: '배경 지도 전환',
+      basemapLabel: '배경 지도',
+      bmTerrainFull: '고해상도 지형도',
+      bmTerrainShort: '지형도',
+      bmTerrainTitle: '16,200×8,100 고해상도 지형도 (현재의 해안선·국경선)',
+      bmIceFull: '빙하기 해안선',
+      bmIceShort: '빙하기',
+      bmIceTitle: '빙하기 해안선 지도 (약 2만 년 전~기원전 5000년경 해안선)',
+      searchPlaceholder: '지역·국가·도시·시대 검색 (예: 낙양, 장안, 고조선, 로마 · 영문 가능)',
+      searchAria: '지역·국가·도시·시대 검색',
+      toggleMarkers: '빙하기 지역 보기',
+      toggleMarkersTitle: '빙하기~기원전 5000년 핵심 지역 마커를 보여 줍니다',
+      toggleCities: '주요 도시',
+      toggleCitiesTitle: '선택한 시대의 세계 주요 도시 5곳을 보여 줍니다',
+      toggleBorders: '경계 표시',
+      toggleBordersTitle: '선택한 시대의 역사 경계(폴리곤)를 보여 줍니다',
+      btnAbout: '출처·안내',
+      mapAria: '시대별 세계 지도',
+      coordsInit: '위도 · 경도',
+      loading: '불러오는 중…',
+      mTabbarAria: '지도 정보 접기·펼치기',
+      mDescLabel: '시기 설명',
+      mEventsLabel: '주요 사건',
+      sidebarAria: '시대 상세 정보와 주요 사건',
+      panelAria: '선택한 지역 상세 정보',
+      panelCloseAria: '시기 설명 닫기',
+      eventsPanelAria: '주요 사건',
+      eventsCloseAria: '주요 사건 닫기',
+      eventsTitle: '📌 주요 사건',
+      eventsNote: '사건 카드를 누르면 관련 지역으로 지도가 이동합니다. 출처는 카드의 링크를 참고하세요.',
+      sliderAria: '시대 슬라이더 (100년 간격 시대 이동)',
+      sliderStart: '약 2만 년 전',
+      sliderEnd: '2020년',
+      stepLabel: '이동 단위',
+      stepAria: '연도 이동 단위 선택',
+      quickAria: '시대 빠른 이동',
+      aboutTitle: '출처·안내',
+      aboutCloseAria: '닫기',
+      langSwitchAria: '언어 전환'
+    },
+    en: {
+      siteTitle: '🌍 World Map Through the Ages',
+      siteSub: 'Historical borders and key events layered over high-res relief and Ice Age coastlines',
+      docTitleSuffix: ' · 🌍 World Map Through the Ages',
+      metaDesc: 'Interactive map of historical borders, major cities and key events from c. 20,000 years ago to 2020, built on a high-resolution world relief map and an Ice Age coastline map. Move along the timeline in steps of 1, 10, 50, 100 or 1000 years.',
+      basemapGroup: 'Switch base map',
+      basemapLabel: 'Base map',
+      bmTerrainFull: 'High-Res Relief',
+      bmTerrainShort: 'Relief',
+      bmTerrainTitle: '16,200×8,100 high-resolution relief map (modern coastlines & borders)',
+      bmIceFull: 'Ice Age Coast',
+      bmIceShort: 'Ice Age',
+      bmIceTitle: 'Ice Age coastline map (coastlines c. 20,000 yrs ago – c. 5000 BCE)',
+      searchPlaceholder: 'Search regions, countries, cities, eras (e.g. Luoyang, Rome)',
+      searchAria: 'Search regions, countries, cities, eras',
+      toggleMarkers: 'Ice Age Sites',
+      toggleMarkersTitle: 'Show key Ice Age–c. 5000 BCE region markers',
+      toggleCities: 'Major Cities',
+      toggleCitiesTitle: 'Show the five major world cities of the selected era',
+      toggleBorders: 'Borders',
+      toggleBordersTitle: 'Show historical borders (polygons) for the selected era',
+      btnAbout: 'Sources',
+      mapAria: 'World map by era',
+      coordsInit: 'Lat · Lon',
+      loading: 'Loading…',
+      mTabbarAria: 'Expand or collapse map information',
+      mDescLabel: 'Period Guide',
+      mEventsLabel: 'Key Events',
+      sidebarAria: 'Era details and key events',
+      panelAria: 'Details of the selected region',
+      panelCloseAria: 'Close period guide',
+      eventsPanelAria: 'Key events',
+      eventsCloseAria: 'Close key events',
+      eventsTitle: '📌 Key Events',
+      eventsNote: 'Tap an event card to fly the map to its location. See the links on each card for sources.',
+      sliderAria: 'Era slider (100-year steps)',
+      sliderStart: '~20,000 yrs ago',
+      sliderEnd: '2020 CE',
+      stepLabel: 'Step',
+      stepAria: 'Select year step unit',
+      quickAria: 'Quick jump to era',
+      aboutTitle: 'Sources & Notes',
+      aboutCloseAria: 'Close',
+      langSwitchAria: 'Language'
+    }
+  };
+
+  function applyStaticI18n() {
+    var d = I18N[state.lang] || I18N.ko;
+    document.documentElement.lang = state.lang;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', d.metaDesc);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (d[k] != null) el.textContent = d[k];
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-placeholder]'), function (el) {
+      var k = el.getAttribute('data-i18n-placeholder');
+      if (d[k] != null) el.setAttribute('placeholder', d[k]);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-title]'), function (el) {
+      var k = el.getAttribute('data-i18n-title');
+      if (d[k] != null) el.setAttribute('title', d[k]);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-aria]'), function (el) {
+      var k = el.getAttribute('data-i18n-aria');
+      if (d[k] != null) el.setAttribute('aria-label', d[k]);
+    });
+    // 이동 단위 <option> 문구
+    if (els.stepUnit) {
+      Array.prototype.forEach.call(els.stepUnit.options, function (opt) {
+        var v = opt.value;
+        opt.textContent = isEn() ? (v + ' yr') : (v + '년');
+      });
+    }
+    // 출처·안내 모달 본문 (한국어/영어 블록)
+    var koBody = document.getElementById('about-body-ko');
+    var enBody = document.getElementById('about-body-en');
+    if (koBody) koBody.hidden = isEn();
+    if (enBody) enBody.hidden = !isEn();
+    // 언어 버튼 활성 표시
+    Array.prototype.forEach.call(document.querySelectorAll('.lang-btn'), function (b) {
+      var on = b.getAttribute('data-lang') === state.lang;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
 
   var els = {
     searchInput: $('search-input'),
@@ -154,9 +322,37 @@
 
   function fmtYear(y) {
     if (y == null || isNaN(y)) return '—';
+    if (isEn()) return formatEnYear(y);
     if (y < 0) return '기원전 ' + String(Math.abs(y)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '년';
     if (y === 1) return '기원후 1년';
     return y + '년';
+  }
+
+  // English date format:
+  //   -20000 → LGM · ~20,000 yrs ago ; y < -3500 → N yrs ago (2000 기준 환산) ;
+  //   -3500..-1 → N BCE ; 1 → 1 CE ; y >= 2 → N CE
+  function formatEnYear(y) {
+    y = Math.round(Number(y));
+    if (isNaN(y)) return '—';
+    if (y <= MIN_YEAR) return 'LGM · ~20,000 yrs ago';
+    if (y < -3500) return String(2000 - y).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' yrs ago';
+    if (y < 0) return String(-y) + ' BCE';
+    if (y === 1) return '1 CE';
+    return y + ' CE';
+  }
+
+  // 빠른 이동 버튼용 영문 간결 표기: LGM · 15k ago · 7k ago · 3500 BCE · 1 CE · 1500 · 2020
+  function formatEnShort(y) {
+    y = Math.round(Number(y));
+    if (y <= MIN_YEAR) return 'LGM';
+    if (y < -3500) {
+      var n = 2000 - y;
+      if (n % 1000 === 0) return (n / 1000) + 'k ago';
+      return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' yrs ago';
+    }
+    if (y < 0) return String(-y) + ' BCE';
+    if (y === 1) return '1 CE';
+    return String(y);
   }
 
   /* ---------------- 연도·이동 단위 유틸 ---------------- */
@@ -244,6 +440,12 @@
     return { year: y, idx: best, exact: false };
   }
 
+  function enEra(year) {
+    var b = state.en && state.en.eras && state.en.eras.by_year;
+    if (!b) return null;
+    return b[String(year)] || null;
+  }
+
   function buildViewEra(idx, year, exact) {
     var base = state.eras[idx];
     if (!base) return null;
@@ -254,6 +456,24 @@
     v.dataYear = base.year;   // 슬라이스·도시·별칭 데이터 기준 연도
     v.isApproxYear = !exact;
     if (v.cities_year == null) v.cities_year = base.year;
+    if (isEn()) {
+      var ee = enEra(base.year);
+      v.label = formatEnYear(year);
+      if (ee) {
+        v.title = ee.title || '';
+        v.note = ee.note || '';
+        v.approx_note = exact ? (ee.approx_note || '') : '';
+      }
+      if (!exact) {
+        v.year = year;
+        if (base.source === 'basemap-only' || base.source === 'ice-age-map') {
+          v.approx_note = 'No borders/cities data · nearest reference: ' + formatEnYear(base.year);
+        } else {
+          v.approx_note = 'Nearest border/city reference: ' + formatEnYear(base.year) + (ee && ee.approx_note ? ' · ' + ee.approx_note : '');
+        }
+      }
+      return v;
+    }
     if (!exact) {
       v.year = year;
       v.label = formatKoreanYear(year);
@@ -269,7 +489,7 @@
   function fmtLatLon(lat, lon) {
     var ns = lat >= 0 ? 'N' : 'S';
     var ew = lon >= 0 ? 'E' : 'W';
-    return '위도 ' + Math.abs(lat).toFixed(2) + '°' + ns + ' · 경도 ' + Math.abs(lon).toFixed(2) + '°' + ew;
+    return tr('위도 ', 'Lat ') + Math.abs(lat).toFixed(2) + '°' + ns + tr(' · 경도 ', ' · Lon ') + Math.abs(lon).toFixed(2) + '°' + ew;
   }
 
   function fmtCoordShort(lat, lon) {
@@ -317,10 +537,18 @@
   });
 
   map.attributionControl.setPrefix('Leaflet');
-  map.attributionControl.addAttribution(
-    '경계: <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> (CC BY 4.0) · ' +
-    '<a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (GPL-3.0)'
-  );
+  var MAP_ATTR_TEXT = null;
+  function updateMapAttribution() {
+    var txt = tr('경계: ', 'Borders: ') +
+      '<a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> (CC BY 4.0) · ' +
+      '<a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (GPL-3.0)';
+    if (MAP_ATTR_TEXT && MAP_ATTR_TEXT !== txt) {
+      try { map.attributionControl.removeAttribution(MAP_ATTR_TEXT); } catch (e) { /* ignore */ }
+    }
+    if (MAP_ATTR_TEXT !== txt) map.attributionControl.addAttribution(txt);
+    MAP_ATTR_TEXT = txt;
+  }
+  updateMapAttribution();
 
   L.control.zoom({ position: 'bottomleft' }).addTo(map);
 
@@ -352,13 +580,13 @@
   }
 
   // 고해상도 지형도: 16200×8100 원본을 512px WebP 타일 682장(z=0..4)으로 잘라 두었습니다.
-  var terrainLayer = makeWorldTileLayer('tiles/v3', 'terrain-tiles', '고해상도 지형도: 사용자 제작 16,200×8,100 지형도');
+  var terrainLayer = makeWorldTileLayer('tiles/v3', 'terrain-tiles', '');
 
   // 빙하기 해안선: 16,384×8,192 마스터(ETOPO 2022 60s −120m 해안선 + Batchelor 2019 · ICE-6G_C · ICE-7G_NA 빙상)를
   // 512px WebP 타일 682장(z=0..4)으로 잘라 두었습니다. (assets/ice-age-world.jpg는 축소본 대체용)
   var ICE_TILES_DIR = 'tiles/ice';
   var iceLayer = ICE_TILES_DIR
-    ? makeWorldTileLayer(ICE_TILES_DIR, 'ice-tiles', '빙하기 해안선: ETOPO 2022 60s · Batchelor 2019 · ICE-6G_C · ICE-7G_NA 기반 재구성')
+    ? makeWorldTileLayer(ICE_TILES_DIR, 'ice-tiles', '')
     : L.imageOverlay('assets/ice-age-world.jpg', [[-90, -180], [90, 180]], {
         pane: 'basemapPane',
         interactive: false,
@@ -366,16 +594,25 @@
         alt: '빙하기 해안선 세계 지형도'
       });
 
-  var BASEMAP_TEXT = {
-    terrain: {
-      badge: '배경 지도: 고해상도 지형도 활성 · 빙하기 해안선은 상단 버튼으로 전환',
-      toast: '고해상도 지형도로 전환했습니다.'
-    },
-    ice: {
-      badge: '배경 지도: 빙하기 해안선 활성 · 고해상도 지형도는 상단 버튼으로 전환',
-      toast: '빙하기 해안선 지도로 전환했습니다.'
+  function updateBasemapAttributions() {
+    terrainLayer.options.attribution = tr('고해상도 지형도: 사용자 제작 16,200×8,100 지형도', 'High-res relief: user-made 16,200×8,100 relief map');
+    if (iceLayer && iceLayer.options) {
+      iceLayer.options.attribution = tr('빙하기 해안선: ETOPO 2022 60s · Batchelor 2019 · ICE-6G_C · ICE-7G_NA 기반 재구성', 'Ice Age coastline: reconstructed from ETOPO 2022 60s · Batchelor 2019 · ICE-6G_C · ICE-7G_NA');
+      if (iceLayer.options.alt) iceLayer.options.alt = tr('빙하기 해안선 세계 지형도', 'Ice Age coastline world map');
     }
-  };
+  }
+  updateBasemapAttributions();
+
+  function basemapText(name) {
+    if (isEn()) {
+      return name === 'ice'
+        ? { badge: 'Base map: Ice Age Coast active · switch to High-Res Relief with the top button', toast: 'Switched to the Ice Age coastline map.' }
+        : { badge: 'Base map: High-Res Relief active · switch to Ice Age Coast with the top button', toast: 'Switched to the high-resolution relief map.' };
+    }
+    return name === 'ice'
+      ? { badge: '배경 지도: 빙하기 해안선 활성 · 고해상도 지형도는 상단 버튼으로 전환', toast: '빙하기 해안선 지도로 전환했습니다.' }
+      : { badge: '배경 지도: 고해상도 지형도 활성 · 빙하기 해안선은 상단 버튼으로 전환', toast: '고해상도 지형도로 전환했습니다.' };
+  }
 
   function updateBasemapUI() {
     var isTerrain = state.basemap === 'terrain';
@@ -387,7 +624,7 @@
       els.bmIce.classList.toggle('active', !isTerrain);
       els.bmIce.setAttribute('aria-pressed', !isTerrain ? 'true' : 'false');
     }
-    var txt = BASEMAP_TEXT[state.basemap];
+    var txt = basemapText(state.basemap);
     if (els.basemapBadge) els.basemapBadge.textContent = txt ? txt.badge : '';
     if (els.basemapBadge) els.basemapBadge.setAttribute('data-basemap', state.basemap);
     syncEraOverviewExtra();
@@ -395,7 +632,7 @@
 
   function setBasemap(name, opts) {
     opts = opts || {};
-    if (!BASEMAP_TEXT[name]) return;
+    if (name !== 'terrain' && name !== 'ice') return;
     var changed = state.basemap !== name;
     state.basemap = name;
     if (name === 'terrain') {
@@ -415,7 +652,7 @@
         if (state.markers[i].id === state.selectedMarkerId) { showMarkerPanel(state.markers[i]); break; }
       }
     }
-    if (opts.toast && changed) toast(BASEMAP_TEXT[name].toast);
+    if (opts.toast && changed) toast(basemapText(name).toast);
   }
 
   setBasemap('terrain');
@@ -470,6 +707,12 @@
     if (typeof updateCityLabelCollision === 'function') updateCityLabelCollision();
   }
 
+  function markerEnName(m) {
+    var b = state.en && state.en.markers && state.en.markers.by_id;
+    return (b && b[m.id] && b[m.id].name) || m.en || m.name;
+  }
+  function markerDisplayName(m) { return isEn() ? markerEnName(m) : m.name; }
+
   function renderMarkers() {
     markerLayer.clearLayers();
     markerObjs = {};
@@ -483,11 +726,11 @@
       });
       var mk = L.marker([m.lat, m.lon], {
         icon: icon,
-        title: m.name + ' (' + m.en + ')',
+        title: isEn() ? markerEnName(m) : (m.name + ' (' + m.en + ')'),
         riseOnHover: true,
         zIndexOffset: 500
       });
-      mk.bindTooltip(m.name, {
+      mk.bindTooltip(markerDisplayName(m), {
         permanent: true,
         direction: dir,
         offset: dir === 'left' ? [-8, 0] : dir === 'bottom' ? [0, 10] : [0, -10],
@@ -521,6 +764,8 @@
     });
   }
 
+  function cityDisplayName(c) { return isEn() ? (c.en || c.ko) : c.ko; }
+
   function renderCities(era) {
     cityLayer.clearLayers();
     state.cityItems = [];
@@ -536,12 +781,14 @@
       });
       var mk = L.marker([c.lat, c.lon], {
         icon: icon,
-        title: c.ko + ' (' + c.en + ')' + (c.pop_text ? ' · ' + c.pop_text : ''),
+        title: isEn()
+          ? c.en + (c.country_en ? ' · ' + c.country_en : '') + (c.pop ? ' · ' + tr('약 ', '~') + Number(c.pop).toLocaleString('en-US') : '')
+          : (c.ko + ' (' + c.en + ')' + (c.pop_text ? ' · ' + c.pop_text : '')),
         riseOnHover: true,
         zIndexOffset: 800,
         keyboard: true
       });
-      mk.bindTooltip(c.ko, {
+      mk.bindTooltip(cityDisplayName(c), {
         permanent: true,
         direction: 'right',
         offset: [7, 0],
@@ -569,7 +816,7 @@
       var el = tip && tip.getElement && tip.getElement();
       if (!el) return;
       var p = map.latLngToContainerPoint([it.city.lat, it.city.lon]);
-      var w = (String(it.city.ko).length * 10.5) + 14;
+      var w = (String(cityDisplayName(it.city)).length * (isEn() ? 7 : 10.5)) + 14;
       var rect = { x: p.x + 8, y: p.y - 8, w: w, h: 16 };
       var hit = placed.some(function (r) {
         return !(rect.x + rect.w < r.x || r.x + r.w < rect.x || rect.y + rect.h < r.y || r.y + r.h < rect.y);
@@ -586,6 +833,16 @@
     return (id && state.cityProfiles[id]) || null;
   }
 
+  function profileEnFor(id) {
+    var c = state.en && state.en.cityProfiles && state.en.cityProfiles.cities;
+    return (id && c && c[id]) || null;
+  }
+
+  function cityEnFor(id) {
+    var b = state.en && state.en.cities && state.en.cities.by_id;
+    return (id && b && b[id]) || null;
+  }
+
   function shortCityName(name) {
     var s = String(name == null ? '' : name).split(' (')[0].trim();
     return s.replace(/\s*·\s*/g, '·');
@@ -593,7 +850,7 @@
 
   function fmtRange(from, to) {
     if (from == null && to == null) return '';
-    if (to == null) return fmtYear(from) + ' ~ 현재';
+    if (to == null) return fmtYear(from) + tr(' ~ 현재', ' ~ present');
     if (from == null) return '~ ' + fmtYear(to);
     return fmtYear(from) + ' ~ ' + fmtYear(to);
   }
@@ -613,6 +870,17 @@
       if (historyMatchesYear(h, year)) return { idx: i, item: h, text: shortCityName(h.name) };
     }
     return null;
+  }
+
+  // EN 모드에서 도시명 이력 항목 (같은 인덱스의 영문 번역)
+  function historyEntryEn(profEn, idx) {
+    return (profEn && profEn.name_history && profEn.name_history[idx]) || null;
+  }
+
+  function historyDisplayName(profile, profEn, idx, koText) {
+    if (!isEn()) return koText;
+    var h = historyEntryEn(profEn, idx);
+    return h && h.name ? shortCityName(h.name) : koText;
   }
 
   function historyNameTokens(name) {
@@ -636,26 +904,31 @@
     return res;
   }
 
-  function cityHistoryTimelineHtml(profile, year) {
+  function cityHistoryTimelineHtml(profile, year, profEn) {
     if (!profile || !profile.name_history || !profile.name_history.length) return '';
     var cur = currentHistoryEntry(profile, year);
     var items = profile.name_history.map(function (h, i) {
       var isCur = !!(cur && cur.idx === i);
       var range = fmtRange(h.from, h.to);
+      var hEn = isEn() ? historyEntryEn(profEn, i) : null;
+      var period = hEn ? hEn.period : (h.period || '');
+      var name = hEn ? hEn.name : (h.name || '');
+      var note = hEn ? hEn.note : h.note;
       return '<li class="nt-item' + (isCur ? ' is-current' : '') + '" data-cur="' + (isCur ? '1' : '0') + '">' +
         '<div class="nt-rail"><span class="nt-dot"></span></div>' +
         '<div class="nt-body">' +
-          '<div class="nt-head"><span class="nt-period">' + escapeHtml(h.period || '') + '</span>' +
-            (isCur ? '<em class="nt-now">지금 보는 시대</em>' : '') + '</div>' +
-          '<div class="nt-name">' + escapeHtml(h.name || '') + '</div>' +
+          '<div class="nt-head"><span class="nt-period">' + escapeHtml(period) + '</span>' +
+            (isCur ? '<em class="nt-now">' + tr('지금 보는 시대', 'Current era') + '</em>' : '') + '</div>' +
+          '<div class="nt-name">' + escapeHtml(name) + '</div>' +
           (range ? '<div class="nt-years">' + escapeHtml(range) + '</div>' : '') +
-          (h.note ? '<div class="nt-note">' + escapeHtml(h.note) + '</div>' : '') +
+          (note ? '<div class="nt-note">' + escapeHtml(note) + '</div>' : '') +
         '</div>' +
       '</li>';
     }).join('');
+    var summary = (isEn() && profEn && profEn.summary) ? profEn.summary : (profile.summary || '');
     return '' +
-      '<div class="panel-sec-title">🏛 시대별 도시명 이력</div>' +
-      '<div class="city-history-summary">' + escapeHtml(profile.summary || '') + '</div>' +
+      '<div class="panel-sec-title">' + tr('🏛 시대별 도시명 이력', '🏛 City Name History') + '</div>' +
+      '<div class="city-history-summary">' + escapeHtml(summary) + '</div>' +
       '<ol class="name-timeline">' + items + '</ol>';
   }
 
@@ -664,23 +937,27 @@
     var chips = profile.aliases.map(function (a) {
       return '<span class="alias-chip">' + escapeHtml(a) + '</span>';
     }).join('');
-    return '<div class="panel-sec-title">검색 별칭</div><div class="panel-aliases">' + chips + '</div>';
+    return '<div class="panel-sec-title">' + tr('검색 별칭', 'Search aliases') + '</div><div class="panel-aliases">' + chips + '</div>';
   }
 
-  function citySourcesHtml(c, profile) {
+  function citySourcesHtml(c, profile, profEn, cityEn) {
     var html = '';
     var base = (c && c.sources) || [];
     if (base.length) {
-      html += '<div class="panel-sec-title">검증 출처 (인구 데이터)</div>' +
-        '<ul class="panel-sources">' + base.map(function (s) {
-          return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.label) + '</a></li>';
+      var baseLabels = (cityEn && cityEn.source_labels) || [];
+      html += '<div class="panel-sec-title">' + tr('검증 출처 (인구 데이터)', 'Verified sources (population data)') + '</div>' +
+        '<ul class="panel-sources">' + base.map(function (s, i) {
+          var lab = (isEn() && baseLabels[i]) || s.label;
+          return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(lab) + '</a></li>';
         }).join('') + '</ul>';
     }
     var extra = (profile && profile.sources) || [];
     if (extra.length) {
-      html += '<div class="panel-sec-title">도시명 이력 출처</div>' +
-        '<ul class="panel-sources history-sources">' + extra.map(function (s) {
-          return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.label) + '</a></li>';
+      var extraLabels = (profEn && profEn.source_labels) || [];
+      html += '<div class="panel-sec-title">' + tr('도시명 이력 출처', 'City name history sources') + '</div>' +
+        '<ul class="panel-sources history-sources">' + extra.map(function (s, i) {
+          var lab = (isEn() && extraLabels[i]) || s.label;
+          return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(lab) + '</a></li>';
         }).join('') + '</ul>';
     }
     return html;
@@ -695,14 +972,18 @@
     }
     if (!mk || !mk.bindPopup) return;
     var prof = cityProfileFor(c);
+    var profEn = isEn() ? profileEnFor(c.id) : null;
     var cur = prof ? currentHistoryEntry(prof, era.year) : null;
+    var curName = cur ? historyDisplayName(prof, profEn, cur.idx, cur.text) : '';
+    var hereName = cityDisplayName(c);
+    var summary = (isEn() && profEn && profEn.summary) ? profEn.summary : (prof ? prof.summary : '');
     var html = '<div class="city-pop">' +
       '<div class="cp-kicker">' + escapeHtml(era.label) + ' · ' + escapeHtml(era.title) + '</div>' +
-      '<div class="cp-title">' + escapeHtml(c.ko) + '<span class="cp-en">' + escapeHtml(c.en) + '</span></div>' +
-      (cur && cur.text && cur.text !== c.ko ? '<div class="cp-then">당시 이름 <strong>' + escapeHtml(cur.text) + '</strong></div>' : '') +
-      (prof ? '<div class="cp-hist"><span class="cp-hist-label">🏛 시대별 이름</span>' + escapeHtml(prof.summary) + '</div>' : '') +
-      '<div class="cp-hint">전체 이력과 출처는 오른쪽 상세 카드에서 볼 수 있습니다.</div>' +
-      '<button type="button" class="cp-more" data-city-id="' + escapeHtml(c.id || '') + '">상세 이력 보기 →</button>' +
+      '<div class="cp-title">' + escapeHtml(hereName) + '<span class="cp-en">' + escapeHtml(isEn() ? c.ko : c.en) + '</span></div>' +
+      (cur && curName && curName !== hereName ? '<div class="cp-then">' + tr('당시 이름 ', 'Name then ') + '<strong>' + escapeHtml(curName) + '</strong></div>' : '') +
+      (prof ? '<div class="cp-hist"><span class="cp-hist-label">' + tr('🏛 시대별 이름', '🏛 Name history') + '</span>' + escapeHtml(summary) + '</div>' : '') +
+      '<div class="cp-hint">' + tr('전체 이력과 출처는 오른쪽 상세 카드에서 볼 수 있습니다.', 'Full history and sources are in the detail panel on the right.') + '</div>' +
+      '<button type="button" class="cp-more" data-city-id="' + escapeHtml(c.id || '') + '">' + tr('상세 이력 보기 →', 'View full history →') + '</button>' +
       '</div>';
     mk.unbindPopup();
     mk.bindPopup(html, { className: 'city-detail-pop', maxWidth: 280, minWidth: 220, offset: [0, -2], autoPan: false, closeButton: true });
@@ -720,79 +1001,106 @@
   }
 
   function showCityPanel(c, era) {
-    var polityText;
-    if (c.polity && c.polity.ko) {
-      polityText = c.polity.ko + (c.polity.en && c.polity.en !== c.polity.ko ? ' (' + c.polity.en + ')' : '') + ' · 현대 ' + c.country_ko;
-    } else {
-      polityText = '경계 내 정치체 없음 · 현대 ' + c.country_ko;
-    }
+    var enMode = isEn();
+    var cEn = enMode ? cityEnFor(c.id) : null;
     var prof = cityProfileFor(c);
+    var profEn = enMode ? profileEnFor(c.id) : null;
     var cur = prof ? currentHistoryEntry(prof, era.year) : null;
+    var hereName = cityDisplayName(c);
+    var curName = cur ? historyDisplayName(prof, profEn, cur.idx, cur.text) : '';
+    var polityText;
+    var popDisp;
+    var descText;
+    if (enMode) {
+      if (c.polity && c.polity.en) {
+        polityText = c.polity.en + (c.country_en ? ' · modern ' + c.country_en : '');
+      } else {
+        polityText = 'No polity within borders' + (c.country_en ? ' · modern ' + c.country_en : '');
+      }
+      popDisp = (cEn && cEn.pop_text) || 'No record (early settlement)';
+      descText = (cEn && cEn.desc) || '';
+    } else {
+      if (c.polity && c.polity.ko) {
+        polityText = c.polity.ko + (c.polity.en && c.polity.en !== c.polity.ko ? ' (' + c.polity.en + ')' : '') + ' · 현대 ' + c.country_ko;
+      } else {
+        polityText = '경계 내 정치체 없음 · 현대 ' + c.country_ko;
+      }
+      popDisp = c.pop_text || '기록 없음 (초기 취락)';
+      descText = c.desc || '';
+    }
     var thenHtml = '';
     if (prof) {
-      if (cur && cur.text && cur.text !== c.ko) {
-        thenHtml = '<div class="panel-then">이 시대의 이름 <strong>' + escapeHtml(cur.text) + '</strong>' +
-          '<span class="panel-then-sub">현재 표기: ' + escapeHtml(c.ko) + '</span></div>';
+      if (cur && curName && curName !== hereName) {
+        thenHtml = '<div class="panel-then">' + tr('이 시대의 이름 ', 'Name in this era ') + '<strong>' + escapeHtml(curName) + '</strong>' +
+          '<span class="panel-then-sub">' + tr('현재 표기: ', 'Modern name: ') + escapeHtml(hereName) + '</span></div>';
       } else {
-        thenHtml = '<div class="panel-then">이 시대의 이름 <strong>' + escapeHtml(c.ko) + '</strong>' +
-          '<span class="panel-then-sub">시대별 변천은 아래 이력 참고</span></div>';
+        thenHtml = '<div class="panel-then">' + tr('이 시대의 이름 ', 'Name in this era ') + '<strong>' + escapeHtml(hereName) + '</strong>' +
+          '<span class="panel-then-sub">' + tr('시대별 변천은 아래 이력 참고', 'See the history below for changes over time') + '</span></div>';
       }
     }
     var html = '' +
-      '<div class="panel-kicker">시대별 주요 도시 · ' + escapeHtml(era.label) + ' ' + escapeHtml(era.title) + '</div>' +
+      '<div class="panel-kicker">' + tr('시대별 주요 도시 · ', 'Major City · ') + escapeHtml(era.label) + ' ' + escapeHtml(era.title) + '</div>' +
       '<div class="panel-title-row">' +
         '<span class="panel-swatch city-swatch"></span>' +
         '<div>' +
-          '<h2 class="panel-name">' + escapeHtml(c.ko) + '</h2>' +
-          '<div class="panel-en">' + escapeHtml(c.en) + '</div>' +
+          '<h2 class="panel-name">' + escapeHtml(hereName) + '</h2>' +
+          '<div class="panel-en">' + escapeHtml(enMode ? c.ko : c.en) + '</div>' +
         '</div>' +
       '</div>' +
       thenHtml +
       '<span class="panel-era">' + escapeHtml(era.label) + ' · ' + escapeHtml(era.title) + '</span>' +
       '<dl class="panel-meta">' +
-        '<dt>소속 정체/지역</dt><dd>' + escapeHtml(polityText) + '</dd>' +
-        '<dt>시대</dt><dd>' + escapeHtml(era.label) + ' (' + escapeHtml(era.title) + ')</dd>' +
-        '<dt>인구 추정</dt><dd>' + escapeHtml(c.pop_text || '기록 없음 (초기 취락)') + '</dd>' +
-        '<dt>위경도</dt><dd>' + escapeHtml(fmtLatLon(c.lat, c.lon)) + '</dd>' +
+        '<dt>' + tr('소속 정체/지역', 'Polity / region') + '</dt><dd>' + escapeHtml(polityText) + '</dd>' +
+        '<dt>' + tr('시대', 'Era') + '</dt><dd>' + escapeHtml(era.label) + ' (' + escapeHtml(era.title) + ')</dd>' +
+        '<dt>' + tr('인구 추정', 'Population (est.)') + '</dt><dd>' + escapeHtml(popDisp) + '</dd>' +
+        '<dt>' + tr('위경도', 'Coordinates') + '</dt><dd>' + escapeHtml(fmtLatLon(c.lat, c.lon)) + '</dd>' +
       '</dl>' +
-      '<p class="panel-desc">' + escapeHtml(c.desc || '') + '</p>' +
-      cityHistoryTimelineHtml(prof, era.year) +
+      '<p class="panel-desc">' + escapeHtml(descText) + '</p>' +
+      cityHistoryTimelineHtml(prof, era.year, profEn) +
       cityAliasesHtml(prof) +
-      citySourcesHtml(c, prof) +
-      '<p class="panel-note">※ 인구는 사료·연구에 따른 추정치이며 집계 기준이 시대와 자료마다 다릅니다. 도시 위치는 각 데이터셋이 제시한 좌표를 따랐습니다. 시대별 이름 이력은 주요 왕조·시대 구분을 요약한 것으로, 연대와 명칭은 사료에 따라 차이가 있을 수 있습니다.</p>' +
-      (era.source === 'approx-bc5000' ? '<p class="panel-note">※ 이 시대는 별도 경계·도시 자료가 없어 근접 기준 시점(기원전 5,000년)의 슬라이스·도시 정보를 참고용으로 표시합니다.</p>' : '');
-    openPanel(html, 'city', c.ko);
+      citySourcesHtml(c, prof, profEn, cEn) +
+      '<p class="panel-note">' + tr('※ 인구는 사료·연구에 따른 추정치이며 집계 기준이 시대와 자료마다 다릅니다. 도시 위치는 각 데이터셋이 제시한 좌표를 따랐습니다. 시대별 이름 이력은 주요 왕조·시대 구분을 요약한 것으로, 연대와 명칭은 사료에 따라 차이가 있을 수 있습니다.', '※ Population figures are estimates from historical sources and studies, and the counting basis differs by era and dataset. City locations follow the coordinates given by each dataset. The name history summarizes major dynasties and periods; dates and names may vary between sources.') + '</p>' +
+      (era.source === 'approx-bc5000' ? '<p class="panel-note">' + tr('※ 이 시대는 별도 경계·도시 자료가 없어 근접 기준 시점(기원전 5,000년)의 슬라이스·도시 정보를 참고용으로 표시합니다.', '※ This period has no dedicated border/city dataset, so slice and city data from the nearest reference point (5000 BCE) are shown for reference.') + '</p>' : '');
+    openPanel(html, 'city', hereName);
     updateHash('');
   }
 
   // 시대별 상위 5개 도시 자료에 없는 참고 도시(서울·평양·개성·경주 등) 상세 카드
   function showExtraCityPanel(profile, opts) {
     opts = opts || {};
+    var enMode = isEn();
+    var profEn = enMode ? profileEnFor(profile.id) : null;
     var era = state.viewEra || state.eras[state.eraIndex];
     var year = era ? era.year : null;
     var cur = year != null ? currentHistoryEntry(profile, year) : null;
-    var thenHtml = '<div class="panel-then">' + (cur && cur.text ? '지금 보는 시대의 이름 <strong>' + escapeHtml(cur.text) + '</strong>' : '시대별 이름 이력은 아래 참고') + '</div>';
+    var curName = cur ? historyDisplayName(profile, profEn, cur.idx, cur.text) : '';
+    var thenHtml = '<div class="panel-then">' + (curName
+      ? tr('지금 보는 시대의 이름 ', 'Name in this era ') + '<strong>' + escapeHtml(curName) + '</strong>'
+      : tr('시대별 이름 이력은 아래 참고', 'See the name history below')) + '</div>';
+    var noteText = enMode ? ((profEn && profEn.note) || '') : (profile.note || '');
+    var hereName = enMode ? profile.en : profile.ko;
+    var altName = enMode ? profile.ko : profile.en;
     var html = '' +
-      '<div class="panel-kicker">참고 도시 · 시대별 도시명 이력</div>' +
+      '<div class="panel-kicker">' + tr('참고 도시 · 시대별 도시명 이력', 'Reference City · City Name History') + '</div>' +
       '<div class="panel-title-row">' +
         '<span class="panel-swatch city-swatch"></span>' +
         '<div>' +
-          '<h2 class="panel-name">' + escapeHtml(profile.ko) + '</h2>' +
-          '<div class="panel-en">' + escapeHtml(profile.en) + '</div>' +
+          '<h2 class="panel-name">' + escapeHtml(hereName) + '</h2>' +
+          '<div class="panel-en">' + escapeHtml(altName) + '</div>' +
         '</div>' +
       '</div>' +
       thenHtml +
       (era ? '<span class="panel-era">' + escapeHtml(era.label) + ' · ' + escapeHtml(era.title) + '</span>' : '') +
       '<dl class="panel-meta">' +
-        '<dt>위치</dt><dd>' + escapeHtml(fmtLatLon(profile.lat, profile.lon)) + '</dd>' +
-        '<dt>현대</dt><dd>' + escapeHtml(profile.ko) + ' (' + escapeHtml(profile.en) + ')</dd>' +
+        '<dt>' + tr('위치', 'Location') + '</dt><dd>' + escapeHtml(fmtLatLon(profile.lat, profile.lon)) + '</dd>' +
+        '<dt>' + tr('현대', 'Modern') + '</dt><dd>' + escapeHtml(hereName) + ' (' + escapeHtml(altName) + ')</dd>' +
       '</dl>' +
-      (profile.note ? '<p class="panel-note extra-city-note">※ ' + escapeHtml(profile.note) + '</p>' : '') +
-      cityHistoryTimelineHtml(profile, year) +
+      (noteText ? '<p class="panel-note extra-city-note">※ ' + escapeHtml(noteText) + '</p>' : '') +
+      cityHistoryTimelineHtml(profile, year, profEn) +
       cityAliasesHtml(profile) +
-      citySourcesHtml(null, profile) +
-      '<p class="panel-note">※ 시대별 이름 이력은 주요 왕조·시대 구분을 요약한 것으로, 연대와 명칭은 사료에 따라 차이가 있을 수 있습니다.</p>';
-    openPanel(html, 'city', profile.ko);
+      citySourcesHtml(null, profile, profEn, null) +
+      '<p class="panel-note">' + tr('※ 시대별 이름 이력은 주요 왕조·시대 구분을 요약한 것으로, 연대와 명칭은 사료에 따라 차이가 있을 수 있습니다.', '※ The name history summarizes major dynasties and periods; dates and names may vary between sources.') + '</p>';
+    openPanel(html, 'city', hereName);
     updateHash('');
     if (opts.fly) map.flyTo([profile.lat, profile.lon], profile.zoom || 4.5, { duration: 0.8 });
   }
@@ -816,12 +1124,12 @@
   function updateStepUnitUI() {
     var unit = state.stepUnit;
     if (els.prevEra) {
-      els.prevEra.textContent = '◀ ' + unit + '년';
-      els.prevEra.setAttribute('aria-label', unit + '년 이전 시대로 이동');
+      els.prevEra.textContent = isEn() ? '◀ ' + unit + ' yr' : '◀ ' + unit + '년';
+      els.prevEra.setAttribute('aria-label', isEn() ? 'Move back ' + unit + ' yr' : unit + '년 이전 시대로 이동');
     }
     if (els.nextEra) {
-      els.nextEra.textContent = unit + '년 ▶';
-      els.nextEra.setAttribute('aria-label', unit + '년 다음 시대로 이동');
+      els.nextEra.textContent = isEn() ? unit + ' yr ▶' : unit + '년 ▶';
+      els.nextEra.setAttribute('aria-label', isEn() ? 'Move forward ' + unit + ' yr' : unit + '년 다음 시대로 이동');
     }
     if (els.stepUnit && els.stepUnit.value !== String(unit)) els.stepUnit.value = String(unit);
   }
@@ -854,7 +1162,17 @@
       }
     }
     var note = era.note || '';
-    if (era.source !== 'ice-age-map') {
+    if (isEn()) {
+      if (era.source !== 'ice-age-map') {
+        if (state.basemap === 'ice') {
+          note += ' Background ice sheets and coastlines (orange / dark grey) reflect c. 20,000 yrs ago – c. 5000 BCE.';
+        } else {
+          note += ' Background: high-resolution modern relief. Switch to the Ice Age coastline map with the "Ice Age Coast" button above.';
+        }
+      } else if (state.basemap === 'terrain') {
+        note += ' Current background: modern relief map. The reconstructed Ice Age coastline (dashed ice sheets, orange land, dark-grey sea) is available via the "Ice Age Coast" button above.';
+      }
+    } else if (era.source !== 'ice-age-map') {
       if (state.basemap === 'ice') {
         note += ' 배경 지도의 빙상·빙하기 해안선(주황·진회색)은 약 2만 년 전~기원전 5000년경 기준입니다.';
       } else {
@@ -872,7 +1190,7 @@
     els.prevEra.disabled = state.currentYear <= MIN_YEAR;
     els.nextEra.disabled = state.currentYear >= MAX_YEAR;
     updateStepUnitUI();
-    document.title = (era.label + (era.title ? ' ' + era.title : '')) + ' · 🌍 시대별 세계 지도 탐색';
+    document.title = (era.label + (era.title ? ' ' + era.title : '')) + I18N[state.lang].docTitleSuffix;
   }
 
   function koreanAliasFor(name, year) {
@@ -895,6 +1213,24 @@
     if (!era) return;
     var cityYear = era.cities_year != null ? era.cities_year : era.year;
     var cityN = ((state.cities && state.cities.by_year && state.cities.by_year[String(cityYear)]) || []).length;
+    if (isEn()) {
+      var cityTxtEn = cityN ? ' · Major cities: ' + cityN : '';
+      if (era.source === 'cliopatria') {
+        els.badgeCount.textContent = 'Polity borders: ' + n + cityTxtEn + ' · Click a border for details';
+      } else if (era.source === 'historical-basemaps') {
+        els.badgeCount.textContent = 'Cultural regions / groups: ' + n + ' (historical-basemaps)' + cityTxtEn + ' · Click for details';
+      } else if (era.source === 'approx-bc5000') {
+        els.badgeCount.textContent = 'Cultural regions / groups: ' + n + ' (nearest reference: 5000 BCE)' + cityTxtEn + ' · No dataset for this period; the 5000 BCE slice is shown for reference';
+      } else if (era.source === 'basemap-only') {
+        els.badgeCount.textContent = 'No polity borders or city data · View with the base map and Ice Age site pins';
+      } else if (era.source === 'ice-age-map') {
+        els.badgeCount.textContent = 'Tap one of the ' + state.markers.length + ' pins for details';
+      } else {
+        els.badgeCount.textContent = '';
+      }
+      syncEraOverviewExtra();
+      return;
+    }
     var cityTxt = cityN ? ' · 주요 도시 ' + cityN + '곳' : '';
     if (era.source === 'cliopatria') {
       els.badgeCount.textContent = '이 시대 정치체 경계 ' + n + '개' + cityTxt + ' · 경계를 클릭하면 상세 정보가 열립니다';
@@ -973,10 +1309,15 @@
         onEachFeature: function (feature, lyr) {
           var p = feature.properties || {};
           if (p.name) {
-            var koTip = koreanNameFor(p, era.dataYear != null ? era.dataYear : era.year);
-            var tipHtml = '<span class="tip-ko">' + escapeHtml(koTip) + '</span>';
-            if (p.name && p.name !== koTip) {
-              tipHtml += ' <span class="tip-en">' + escapeHtml(p.name) + '</span>';
+            var tipHtml;
+            if (isEn()) {
+              tipHtml = '<span class="tip-ko">' + escapeHtml(p.name) + '</span>';
+            } else {
+              var koTip = koreanNameFor(p, era.dataYear != null ? era.dataYear : era.year);
+              tipHtml = '<span class="tip-ko">' + escapeHtml(koTip) + '</span>';
+              if (p.name && p.name !== koTip) {
+                tipHtml += ' <span class="tip-en">' + escapeHtml(p.name) + '</span>';
+              }
             }
             lyr.bindTooltip(tipHtml, { sticky: true, className: 'poly-tip', direction: 'auto' });
           }
@@ -1005,7 +1346,7 @@
       }
     }).catch(function (err) {
       if (token !== state.loadToken) return;
-      toast('경계 데이터를 불러오지 못했습니다: ' + err.message);
+      toast(tr('경계 데이터를 불러오지 못했습니다: ', 'Failed to load border data: ') + err.message);
     }).then(function () {
       if (token === state.loadToken) showLoading(false);
     });
@@ -1017,6 +1358,7 @@
     var r = resolveYear(rawYear);
     state.currentYear = r.year;
     state.eraIndex = r.idx;
+    state.viewExact = r.exact;
     state.viewEra = buildViewEra(r.idx, r.year, r.exact);
     map.closePopup();
     clearSelection();
@@ -1045,6 +1387,21 @@
   }
 
   function typeLabel(raw, source, typeKo) {
+    if (isEn()) {
+      var te = String(raw || '').trim();
+      if (!te) return source === 'historical-basemaps' ? 'Cultural region (type not listed)' : 'Polity';
+      var mapEn = {
+        'POLITY': 'Polity (state, city-state, tribal confederation, etc.)',
+        'RELATION': 'Relation (alliance, dependency)',
+        'culture': 'Cultural region',
+        'state society': 'State society',
+        'kingdoms': 'Kingdom',
+        'complex farming society / chiefdom': 'Complex farming society / chiefdom',
+        'Hunter-Foragers': 'Hunter-gatherer group',
+        'hunter-gatherers': 'Hunter-gatherer group'
+      };
+      return mapEn[te] || te;
+    }
     if (typeKo) return typeKo;
     var t = String(raw || '').trim();
     if (!t) return source === 'historical-basemaps' ? '문화권 (유형 미표기)' : '정치체';
@@ -1062,24 +1419,28 @@
   }
 
   function precisionLabel(p) {
-    if (p === 1) return '근사 경계';
-    if (p === 2) return '중간 정밀도';
-    if (p === 3) return '비교적 정밀';
+    if (p === 1) return tr('근사 경계', 'approximate border');
+    if (p === 2) return tr('중간 정밀도', 'medium precision');
+    if (p === 3) return tr('비교적 정밀', 'relatively precise');
     return '';
   }
 
   function showEraOverview() {
     var era = state.viewEra || state.eras[state.eraIndex];
     if (!era || !els.panelBody) return;
+    var hint = tr(
+      '지도에서 지역 경계·도시·빙하기 핀을 클릭하면 상세 정보가 이곳에 표시됩니다. <strong>📌 주요 사건</strong> 카드를 누르면 관련 지역으로 지도가 이동합니다.',
+      'Click a border, city or Ice Age pin on the map to see details here. Click a <strong>📌 Key Events</strong> card to fly the map to its location.'
+    );
     var html = '' +
-      '<div class="panel-kicker">현재 연대</div>' +
+      '<div class="panel-kicker">' + tr('현재 연대', 'Current Era') + '</div>' +
       '<span class="era-overview-label">' + escapeHtml(era.label) + '</span>' +
       (era.title ? '<h2 class="era-overview-title">' + escapeHtml(era.title) + '</h2>' : '') +
       '<p class="era-overview-note">' + escapeHtml(era.note || '') + '</p>' +
       (era.approx_note ? '<p class="panel-note">※ ' + escapeHtml(era.approx_note) + '</p>' : '') +
       '<div id="era-overview-extra" class="era-overview-extra"></div>' +
       '<div id="era-guide" class="era-guide"></div>' +
-      '<p class="panel-hint">지도에서 지역 경계·도시·빙하기 핀을 클릭하면 상세 정보가 이곳에 표시됩니다. <strong>📌 주요 사건</strong> 카드를 누르면 관련 지역으로 지도가 이동합니다.</p>';
+      '<p class="panel-hint">' + hint + '</p>';
     els.panelBody.innerHTML = html;
     els.panel.setAttribute('data-kind', 'era');
     els.panel.scrollTop = 0;
@@ -1098,6 +1459,16 @@
     return null;
   }
 
+  function guideEnFor(id) {
+    var g = state.en && state.en.eraGuides && state.en.eraGuides.guides;
+    return (g && g[id]) || null;
+  }
+
+  function regionalEnFor(id) {
+    var g = state.en && state.en.eraGuides && state.en.eraGuides.regional_notes;
+    return (g && g[id]) || null;
+  }
+
   function regionalNotesForYear(year) {
     var list = state.regionalNotes || [];
     var active = [];
@@ -1112,63 +1483,69 @@
     return active.slice(0, 5);
   }
 
-  function guideSourceLinks(sources) {
+  function guideSourceLinks(sources, labelsEn) {
     if (!sources || !sources.length) return '';
-    return sources.map(function (s) {
-      return '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener" title="' + escapeHtml(s.label) + '">' + escapeHtml(s.label) + ' ↗</a>';
+    return sources.map(function (s, i) {
+      var lab = (isEn() && labelsEn && labelsEn[i]) || s.label;
+      return '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener" title="' + escapeHtml(lab) + '">' + escapeHtml(lab) + ' ↗</a>';
     }).join('<span class="guide-src-sep"> · </span>');
   }
 
   function buildEraGuideHtml(year) {
     var guide = guideForYear(year);
     if (!guide) return '';
-    var eventsHtml = (guide.events || []).map(function (ev) {
+    var gEn = isEn() ? guideEnFor(guide.id) : null;
+    var g = gEn || guide;
+    var eventsHtml = (g.events || []).map(function (ev) {
       return '<li>' + escapeHtml(ev) + '</li>';
     }).join('');
     var html = '' +
       '<div class="era-guide-head">' +
-        '<span class="era-guide-kicker">시대 특징</span>' +
-        '<span class="era-guide-range">' + escapeHtml(guide.range_label || '') + '</span>' +
+        '<span class="era-guide-kicker">' + tr('시대 특징', 'Period Highlights') + '</span>' +
+        '<span class="era-guide-range">' + escapeHtml(g.range_label || '') + '</span>' +
       '</div>' +
-      '<div class="era-guide-title">' + escapeHtml(guide.title || '') + '</div>' +
+      '<div class="era-guide-title">' + escapeHtml(g.title || '') + '</div>' +
       '<section class="guide-block">' +
-        '<h3 class="guide-h">🏛 정치·사회 형태</h3>' +
-        '<p class="guide-p">' + escapeHtml(guide.politics || '') + '</p>' +
+        '<h3 class="guide-h">' + tr('🏛 정치·사회 형태', '🏛 Politics &amp; Society') + '</h3>' +
+        '<p class="guide-p">' + escapeHtml(g.politics || '') + '</p>' +
       '</section>' +
       '<section class="guide-block">' +
-        '<h3 class="guide-h">📚 사상·문화</h3>' +
-        '<p class="guide-p">' + escapeHtml(guide.culture || '') + '</p>' +
+        '<h3 class="guide-h">' + tr('📚 사상·문화', '📚 Ideas &amp; Culture') + '</h3>' +
+        '<p class="guide-p">' + escapeHtml(g.culture || '') + '</p>' +
       '</section>' +
       '<section class="guide-block">' +
-        '<h3 class="guide-h">⚡ 대표 사건</h3>' +
+        '<h3 class="guide-h">' + tr('⚡ 대표 사건', '⚡ Key Developments') + '</h3>' +
         '<ul class="guide-events">' + eventsHtml + '</ul>' +
       '</section>';
 
     var regions = regionalNotesForYear(year);
     if (regions.length) {
       var cards = regions.map(function (n, idx) {
-        var evs = (n.events || []).map(function (ev) {
+        var nEn = isEn() ? regionalEnFor(n.id) : null;
+        var r = nEn || n;
+        var evs = (r.events || []).map(function (ev) {
           return '<li>' + escapeHtml(ev) + '</li>';
         }).join('');
+        var regionName = r.region ? escapeHtml(r.region) + ' · ' : '';
         return '<details class="region-card"' + (idx === 0 ? ' open' : '') + '>' +
           '<summary class="region-summary">' +
-            '<span class="region-title"><span class="region-name">' + escapeHtml(n.region) + ' · </span>' + escapeHtml(n.title) + '</span>' +
-            '<span class="region-range">' + escapeHtml(n.range_label || '') + '</span>' +
+            '<span class="region-title"><span class="region-name">' + regionName + '</span>' + escapeHtml(r.title) + '</span>' +
+            '<span class="region-range">' + escapeHtml(r.range_label || '') + '</span>' +
           '</summary>' +
           '<div class="region-body">' +
-            '<p class="region-line"><span class="region-tag">🏛 정치</span>' + escapeHtml(n.politics || '') + '</p>' +
-            '<p class="region-line"><span class="region-tag">📚 문화</span>' + escapeHtml(n.culture || '') + '</p>' +
+            '<p class="region-line"><span class="region-tag">' + tr('🏛 정치', '🏛 Politics') + '</span>' + escapeHtml(r.politics || '') + '</p>' +
+            '<p class="region-line"><span class="region-tag">' + tr('📚 문화', '📚 Culture') + '</span>' + escapeHtml(r.culture || '') + '</p>' +
             '<ul class="region-events">' + evs + '</ul>' +
-            '<div class="region-sources">' + guideSourceLinks(n.sources) + '</div>' +
+            '<div class="region-sources">' + guideSourceLinks(n.sources, nEn && nEn.source_labels) + '</div>' +
           '</div>' +
         '</details>';
       }).join('');
       html += '<section class="guide-block guide-regions">' +
-        '<h3 class="guide-h">🌏 이 시기 주요 지역 흐름</h3>' +
+        '<h3 class="guide-h">' + tr('🌏 이 시기 주요 지역 흐름', '🌏 Regional Highlights in This Period') + '</h3>' +
         '<div class="region-cards">' + cards + '</div>' +
       '</section>';
     }
-    html += '<div class="guide-sources"><span class="guide-src-label">출처</span>' + guideSourceLinks(guide.sources) + '</div>';
+    html += '<div class="guide-sources"><span class="guide-src-label">' + tr('출처', 'Sources') + '</span>' + guideSourceLinks(guide.sources, gEn && gEn.source_labels) + '</div>';
     return html;
   }
 
@@ -1233,6 +1610,11 @@
     return selectEventsForYear(state.currentYear);
   }
 
+  function eventEnFor(id) {
+    var m = state.en && state.en.events && state.en.events.events;
+    return (id && m && m[id]) || null;
+  }
+
   function renderEvents(era) {
     if (!els.eventsList) return;
     era = era || state.viewEra || state.eras[state.eraIndex];
@@ -1243,16 +1625,21 @@
     }
     els.eventsList.innerHTML = picked.map(function (ev) {
       var clickable = ev.lat != null && ev.lon != null;
-      var sources = (ev.sources || []).map(function (s) {
-        var fullLabel = s.label || '';
+      var eEn = isEn() ? eventEnFor(ev.id) : null;
+      var dateTxt = eEn ? eEn.date : ev.date;
+      var titleTxt = eEn ? eEn.title : ev.title;
+      var summaryTxt = eEn ? eEn.summary : ev.summary;
+      var srcLabels = (eEn && eEn.source_labels) || [];
+      var sources = (ev.sources || []).map(function (s, i) {
+        var fullLabel = (isEn() && srcLabels[i]) || s.label || '';
         var shortLabel = fullLabel.split(' — ')[0] || fullLabel;
         return '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener" title="' + escapeHtml(fullLabel) + '">' + escapeHtml(shortLabel) + ' ↗</a>';
       }).join('');
       return '<li class="event-card' + (clickable ? ' is-clickable' : '') + '" data-id="' + escapeHtml(ev.id) + '"' +
         (clickable ? ' data-lat="' + ev.lat + '" data-lon="' + ev.lon + '" data-zoom="' + (ev.zoom || 4) + '" tabindex="0"' : '') + '>' +
-        '<div class="event-top"><span class="event-badge">' + escapeHtml(ev.date) + '</span></div>' +
-        '<h3 class="event-title">' + escapeHtml(ev.title) + '</h3>' +
-        '<p class="event-summary">' + escapeHtml(ev.summary) + '</p>' +
+        '<div class="event-top"><span class="event-badge">' + escapeHtml(dateTxt) + '</span></div>' +
+        '<h3 class="event-title">' + escapeHtml(titleTxt) + '</h3>' +
+        '<p class="event-summary">' + escapeHtml(summaryTxt) + '</p>' +
         '<div class="event-sources">' + sources + '</div>' +
       '</li>';
     }).join('');
@@ -1290,6 +1677,16 @@
     });
   }
 
+  function polyNoteEn(note) {
+    var n = state.en && state.en.poly && state.en.poly.notes;
+    return (n && n[note]) || note;
+  }
+
+  function polyLabelEn(label) {
+    var l = state.en && state.en.poly && state.en.poly.source_labels;
+    return (l && l[label]) || label;
+  }
+
   function selectFeature(layer, feature, opts) {
     opts = opts || {};
     ensureBordersVisible();
@@ -1310,12 +1707,90 @@
 
     var hue = hueOf(p.name || '');
     var swatch = 'hsl(' + hue + ', 48%, 46%)';
+    var enMode = isEn();
     var koName = koreanNameFor(p, era.dataYear != null ? era.dataYear : era.year);
     var enName = p.name || '';
+    var unnamed = tr('이름 없는 영역', 'Unnamed area');
+    var mainName = enMode ? (enName || unnamed) : (koName || unnamed);
+    var subName = enMode ? (koName && enName && koName !== enName ? koName : '') : (enName && enName !== koName ? enName : '');
 
     var period;
     var desc;
     var sources = [];
+    var dataSource;
+    var html;
+
+    if (enMode) {
+      if (era.source === 'historical-basemaps') {
+        period = era.label + ' reference';
+        desc = 'A cultural region or group area shown in the historical-basemaps ' + era.label + ' slice. ' +
+          'This dataset is a work in progress; borders are simplified approximations of scholarly estimates.';
+        if (precisionLabel(p.precision)) desc += ' (Border precision: ' + precisionLabel(p.precision) + '.)';
+        sources.push(SOURCE_HB);
+      } else if (era.source === 'approx-bc5000') {
+        period = 'Nearest reference: 5000 BCE';
+        desc = 'No dedicated border dataset exists for this period, so the 5000 BCE (Neolithic) historical-basemaps slice is shown for reference. ' +
+          'Borders are simplified approximations of scholarly estimates and differ from the actual borders of the period shown.';
+        sources.push(SOURCE_HB);
+      } else if (p.note) {
+        period = fmtYear(p.from) + ' ~ ' + fmtYear(p.to);
+        desc = polyNoteEn(p.note);
+        if (Array.isArray(p.sources) && p.sources.length) {
+          sources = p.sources.map(function (s) { return { label: polyLabelEn(s.label), url: s.url }; });
+        } else {
+          sources.push(SOURCE_CLIO);
+          sources.push(SOURCE_CLIO.paper);
+        }
+      } else {
+        period = fmtYear(p.from) + ' ~ ' + fmtYear(p.to);
+        if (p.type === 'RELATION') {
+          desc = 'A relation area in the Cliopatria (Seshat Global History Databank) ' + era.label + ' snapshot, representing an alliance or dependency between two polities. ' +
+            'Borders are simplified approximations of one interpretation among several.';
+        } else {
+          desc = 'A polity area in the Cliopatria (Seshat Global History Databank) ' + era.label + ' snapshot. ' +
+            'Borders are simplified approximations of historians\u2019 interpretations and may differ from actual rule.';
+        }
+        sources.push(SOURCE_CLIO);
+        sources.push(SOURCE_CLIO.paper);
+      }
+      dataSource = (era.source === 'historical-basemaps')
+        ? 'historical-basemaps (GPL-3.0)'
+        : (era.source === 'approx-bc5000'
+          ? 'historical-basemaps 5000 BCE slice reused (GPL-3.0)'
+          : (p.note ? 'Scholarly approximate border (based on institutional sources)' : 'Cliopatria (CC BY 4.0)'));
+
+      html = '' +
+        '<div class="panel-kicker">' + tr('선택한 역사 경계 · ', 'Selected Historical Border · ') + escapeHtml(era.label) + ' ' + escapeHtml(era.title) + '</div>' +
+        '<div class="panel-title-row">' +
+          '<span class="panel-swatch" style="background:' + swatch + '"></span>' +
+          '<div>' +
+            '<h2 class="panel-name">' + escapeHtml(mainName) + '</h2>' +
+            (subName ? '<div class="panel-en">' + escapeHtml(subName) + '</div>' : '') +
+          '</div>' +
+        '</div>' +
+        '<span class="panel-era">' + escapeHtml(era.label) + ' · ' + escapeHtml(era.title) + '</span>' +
+        '<dl class="panel-meta">' +
+          '<dt>Type</dt><dd>' + escapeHtml(typeLabel(p.type, era.source, p.type_ko)) + '</dd>' +
+          '<dt>Period</dt><dd>' + escapeHtml(period) + '</dd>' +
+          '<dt>Center</dt><dd>' + escapeHtml(fmtLatLon(lat, lon)) + '</dd>' +
+          '<dt>Data</dt><dd>' + escapeHtml(dataSource) + '</dd>' +
+        '</dl>' +
+        '<p class="panel-desc">' + escapeHtml(desc) + '</p>' +
+        '<div class="panel-sec-title">Sources</div>' +
+        '<ul class="panel-sources">' +
+          sources.map(function (s) {
+            return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.label) + '</a></li>';
+          }).join('') +
+        '</ul>' +
+        '<p class="panel-note">※ Historical borders are approximate references with no legal force. Click any spot to see its latitude and longitude at the bottom left.</p>';
+      openPanel(html, 'feature', mainName);
+      updateHash(p.name || '');
+      if (opts.fly) {
+        var z = opts.zoom || Math.max(map.getZoom(), 4);
+        map.flyTo([lat, lon], z, { duration: 0.75 });
+      }
+      return;
+    }
 
     if (era.source === 'historical-basemaps') {
       period = era.label + ' 기준';
@@ -1351,7 +1826,7 @@
       sources.push(SOURCE_CLIO.paper);
     }
 
-    var html = '' +
+    html = '' +
       '<div class="panel-kicker">선택한 역사 경계 · ' + escapeHtml(era.label) + ' ' + escapeHtml(era.title) + '</div>' +
       '<div class="panel-title-row">' +
         '<span class="panel-swatch" style="background:' + swatch + '"></span>' +
@@ -1380,41 +1855,53 @@
     updateHash(p.name || '');
 
     if (opts.fly) {
-      var z = opts.zoom || Math.max(map.getZoom(), 4);
-      map.flyTo([lat, lon], z, { duration: 0.75 });
+      var zk = opts.zoom || Math.max(map.getZoom(), 4);
+      map.flyTo([lat, lon], zk, { duration: 0.75 });
     }
   }
 
   function showMarkerPanel(m) {
     var idx = getEraIndexByYear(m.year);
     var era = idx >= 0 ? state.eras[idx] : null;
+    var enMode = isEn();
+    var mEn = enMode && state.en && state.en.markers && state.en.markers.by_id ? state.en.markers.by_id[m.id] : null;
+    var mainName = enMode ? markerEnName(m) : m.name;
+    var subName = enMode ? m.name : m.en;
+    var descText = (mEn && mEn.desc) || m.desc;
+    var labelsEn = (mEn && mEn.source_labels) || [];
+    var eraText = era ? (isEn() && enEra(era.year) ? formatEnYear(era.year) + ' (' + (enEra(era.year).title || '') + ')' : escapeHtml(era.label) + ' (' + escapeHtml(era.title) + ')') : '—';
+    var basemapHint;
+    if (state.basemap === 'terrain') {
+      basemapHint = tr('<div class="panel-basemap-hint">이 지역의 빙하기 해안선·육교는 <strong>빙하기 해안선 지도</strong>에서 더 잘 보입니다. <button type="button" class="link-btn" id="panel-switch-ice">빙하기 해안선 지도로 보기</button></div>',
+        '<div class="panel-basemap-hint">The Ice Age coastline and land bridges of this region are clearer on the <strong>Ice Age coastline map</strong>. <button type="button" class="link-btn" id="panel-switch-ice">View on the Ice Age Coast map</button></div>');
+    } else {
+      basemapHint = tr('<div class="panel-basemap-hint is-ice">지금 배경: <strong>빙하기 해안선 지도</strong></div>', '<div class="panel-basemap-hint is-ice">Current background: <strong>Ice Age coastline map</strong></div>');
+    }
     var html = '' +
-      '<div class="panel-kicker">빙하기·고대 핵심 지역</div>' +
+      '<div class="panel-kicker">' + tr('빙하기·고대 핵심 지역', 'Ice Age &amp; Ancient Key Site') + '</div>' +
       '<div class="panel-title-row">' +
         '<span class="panel-swatch" style="background:#d97706"></span>' +
         '<div>' +
-          '<h2 class="panel-name">' + escapeHtml(m.name) + '</h2>' +
-          '<div class="panel-en">' + escapeHtml(m.en) + '</div>' +
+          '<h2 class="panel-name">' + escapeHtml(mainName) + '</h2>' +
+          (subName && subName !== mainName ? '<div class="panel-en">' + escapeHtml(subName) + '</div>' : '') +
         '</div>' +
       '</div>' +
-      (era ? '<span class="panel-era">' + escapeHtml(era.label) + ' · ' + escapeHtml(era.title) + '</span>' : '') +
+      (era ? '<span class="panel-era">' + (isEn() ? escapeHtml(formatEnYear(era.year)) + (enEra(era.year) && enEra(era.year).title ? ' · ' + escapeHtml(enEra(era.year).title) : '') : escapeHtml(era.label) + ' · ' + escapeHtml(era.title)) + '</span>' : '') +
       '<dl class="panel-meta">' +
-        '<dt>위치</dt><dd>' + escapeHtml(fmtLatLon(m.lat, m.lon)) + '</dd>' +
-        '<dt>보는 시대</dt><dd>' + (era ? escapeHtml(era.label) + ' (' + escapeHtml(era.title) + ')' : '—') + '</dd>' +
+        '<dt>' + tr('위치', 'Location') + '</dt><dd>' + escapeHtml(fmtLatLon(m.lat, m.lon)) + '</dd>' +
+        '<dt>' + tr('보는 시대', 'Viewing era') + '</dt><dd>' + eraText + '</dd>' +
       '</dl>' +
-      '<p class="panel-desc">' + escapeHtml(m.desc) + '</p>' +
-      '<div class="panel-sec-title">학술 출처</div>' +
+      '<p class="panel-desc">' + escapeHtml(descText) + '</p>' +
+      '<div class="panel-sec-title">' + tr('학술 출처', 'Academic sources') + '</div>' +
       '<ul class="panel-sources">' +
-        m.sources.map(function (s) {
-          return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.label) + '</a></li>';
+        m.sources.map(function (s, i) {
+          var lab = (enMode && labelsEn[i]) || s.label;
+          return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(lab) + '</a></li>';
         }).join('') +
       '</ul>' +
-      '<p class="panel-note">※ 수치와 연대는 각 출처 페이지에 적힌 내용을 요약한 것입니다. 해수면·해안선 복원은 연구마다 차이가 있습니다.</p>' +
-      (state.basemap === 'terrain'
-        ? '<div class="panel-basemap-hint">이 지역의 빙하기 해안선·육교는 <strong>빙하기 해안선 지도</strong>에서 더 잘 보입니다. ' +
-          '<button type="button" class="link-btn" id="panel-switch-ice">빙하기 해안선 지도로 보기</button></div>'
-        : '<div class="panel-basemap-hint is-ice">지금 배경: <strong>빙하기 해안선 지도</strong></div>');
-    openPanel(html, 'marker', m.name);
+      '<p class="panel-note">' + tr('※ 수치와 연대는 각 출처 페이지에 적힌 내용을 요약한 것입니다. 해수면·해안선 복원은 연구마다 차이가 있습니다.', '※ Figures and dates summarize what each source page states. Sea-level and coastline reconstructions vary between studies.') + '</p>' +
+      basemapHint;
+    openPanel(html, 'marker', mainName);
     var swBtn = document.getElementById('panel-switch-ice');
     if (swBtn) {
       swBtn.addEventListener('click', function () { setBasemap('ice', { toast: true }); });
@@ -1439,23 +1926,60 @@
   }
 
   /* ---------------- 검색 ---------------- */
+  function cityCountryEnFor(id) {
+    if (!state._countryEn) {
+      state._countryEn = {};
+      var by = (state.cities && state.cities.by_year) || {};
+      Object.keys(by).forEach(function (y) {
+        (by[y] || []).forEach(function (c) {
+          if (c.id && c.country_en && !state._countryEn[c.id]) state._countryEn[c.id] = c.country_en;
+        });
+      });
+    }
+    return (id && state._countryEn[id]) || '';
+  }
+
+  function typeShortEn(raw) {
+    var t = String(raw || '').trim();
+    var m = {
+      'POLITY': 'Polity',
+      'RELATION': 'Relation',
+      'culture': 'Cultural region',
+      'state society': 'State society',
+      'kingdoms': 'Kingdom',
+      'complex farming society / chiefdom': 'Complex farming society / chiefdom',
+      'Hunter-Foragers': 'Hunter-gatherer group',
+      'hunter-gatherers': 'Hunter-gatherer group'
+    };
+    return m[t] || t;
+  }
+
+  function firstSeenLabel(fy) {
+    return isEn() ? ('First seen: ' + formatEnYear(fy)) : ('첫 등장: ' + formatKoreanYear(fy));
+  }
+
   function buildSearchBase() {
     var items = [];
     var nameKeys = {};
     var nameGroups = {};
     var cityGroups = {};
+    var enMode = isEn();
     state.searchIndex.forEach(function (n) {
       if (n.kind === 'city') {
         // 같은 도시가 여러 시대에 중복 수록되어 있어도 검색 결과에는 도시당 한 줄로 묶는다.
         var gid = n.id || (n.ko + '|' + n.en);
         var g = cityGroups[gid];
         if (!g) {
+          var profEn = enMode ? profileEnFor(n.id) : null;
+          var countryEn = enMode ? cityCountryEnFor(n.id) : '';
           g = cityGroups[gid] = {
             kind: 'city',
-            main: n.ko,
-            sub: n.en + ' · ' + (n.country_ko || '') + ' · 주요 도시',
-            tag: '주요 도시',
-            citySummary: n.summary || '',
+            main: enMode ? n.en : n.ko,
+            sub: enMode
+              ? ((countryEn ? countryEn + ' · ' : '') + 'Major city')
+              : n.en + ' · ' + (n.country_ko || '') + ' · 주요 도시',
+            tag: enMode ? 'Major city' : '주요 도시',
+            citySummary: (enMode && profEn && profEn.summary) ? profEn.summary : (n.summary || ''),
             keys: [],
             keySeen: {},
             data: { id: n.id || '', ko: n.ko, en: n.en, country_ko: n.country_ko || '', years: [], aliases: n.aliases || [], extra: false }
@@ -1477,12 +2001,12 @@
       if (!ng) {
         ng = nameGroups[gkey] = {
           kind: 'name',
-          main: n.ko,
+          main: enMode ? n.en : n.ko,
           sub: '',
-          tag: '시대 이동',
+          tag: enMode ? 'Jump to era' : '시대 이동',
           keys: [],
           keySeen: {},
-          data: { ko: n.ko, en: n.en, type_ko: n.type_ko || '', years: [], year: n.year, firstYear: n.year }
+          data: { ko: n.ko, en: n.en, type: n.type || '', type_ko: n.type_ko || '', years: [], year: n.year, firstYear: n.year }
         };
         items.push(ng);
       }
@@ -1500,8 +2024,10 @@
       var fy = ng.data.firstYear;
       ng.data.year = fy;
       ng.firstYear = fy;
-      ng.firstLabel = '첫 등장: ' + formatKoreanYear(fy);
-      ng.sub = ng.data.en + (ng.data.type_ko ? ' · ' + ng.data.type_ko : '');
+      ng.firstLabel = firstSeenLabel(fy);
+      ng.sub = enMode
+        ? (ng.data.ko + (ng.data.type ? ' · ' + typeShortEn(ng.data.type) : ''))
+        : (ng.data.en + (ng.data.type_ko ? ' · ' + ng.data.type_ko : ''));
     });
     // 시대별 상위 5개 도시 자료에 없는 참고 도시(서울·평양·개성·경주 등)도 검색 가능
     state.extraCities.forEach(function (p) {
@@ -1513,12 +2039,13 @@
       }
       (p.aliases || []).concat([p.ko, p.en]).forEach(addKey);
       (p.name_history || []).forEach(function (h) { historyNameTokens(h.name).forEach(addKey); });
+      var profEn = enMode ? profileEnFor(p.id) : null;
       items.push({
         kind: 'city',
-        main: p.ko,
-        sub: p.en + ' · 참고 도시 (지도 마커 없음)',
-        tag: '참고 도시',
-        citySummary: p.summary || '',
+        main: enMode ? p.en : p.ko,
+        sub: enMode ? (p.ko + ' · Reference city (no map marker)') : (p.en + ' · 참고 도시 (지도 마커 없음)'),
+        tag: enMode ? 'Reference city' : '참고 도시',
+        citySummary: (enMode && profEn && profEn.summary) ? profEn.summary : (p.summary || ''),
         keys: keys,
         data: { id: p.id, ko: p.ko, en: p.en, country_ko: '', years: [], aliases: p.aliases || [], extra: true, profile: p }
       });
@@ -1528,12 +2055,15 @@
       if (nameKeys[a.ko + '|' + a.en + '|' + a.year]) return;
       var idx = getEraIndexByYear(a.year);
       var era = idx >= 0 ? state.eras[idx] : null;
+      var eraEn = era && enMode ? enEra(era.year) : null;
       items.push({
         kind: 'alias',
-        main: a.ko,
-        sub: a.en + (era ? ' · ' + era.label + ' · ' + era.title : ''),
-        tag: '별칭',
-        firstLabel: '첫 등장: ' + formatKoreanYear(firstYearForAlias(a)),
+        main: enMode ? a.en : a.ko,
+        sub: enMode
+          ? (a.ko + (era ? ' · ' + (eraEn ? eraEn.label + (eraEn.title ? ' · ' + eraEn.title : '') : era.label + ' · ' + era.title) : ''))
+          : (a.en + (era ? ' · ' + era.label + ' · ' + era.title : '')),
+        tag: enMode ? 'Alias' : '별칭',
+        firstLabel: firstSeenLabel(firstYearForAlias(a)),
         keys: [a.ko.toLowerCase(), a.en.toLowerCase()],
         data: a
       });
@@ -1541,12 +2071,16 @@
     state.markers.forEach(function (m) {
       var idx = getEraIndexByYear(m.year);
       var era = idx >= 0 ? state.eras[idx] : null;
+      var eraEn = era && enMode ? enEra(era.year) : null;
+      var mEnName = markerEnName(m);
       items.push({
         kind: 'marker',
-        main: m.name,
-        sub: m.en + ' · 빙하기·고대 지역' + (era ? ' · ' + era.label : ''),
-        tag: '지역 핀',
-        keys: [m.name.toLowerCase(), m.en.toLowerCase()],
+        main: enMode ? mEnName : m.name,
+        sub: enMode
+          ? (m.name + ' · Ice Age & ancient site' + (era ? ' · ' + (eraEn ? eraEn.label : era.label) : ''))
+          : (m.en + ' · 빙하기·고대 지역' + (era ? ' · ' + era.label : '')),
+        tag: enMode ? 'Region pin' : '지역 핀',
+        keys: [m.name.toLowerCase(), m.en.toLowerCase(), mEnName.toLowerCase()],
         data: m
       });
     });
@@ -1617,14 +2151,14 @@
         it = {
           kind: 'city', main: item.main, sub: item.sub, tag: item.tag,
           citySummary: item.citySummary, keys: item.keys, data: item.data, alias: alias, query: q,
-          firstLabel: '첫 등장: ' + formatKoreanYear(fy)
+          firstLabel: firstSeenLabel(fy)
         };
       } else if (item.kind === 'name') {
         var inEra = !!(era && item.data.year === era.year);
         if (inEra) sc -= 0.25;
         it = {
           kind: item.kind, main: item.main, sub: item.sub,
-          tag: inEra ? '지금 시대' : '시대 이동', keys: item.keys, data: item.data,
+          tag: inEra ? tr('지금 시대', 'Current era') : tr('시대 이동', 'Jump to era'), keys: item.keys, data: item.data,
           firstLabel: item.firstLabel
         };
       } else if (item.kind === 'alias' && era && item.data.year === era.year) {
@@ -1652,21 +2186,31 @@
     renderSearchResults(q);
   }
 
+  function prettyAlias(a) {
+    var s = String(a == null ? '' : a);
+    if (isEn() && /^[a-z][a-z0-9'\- ]+$/.test(s)) {
+      return s.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
+    }
+    return s;
+  }
+
   function renderSearchResults(q) {
     if (!state.searchItems.length) {
-      els.searchResults.innerHTML = '<li class="search-empty">‘' + escapeHtml(q) + '’에 맞는 지역·국가·시대가 없습니다. 다른 이름(예: 낙양, 장안, 고조선, 로마)으로 검색해 보세요.</li>';
+      els.searchResults.innerHTML = '<li class="search-empty">' + (isEn()
+        ? ('No regions, countries or eras match “' + escapeHtml(q) + '”. Try another name (e.g. Luoyang, Chang’an, Gojoseon, Rome).')
+        : ('‘' + escapeHtml(q) + '’에 맞는 지역·국가·시대가 없습니다. 다른 이름(예: 낙양, 장안, 고조선, 로마)으로 검색해 보세요.')) + '</li>';
       els.searchResults.hidden = false;
       els.searchInput.setAttribute('aria-expanded', 'true');
       return;
     }
     els.searchResults.innerHTML = state.searchItems.map(function (it, i) {
       var mainHtml = escapeHtml(it.main);
-      if (it.alias) mainHtml += ' <span class="res-alias">(' + escapeHtml(it.alias) + ')</span>';
+      if (it.alias) mainHtml += ' <span class="res-alias">(' + escapeHtml(prettyAlias(it.alias)) + ')</span>';
       return '<li class="search-item' + (i === state.searchActive ? ' active' : '') + '" role="option" data-idx="' + i + '">' +
         '<span class="res-main">' + mainHtml + '<em class="res-tag">' + escapeHtml(it.tag) + '</em>' +
           (it.firstLabel ? '<em class="res-first">' + escapeHtml(it.firstLabel) + '</em>' : '') + '</span>' +
         '<span class="res-sub">' + escapeHtml(it.sub) + '</span>' +
-        (it.citySummary ? '<span class="res-hist">🏛 시대별: ' + escapeHtml(it.citySummary) + '</span>' : '') +
+        (it.citySummary ? '<span class="res-hist">' + tr('🏛 시대별: ', '🏛 History: ') + escapeHtml(it.citySummary) + '</span>' : '') +
       '</li>';
     }).join('');
     els.searchResults.hidden = false;
@@ -1711,7 +2255,7 @@
       if (layer) {
         selectFeature(layer, layer.feature, { fly: true, zoom: Math.max(map.getZoom(), 4.5) });
       } else {
-        toast('‘' + n.ko + '’ 경계를 이 시대에서 찾지 못했습니다.');
+        toast(tr('‘' + n.ko + '’ 경계를 이 시대에서 찾지 못했습니다.', 'No border for “' + n.en + '” was found in this era.'));
       }
     });
   }
@@ -1731,11 +2275,11 @@
         map.flyTo([a.lat, a.lon], a.zoom, { duration: 0.75 });
         var era = state.viewEra || state.eras[state.eraIndex];
         openPanel('' +
-          '<div class="panel-kicker">검색 결과 · ' + escapeHtml(era.label) + ' ' + escapeHtml(era.title) + '</div>' +
-          '<div class="panel-title-row"><span class="panel-swatch" style="background:#d97706"></span><div><h2 class="panel-name">' + escapeHtml(a.ko) + '</h2><div class="panel-en">' + escapeHtml(a.en) + '</div></div></div>' +
+          '<div class="panel-kicker">' + tr('검색 결과 · ', 'Search Result · ') + escapeHtml(era.label) + ' ' + escapeHtml(era.title) + '</div>' +
+          '<div class="panel-title-row"><span class="panel-swatch" style="background:#d97706"></span><div><h2 class="panel-name">' + escapeHtml(isEn() ? a.en : a.ko) + '</h2><div class="panel-en">' + escapeHtml(isEn() ? a.ko : a.en) + '</div></div></div>' +
           '<span class="panel-era">' + escapeHtml(era.label) + ' · ' + escapeHtml(era.title) + '</span>' +
-          '<dl class="panel-meta"><dt>중심 좌표</dt><dd>' + escapeHtml(fmtLatLon(a.lat, a.lon)) + '</dd></dl>' +
-          '<p class="panel-desc">이 시대 슬라이스에서 ‘' + escapeHtml(a.en) + '’ 경계를 찾지 못했습니다. 대략적인 위치로 이동했습니다.</p>', 'alias', a.ko);
+          '<dl class="panel-meta"><dt>' + tr('중심 좌표', 'Center') + '</dt><dd>' + escapeHtml(fmtLatLon(a.lat, a.lon)) + '</dd></dl>' +
+          '<p class="panel-desc">' + tr('이 시대 슬라이스에서 ‘' + escapeHtml(a.en) + '’ 경계를 찾지 못했습니다. 대략적인 위치로 이동했습니다.', 'No border for “' + escapeHtml(a.en) + '” was found in this era’s slice. Moved to its approximate location.') + '</p>', 'alias', isEn() ? a.en : a.ko);
       }
     });
   }
@@ -1931,6 +2475,7 @@
   /* ---------------- UI 이벤트 ---------------- */
   function buildQuickButtons() {
     els.quickButtons.innerHTML = '';
+    var enMode = isEn();
     state.eras.forEach(function (era, i) {
       if (!era.quick) return;   // 주요 분기점만 표시 (100년 단위 전체는 슬라이더·◀▶ 버튼으로 이동)
       var b = document.createElement('button');
@@ -1938,13 +2483,122 @@
       b.className = 'qbtn';
       b.setAttribute('data-idx', String(i));
       b.setAttribute('role', 'tab');
-      b.textContent = era.short;
-      b.title = era.label + (era.title ? ' · ' + era.title : '');
+      if (enMode) {
+        var ee = enEra(era.year);
+        b.textContent = (ee && ee.short) || formatEnShort(era.year);
+        b.title = ((ee && ee.label) || formatEnYear(era.year)) + (ee && ee.title ? ' · ' + ee.title : '');
+      } else {
+        b.textContent = era.short;
+        b.title = era.label + (era.title ? ' · ' + era.title : '');
+      }
       b.addEventListener('click', function () { setEra(i); });
       els.quickButtons.appendChild(b);
     });
     els.yearSlider.max = String(state.eras.length - 1);
   }
+
+  /* ---------------- 언어 전환 (한국어 | EN) ---------------- */
+  function ensureEnData() {
+    if (state.en) return Promise.resolve(state.en);
+    if (state._enPromise) return state._enPromise;
+    state._enPromise = Promise.all([
+      fetchJson(DATA.erasEn),
+      fetchJson(DATA.eraGuidesEn),
+      fetchJson(DATA.eventsEn),
+      fetchJson(DATA.citiesEn),
+      fetchJson(DATA.cityProfilesEn),
+      fetchJson(DATA.markersEn),
+      fetchJson(DATA.polyEn)
+    ]).then(function (r) {
+      state.en = {
+        eras: r[0], eraGuides: r[1], events: r[2], cities: r[3],
+        cityProfiles: r[4], markers: r[5], poly: r[6]
+      };
+      return state.en;
+    }).catch(function (err) {
+      state._enPromise = null;
+      throw err;
+    });
+    return state._enPromise;
+  }
+
+  function setLang(lang) {
+    lang = lang === 'en' ? 'en' : 'ko';
+    if (lang === state.lang) return Promise.resolve();
+    var apply = function () {
+      // 전환 전 상태 기억 (상세 카드·검색 결과 유지)
+      var selFeatureName = (state.selectedLayer && state.selectedLayer.feature && state.selectedLayer.feature.properties) ? state.selectedLayer.feature.properties.name : null;
+      var selCityKey = state.selectedCityKey;
+      var selMarkerId = state.selectedMarkerId;
+      var hadSearch = !els.searchResults.hidden && els.searchInput.value.trim();
+
+      state.lang = lang;
+      try { localStorage.setItem('atlas_lang', lang); } catch (e) { /* ignore */ }
+      try {
+        var u = new URL(location.href);
+        if (u.searchParams.has('lang')) {
+          u.searchParams.set('lang', lang);
+          history.replaceState(null, '', u.pathname + (u.search ? u.search : '') + u.hash);
+        }
+      } catch (e) { /* ignore */ }
+
+      applyStaticI18n();
+      updateMapAttribution();
+      // 활성 배경 레이어를 먼저 내려 예전 언어의 attribution을 지운 뒤, 새 문구로 다시 올립니다.
+      var hadTerrain = map.hasLayer(terrainLayer);
+      var hadIce = map.hasLayer(iceLayer);
+      if (hadTerrain) map.removeLayer(terrainLayer);
+      if (hadIce) map.removeLayer(iceLayer);
+      updateBasemapAttributions();
+      if (hadTerrain) terrainLayer.addTo(map);
+      if (hadIce) iceLayer.addTo(map);
+
+      state.viewEra = buildViewEra(state.eraIndex, state.currentYear, state.viewExact);
+      buildQuickButtons();
+      renderMarkers();
+      if (selMarkerId) setActiveMarker(selMarkerId);
+      buildSearchBase();
+      if (hadSearch) runSearch(els.searchInput.value);
+      updateBasemapUI();
+
+      return renderEra().then(function () {
+        updateMobileDrawerUI();
+        if (selFeatureName) {
+          for (var i = 0; i < state.layers.length; i++) {
+            var f = state.layers[i].feature;
+            if (f && f.properties && f.properties.name === selFeatureName) {
+              selectFeature(state.layers[i], f, { fly: false });
+              break;
+            }
+          }
+        } else if (selCityKey) {
+          for (var j = 0; j < state.cityItems.length; j++) {
+            var it = state.cityItems[j];
+            if (cityKey(it.city, it.year) === selCityKey) {
+              selectCity(it.city, state.viewEra || state.eras[state.eraIndex], { popup: false });
+              break;
+            }
+          }
+        } else if (selMarkerId) {
+          for (var k = 0; k < state.markers.length; k++) {
+            if (state.markers[k].id === selMarkerId) { showMarkerPanel(state.markers[k]); break; }
+          }
+        }
+      });
+    };
+    if (lang === 'en' && !state.en) {
+      return ensureEnData().then(apply).catch(function (err) {
+        toast(tr('영문 데이터를 불러오지 못해 한국어로 유지합니다: ', 'Could not load English data; staying in Korean: ') + (err && err.message ? err.message : err));
+      });
+    }
+    return Promise.resolve().then(apply);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.lang-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      setLang(btn.getAttribute('data-lang'));
+    });
+  });
 
   els.yearSlider.addEventListener('input', function () {
     setEra(Number(els.yearSlider.value));
@@ -2104,12 +2758,12 @@
 
   // 지도 이벤트
   map.on('mousemove', function (e) {
-    els.coords.textContent = '위도 ' + Math.abs(e.latlng.lat).toFixed(2) + '°' + (e.latlng.lat >= 0 ? 'N' : 'S') +
-      ' · 경도 ' + Math.abs(e.latlng.lng).toFixed(2) + '°' + (e.latlng.lng >= 0 ? 'E' : 'W');
+    els.coords.textContent = tr('위도 ', 'Lat ') + Math.abs(e.latlng.lat).toFixed(2) + '°' + (e.latlng.lat >= 0 ? 'N' : 'S') +
+      tr(' · 경도 ', ' · Lon ') + Math.abs(e.latlng.lng).toFixed(2) + '°' + (e.latlng.lng >= 0 ? 'E' : 'W');
   });
   map.on('click', function (e) {
-    els.coords.textContent = '위도 ' + Math.abs(e.latlng.lat).toFixed(2) + '°' + (e.latlng.lat >= 0 ? 'N' : 'S') +
-      ' · 경도 ' + Math.abs(e.latlng.lng).toFixed(2) + '°' + (e.latlng.lng >= 0 ? 'E' : 'W');
+    els.coords.textContent = tr('위도 ', 'Lat ') + Math.abs(e.latlng.lat).toFixed(2) + '°' + (e.latlng.lat >= 0 ? 'N' : 'S') +
+      tr(' · 경도 ', ' · Lon ') + Math.abs(e.latlng.lng).toFixed(2) + '°' + (e.latlng.lng >= 0 ? 'E' : 'W');
     if (isMobileLayout() && state.mobileDrawer) setMobileDrawer(null);
     if (els.panel.getAttribute('data-kind') !== 'era') {
       clearSelection();
@@ -2161,28 +2815,50 @@
     renderMarkers();
     buildSearchBase();
     updateLabelVisibility();
+    applyStaticI18n();
 
     var h = readHash();
     var startYear = h.year !== null ? clampYear(h.year) : MIN_YEAR;
     var startResolved = resolveYear(startYear);
     state.currentYear = startResolved.year;
     state.eraIndex = startResolved.idx;
-    state.viewEra = buildViewEra(startResolved.idx, startResolved.year, startResolved.exact);
-    updateStepUnitUI();
-    return renderEra().then(function () {
-      if (h.name) {
-        var found = null;
-        for (var i = 0; i < state.layers.length; i++) {
-          if (state.layers[i].feature.properties.name === h.name) { found = state.layers[i]; break; }
+    state.viewExact = startResolved.exact;
+
+    // ?lang=en 이나 저장된 EN 설정으로 시작하는 경우: 영문 데이터를 먼저 불러온 뒤 그립니다.
+    var ready = isEn() ? ensureEnData().catch(function (err) {
+      console.warn('English data failed to load; falling back to Korean.', err);
+      state.lang = 'ko';
+      try { localStorage.setItem('atlas_lang', 'ko'); } catch (e) { /* ignore */ }
+    }) : Promise.resolve();
+
+    return ready.then(function () {
+      applyStaticI18n();
+      buildQuickButtons();
+      renderMarkers();
+      buildSearchBase();
+      state.viewEra = buildViewEra(startResolved.idx, startResolved.year, startResolved.exact);
+      updateStepUnitUI();
+      updateBasemapUI();
+      return renderEra().then(function () {
+        if (h.name) {
+          var found = null;
+          for (var i = 0; i < state.layers.length; i++) {
+            if (state.layers[i].feature.properties.name === h.name) { found = state.layers[i]; break; }
+          }
+          if (found) {
+            selectFeature(found, found.feature, { fly: true, zoom: Math.max(map.getZoom(), 4) });
+          }
         }
-        if (found) {
-          selectFeature(found, found.feature, { fly: true, zoom: Math.max(map.getZoom(), 4) });
-        }
-      }
+      });
     });
+  }).then(function () {
+    // 한국어 첫 화면을 그린 뒤 영문 데이터를 미리 받아 두어 EN 버튼 클릭 시 즉시 전환되게 합니다.
+    setTimeout(function () {
+      if (!state.en) ensureEnData().catch(function () { /* ignore prefetch error */ });
+    }, 350);
   }).catch(function (err) {
     console.error(err);
-    toast('지도 데이터를 불러오지 못했습니다: ' + err.message);
+    toast(tr('지도 데이터를 불러오지 못했습니다: ', 'Failed to load map data: ') + err.message);
   });
 
   // 디버깅·검증용으로 상태를 노출 (읽기 전용)
@@ -2212,6 +2888,10 @@
     setCurrentYear: setCurrentYear,
     stepYear: stepYear,
     formatKoreanYear: formatKoreanYear,
+    formatEnYear: formatEnYear,
+    formatEnShort: formatEnShort,
+    setLang: setLang,
+    ensureEnData: ensureEnData,
     selectEventsForYear: selectEventsForYear,
     firstAppearanceYear: firstAppearanceYear,
     firstYearForAlias: firstYearForAlias,
