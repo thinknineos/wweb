@@ -548,7 +548,7 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   padding: 14px 16px 14px;
   animation: panel-fade 0.18s ease-out;
 }
-#panel[data-kind="era"] { flex: 0 1 auto; max-height: 42%; }
+#panel[data-kind="era"] { flex: 0 1 auto; max-height: 58%; }
 #panel[data-kind="era"] .panel-close { display: none; }
 @keyframes panel-fade {
   from { opacity: 0; transform: translateY(-6px); }
@@ -675,6 +675,38 @@ button:focus-visible, input:focus-visible, a:focus-visible {
 .era-overview-count { margin: 8px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--muted); word-break: keep-all; }
 .era-overview-basemap { margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--sand-2); font-size: 11.5px; line-height: 1.4; color: #7c5a2c; word-break: keep-all; }
 .era-overview-basemap::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #b45309; margin-right: 5px; }
+
+/* ---------- 시기 특징 가이드 (정치·사상·문화·대표 사건 · 지역 흐름) ---------- */
+.era-guide { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--sand-2); }
+.era-guide-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.era-guide-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; color: #a07844; }
+.era-guide-range { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.era-guide-title { margin: 3px 0 0; font-size: 14px; line-height: 1.35; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.guide-block { margin-top: 8px; }
+.guide-h { margin: 0; font-size: 11.5px; font-weight: 800; color: var(--amber-deep); letter-spacing: 0.01em; }
+.guide-p { margin: 3px 0 0; font-size: 12px; line-height: 1.55; color: var(--ink-soft); word-break: keep-all; }
+.guide-events, .region-events { margin: 4px 0 0; padding: 0 0 0 15px; }
+.guide-events li, .region-events li { margin: 2px 0 0; font-size: 11.8px; line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }
+.guide-events li::marker, .region-events li::marker { color: var(--amber); }
+.region-cards { display: flex; flex-direction: column; gap: 5px; margin-top: 5px; }
+.region-card { border: 1px solid var(--sand-2); border-radius: 9px; background: var(--paper-2); overflow: hidden; }
+.region-card[open] { background: #fffaf0; border-color: #dcc39a; }
+.region-summary { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 6px 9px; cursor: pointer; list-style: none; font-size: 12px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+.region-summary::-webkit-details-marker { display: none; }
+.region-summary .region-title::after { content: " ▸"; color: var(--muted); font-size: 10px; }
+.region-card[open] .region-summary .region-title::after { content: " ▾"; }
+.region-title { min-width: 0; word-break: keep-all; }
+.region-name { color: var(--amber-deep); }
+.region-range { flex: none; font-size: 10px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.region-body { padding: 6px 9px 8px; border-top: 1px dashed var(--sand-2); }
+.region-line { margin: 0 0 4px; font-size: 11.6px; line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }
+.region-tag { display: inline-block; margin-right: 4px; font-size: 10.5px; font-weight: 800; color: var(--amber-deep); }
+.region-sources { margin-top: 4px; font-size: 10px; line-height: 1.45; color: var(--muted); }
+.region-sources a, .guide-sources a { color: #8a4a16; text-decoration: none; border-bottom: 1px dotted #c8a36d; }
+.region-sources a:hover, .guide-sources a:hover { text-decoration: underline; }
+.guide-sources { margin-top: 9px; padding-top: 6px; border-top: 1px dashed var(--sand-2); font-size: 10px; line-height: 1.45; color: var(--muted); word-break: break-word; }
+.guide-src-label { display: inline-block; margin-right: 4px; font-weight: 800; color: #a07844; }
+.guide-src-sep { color: #c0aa86; }
 
 .panel-close {
   position: absolute;
@@ -1233,6 +1265,17 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   }
   .panel-name { font-size: 18px; }
   .era-overview-extra { display: block; }
+  .era-guide { margin-top: 8px; padding-top: 8px; }
+  .era-guide-title { font-size: 13.5px; }
+  .guide-block { margin-top: 7px; }
+  .guide-h { font-size: 11.5px; }
+  .guide-p { font-size: 12px; line-height: 1.5; }
+  .guide-events li, .region-events li { font-size: 11.5px; }
+  .region-summary { padding: 6px 8px; }
+  .region-range { font-size: 9.5px; }
+  .region-body { padding: 5px 8px 7px; }
+  .region-line { font-size: 11.5px; }
+  .guide-sources { font-size: 9.5px; }
 
   /* Leaflet 기본 컨트롤은 버튼 바를 피해 아래로 */
   /* (현재 줌 버튼은 .leaflet-bottom.leaflet-left에 있어 버튼 바와 겹치지 않습니다) */

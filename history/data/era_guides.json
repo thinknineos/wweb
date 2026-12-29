@@ -1,0 +1,2080 @@
+{
+ "meta": {
+  "generated": "2026-12-30",
+  "note": "‘시기 설명’에 표시하는 시대별 특징 가이드(정치·사회 형태, 사상·문화, 대표 사건)와 연도별 지역 대표 시대 노트입니다. 연대·사건은 학계 통설에 따른 대략적인 값입니다.",
+  "source_policy": "유네스코 세계유산, 한국민족문화대백과사전(한국학중앙연구원), 우리역사넷(국사편찬위원회), 동북아역사재단, 메트로폴리탄박물관, Encyclopædia Britannica, 미국 국무부 역사관·국립기록관리청·NASA·UN·WHO 등 기관 자료만 사용(위키 계열 0건).",
+  "guide_count": 22,
+  "regional_note_count": 50
+ },
+ "guides": [
+  {
+   "id": "g01",
+   "from": -20000,
+   "to": -13001,
+   "priority": 1,
+   "title": "빙하기 극대기 — 수렵채집인의 세계",
+   "range_label": "약 2만 년 전 (기원전 20,000~13,001년)",
+   "politics": "국가도 도시도 없던 시기. 수십 명 단위의 이동식 수렵채집 집단이 혈연·혼인으로 넓은 교류망을 이루고, 해안·강가의 자원이 풍부한 곳에 일시적 거점을 두었습니다.",
+   "culture": "뼈·뿔 도구와 석기(주먹도끼·긁개), 동굴 벽화와 조각, 매장 의례. 바늘·가죽옷·불을 쓰고 해안과 내륙 경로로 아메리카·오세아니아까지 퍼져 나갔습니다.",
+   "events": [
+    "마지막 빙하기 극대기 — 해수면이 지금보다 약 120m 낮아 베링 육교·사훌 대륙붕이 드러남",
+    "도거랜드·사훌처럼 ‘지금은 바다인 육지’에 사람이 살았음",
+    "약 2만 년 전 빙상이 최대로 확장된 뒤 서서히 해빙 시작"
+   ],
+   "sources": [
+    {
+     "label": "미국 국립공원관리청(NPS) · 베링기아",
+     "url": "https://www.nps.gov/subjects/beringia/about.htm"
+    },
+    {
+     "label": "미국 NOAA Climate.gov · 기후변화와 세계 해수면",
+     "url": "https://www.climate.gov/news-features/understanding-climate/climate-change-global-sea-level"
+    },
+    {
+     "label": "Nature Communications · Batchelor et al. 2019 (빙상 복원)",
+     "url": "https://doi.org/10.1038/s41467-019-11601-2"
+    }
+   ]
+  },
+  {
+   "id": "g02",
+   "from": -13000,
+   "to": -8001,
+   "priority": 2,
+   "title": "후기 구석기 · 빙하 후퇴와 신석기 태동",
+   "range_label": "약 1만 5천~1만 년 전",
+   "politics": "여전히 국가·문자 이전의 씨족 공동체. 빙하가 물러난 땅에 다시 자리를 잡은 집단이 계절 이동을 줄이고, 후기 구석기 사냥꾼들이 이주하며 도구와 기술을 퍼뜨렸습니다.",
+   "culture": "세형 돌날·잔석기, 활과 창, 뼈 바늘, 가축화의 시작(개), 무덤과 제사. 동아시아에서는 조몬 토기·빗살무늬 토기 같은 지역별 토기 문화가 싹텄습니다.",
+   "events": [
+    "약 1만 5천 년 전 빙하기 끝자락 — 해수면이 빠르게 상승",
+    "약 1만 2천~1만 1천 년 전 비옥한 초승달 지역에서 농경·목축 시작",
+    "기원전 1만 년경 유라시아 각지에 토기와 정착 문화 등장"
+   ],
+   "sources": [
+    {
+     "label": "유네스코 세계유산 · 카르멜산 인류 진화 유적(나할 메아로트 동굴)",
+     "url": "https://whc.unesco.org/en/list/1393/"
+    },
+    {
+     "label": "유네스코 세계유산 · 일본 북부의 조몬 선사 유적",
+     "url": "https://whc.unesco.org/en/list/1632/"
+    },
+    {
+     "label": "영국 브래드퍼드대학 · 도거랜드의 마지막 날들",
+     "url": "https://www.bradford.ac.uk/news/archive/2025/final-days-of-doggerland-interactive-map-and-animation.php"
+    }
+   ]
+  },
+  {
+   "id": "g03",
+   "from": -8000,
+   "to": -6001,
+   "priority": 2,
+   "title": "신석기 혁명 — 농경과 정착",
+   "range_label": "기원전 8,000~6,001년",
+   "politics": "수백~수천 명이 모여 사는 마을 공동체와 그 연합. 식량 잉여가 생기면서 의례를 주관하는 지도자·추장이 등장하고 계층화의 씨앗이 싹텄습니다.",
+   "culture": "밀·보리·쌀 경작과 염소·양·돼지 사육, 토기·직조·연마 석기. 괴베클리 테페·예리코·차탈회위크 같은 거대 성소와 벽화·두개골 의례가 남았습니다.",
+   "events": [
+    "기원전 8000년경 비옥한 초승달 지역의 농경·목축 정착",
+    "기원전 7100년경 차탈회위크(아나톨리아) 대규모 농경 마을",
+    "기원전 7000년경 황허·양쯔강 유역의 기장·벼 농경 시작"
+   ],
+   "sources": [
+    {
+     "label": "유네스코 세계유산 · 괴베클리 테페",
+     "url": "https://whc.unesco.org/en/list/1572/"
+    },
+    {
+     "label": "유네스코 세계유산 · 고대 예리코/텔 에스-술탄",
+     "url": "https://whc.unesco.org/en/list/1687/"
+    },
+    {
+     "label": "유네스코 세계유산 · 차탈회위크 신석기 유적",
+     "url": "https://whc.unesco.org/en/list/1405/"
+    }
+   ]
+  },
+  {
+   "id": "g04",
+   "from": -6000,
+   "to": -3501,
+   "priority": 3,
+   "title": "신석기 확산 — 초기 취락과 교역",
+   "range_label": "기원전 6,000~3,501년",
+   "politics": "촌락 연합과 추장 사회. 관개·저장 시설을 관리하는 공동체 지도자가 권력을 키웠고, 부족 간 교역과 분쟁이 잦아졌습니다.",
+   "culture": "우바이드기 토기와 관개 농업(메소포타미아), 직물·희생 의례, 흑요석과 조개 장식의 먼 거리 교역. 한반도의 빗살무늬 토기, 중국의 양사오(仰韶) 문화가 번성했습니다.",
+   "events": [
+    "기원전 6000~4000년 메소포타미아 우바이드 문화와 관개 농업",
+    "기원전 5000년경 우르크·에리두 등 초기 취락의 기초 형성",
+    "기원전 4000년경 중국 양사오 문화의 기장 농경과 채도(彩陶)"
+   ],
+   "sources": [
+    {
+     "label": "메트로폴리탄박물관 · 우바이드기(기원전 5500~4000년)",
+     "url": "https://www.metmuseum.org/essays/the-ubaid-period-5500-4000-b-c"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 신석기시대",
+     "url": "https://encykorea.aks.ac.kr/Article/E0033063"
+    }
+   ]
+  },
+  {
+   "id": "g05",
+   "from": -3500,
+   "to": -2001,
+   "priority": 4,
+   "title": "메소포타미아 · 이집트 — 초기 문명의 탄생",
+   "range_label": "기원전 3,500~2,001년",
+   "politics": "수메르 도시국가(우루크·우르·우마)의 왕과 신전 지배, 성벽으로 둘러싸인 도시. 이집트는 나르메르의 통일(BC 3100경) 뒤 파라오의 신성 왕권과 관료제로 고왕국을 이뤘습니다.",
+   "culture": "쐐기 문자·상형문자, 지구라트·피라미드(기자), 60진법·달력·천문, 신전 경제와 장부. 청동 야금과 바퀴·돛배가 확산되었습니다.",
+   "events": [
+    "기원전 3200년경 우루크의 도시 문명과 쐐기 문자 등장",
+    "기원전 2600~2500년경 기자 대피라미드와 스핑크스",
+    "기원전 2334년 아카드의 사르곤, 최초의 제국 건설"
+   ],
+   "sources": [
+    {
+     "label": "메트로폴리탄박물관 · 우르크: 최초의 도시",
+     "url": "https://www.metmuseum.org/essays/uruk-the-first-city"
+    },
+    {
+     "label": "메트로폴리탄박물관 · 문자의 기원",
+     "url": "https://www.metmuseum.org/essays/the-origins-of-writing"
+    },
+    {
+     "label": "유네스코 세계유산 · 멤피스와 그 네크로폴리스(기자 피라미드)",
+     "url": "https://whc.unesco.org/en/list/86/"
+    }
+   ]
+  },
+  {
+   "id": "g06",
+   "from": -2000,
+   "to": -1201,
+   "priority": 5,
+   "title": "청동기 · 고대 왕국",
+   "range_label": "기원전 2,000~1,201년",
+   "politics": "함무라비의 바빌로니아, 히타이트의 하투샤, 상(殷)의 왕권, 미케네 궁전 왕국, 이집트 중왕국·신왕국. 왕·신관·서기·귀족으로 나뉜 계층 사회가 자리 잡았습니다.",
+   "culture": "청동 무기·제기, 함무라비 법전(BC 1754경), 상의 갑골문, 크레타·미케네 문자, 히타이트의 외교 문서와 철기, 유리·직조 기술.",
+   "events": [
+    "기원전 1754년경 함무라비 법전",
+    "기원전 1274년 카데시 전투(이집트·히타이트)",
+    "기원전 1200년경 ‘바다 민족’의 침입과 동지중해 청동기 붕괴"
+   ],
+   "sources": [
+    {
+     "label": "유네스코 세계유산 · 은허",
+     "url": "https://whc.unesco.org/en/list/1114/"
+    },
+    {
+     "label": "유네스코 세계유산 · 하투샤: 히타이트 수도",
+     "url": "https://whc.unesco.org/en/list/377/"
+    },
+    {
+     "label": "메트로폴리탄박물관 · 바빌론",
+     "url": "https://www.metmuseum.org/essays/babylon"
+    }
+   ]
+  },
+  {
+   "id": "g07",
+   "from": -1200,
+   "to": -601,
+   "priority": 6,
+   "title": "철기 · 초기 제국",
+   "range_label": "기원전 1,200~601년",
+   "politics": "철기의 확산, 신아시리아 제국(아슈르·니네베), 이집트·페니키아·이스라엘·유다 왕국. 기원전 550년 아케메네스 페르시아가 최대 제국으로 유라시아를 통합했습니다.",
+   "culture": "철제 농기구·무기(농업 생산성 향상), 알파벳과 페니키아 문자, 아람어 공용어, 중미의 올멕 거석 두상, 조로아스터교와 유일신 사상.",
+   "events": [
+    "기원전 1200년경 철기 보급과 동지중해·상 왕조의 재편",
+    "기원전 722·586년 아시리아의 사마리아, 바빌론의 예루살렘 함락",
+    "기원전 550·539년 키루스의 페르시아 제국 건국과 바빌론 정복"
+   ],
+   "sources": [
+    {
+     "label": "유네스코 세계유산 · 아슈르(칼라트 셰르가트)",
+     "url": "https://whc.unesco.org/en/list/1130/"
+    },
+    {
+     "label": "유네스코 세계유산 · 페르세폴리스",
+     "url": "https://whc.unesco.org/en/list/114/"
+    },
+    {
+     "label": "유네스코 세계유산 · 파사르가다에",
+     "url": "https://whc.unesco.org/en/list/1106/"
+    }
+   ]
+  },
+  {
+   "id": "g08",
+   "from": -600,
+   "to": -201,
+   "priority": 7,
+   "title": "춘추전국 · 고전 시대 · 고조선",
+   "range_label": "기원전 600~201년",
+   "politics": "중국의 춘추 5패·전국 7웅과 진의 통일(BC 221), 그리스 폴리스의 민주정, 아케메네스 페르시아, 고조선의 성장. 인도에서는 마가다와 마우리아가 일어났습니다.",
+   "culture": "제자백가(공자·노자·한비자), 그리스 철학·극장·역사(소크라테스·플라톤), 불교의 창시, 비파형 동검과 고인돌.",
+   "events": [
+    "기원전 594년 솔론의 개혁, 기원전 508년 클레이스테네스의 민주정",
+    "기원전 551년 공자 탄생, 기원전 5세기 붓다의 활동",
+    "기원전 221년 진시황의 중국 통일"
+   ],
+   "sources": [
+    {
+     "label": "한국민족문화대백과사전 · 고조선",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003937"
+    },
+    {
+     "label": "우리역사넷 신편 한국사 「고조선의 문화와 사회 경제」 · 국사편찬위원회",
+     "url": "https://contents.history.go.kr/front/nh/view.do?levelId=nh_004_0030_0030"
+    },
+    {
+     "label": "Britannica · Ancient Greek civilization",
+     "url": "https://www.britannica.com/place/ancient-Greece"
+    }
+   ]
+  },
+  {
+   "id": "g09",
+   "from": -200,
+   "to": 199,
+   "priority": 8,
+   "title": "제국 통합 — 한 · 로마 · 마우리아",
+   "range_label": "기원전 200년 ~ 기원후 199년",
+   "politics": "한(前漢·後漢)의 황제제와 군현제, 로마의 공화정에서 제정으로(아우구스투스 BC 27), 인도의 마우리아·쿠샨, 파르티아. 유라시아에 ‘제국 질서’가 자리 잡았습니다.",
+   "culture": "유교의 국교화(한 무제), 실크로드 개통, 로마법과 라틴 문학, 불교 대승의 발전과 간다라 미술.",
+   "events": [
+    "기원전 202년 한 건국, 기원전 108년 한군현 설치",
+    "기원전 27년 아우구스투스의 로마 제정 시작",
+    "기원전 2세기~1세기 실크로드 교역 본격화, 79년 폼페이 소멸"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Han dynasty",
+     "url": "https://www.britannica.com/topic/Han-dynasty"
+    },
+    {
+     "label": "유네스코 세계유산 · 로마 역사 지구",
+     "url": "https://whc.unesco.org/en/list/91/"
+    },
+    {
+     "label": "유네스코 세계유산 · 실크로드: 창안–톈산 회랑",
+     "url": "https://whc.unesco.org/en/list/1442/"
+    }
+   ]
+  },
+  {
+   "id": "g10",
+   "from": 200,
+   "to": 399,
+   "priority": 9,
+   "title": "고대 제국 재편 · 삼국시대",
+   "range_label": "200~399년",
+   "politics": "후한 멸망과 위·촉·오 삼국(220)→서진 통일(280)→동진·16국, 로마의 3세기 위기와 콘스탄티누스(324)·동서 분할(395), 사산 페르시아. 한반도에서는 고구려·백제·신라가 성장했습니다.",
+   "culture": "불교의 동아시아 전파와 룽먼·운강 석굴의 시작, 로마의 기독교 공인(313), 신플라톤주의, 삼국의 불교 수용(372 고구려·384 백제).",
+   "events": [
+    "220년 후한 멸망과 삼국 정립",
+    "313년 콘스탄티누스의 밀라노 칙령",
+    "372년 고구려의 불교 수용, 395년 로마 제국의 동서 분할"
+   ],
+   "sources": [
+    {
+     "label": "한국민족문화대백과사전 · 고구려",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003323"
+    },
+    {
+     "label": "Britannica · Three Kingdoms (China)",
+     "url": "https://www.britannica.com/event/Three-Kingdoms-ancient-kingdoms-China"
+    },
+    {
+     "label": "Britannica · Roman Empire",
+     "url": "https://www.britannica.com/place/Roman-Empire"
+    }
+   ]
+  },
+  {
+   "id": "g11",
+   "from": 400,
+   "to": 599,
+   "priority": 10,
+   "title": "민족 대이동 · 비잔틴 · 남북국",
+   "range_label": "400~599년",
+   "politics": "훈족의 이동과 서로마 멸망(476), 게르만 왕국들, 비잔틴 제국(유스티니아누스 527~565), 사산 페르시아, 수의 중국 통일(589). 한국은 고구려의 전성기와 삼국·가야가 병립했습니다.",
+   "culture": "비잔틴의 성소피아 대성당과 유스티니아누스 법전, 서유럽 수도원 문화, 룽먼·운강 석굴, 신라 금관과 백제 무령왕릉, 불교·유교의 전파.",
+   "events": [
+    "476년 서로마 제국 멸망",
+    "527~565년 유스티니아누스 1세의 비잔틴 전성기(537년 성소피아 대성당)",
+    "589년 수의 중국 통일"
+   ],
+   "sources": [
+    {
+     "label": "한국민족문화대백과사전 · 광개토왕",
+     "url": "https://encykorea.aks.ac.kr/Article/E0005057"
+    },
+    {
+     "label": "Britannica · Byzantine Empire",
+     "url": "https://www.britannica.com/place/Byzantine-Empire"
+    },
+    {
+     "label": "유네스코 세계유산 · 이스탄불 역사 지구",
+     "url": "https://whc.unesco.org/en/list/356/"
+    }
+   ]
+  },
+  {
+   "id": "g12",
+   "from": 600,
+   "to": 799,
+   "priority": 11,
+   "title": "수·당 · 통일신라 · 이슬람 제국 성립",
+   "range_label": "600~799년",
+   "politics": "당의 율령·과거제·부병제, 통일신라와 발해(698), 우마이야(661)→아바스(750) 칼리프국, 비잔틴과 프랑크 왕국(카롤루스 800).",
+   "culture": "당 시(이백·두보)와 불교(현장), 이슬람의 번역운동과 아랍어, 신라 불국사·석굴암, 카롤링거 르네상스.",
+   "events": [
+    "618년 당 건국, 661년 우마이야 칼리프국, 698년 발해 건국",
+    "751년 탈라스 전투, 755~763년 안사의 난",
+    "800년 카롤루스 대제의 서로마 황제 대관"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Tang dynasty",
+     "url": "https://www.britannica.com/topic/Tang-dynasty"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 삼국통일",
+     "url": "https://encykorea.aks.ac.kr/Article/E0026483"
+    },
+    {
+     "label": "유네스코 세계유산 · 경주 역사 유적 지구",
+     "url": "https://whc.unesco.org/en/list/976/"
+    }
+   ]
+  },
+  {
+   "id": "g13",
+   "from": 800,
+   "to": 999,
+   "priority": 12,
+   "title": "당의 몰락 · 고려 건국 · 이슬람 황금기",
+   "range_label": "800~999년",
+   "politics": "당 멸망(907)과 오대십국, 송 건국(960), 고려 건국(918)·후삼국 통일(936), 아바스 칼리프국의 분권화, 신성로마제국(962), 비잔틴 마케도니아 왕조.",
+   "culture": "이슬람 황금기(알콰리즈미·라지), 목판 인쇄와 지식 확산, 당·송 사대부 문화, 고려 불교와 청자, 바이킹의 확장.",
+   "events": [
+    "907년 당 멸망, 918년 고려 건국",
+    "936년 고려의 후삼국 통일, 960년 송 건국",
+    "962년 신성로마제국 성립"
+   ],
+   "sources": [
+    {
+     "label": "한국민족문화대백과사전 · 고려",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003424"
+    },
+    {
+     "label": "Britannica · Song dynasty",
+     "url": "https://www.britannica.com/topic/Song-dynasty"
+    },
+    {
+     "label": "유네스코 세계유산 · 아헨 대성당",
+     "url": "https://whc.unesco.org/en/list/3/"
+    }
+   ]
+  },
+  {
+   "id": "g14",
+   "from": 1000,
+   "to": 1299,
+   "priority": 13,
+   "title": "송 · 고려 · 십자군 · 중세 유럽",
+   "range_label": "1000~1299년",
+   "politics": "송의 문치주의 관료제, 고려의 문벌 귀족→무신정권(1170), 일본 가마쿠라 막부(1192), 유럽의 봉건제와 교황권, 십자군(1096~1291), 몽골 제국(1206~)의 침공.",
+   "culture": "성리학(주희), 인쇄술·화약·나침반, 고려대장경·청자·금속활자, 고딕 대성당과 스콜라 철학·대학, 십자군을 통한 동서 문화 교류.",
+   "events": [
+    "1096~1291년 십자군 전쟁",
+    "1170년 고려 무신정변, 1215년 마그나 카르타",
+    "1206년 칭기즈 칸의 몽골 통일, 1259년 고려-몽골 강화"
+   ],
+   "sources": [
+    {
+     "label": "한국민족문화대백과사전 · 고려",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003424"
+    },
+    {
+     "label": "영국 국립기록보관소(The National Archives) · 마그나 카르타",
+     "url": "https://www.nationalarchives.gov.uk/education/resources/magna-carta/"
+    },
+    {
+     "label": "유네스코 세계유산 · 크락 데 슈발리에",
+     "url": "https://whc.unesco.org/en/list/1229/"
+    }
+   ]
+  },
+  {
+   "id": "g15",
+   "from": 1300,
+   "to": 1449,
+   "priority": 14,
+   "title": "원 · 몽골 제국 · 여말선초",
+   "range_label": "1300~1449년",
+   "politics": "원의 중국 지배(1271~1368)와 몽골 제국의 칸국들, 명의 건국(1368), 백년전쟁(1337~1453)·흑사병(1347~) 이후의 봉건 위기, 오스만의 발칸 확장. 고려 말 신진사대부가 조선을 세웠습니다(1392).",
+   "culture": "원 잡극·청화백자와 동서 교류(마르코 폴로), 명 초기 자금성·정화 원정, 유럽 르네상스의 싹(단테·페트라르카), 조선의 성리학과 한양 도성.",
+   "events": [
+    "1337~1453년 백년전쟁, 1347년 흑사병 유행",
+    "1368년 명 건국과 원의 북방 철퇴",
+    "1392년 조선 건국, 1394년 한양 천도, 1443·1446년 훈민정음 창제·반포"
+   ],
+   "sources": [
+    {
+     "label": "한국민족문화대백과사전 · 조선",
+     "url": "https://encykorea.aks.ac.kr/Article/E0051904"
+    },
+    {
+     "label": "유네스코 세계유산 · 베이징·선양의 명·청 황궁",
+     "url": "https://whc.unesco.org/en/list/439/"
+    },
+    {
+     "label": "Britannica · Yuan dynasty",
+     "url": "https://www.britannica.com/topic/Yuan-dynasty"
+    }
+   ]
+  },
+  {
+   "id": "g16",
+   "from": 1450,
+   "to": 1599,
+   "priority": 15,
+   "title": "르네상스 · 대항해 · 센고쿠 시대 · 조선 전기",
+   "range_label": "1450~1599년",
+   "politics": "유럽의 신흥 절대 왕조, 이탈리아 도시국가, 오스만의 콘스탄티노폴리스 정복(1453), 일본의 무로마치→센고쿠 시대(1467~1603) 다이묘 패권 전쟁, 명의 황제 독재. 조선은 유교 중앙집권 체제를 갖췄습니다.",
+   "culture": "르네상스 인문주의(레오나르도·미켈란젤로), 인쇄술(구텐베르크), 종교개혁(1517), 대항해시대, 센고쿠의 차문화·성곽·남만(기독교) 문화, 조선의 훈민정음·성리학·분청사기.",
+   "events": [
+    "1453년 오스만의 콘스탄티노폴리스 정복, 1492년 콜럼버스의 아메리카 도착",
+    "1467년 오닌의 난 — 센고쿠 시대로 진입, 1517년 루터의 종교개혁",
+    "1543년 일본에 총포 전래, 1592~1598년 임진왜란(조선·명·일본)"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Sengoku period",
+     "url": "https://www.britannica.com/event/Sengoku-period"
+    },
+    {
+     "label": "Britannica · Renaissance",
+     "url": "https://www.britannica.com/event/Renaissance"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 임진왜란",
+     "url": "https://encykorea.aks.ac.kr/Article/E0047674"
+    }
+   ]
+  },
+  {
+   "id": "g17",
+   "from": 1600,
+   "to": 1749,
+   "priority": 16,
+   "title": "에도 막부 · 청 · 절대왕정 · 조선 후기",
+   "range_label": "1600~1749년",
+   "politics": "에도 막부의 바쿠한 체제와 쇄국(1603~1868), 청의 만주족 지배와 강희·옹정·건륭의 전성기, 유럽 절대왕정, 30년 전쟁(1618~48)과 베스트팔렌 조약(1648) 이후 주권국 체제, 오스만의 정체기. 조선은 붕당·예송·탕평을 거쳤습니다.",
+   "culture": "과학혁명(갈릴레오·뉴턴), 바로크·고전주의 예술, 계몽사상의 태동, 에도 서민 문화(가부키·우키요에·하이카이), 청의 『사고전서』와 경극, 조선의 실학·판소리·진경산수.",
+   "events": [
+    "1603년 도쿠가와 이에야스의 에도 막부, 1639년 일본 쇄국",
+    "1644년 청의 북경 입관, 1648년 베스트팔렌 조약",
+    "1687년 뉴턴 『프린키피아』, 1751년 『백과전서』 간행 시작"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Tokugawa period (에도 막부)",
+     "url": "https://www.britannica.com/event/Tokugawa-period"
+    },
+    {
+     "label": "Britannica · Qing dynasty",
+     "url": "https://www.britannica.com/topic/Qing-dynasty"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 정조",
+     "url": "https://encykorea.aks.ac.kr/Article/E0050867"
+    }
+   ]
+  },
+  {
+   "id": "g18",
+   "from": 1750,
+   "to": 1849,
+   "priority": 17,
+   "title": "산업혁명 · 계몽주의 · 시민혁명",
+   "range_label": "1750~1849년",
+   "politics": "영국의 입헌 군주제와 산업 자본, 미국 독립(1776)과 프랑스 혁명(1789), 나폴레옹 전쟁과 빈 체제(1815), 1848년 혁명. 라틴아메리카의 독립도 이어졌습니다.",
+   "culture": "계몽주의(볼테르·루소·칸트), 『백과전서』, 증기기관·방적기·철도, 자유·인권·민족주의 사상, 낭만주의, 인권선언과 노예제 폐지 운동.",
+   "events": [
+    "1769년 와트의 증기기관 특허, 1776년 미국 독립선언",
+    "1789년 프랑스 혁명과 인권선언",
+    "1815년 빈 회의, 1848년 혁명의 물결과 『공산당 선언』"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Enlightenment",
+     "url": "https://www.britannica.com/event/Enlightenment-European-history"
+    },
+    {
+     "label": "Britannica · Industrial Revolution",
+     "url": "https://www.britannica.com/event/Industrial-Revolution"
+    },
+    {
+     "label": "Britannica · French Revolution",
+     "url": "https://www.britannica.com/event/French-Revolution"
+    }
+   ]
+  },
+  {
+   "id": "g19",
+   "from": 1850,
+   "to": 1913,
+   "priority": 18,
+   "title": "제국주의 · 근대화",
+   "range_label": "1850~1913년",
+   "politics": "서구 열강의 아프리카·아시아 분할과 식민지 제국, 메이지 유신 일본의 근대화, 청의 아편전쟁·태평천국, 한국의 강화도조약(1876)·갑오개혁·대한제국.",
+   "culture": "증기선·철도·전신·전화·자동차·비행기, 진화론·마르크스주의·민족주의, 사회주의와 노동운동, 근대 문학·신문·학교.",
+   "events": [
+    "1853~54년 페리 내항, 1859년 다윈 『종의 기원』, 1868년 메이지 유신",
+    "1876년 강화도조약, 1884~85년 베를린 회의(아프리카 분할)",
+    "1894~95년 청일전쟁, 1910년 한일병합, 1911년 신해혁명"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Meiji Restoration",
+     "url": "https://www.britannica.com/event/Meiji-Restoration"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 강화도조약",
+     "url": "https://encykorea.aks.ac.kr/Article/E0001508"
+    },
+    {
+     "label": "유네스코 세계유산 · 일본 메이지 산업혁명 유산",
+     "url": "https://whc.unesco.org/en/list/1484/"
+    }
+   ]
+  },
+  {
+   "id": "g20",
+   "from": 1914,
+   "to": 1945,
+   "priority": 19,
+   "title": "세계대전 · 식민지배",
+   "range_label": "1914~1945년",
+   "politics": "제1차 세계대전(1914~18)과 베르사유 체제, 러시아 혁명(1917)과 소련, 세계 대공황(1929), 파시즘과 제2차 세계대전(1939~45), 식민지 지배와 항일·민족 해방 운동.",
+   "culture": "모더니즘·영화·재즈, 라디오와 대중 소비, 전체주의 선전, 한국의 3·1운동·임시정부·근대 문학, 히로시마 원폭과 전후 인권·유엔의 탄생.",
+   "events": [
+    "1914~1918년 제1차 세계대전",
+    "1917년 러시아 혁명, 1919년 베르사유 조약·3·1운동",
+    "1929년 대공황, 1939년 제2차 세계대전 발발, 1945년 원폭·일본 항복·유엔 창설"
+   ],
+   "sources": [
+    {
+     "label": "미국 국무부 역사관 · 제1차 세계대전",
+     "url": "https://history.state.gov/milestones/1914-1920/wwi"
+    },
+    {
+     "label": "미국 국무부 역사관 · 제2차 세계대전",
+     "url": "https://history.state.gov/milestones/1937-1945"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 일제강점기",
+     "url": "https://encykorea.aks.ac.kr/Article/E0047318"
+    }
+   ]
+  },
+  {
+   "id": "g21",
+   "from": 1946,
+   "to": 1999,
+   "priority": 20,
+   "title": "냉전 · 경제성장 · 탈냉전",
+   "range_label": "1946~1999년",
+   "politics": "미·소 냉전과 NATO·바르샤바 조약, 탈식민지화와 제3세계, 한국전쟁(1950~53)과 분단, 유럽공동체·EU(1993), 소련 해체(1991) 이후의 질서. 한국은 전쟁·산업화·민주화를 거쳤습니다.",
+   "culture": "텔레비전·대중음악·우주경쟁(1969 아폴로 11호), 컴퓨터·인터넷의 보급, 냉전 억제 문화, 한국의 ‘한강의 기적’·88 서울올림픽·IMF 외환위기.",
+   "events": [
+    "1947~49년 트루먼 독트린·마셜 플랜·나토 창설",
+    "1950~1953년 한국전쟁",
+    "1969년 아폴로 11호 달 착륙, 1989년 베를린 장벽 붕괴, 1991년 소련 해체, 1997년 외환위기"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Cold War",
+     "url": "https://www.britannica.com/event/Cold-War"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 한국전쟁",
+     "url": "https://encykorea.aks.ac.kr/Article/E0042143"
+    },
+    {
+     "label": "유엔(UN) · 유엔의 역사",
+     "url": "https://www.un.org/en/about-us/history-of-the-un"
+    }
+   ]
+  },
+  {
+   "id": "g22",
+   "from": 2000,
+   "to": 2020,
+   "priority": 21,
+   "title": "21세기 — 디지털 · 다극화",
+   "range_label": "2000~2020년",
+   "politics": "미국 중심 질서와 중국·러시아의 부상(다극화), 9·11 테러와 대테러 전쟁, 2008년 세계 금융위기, 아랍의 봄(2011), 유럽 연합 확대와 브렉시트(2016), 남북정상회담(2000·2007·2018).",
+   "culture": "인터넷·스마트폰·소셜미디어·인공지능, 세계화와 K-pop·드라마 한류, 기후변화 대응(파리협정 2015), 코로나19 팬데믹(2019~)과 디지털 전환.",
+   "events": [
+    "2001년 9·11 테러, 2008년 글로벌 금융위기",
+    "2011년 아랍의 봄, 2015년 파리 기후협정",
+    "2016년 브렉시트, 2020년 코로나19 세계적 대유행"
+   ],
+   "sources": [
+    {
+     "label": "세계보건기구(WHO) · 코로나19(COVID-19)",
+     "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    },
+    {
+     "label": "미국 연방준비제도 역사 · 대침체(2007~2009)",
+     "url": "https://www.federalreservehistory.org/essays/great-recession-of-200709"
+    },
+    {
+     "label": "유엔기후변화협약(UNFCCC) · 파리협정",
+     "url": "https://unfccc.int/process-and-meetings/the-paris-agreement"
+    }
+   ]
+  }
+ ],
+ "regional_notes": [
+  {
+   "id": "wa-neolithic",
+   "region": "서아시아",
+   "title": "초기 농경과 신석기 혁명",
+   "from": -9500,
+   "to": -3501,
+   "range_label": "기원전 9,500~3,501년",
+   "priority": 80,
+   "politics": "국가 이전의 마을 공동체 사회. 곡물 저장·관개를 관리하는 추장이 등장하며 계층화가 시작되었습니다.",
+   "culture": "밀·보리 경작과 가축 사육, 토기·직물·연마 석기, 괴베클리 테페·예리코·차탈회위크의 거대 성소와 정착 취락.",
+   "events": [
+    "기원전 9500년경 괴베클리 테페 성소 건립(수렵채집민)",
+    "기원전 9000년경 예리코 정착 마을, 기원전 8000년경 성벽과 탑",
+    "기원전 7100년경 차탈회위크 대규모 농경 취락"
+   ],
+   "sources": [
+    {
+     "label": "유네스코 세계유산 · 괴베클리 테페",
+     "url": "https://whc.unesco.org/en/list/1572/"
+    },
+    {
+     "label": "유네스코 세계유산 · 고대 예리코/텔 에스-술탄",
+     "url": "https://whc.unesco.org/en/list/1687/"
+    },
+    {
+     "label": "유네스코 세계유산 · 차탈회위크 신석기 유적",
+     "url": "https://whc.unesco.org/en/list/1405/"
+    }
+   ]
+  },
+  {
+   "id": "wa-mesopotamia",
+   "region": "서아시아",
+   "title": "메소포타미아 문명",
+   "from": -3500,
+   "to": -539,
+   "range_label": "기원전 3,500~539년",
+   "priority": 85,
+   "politics": "수메르 도시국가의 왕·신관 지배에서 아카드·바빌로니아·아시리아 제국으로 통합. 함무라비 법전(BC 1754경)이 유명합니다.",
+   "culture": "쐐기 문자, 지구라트와 신전, 60진법·천문·수학, 길가메시 서사시, 『함무라비 법전』.",
+   "events": [
+    "기원전 3200년경 우루크의 최초 도시 문명",
+    "기원전 2334년 아카드의 사르곤 제국",
+    "기원전 1754년경 함무라비 법전",
+    "기원전 539년 페르시아의 바빌론 정복"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Mesopotamia",
+     "url": "https://www.britannica.com/place/Mesopotamia-historical-region-Asia"
+    },
+    {
+     "label": "메트로폴리탄박물관 · 우르크: 최초의 도시",
+     "url": "https://www.metmuseum.org/essays/uruk-the-first-city"
+    },
+    {
+     "label": "메트로폴리탄박물관 · 문자의 기원",
+     "url": "https://www.metmuseum.org/essays/the-origins-of-writing"
+    }
+   ]
+  },
+  {
+   "id": "wa-egypt",
+   "region": "서아시아",
+   "title": "고대 이집트 문명",
+   "from": -3100,
+   "to": -30,
+   "range_label": "기원전 3,100~30년",
+   "priority": 78,
+   "politics": "파라오의 신성 왕권과 관료제(노모스). 고왕국→중왕국→신왕국→말기 왕조를 거치며 힉소스·히타이트·페르시아·알렉산드로스에게 정복되었습니다.",
+   "culture": "상형문자, 피라미드·신전·스핑크스, 미라와 사후 세계관(오시리스), 나일강 농업, 365일 태양력.",
+   "events": [
+    "기원전 3100년경 나르메르의 남북 통일",
+    "기원전 2560년경 기자 대피라미드(쿠푸)",
+    "기원전 1274년 카데시 전투(람세스 2세·히타이트)",
+    "기원전 30년 클레오파트라 7세 사망, 로마 속주화"
+   ],
+   "sources": [
+    {
+     "label": "유네스코 세계유산 · 멤피스와 그 네크로폴리스(기자 피라미드)",
+     "url": "https://whc.unesco.org/en/list/86/"
+    },
+    {
+     "label": "메트로폴리탄박물관 · 이집트의 왕과 왕비",
+     "url": "https://www.metmuseum.org/essays/kings-and-queens-of-egypt"
+    },
+    {
+     "label": "유네스코 세계유산 · 아부심벨에서 필레까지의 누비아 유적",
+     "url": "https://whc.unesco.org/en/list/88/"
+    }
+   ]
+  },
+  {
+   "id": "wa-persia",
+   "region": "서아시아",
+   "title": "페르시아 제국 (아케메네스)",
+   "from": -550,
+   "to": -330,
+   "range_label": "기원전 550~330년",
+   "priority": 81,
+   "politics": "키루스 2세가 건국하고 다리우스 1세가 사트라피(속주)제·왕도(페르세폴리스)·역참로를 정비한 다민족 제국.",
+   "culture": "조로아스터교(아후라 마즈다), 아람어 공용어, 페르세폴리스 부조, 복속민의 문화를 존중하는 관용 정책.",
+   "events": [
+    "기원전 550년 키루스 2세의 메디아 정복",
+    "기원전 539년 바빌론 정복과 유대인 귀환 허용",
+    "기원전 490·480년 그리스 원정(마라톤·살라미스)",
+    "기원전 330년 알렉산드로스의 페르세폴리스 함락"
+   ],
+   "sources": [
+    {
+     "label": "유네스코 세계유산 · 페르세폴리스",
+     "url": "https://whc.unesco.org/en/list/114/"
+    },
+    {
+     "label": "유네스코 세계유산 · 파사르가다에",
+     "url": "https://whc.unesco.org/en/list/1106/"
+    },
+    {
+     "label": "Britannica · Greco-Persian Wars",
+     "url": "https://www.britannica.com/event/Greco-Persian-Wars"
+    }
+   ]
+  },
+  {
+   "id": "wa-sasanian",
+   "region": "서아시아",
+   "title": "사산 왕조 페르시아",
+   "from": 224,
+   "to": 651,
+   "range_label": "224~651년",
+   "priority": 70,
+   "politics": "아르다시르 1세가 파르티아를 넘어 건국. 샤한샤(왕중왕) 아래 귀족·신관이 결합했고 비잔틴과 오랜 전쟁을 벌였습니다.",
+   "culture": "조로아스터교(아베스타), 팔레비 문자, 사산 은화와 암각 부조, 비단길 동서 교역의 중계자.",
+   "events": [
+    "224년 아르다시르 1세의 사산 왕조 건국",
+    "531~579년 호스로 1세의 개혁과 전성기",
+    "642년 니하반드 전투에서 이슬람 칼리프군에 패배",
+    "651년 야즈데게르드 3세 피살로 멸망"
+   ],
+   "sources": [
+    {
+     "label": "유네스코 세계유산 · 파르스 지역의 사산 왕조 고고 경관",
+     "url": "https://whc.unesco.org/en/list/1568/"
+    },
+    {
+     "label": "Britannica · Byzantine Empire",
+     "url": "https://www.britannica.com/place/Byzantine-Empire"
+    }
+   ]
+  },
+  {
+   "id": "wa-parthia",
+   "region": "서아시아",
+   "title": "셀레우코스·파르티아",
+   "from": -330,
+   "to": 223,
+   "range_label": "기원전 330년 ~ 224년",
+   "priority": 65,
+   "politics": "알렉산드로스 제국이 갈라진 헬레니즘 왕국(셀레우코스) 뒤, 아르사케스가 세운 파르티아가 이란·메소포타미아를 지배하며 로마와 맞섰습니다.",
+   "culture": "그리스-이란 문화의 융합, 조로아스터교, 비단길의 중계 무역, 파르티아 은화와 기마병 문화.",
+   "events": [
+    "기원전 330년 알렉산드로스의 페르세폴리스 함락",
+    "기원전 247년경 아르사케스의 파르티아 건국",
+    "기원전 53년 카르해 전투에서 로마군 격파",
+    "224년 사산 왕조에 멸망"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Hellenistic Age",
+     "url": "https://www.britannica.com/event/Hellenistic-Age"
+    },
+    {
+     "label": "Britannica · Battle of Carrhae",
+     "url": "https://www.britannica.com/event/Battle-of-Carrhae"
+    }
+   ]
+  },
+  {
+   "id": "wa-caliphate",
+   "region": "서아시아",
+   "title": "이슬람 칼리프국",
+   "from": 632,
+   "to": 1258,
+   "range_label": "632~1258년",
+   "priority": 85,
+   "politics": "정통 칼리프(632~661)→우마이야(661~750)→아바스(750~1258) 칼리프국. 정복지에 아미르·디완·이슬람 화폐와 아랍어가 퍼졌고, 1258년 몽골이 바그다드를 함락했습니다.",
+   "culture": "꾸란과 하디스, 이슬람 법학·신학, 바이트 알히크마 번역운동, 수학·천문·의학(이븐 시나), 도자기·직물·아라베스크의 이슬람 황금기.",
+   "events": [
+    "632년 무함마드 서거, 정통 칼리프 시대 시작",
+    "661년 우마이야 왕조(다마스쿠스)",
+    "750년 아바스 혁명, 762년 바그다드 건설",
+    "1258년 몽골의 바그다드 함락"
+   ],
+   "sources": [
+    {
+     "label": "메트로폴리탄박물관 헤일브룬 · 아라비아반도 500~1000년",
+     "url": "https://www.metmuseum.org/toah/ht/06/wap.html"
+    },
+    {
+     "label": "유네스코 세계유산 · 역사 도시 제다 · 메카로 가는 관문",
+     "url": "https://whc.unesco.org/en/list/1361/"
+    }
+   ]
+  },
+  {
+   "id": "wa-ottoman",
+   "region": "서아시아",
+   "title": "오스만 제국",
+   "from": 1299,
+   "to": 1922,
+   "range_label": "1299~1922년",
+   "priority": 88,
+   "politics": "오스만 1세 이래 발칸·아나톨리아로 확장, 메흐메드 2세의 콘스탄티노폴리스 정복(1453), 술레이만 1세 때 3대륙에 걸친 최대 영토. 술탄·대재상·밀레트 체제, 19세기 탄지마트 개혁, 1차대전 패배 뒤 해체.",
+   "culture": "이슬람·페르시아·비잔틴 문화의 융합, 미니어처·이즈니크 도자기·모스크 건축(시아난), 메드레세·이슬람 법학, 커피 문화, 밀레트 자치.",
+   "events": [
+    "1299년 오스만 1세의 공국 성립",
+    "1453년 콘스탄티노폴리스 정복",
+    "1520~66년 술레이만 1세의 전성기",
+    "1683년 제2차 빈 공방 실패, 1839년 탄지마트 개혁, 1922년 술탄제 폐지"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Ottoman Empire",
+     "url": "https://www.britannica.com/place/Ottoman-Empire"
+    },
+    {
+     "label": "Britannica · Fall of Constantinople (1453)",
+     "url": "https://www.britannica.com/event/Fall-of-Constantinople-1453"
+    },
+    {
+     "label": "유네스코 세계유산 · 이스탄불 역사 지구",
+     "url": "https://whc.unesco.org/en/list/356/"
+    }
+   ]
+  },
+  {
+   "id": "jp-jomon",
+   "region": "일본",
+   "title": "조몬 시대",
+   "from": -14000,
+   "to": -301,
+   "range_label": "기원전 14,000~301년",
+   "priority": 55,
+   "politics": "경작도 국가도 없던 수렵·채집·어로의 씨족 사회. 환호(環濠) 취락과 공동 저장이 공동체를 묶었습니다.",
+   "culture": "조몬 토기, 패총, 환호 취락, 애니미즘적 자연 숭배. 후기에는 벼농사와 금속기가 한반도에서 전해졌습니다.",
+   "events": [
+    "약 기원전 1만 4천 년경 조몬 토기 제작 시작",
+    "기원전 3900년경 사나이마루야마의 대규모 환호 취락",
+    "기원전 10세기경 벼농사 전래"
+   ],
+   "sources": [
+    {
+     "label": "유네스코 세계유산 · 일본 북부의 조몬 선사 유적",
+     "url": "https://whc.unesco.org/en/list/1632/"
+    }
+   ]
+  },
+  {
+   "id": "jp-kofun",
+   "region": "일본",
+   "title": "고훈 시대",
+   "from": 300,
+   "to": 537,
+   "range_label": "300~537년",
+   "priority": 64,
+   "politics": "야마토 정권의 성립과 연맹 왕권, 씨족(우지)과 가바네(姓) 체제. 5세기에는 한반도 세력과 밀접하게 교류했습니다.",
+   "culture": "전방후원분과 하니와, 철기·문자 도입, 538년 불교 전래. 백제의 승려·장인이 문화를 전했습니다.",
+   "events": [
+    "4~5세기 전방후원분 축조 확산",
+    "5세기 왜 5왕의 중국 남조 교류",
+    "538년 백제에서 불교 전래"
+   ],
+   "sources": [
+    {
+     "label": "유네스코 세계유산 · 모즈·후루이치 고분군",
+     "url": "https://whc.unesco.org/en/list/1593/"
+    }
+   ]
+  },
+  {
+   "id": "jp-asuka",
+   "region": "일본",
+   "title": "아스카 시대",
+   "from": 538,
+   "to": 709,
+   "range_label": "538~709년",
+   "priority": 68,
+   "politics": "소가 씨와 천황을 중심으로 한 중앙집권 개혁(645 다이카 개신), 율령국가의 기틀 마련. 701년 다이호 율령.",
+   "culture": "불교 수용과 사원 건설(호류지), 쇼토쿠 태자의 불교·유교 정책, 『일본서기』 편찬, 백제·고구려 승려와 장인의 활약.",
+   "events": [
+    "538년 불교 전래",
+    "645년 다이카 개신",
+    "701년 다이호 율령 반포"
+   ],
+   "sources": [
+    {
+     "label": "유네스코 세계유산 · 호류지 지역의 불교 기념물",
+     "url": "https://whc.unesco.org/en/list/660/"
+    }
+   ]
+  },
+  {
+   "id": "jp-nara",
+   "region": "일본",
+   "title": "나라 시대",
+   "from": 710,
+   "to": 793,
+   "range_label": "710~793년",
+   "priority": 68,
+   "politics": "710년 헤이조쿄 천도. 율령국가가 완성되고 천황 중심의 중앙집권 체제가 자리 잡았습니다.",
+   "culture": "『고지키』·『니혼쇼키』 편찬, 『만요슈』, 덴표 문화, 도다이지 대불(752 개안).",
+   "events": [
+    "710년 헤이조쿄 천도",
+    "743년 도다이지 대불 조성 발원",
+    "752년 도다이지 대불 개안"
+   ],
+   "sources": [
+    {
+     "label": "유네스코 세계유산 · 고도 나라의 역사 기념물",
+     "url": "https://whc.unesco.org/en/list/870/"
+    }
+   ]
+  },
+  {
+   "id": "jp-heian",
+   "region": "일본",
+   "title": "헤이안 시대",
+   "from": 794,
+   "to": 1184,
+   "range_label": "794~1184년",
+   "priority": 70,
+   "politics": "794년 헤이안쿄 천도. 천황·섭관(후지와라 씨)·원정(인세이) 정치와 장원의 확대로 무사 계급이 성장했습니다.",
+   "culture": "가나 문자와 국풍 문화(『겐지 이야기』·『마쿠라노소시』), 밀교·정토 사상, 귀족 문화.",
+   "events": [
+    "794년 헤이안쿄 천도",
+    "894년 견당사 폐지",
+    "1051~62년 전구의 난"
+   ],
+   "sources": [
+    {
+     "label": "유네스코 세계유산 · 고도 교토의 역사 기념물",
+     "url": "https://whc.unesco.org/en/list/688/"
+    }
+   ]
+  },
+  {
+   "id": "jp-kamakura",
+   "region": "일본",
+   "title": "가마쿠라 막부",
+   "from": 1185,
+   "to": 1332,
+   "range_label": "1185~1332년",
+   "priority": 72,
+   "politics": "천황·공가 위에 선 무가 정권. 싯켄(호조 씨) 정치, 고케닌 주종제, 몽골의 두 차례 침공 대응.",
+   "culture": "가마쿠라 문화(정토 신앙, 가마쿠라 신불), 『헤이케 모노가타리』, 『신고킨와카슈』, 무사 예법.",
+   "events": [
+    "1185년 미나모토 요리토모의 가마쿠라 막부 수립",
+    "1192년 요리토모의 쇼군 임명",
+    "1274·1281년 몽골의 일본 침공"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Kamakura period",
+     "url": "https://www.britannica.com/event/Kamakura-period"
+    },
+    {
+     "label": "Britannica · Minamoto Yoritomo",
+     "url": "https://www.britannica.com/biography/Minamoto-Yoritomo"
+    }
+   ]
+  },
+  {
+   "id": "jp-muromachi",
+   "region": "일본",
+   "title": "무로마치 막부",
+   "from": 1336,
+   "to": 1573,
+   "range_label": "1336~1573년",
+   "priority": 72,
+   "politics": "아시카가 쇼군과 슈고 다이묘의 정치, 명과의 감합 무역. 오닌의 난(1467) 뒤에는 전국에서 다이묘가 패권을 다투었습니다.",
+   "culture": "기타야마·히가시야마 문화(금각사·은각사), 노·렌가·정원, 차 의식(무라타 주코), 와카와 선종 문화.",
+   "events": [
+    "1338년 아시카가 다카우지의 쇼군 취임",
+    "1392년 남북조 통일",
+    "1467년 오닌의 난",
+    "1543년 다네가시마에 총포 전래"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Muromachi period",
+     "url": "https://www.britannica.com/event/Muromachi-period"
+    },
+    {
+     "label": "Britannica · Ōnin War",
+     "url": "https://www.britannica.com/event/Onin-War"
+    },
+    {
+     "label": "유네스코 세계유산 · 고도 교토의 역사 기념물",
+     "url": "https://whc.unesco.org/en/list/688/"
+    }
+   ]
+  },
+  {
+   "id": "jp-sengoku",
+   "region": "일본",
+   "title": "센고쿠 시대",
+   "from": 1467,
+   "to": 1603,
+   "range_label": "1467~1603년",
+   "priority": 100,
+   "politics": "오닌의 난(1467) 이후 ‘분국(전국) 다이묘’가 영국을 직접 지배하며 패권을 다툰 시대. 하극상(게코쿠조)이 만연했고, 오다 노부나가·도요토미 히데요시·도쿠가와 이에야스의 3대 통일자가 1590년 전국을 통일하고 1603년 에도 막부를 열었습니다.",
+   "culture": "성곽과 조카마치, 차노유(센노리큐), 일본 화·노·가부키의 원류, 남만 문화(기독교·총포·서양 문물), 렌가·와카와 서민의 자치(소고·지슈).",
+   "events": [
+    "1467년 오닌의 난 — 센고쿠 시대의 시작",
+    "1543년 다네가시마에 포르투갈인이 총포 전래",
+    "1560년 오케하자마·1575년 나가시노 전투, 1582년 혼노지의 변, 1590년 전국 통일",
+    "1592·1597년 임진왜란, 1600년 세키가하라 전투"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Sengoku period",
+     "url": "https://www.britannica.com/event/Sengoku-period"
+    },
+    {
+     "label": "Britannica · Ōnin War",
+     "url": "https://www.britannica.com/event/Onin-War"
+    },
+    {
+     "label": "Britannica · Battle of Sekigahara",
+     "url": "https://www.britannica.com/event/Battle-of-Sekigahara"
+    }
+   ]
+  },
+  {
+   "id": "jp-edo",
+   "region": "일본",
+   "title": "에도 막부",
+   "from": 1603,
+   "to": 1867,
+   "range_label": "1603~1867년",
+   "priority": 74,
+   "politics": "바쿠한 체제(막부·번), 쇄국(사코쿠), 사농공상의 신분제, 참근교대. 1853년 페리 내항 뒤 개항하고 1867년 막부가 종말을 맞았습니다.",
+   "culture": "겐로쿠 문화(가부키·우키요에·하이카이·이하라 사이카쿠), 고학·난학, 유교와 서민 교육(데라코야).",
+   "events": [
+    "1603년 도쿠가와 이에야스의 에도 막부 개창",
+    "1635년 참근교대 제도화, 1639년 쇄국 완성",
+    "1853년 페리 내항, 1867년 대정봉환"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Tokugawa period (에도 막부)",
+     "url": "https://www.britannica.com/event/Tokugawa-period"
+    },
+    {
+     "label": "Britannica · Sakoku (쇄국)",
+     "url": "https://www.britannica.com/topic/sakoku"
+    },
+    {
+     "label": "유네스코 세계유산 · 닛코의 신사와 사원",
+     "url": "https://whc.unesco.org/en/list/913/"
+    }
+   ]
+  },
+  {
+   "id": "jp-meiji",
+   "region": "일본",
+   "title": "메이지 시대",
+   "from": 1868,
+   "to": 1911,
+   "range_label": "1868~1911년",
+   "priority": 78,
+   "politics": "메이지 신정부의 폐번치현·징병·교육·세제 개혁, 1889년 대일본제국 헌법과 1890년 제국 의회, 천황제 근대 국가.",
+   "culture": "문명개화와 서양 학문 도입, 이와쿠라 사절단, 자유민권운동, 근대 교육·신문·문학.",
+   "events": [
+    "1868년 메이지 유신",
+    "1871년 폐번치현, 1889년 대일본제국 헌법",
+    "1894~95년 청일전쟁, 1904~05년 러일전쟁",
+    "1910년 한일병합"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Meiji Restoration",
+     "url": "https://www.britannica.com/event/Meiji-Restoration"
+    },
+    {
+     "label": "Britannica · First Sino-Japanese War",
+     "url": "https://www.britannica.com/event/First-Sino-Japanese-War-1894-1895"
+    },
+    {
+     "label": "유네스코 세계유산 · 일본 메이지 산업혁명 유산",
+     "url": "https://whc.unesco.org/en/list/1484/"
+    }
+   ]
+  },
+  {
+   "id": "jp-showa",
+   "region": "일본",
+   "title": "쇼와 시대",
+   "from": 1926,
+   "to": 1989,
+   "range_label": "1926~1988년",
+   "priority": 70,
+   "politics": "군국주의·전시 체제, 1945년 패전 뒤 연합군 점령(GHQ), 1947년 평화헌법, 자민당 중심의 55년 체제와 경제대국화.",
+   "culture": "전시 선전에서 전후 대중문화로, TV 보급과 소비사회, 1964년 도쿄 올림픽, 1980년대 버블 경제.",
+   "events": [
+    "1931년 만주사변, 1937년 중일전쟁",
+    "1941년 진주만 공격, 1945년 히로시마·나가사키 원폭과 항복",
+    "1947년 평화헌법 시행, 1964년 도쿄 올림픽"
+   ],
+   "sources": [
+    {
+     "label": "미국 국무부 역사관 · 제2차 세계대전",
+     "url": "https://history.state.gov/milestones/1937-1945"
+    },
+    {
+     "label": "Britannica · World War II",
+     "url": "https://www.britannica.com/event/World-War-II"
+    },
+    {
+     "label": "유네스코 세계유산 · 히로시마 평화 기념관(원폭 돔)",
+     "url": "https://whc.unesco.org/en/list/775/"
+    }
+   ]
+  },
+  {
+   "id": "kr-neolithic",
+   "region": "한국",
+   "title": "신석기 시대",
+   "from": -6000,
+   "to": -1501,
+   "range_label": "기원전 6,000~1,501년",
+   "priority": 55,
+   "politics": "국가 이전의 씨족·부족 공동체. 강가와 해안에 정착 취락을 이루고 공동으로 사냥·채집·농경을 했습니다.",
+   "culture": "빗살무늬 토기, 간석기, 밀·조·기장 농경, 패총, 조개껍데기 가면과 토우.",
+   "events": [
+    "기원전 6000년경 빗살무늬 토기 문화 시작",
+    "기원전 4000년경 양양 오산리·서울 암사동 등 대규모 취락",
+    "기원전 1500년경 청동기 문화로 이행"
+   ],
+   "sources": [
+    {
+     "label": "한국민족문화대백과사전 · 신석기시대",
+     "url": "https://encykorea.aks.ac.kr/Article/E0033063"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 빗살무늬토기",
+     "url": "https://encykorea.aks.ac.kr/Article/E0025296"
+    }
+   ]
+  },
+  {
+   "id": "kr-gojoseon",
+   "region": "한국",
+   "title": "고조선",
+   "from": -2333,
+   "to": -108,
+   "range_label": "기원전 2,333~108년",
+   "priority": 86,
+   "politics": "단군 건국 전승(BC 2333) 이후 군장 사회에서 초기 국가로 발전. 왕 아래 상·대부·장군 등 관직이 있었던 것으로 전합니다.",
+   "culture": "비파형 동검·탁자식 고인돌·미송리식 토기, 상무(尙武)와 제천 의례, 『삼국유사』에 전하는 단군 신화.",
+   "events": [
+    "기원전 2333년 단군 건국 전승(『삼국유사』)",
+    "기원전 4~3세기 요동~서북한의 청동기 문화",
+    "기원전 108년 위만조선 서울 함락(한군현 설치)"
+   ],
+   "sources": [
+    {
+     "label": "한국민족문화대백과사전 · 고조선",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003937"
+    },
+    {
+     "label": "우리역사넷 신편 한국사 「고조선의 문화와 사회 경제」 · 국사편찬위원회",
+     "url": "https://contents.history.go.kr/front/nh/view.do?levelId=nh_004_0030_0030"
+    },
+    {
+     "label": "동북아역사넷 「고조선의 뿌리」 · 동북아역사재단",
+     "url": "https://contents.nahf.or.kr/item/level.do?levelId=iscd.d_0003_0010_0010"
+    }
+   ]
+  },
+  {
+   "id": "kr-threekingdoms",
+   "region": "한국",
+   "title": "삼국시대",
+   "from": -57,
+   "to": 676,
+   "range_label": "기원전 57년 ~ 667년",
+   "priority": 85,
+   "politics": "고구려·백제·신라가 왕권을 강화하고 중앙집권 국가로 성장. 가야 연맹이 남해안에 있었고, 6세기 후반에는 한강 유역을 둘러싸고 다투었습니다.",
+   "culture": "불교 전파(372 고구려·384 백제·527 신라)와 사찰·탑, 한자와 유학, 고구려 고분 벽화, 신라 금관·백제 무령왕릉.",
+   "events": [
+    "기원전 57년 신라, 37년 고구려, 18년 백제 건국(전승)",
+    "372년 고구려 불교 수용, 427년 평양 천도",
+    "552년 백제의 일본 불교 전파",
+    "660·668년 백제·고구려 멸망"
+   ],
+   "sources": [
+    {
+     "label": "한국민족문화대백과사전 · 고구려",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003323"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 백제",
+     "url": "https://encykorea.aks.ac.kr/Article/E0022355"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 신라",
+     "url": "https://encykorea.aks.ac.kr/Article/E0032800"
+    }
+   ]
+  },
+  {
+   "id": "kr-nambukguk",
+   "region": "한국",
+   "title": "남북국시대",
+   "from": 676,
+   "to": 926,
+   "range_label": "676~926년",
+   "priority": 82,
+   "politics": "통일신라의 전제 왕권과 집사부·9주 5소경 체제, 발해의 3성 6부·5경 15부 62주 지배 체제. 발해는 ‘해동성국’이라 불렸습니다.",
+   "culture": "화엄·정토 사상과 원효·의상, 불국사·석굴암, 발해 상경성과 석등, 신라방·신라원을 통한 중국·일본 교류.",
+   "events": [
+    "676년 신라의 삼국 통일",
+    "698년 대조영의 발해 건국",
+    "751~774년 불국사·석굴암 조성, 828년 장보고의 청해진 설치",
+    "926년 거란의 발해 침공과 멸망"
+   ],
+   "sources": [
+    {
+     "label": "한국민족문화대백과사전 · 삼국통일",
+     "url": "https://encykorea.aks.ac.kr/Article/E0026483"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 발해",
+     "url": "https://encykorea.aks.ac.kr/Article/E0021626"
+    },
+    {
+     "label": "유네스코 세계유산 · 경주 역사 유적 지구",
+     "url": "https://whc.unesco.org/en/list/976/"
+    }
+   ]
+  },
+  {
+   "id": "kr-goryeo",
+   "region": "한국",
+   "title": "고려",
+   "from": 918,
+   "to": 1392,
+   "range_label": "918~1392년",
+   "priority": 86,
+   "politics": "태조의 호족 포섭과 사심관 제도, 성종의 2성 6부·12목, 광종의 과거제·노비안검법. 문벌 귀족→무신정권(1170~1270)→원 간섭기→공민왕 개혁.",
+   "culture": "불교 국교와 유교 정책, 고려대장경(팔만대장경), 고려청자, 금속활자(『직지심체요절』), 향리·관료 문화.",
+   "events": [
+    "918년 왕건의 고려 건국, 936년 후삼국 통일",
+    "993~1019년 거란 전쟁(귀주 대첩 1019)",
+    "1170년 무신정변, 1231~1259년 몽골 침입",
+    "1392년 이성계의 조선 건국"
+   ],
+   "sources": [
+    {
+     "label": "한국민족문화대백과사전 · 고려",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003424"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 무신정권",
+     "url": "https://encykorea.aks.ac.kr/Article/E0019118"
+    },
+    {
+     "label": "유네스코 세계유산 · 해인사 장경판전(팔만대장경)",
+     "url": "https://whc.unesco.org/en/list/737/"
+    }
+   ]
+  },
+  {
+   "id": "kr-joseon-early",
+   "region": "한국",
+   "title": "조선 전기",
+   "from": 1392,
+   "to": 1591,
+   "range_label": "1392~1591년",
+   "priority": 76,
+   "politics": "성리학을 국가 이념으로 한 중앙집권 체제. 의정부·6조·3사, 과거제, 『경국대전』(1485) 완성과 왕권 강화(태종·세조), 15세기 이후 훈구·사림의 갈등.",
+   "culture": "한글 창제와 반포(1443·1446), 『조선왕조실록』·『동국통감』 편찬, 분청사기·백자, 숭유억불 정책.",
+   "events": [
+    "1392년 조선 건국, 1394년 한양 천도",
+    "1446년 훈민정음 반포",
+    "1453년 계유정난, 1498~1506년 무오·갑자·기묘사화",
+    "1592년 임진왜란 발발"
+   ],
+   "sources": [
+    {
+     "label": "한국민족문화대백과사전 · 조선",
+     "url": "https://encykorea.aks.ac.kr/Article/E0051904"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 훈민정음",
+     "url": "https://encykorea.aks.ac.kr/Article/E0065805"
+    },
+    {
+     "label": "유네스코 세계유산 · 창덕궁",
+     "url": "https://whc.unesco.org/en/list/816/"
+    }
+   ]
+  },
+  {
+   "id": "kr-joseon-late",
+   "region": "한국",
+   "title": "조선 후기",
+   "from": 1592,
+   "to": 1896,
+   "range_label": "1592~1896년",
+   "priority": 68,
+   "politics": "붕당 정치→환국·탕평(영조·정조), 19세기 세도정치와 삼정의 문란. 1876년 개항 이후 개화와 척사가 맞섰고 1894년 갑오개혁으로 근대 개혁에 나섰습니다.",
+   "culture": "실학(유형원·이익·박지원·홍대용), 국학·고증학, 판소리·한글 소설·민화·풍속화, 진경산수화, 천주교(서학)와 동학.",
+   "events": [
+    "1592~1598년 임진왜란, 1627·1636년 정묘·병자호란",
+    "1724~1800년 영조·정조의 탕평 정치",
+    "1791·1801년 신해·신유박해",
+    "1862년 임술농민봉기, 1876년 강화도조약"
+   ],
+   "sources": [
+    {
+     "label": "한국민족문화대백과사전 · 병자호란",
+     "url": "https://encykorea.aks.ac.kr/Article/E0023151"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 정조",
+     "url": "https://encykorea.aks.ac.kr/Article/E0050867"
+    },
+    {
+     "label": "유네스코 세계유산 · 수원 화성",
+     "url": "https://whc.unesco.org/en/list/817/"
+    }
+   ]
+  },
+  {
+   "id": "kr-daehanjeguk",
+   "region": "한국",
+   "title": "대한제국",
+   "from": 1897,
+   "to": 1910,
+   "range_label": "1897~1910년",
+   "priority": 88,
+   "politics": "1897년 고종의 황제 즉위와 대한제국 선포, 전제 황제권과 광무개혁. 러·일 대립 속 이권 침탈과 을사늑약(1905)·한일병합(1910).",
+   "culture": "근대 학교·우체국·병원, 『황성신문』·『대한매일신보』, 국채보상운동(1907), 애국계몽운동.",
+   "events": [
+    "1897년 대한제국 선포",
+    "1905년 을사늑약(외교권 박탈)",
+    "1907년 국채보상운동·헤이그 특사",
+    "1910년 한일병합"
+   ],
+   "sources": [
+    {
+     "label": "한국민족문화대백과사전 · 계천기원절(대한제국 선포)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003256"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 한일합병",
+     "url": "https://encykorea.aks.ac.kr/Article/E0061925"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 강화도조약",
+     "url": "https://encykorea.aks.ac.kr/Article/E0001508"
+    }
+   ]
+  },
+  {
+   "id": "kr-colonial",
+   "region": "한국",
+   "title": "일제강점기",
+   "from": 1910,
+   "to": 1945,
+   "range_label": "1910~1945년",
+   "priority": 88,
+   "politics": "조선총독부의 무단통치(1910~1919)→문화통치→민족말살통치(1938~1945). 토지조사사업·산미증식계획·병참 기지화.",
+   "culture": "3·1운동(1919)과 대한민국 임시정부, 의열단·봉오동·청산리(1920) 무장투쟁, 신간회(1927), 근대 문학·미술, 광주학생운동(1929).",
+   "events": [
+    "1910년 한일병합",
+    "1919년 3·1운동·대한민국 임시정부 수립",
+    "1920년 봉오동·청산리 전투, 1929년 광주학생항일운동",
+    "1945년 8·15 광복"
+   ],
+   "sources": [
+    {
+     "label": "한국민족문화대백과사전 · 일제강점기",
+     "url": "https://encykorea.aks.ac.kr/Article/E0047318"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 3·1운동",
+     "url": "https://encykorea.aks.ac.kr/Article/E0026772"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 대한민국 임시정부",
+     "url": "https://encykorea.aks.ac.kr/Article/E0015017"
+    }
+   ]
+  },
+  {
+   "id": "kr-industry",
+   "region": "한국",
+   "title": "대한민국 · 산업화 시대",
+   "from": 1948,
+   "to": 1987,
+   "range_label": "1948~1987년",
+   "priority": 82,
+   "politics": "1948년 대한민국 정부 수립, 1950~53년 한국전쟁과 분단 고착. 장기 집권과 민주화 투쟁(4·19혁명 1960), 5·16 군사정변(1961), 유신 체제.",
+   "culture": "전쟁 폐허 속 교육열, 경제개발 5개년 계획(1962~)과 수출 주도 산업화, 새마을운동, 도시·가족 문화의 변화.",
+   "events": [
+    "1948년 정부 수립·헌법 공포",
+    "1950~1953년 한국전쟁",
+    "1960년 4·19혁명, 1962년 제1차 경제개발 5개년 계획",
+    "1972년 유신 헌법, 1980년 5·18광주민주화운동"
+   ],
+   "sources": [
+    {
+     "label": "한국민족문화대백과사전 · 한국전쟁",
+     "url": "https://encykorea.aks.ac.kr/Article/E0042143"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 4·19혁명",
+     "url": "https://encykorea.aks.ac.kr/Article/E0025902"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 5·18광주민주화운동",
+     "url": "https://encykorea.aks.ac.kr/Article/E0038496"
+    }
+   ]
+  },
+  {
+   "id": "kr-democracy",
+   "region": "한국",
+   "title": "대한민국 · 민주화·세계화",
+   "from": 1988,
+   "to": 2020,
+   "range_label": "1988~2020년",
+   "priority": 82,
+   "politics": "1987년 6월 민주항쟁과 6공화국 헌법 개정(직선 대통령제·5년 단임), 지방자치 부활(1995), 1997년 IMF 외환위기 극복, 2000·2007·2018년 남북정상회담.",
+   "culture": "민주화·시민사회의 성장, 1988 서울올림픽·2002 한일 월드컵, IT·인터넷 강국, K-pop·드라마 한류.",
+   "events": [
+    "1987년 6월 민주항쟁",
+    "1988년 서울 올림픽",
+    "1997년 외환위기",
+    "2000년 평양 남북정상회담, 2002년 한일 월드컵 4강"
+   ],
+   "sources": [
+    {
+     "label": "한국민족문화대백과사전 · 6월항쟁",
+     "url": "https://encykorea.aks.ac.kr/Article/E0068343"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 외환위기",
+     "url": "https://encykorea.aks.ac.kr/Article/E0068313"
+    },
+    {
+     "label": "한국민족문화대백과사전 · 남북정상회담",
+     "url": "https://encykorea.aks.ac.kr/Article/E0070317"
+    }
+   ]
+  },
+  {
+   "id": "cn-springautumn",
+   "region": "중국",
+   "title": "춘추전국",
+   "from": -770,
+   "to": -222,
+   "range_label": "기원전 770~222년",
+   "priority": 84,
+   "politics": "주 왕실이 약화되고 제후국이 패권을 다툰 춘추 5패·전국 7웅의 시대. 군현제·법가 개혁으로 전쟁국가로 변모했습니다.",
+   "culture": "공자·노자·묵자·한비자 등 제자백가, 유교·도가·법가, 철기 농기구와 상공업, 『시경』과 『초사』.",
+   "events": [
+    "기원전 770년 동주(東周) 시작",
+    "기원전 551년 공자 탄생",
+    "기원전 356년 상앙의 변법",
+    "기원전 221년 진의 중국 통일"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Zhou dynasty",
+     "url": "https://www.britannica.com/topic/Zhou-dynasty"
+    },
+    {
+     "label": "유네스코 세계유산 · 곡부의 공자 사당·묘·공부",
+     "url": "https://whc.unesco.org/en/list/704/"
+    }
+   ]
+  },
+  {
+   "id": "cn-qinhan",
+   "region": "중국",
+   "title": "진·한",
+   "from": -221,
+   "to": 220,
+   "range_label": "기원전 221년 ~ 기원후 220년",
+   "priority": 84,
+   "politics": "진의 군현제·황제제, 한의 유교 관료제와 군현·봉건 병행, 흉노와의 대립. 후한 말 황건적의 난으로 멸망했습니다.",
+   "culture": "한자 통일(소전·예서), 유교의 국교화(한 무제), 사마천 『사기』, 종이 발명, 실크로드 교역과 불교 전래.",
+   "events": [
+    "기원전 221년 진의 중국 통일",
+    "기원전 206년 한 건국, 기원전 108년 한군현 설치",
+    "25년 후한 건국",
+    "220년 한 멸망"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Han dynasty",
+     "url": "https://www.britannica.com/topic/Han-dynasty"
+    },
+    {
+     "label": "Britannica · Qin dynasty",
+     "url": "https://www.britannica.com/topic/Qin-dynasty"
+    },
+    {
+     "label": "유네스코 세계유산 · 실크로드: 창안–톈산 회랑",
+     "url": "https://whc.unesco.org/en/list/1442/"
+    }
+   ]
+  },
+  {
+   "id": "cn-sixdynasties",
+   "region": "중국",
+   "title": "위진남북조",
+   "from": 220,
+   "to": 589,
+   "range_label": "220~589년",
+   "priority": 84,
+   "politics": "위·촉·오 삼국 정립→서진 통일(280)→동진·16국→남조·북조 분립. 문벌 귀족(사족)이 정치를 주도했습니다.",
+   "culture": "현학·청담, 불교의 번성(돈황·룽먼·운강 석굴), 도교의 정비, 왕희지 서예·도연명 시·『삼국지』.",
+   "events": [
+    "220년 후한 멸망과 삼국 정립",
+    "280년 서진의 통일",
+    "311년 영가의 난, 494년 북위의 낙양 천도(룽먼 석굴)",
+    "589년 수의 통일"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Six Dynasties",
+     "url": "https://www.britannica.com/event/Six-Dynasties"
+    },
+    {
+     "label": "Britannica · Three Kingdoms (China)",
+     "url": "https://www.britannica.com/event/Three-Kingdoms-ancient-kingdoms-China"
+    },
+    {
+     "label": "유네스코 세계유산 · 룽먼 석굴",
+     "url": "https://whc.unesco.org/en/list/1003/"
+    }
+   ]
+  },
+  {
+   "id": "cn-suitang",
+   "region": "중국",
+   "title": "수·당",
+   "from": 581,
+   "to": 907,
+   "range_label": "581~907년",
+   "priority": 85,
+   "politics": "수의 대운하와 군현 개편, 당의 율령·과거제(진사과)·부병제·균전제. 안사의 난 뒤 번진이 할거하고 황소의 난으로 멸망했습니다.",
+   "culture": "당 시(이백·두보), 불교(현장·선종), 동아시아 문화권의 형성, 실크로드 교류, 『사서(史書)』 편찬.",
+   "events": [
+    "581년 수 건국, 589년 중국 통일",
+    "618년 당 건국",
+    "755~763년 안사의 난",
+    "907년 당 멸망"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Tang dynasty",
+     "url": "https://www.britannica.com/topic/Tang-dynasty"
+    },
+    {
+     "label": "Britannica · Sui dynasty",
+     "url": "https://www.britannica.com/topic/Sui-dynasty"
+    },
+    {
+     "label": "유네스코 세계유산 · 실크로드: 창안–톈산 회랑",
+     "url": "https://whc.unesco.org/en/list/1442/"
+    }
+   ]
+  },
+  {
+   "id": "cn-song",
+   "region": "중국",
+   "title": "송",
+   "from": 960,
+   "to": 1279,
+   "range_label": "960~1279년",
+   "priority": 80,
+   "politics": "문치주의 문관 관료제와 과거의 확대, 중앙집권 강화. 1127년 정강의 변으로 남송이 성립하고 금과 화의했습니다.",
+   "culture": "성리학(주희), 활판 인쇄·나침반·화약, 시사(詞)와 산수화, 청자·도자기, 서민 문화.",
+   "events": [
+    "960년 북송 건국",
+    "1127년 정강의 변과 남송 성립",
+    "1279년 남송 멸망(원의 통일)"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Song dynasty",
+     "url": "https://www.britannica.com/topic/Song-dynasty"
+    },
+    {
+     "label": "Britannica · Printing",
+     "url": "https://www.britannica.com/technology/printing"
+    },
+    {
+     "label": "Britannica · Zhu Xi",
+     "url": "https://www.britannica.com/biography/Zhu-Xi"
+    }
+   ]
+  },
+  {
+   "id": "cn-yuan",
+   "region": "중국",
+   "title": "원",
+   "from": 1271,
+   "to": 1368,
+   "range_label": "1271~1368년",
+   "priority": 86,
+   "politics": "쿠빌라이 칸의 원 건국, 몽골 제국 계승과 몽골인·색목인·한인·남인의 다민족 지배, 행성(行省)제.",
+   "culture": "잡극·원곡, 청화백자, 티베트 불교, 마르코 폴로 등 동서 교류, 몽골 문자.",
+   "events": [
+    "1206년 칭기즈 칸의 몽골 통일",
+    "1271년 원 건국, 1279년 남송 멸망",
+    "1368년 명에 의해 멸망"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Yuan dynasty",
+     "url": "https://www.britannica.com/topic/Yuan-dynasty"
+    },
+    {
+     "label": "Britannica · Genghis Khan",
+     "url": "https://www.britannica.com/biography/Genghis-Khan"
+    },
+    {
+     "label": "Britannica · Kublai Khan",
+     "url": "https://www.britannica.com/biography/Kublai-Khan"
+    }
+   ]
+  },
+  {
+   "id": "cn-ming",
+   "region": "중국",
+   "title": "명",
+   "from": 1368,
+   "to": 1644,
+   "range_label": "1368~1644년",
+   "priority": 86,
+   "politics": "홍무제의 황제 독재(승상제 폐지), 내각과 환관, 위소제, 정화의 원정, 만리장성과 북방 방어.",
+   "culture": "성리학 과거, 『영락대전』, 소설 『수호전』·『삼국지연의』·『서유기』, 경덕진 청화백자, 문인화.",
+   "events": [
+    "1368년 명 건국",
+    "1405~33년 정화의 대항해 원정",
+    "1644년 이자성의 난과 청의 입관"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Ming dynasty",
+     "url": "https://www.britannica.com/topic/Ming-dynasty-Chinese-history"
+    },
+    {
+     "label": "유네스코 세계유산 · 베이징·선양의 명·청 황궁",
+     "url": "https://whc.unesco.org/en/list/439/"
+    },
+    {
+     "label": "Britannica · Zheng He",
+     "url": "https://www.britannica.com/biography/Zheng-He"
+    }
+   ]
+  },
+  {
+   "id": "cn-qing",
+   "region": "중국",
+   "title": "청",
+   "from": 1644,
+   "to": 1912,
+   "range_label": "1644~1912년",
+   "priority": 86,
+   "politics": "만주족 청 왕조, 강희·옹정·건륭의 전성기, 이민 통제와 조공 체제. 19세기 아편전쟁·태평천국을 거치며 반식민지화했습니다.",
+   "culture": "『사고전서』 편찬, 고증학, 경극과 『홍루몽』, 예수회 선교사의 서양 과학, 만주어·한어 이중 문화.",
+   "events": [
+    "1644년 청의 북경 입관",
+    "1689년 네르친스크 조약, 1793년 매카트니 사절단",
+    "1840~42년 아편전쟁, 1850~64년 태평천국",
+    "1894~95년 청일전쟁, 1900년 의화단 운동, 1911년 신해혁명"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Qing dynasty",
+     "url": "https://www.britannica.com/topic/Qing-dynasty"
+    },
+    {
+     "label": "Britannica · Opium Wars",
+     "url": "https://www.britannica.com/topic/Opium-Wars"
+    },
+    {
+     "label": "유네스코 세계유산 · 베이징·선양의 명·청 황궁",
+     "url": "https://whc.unesco.org/en/list/439/"
+    }
+   ]
+  },
+  {
+   "id": "cn-republic",
+   "region": "중국",
+   "title": "중화민국",
+   "from": 1912,
+   "to": 1949,
+   "range_label": "1912~1949년",
+   "priority": 70,
+   "politics": "1912년 신해혁명으로 공화국 수립. 군벌 분립과 국민정부(1928~), 국공내전을 거쳐 1949년 국민정부가 타이완으로 옮겼습니다.",
+   "culture": "신문화운동과 5·4운동(1919), 러시아 혁명의 영향과 마르크스주의, 상하이 모던 도시 문화.",
+   "events": [
+    "1912년 중화민국 수립",
+    "1919년 5·4운동",
+    "1937~45년 중일전쟁",
+    "1949년 국공내전과 국민정부의 타이완 이전"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · China",
+     "url": "https://www.britannica.com/place/China"
+    }
+   ]
+  },
+  {
+   "id": "cn-prc",
+   "region": "중국",
+   "title": "중화인민공화국",
+   "from": 1949,
+   "to": 2020,
+   "range_label": "1949~2020년",
+   "priority": 76,
+   "politics": "중국 공산당의 일당 통치, 1978년 개혁개방과 시장 경제 도입, ‘하나의 중국’과 대만 문제, 세계 2위 경제대국으로 부상.",
+   "culture": "사회주의 교육·선전, 문화대혁명(1966~76)의 상흔, 개혁개방 이후 도시화·인터넷·소비 문화.",
+   "events": [
+    "1949년 중화인민공화국 건국",
+    "1978년 개혁개방 시작",
+    "1997년 홍콩 반환, 2001년 WTO 가입",
+    "2008년 베이징 올림픽"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · China",
+     "url": "https://www.britannica.com/place/China"
+    }
+   ]
+  },
+  {
+   "id": "eu-greece",
+   "region": "유럽",
+   "title": "고전 그리스",
+   "from": -800,
+   "to": -323,
+   "range_label": "기원전 800~323년",
+   "priority": 82,
+   "politics": "폴리스(도시국가)의 형성, 아테네 민주정과 스파르타의 과두정, 페르시아·펠로폰네소스 전쟁, 알렉산드로스의 제국.",
+   "culture": "소크라테스·플라톤·아리스토텔레스, 그리스 극장과 신화, 파르테논 신전, 올림픽 경기, 역사학(헤로도토스·투키디데스).",
+   "events": [
+    "기원전 776년 첫 올림픽",
+    "기원전 508년 클레이스테네스의 민주정 개혁",
+    "기원전 490·480년 페르시아 전쟁",
+    "기원전 431~404년 펠로폰네소스 전쟁"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Ancient Greek civilization",
+     "url": "https://www.britannica.com/place/ancient-Greece"
+    },
+    {
+     "label": "유네스코 세계유산 · 아테네 아크로폴리스",
+     "url": "https://whc.unesco.org/en/list/404/"
+    }
+   ]
+  },
+  {
+   "id": "eu-romanrep",
+   "region": "유럽",
+   "title": "로마 공화정",
+   "from": -509,
+   "to": -27,
+   "range_label": "기원전 509~27년",
+   "priority": 80,
+   "politics": "귀족(파트리키)과 평민(플레브스)의 공화정, 원로원·집정관·호민관, 포에니 전쟁과 지중해 패권, 내전 끝의 제정 이행.",
+   "culture": "로마법(십이표법), 라틴 문학, 그리스 문화의 수용, 도로·수도·군단 조직.",
+   "events": [
+    "기원전 509년 공화정 수립",
+    "기원전 264~146년 포에니 전쟁",
+    "기원전 44년 카이사르 암살",
+    "기원전 27년 아우구스투스의 제정 개시"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Roman Republic",
+     "url": "https://www.britannica.com/place/Roman-Republic"
+    },
+    {
+     "label": "Britannica · Punic Wars",
+     "url": "https://www.britannica.com/event/Punic-Wars"
+    }
+   ]
+  },
+  {
+   "id": "eu-romanemp",
+   "region": "유럽",
+   "title": "로마 제국",
+   "from": -27,
+   "to": 476,
+   "range_label": "기원전 27년 ~ 476년",
+   "priority": 82,
+   "politics": "아우구스투스 이래 황제제와 ‘로마의 평화(Pax Romana)’, 3세기 위기 뒤 동서 분할(395), 476년 서로마 멸망.",
+   "culture": "로마법·라틴어, 콜로세움·판테온, 기독교의 성장과 공인(313), 그리스-로마 문화의 융합.",
+   "events": [
+    "기원전 27년 아우구스투스의 로마 제정 시작",
+    "79년 베수비오 화산 폭발·폼페이 소멸",
+    "313년 콘스탄티누스의 밀라노 칙령",
+    "476년 서로마 제국 멸망"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Roman Empire",
+     "url": "https://www.britannica.com/place/Roman-Empire"
+    },
+    {
+     "label": "Britannica · Augustus",
+     "url": "https://www.britannica.com/biography/Augustus-Roman-emperor"
+    },
+    {
+     "label": "유네스코 세계유산 · 로마 역사 지구",
+     "url": "https://whc.unesco.org/en/list/91/"
+    }
+   ]
+  },
+  {
+   "id": "eu-byzantine",
+   "region": "유럽",
+   "title": "비잔틴 제국",
+   "from": 330,
+   "to": 1453,
+   "range_label": "330~1453년",
+   "priority": 70,
+   "politics": "콘스탄티노폴리스를 수도로 한 동로마 제국. 유스티니아누스의 재정복과 법전, 헤라클리우스의 개혁, 오스만에 정복되기까지 1천 년을 이어갔습니다.",
+   "culture": "성소피아 대성당, 유스티니아누스 법전, 그리스 정교와 성상, 비잔틴 양식 회화, 고전 학문의 보존.",
+   "events": [
+    "330년 콘스탄티노폴리스 천도",
+    "527~565년 유스티니아누스 1세의 전성기",
+    "537년 성소피아 대성당 완공",
+    "1453년 오스만의 콘스탄티노폴리스 정복"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Byzantine Empire",
+     "url": "https://www.britannica.com/place/Byzantine-Empire"
+    },
+    {
+     "label": "유네스코 세계유산 · 이스탄불 역사 지구",
+     "url": "https://whc.unesco.org/en/list/356/"
+    }
+   ]
+  },
+  {
+   "id": "eu-medieval",
+   "region": "유럽",
+   "title": "중세 봉건제",
+   "from": 476,
+   "to": 1453,
+   "range_label": "476~1453년",
+   "priority": 68,
+   "politics": "봉건적 주종 관계와 장원제, 교황과 황제의 권력 다툼, 십자군, 도시·길드의 성장, 14세기 흑사병과 봉건 위기.",
+   "culture": "가톨릭 수도원과 대학, 고딕 대성당, 스콜라 철학, 기사·궁정 문화, 마그나 카르타와 의회의 태동.",
+   "events": [
+    "800년 카롤루스 대제의 서로마 황제 대관",
+    "1096~1291년 십자군 전쟁",
+    "1215년 마그나 카르타",
+    "1347년 흑사병 대유행"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Middle Ages",
+     "url": "https://www.britannica.com/event/Middle-Ages"
+    },
+    {
+     "label": "Britannica · Feudalism",
+     "url": "https://www.britannica.com/topic/feudalism"
+    },
+    {
+     "label": "영국 국립기록보관소(The National Archives) · 마그나 카르타",
+     "url": "https://www.nationalarchives.gov.uk/education/resources/magna-carta/"
+    }
+   ]
+  },
+  {
+   "id": "eu-renaissance",
+   "region": "유럽",
+   "title": "르네상스",
+   "from": 1400,
+   "to": 1559,
+   "range_label": "1400~1559년",
+   "priority": 82,
+   "politics": "이탈리아 도시국가(피렌체·베네치아·밀라노)와 신흥 절대 왕조, 인문주의자·예술가의 후원(메디치 가문), 종교개혁의 도전.",
+   "culture": "인문주의와 고전 부활, 레오나르도·미켈란젤로·라파엘로, 인쇄술, 대항해(콜럼버스·마젤란), 종교개혁(1517).",
+   "events": [
+    "1453년 콘스탄티노폴리스 함락과 고전 학자들의 서유럽 이주",
+    "1492년 콜럼버스의 아메리카 도착",
+    "1517년 루터의 종교개혁, 1543년 코페르니쿠스 『천구의 회전』"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Renaissance",
+     "url": "https://www.britannica.com/event/Renaissance"
+    },
+    {
+     "label": "Britannica · Leonardo da Vinci",
+     "url": "https://www.britannica.com/biography/Leonardo-da-Vinci"
+    },
+    {
+     "label": "Britannica · Humanism",
+     "url": "https://www.britannica.com/topic/humanism"
+    }
+   ]
+  },
+  {
+   "id": "eu-absolutism",
+   "region": "유럽",
+   "title": "절대왕정",
+   "from": 1560,
+   "to": 1789,
+   "range_label": "1560~1789년",
+   "priority": 78,
+   "politics": "왕권신수설에 기반한 절대 군주정(루이 14세), 관료제·상비군·중상주의, 30년 전쟁과 베스트팔렌 조약(1648) 이후 주권국 체제.",
+   "culture": "바로크·고전주의 예술, 베르사유 궁전, 살롱과 계몽사상, 과학혁명(뉴턴·갈릴레오).",
+   "events": [
+    "1648년 베스트팔렌 조약",
+    "1682년 베르사유 궁전으로의 궁정 이전",
+    "1687년 뉴턴 『프린키피아』",
+    "1789년 프랑스 혁명으로 절대왕정 붕괴"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Divine right of kings",
+     "url": "https://www.britannica.com/topic/divine-right-of-kings"
+    },
+    {
+     "label": "Britannica · Enlightened despotism",
+     "url": "https://www.britannica.com/topic/enlightened-despotism"
+    },
+    {
+     "label": "유네스코 세계유산 · 베르사유 궁전과 정원",
+     "url": "https://whc.unesco.org/en/list/83/"
+    }
+   ]
+  },
+  {
+   "id": "eu-industrial",
+   "region": "유럽",
+   "title": "산업혁명",
+   "from": 1760,
+   "to": 1850,
+   "range_label": "1760~1850년",
+   "priority": 86,
+   "politics": "영국의 의회 정치와 산업 자본가의 성장, 자유방임과 공장법, 노동운동·사회주의의 대두, 도시화.",
+   "culture": "증기기관·방적기·철도, 계몽주의와 낭만주의, 신문·출판의 확산, 계급 사회의 형성.",
+   "events": [
+    "1769년 와트의 증기기관 특허",
+    "1825년 스톡턴-달링턴 철도 개통",
+    "1830·1848년 유럽 혁명의 물결"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Industrial Revolution",
+     "url": "https://www.britannica.com/event/Industrial-Revolution"
+    },
+    {
+     "label": "유네스코 세계유산 · 아이언브리지 협곡",
+     "url": "https://whc.unesco.org/en/list/371/"
+    },
+    {
+     "label": "Britannica · Steam engine",
+     "url": "https://www.britannica.com/technology/steam-engine"
+    }
+   ]
+  },
+  {
+   "id": "eu-coldwar",
+   "region": "유럽",
+   "title": "냉전기 유럽",
+   "from": 1945,
+   "to": 1991,
+   "range_label": "1945~1991년",
+   "priority": 68,
+   "politics": "미·소 냉전 속 서유럽(NATO·마셜 플랜)과 동유럽(바르샤바 조약)의 분단, 유럽공동체 통합, 1989년 베를린 장벽 붕괴와 소련 해체.",
+   "culture": "복지국가와 대중 소비사회, 대중음악·영화, 철의 장막과 동유럽의 민주화 운동(1956 헝가리·1968 프라하의 봄).",
+   "events": [
+    "1948~49년 베를린 봉쇄와 NATO 창설",
+    "1961년 베를린 장벽 축조",
+    "1989년 베를린 장벽 붕괴, 1991년 소련 해체"
+   ],
+   "sources": [
+    {
+     "label": "Britannica · Cold War",
+     "url": "https://www.britannica.com/event/Cold-War"
+    },
+    {
+     "label": "Britannica · NATO",
+     "url": "https://www.britannica.com/topic/North-Atlantic-Treaty-Organization"
+    },
+    {
+     "label": "Britannica · Marshall Plan",
+     "url": "https://www.britannica.com/event/Marshall-Plan"
+    }
+   ]
+  },
+  {
+   "id": "eu-eu",
+   "region": "유럽",
+   "title": "유럽 연합",
+   "from": 1993,
+   "to": 2020,
+   "range_label": "1993~2020년",
+   "priority": 70,
+   "politics": "마스트리흐트 조약(1993)으로 출범한 유럽 연합. 단일 시장·유로화(1999·2002), 동유럽 확대, 2016년 브렉시트.",
+   "culture": "국경 없는 이동과 학술·문화 교류(에라스무스), 유럽 시민권, 다문화 사회와 이민 논쟁.",
+   "events": [
+    "1993년 유럽 연합 출범",
+    "1999·2002년 유로화 도입",
+    "2004·2007년 동유럽으로 회원국 확대",
+    "2016년 브렉시트 국민투표"
+   ],
+   "sources": [
+    {
+     "label": "유럽 연합(EU) 공식 · Principles, countries, history",
+     "url": "https://european-union.europa.eu/principles-countries-history_en"
+    }
+   ]
+  }
+ ]
+}

@@ -9,7 +9,8 @@
     cities: 'data/cities.json',
     searchIndex: 'data/search_index.json',
     events: 'data/events.json',
-    cityProfiles: 'data/city_profiles.json'
+    cityProfiles: 'data/city_profiles.json',
+    eraGuides: 'data/era_guides.json'
   };
 
   var state = {
@@ -23,6 +24,8 @@
     searchIndex: [],
     events: [],
     eventItems: [],
+    eraGuides: [],       // 시대별 특징 가이드 (정치·사상·문화·대표 사건)
+    regionalNotes: [],   // 연도별 지역 대표 시대 노트
     yearToEraIndex: {},
     eraIndex: 0,
     currentYear: -20000,  // 연속 연도 상태 (기본: 빙하기 극대기)
@@ -1075,13 +1078,106 @@
       '<p class="era-overview-note">' + escapeHtml(era.note || '') + '</p>' +
       (era.approx_note ? '<p class="panel-note">※ ' + escapeHtml(era.approx_note) + '</p>' : '') +
       '<div id="era-overview-extra" class="era-overview-extra"></div>' +
+      '<div id="era-guide" class="era-guide"></div>' +
       '<p class="panel-hint">지도에서 지역 경계·도시·빙하기 핀을 클릭하면 상세 정보가 이곳에 표시됩니다. <strong>📌 주요 사건</strong> 카드를 누르면 관련 지역으로 지도가 이동합니다.</p>';
     els.panelBody.innerHTML = html;
     els.panel.setAttribute('data-kind', 'era');
     els.panel.scrollTop = 0;
     state.panelTitle = '';
     syncEraOverviewExtra();
+    renderEraGuideBlock();
     updateMobileDrawerUI();
+  }
+
+  /* ---------------- 시기 특징 가이드 (정치·사상·문화·대표 사건 · 지역 흐름) ---------------- */
+  function guideForYear(year) {
+    var list = state.eraGuides || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].from <= year && year <= list[i].to) return list[i];
+    }
+    return null;
+  }
+
+  function regionalNotesForYear(year) {
+    var list = state.regionalNotes || [];
+    var active = [];
+    for (var i = 0; i < list.length; i++) {
+      var n = list[i];
+      if (n.from <= year && year <= n.to) active.push(n);
+    }
+    active.sort(function (a, b) {
+      if ((b.priority || 0) !== (a.priority || 0)) return (b.priority || 0) - (a.priority || 0);
+      return b.from - a.from;
+    });
+    return active.slice(0, 5);
+  }
+
+  function guideSourceLinks(sources) {
+    if (!sources || !sources.length) return '';
+    return sources.map(function (s) {
+      return '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener" title="' + escapeHtml(s.label) + '">' + escapeHtml(s.label) + ' ↗</a>';
+    }).join('<span class="guide-src-sep"> · </span>');
+  }
+
+  function buildEraGuideHtml(year) {
+    var guide = guideForYear(year);
+    if (!guide) return '';
+    var eventsHtml = (guide.events || []).map(function (ev) {
+      return '<li>' + escapeHtml(ev) + '</li>';
+    }).join('');
+    var html = '' +
+      '<div class="era-guide-head">' +
+        '<span class="era-guide-kicker">시대 특징</span>' +
+        '<span class="era-guide-range">' + escapeHtml(guide.range_label || '') + '</span>' +
+      '</div>' +
+      '<div class="era-guide-title">' + escapeHtml(guide.title || '') + '</div>' +
+      '<section class="guide-block">' +
+        '<h3 class="guide-h">🏛 정치·사회 형태</h3>' +
+        '<p class="guide-p">' + escapeHtml(guide.politics || '') + '</p>' +
+      '</section>' +
+      '<section class="guide-block">' +
+        '<h3 class="guide-h">📚 사상·문화</h3>' +
+        '<p class="guide-p">' + escapeHtml(guide.culture || '') + '</p>' +
+      '</section>' +
+      '<section class="guide-block">' +
+        '<h3 class="guide-h">⚡ 대표 사건</h3>' +
+        '<ul class="guide-events">' + eventsHtml + '</ul>' +
+      '</section>';
+
+    var regions = regionalNotesForYear(year);
+    if (regions.length) {
+      var cards = regions.map(function (n, idx) {
+        var evs = (n.events || []).map(function (ev) {
+          return '<li>' + escapeHtml(ev) + '</li>';
+        }).join('');
+        return '<details class="region-card"' + (idx === 0 ? ' open' : '') + '>' +
+          '<summary class="region-summary">' +
+            '<span class="region-title"><span class="region-name">' + escapeHtml(n.region) + ' · </span>' + escapeHtml(n.title) + '</span>' +
+            '<span class="region-range">' + escapeHtml(n.range_label || '') + '</span>' +
+          '</summary>' +
+          '<div class="region-body">' +
+            '<p class="region-line"><span class="region-tag">🏛 정치</span>' + escapeHtml(n.politics || '') + '</p>' +
+            '<p class="region-line"><span class="region-tag">📚 문화</span>' + escapeHtml(n.culture || '') + '</p>' +
+            '<ul class="region-events">' + evs + '</ul>' +
+            '<div class="region-sources">' + guideSourceLinks(n.sources) + '</div>' +
+          '</div>' +
+        '</details>';
+      }).join('');
+      html += '<section class="guide-block guide-regions">' +
+        '<h3 class="guide-h">🌏 이 시기 주요 지역 흐름</h3>' +
+        '<div class="region-cards">' + cards + '</div>' +
+      '</section>';
+    }
+    html += '<div class="guide-sources"><span class="guide-src-label">출처</span>' + guideSourceLinks(guide.sources) + '</div>';
+    return html;
+  }
+
+  function renderEraGuideBlock() {
+    var host = document.getElementById('era-guide');
+    if (!host) return;
+    var html = buildEraGuideHtml(state.currentYear);
+    host.innerHTML = html;
+    host.hidden = !html;
   }
 
   function openPanel(html, kind, title) {
@@ -2041,7 +2137,8 @@
     fetchJson(DATA.searchIndex),
     fetchJson(DATA.cities),
     fetchJson(DATA.events),
-    fetchJson(DATA.cityProfiles)
+    fetchJson(DATA.cityProfiles),
+    fetchJson(DATA.eraGuides)
   ]).then(function (res) {
     state.eras = res[0];
     state.aliases = res[1];
@@ -2051,6 +2148,8 @@
     state.events = (res[5] && res[5].events) || [];
     state.cityProfiles = (res[6] && res[6].cities) || {};
     state.cityProfileMeta = (res[6] && res[6].meta) || {};
+    state.eraGuides = (res[7] && res[7].guides) || [];
+    state.regionalNotes = (res[7] && res[7].regional_notes) || [];
     state.extraCities = Object.keys(state.cityProfiles).map(function (k) {
       return state.cityProfiles[k];
     }).filter(function (p) { return p && p.map === false; });
@@ -2106,6 +2205,9 @@
     selectEventsForEra: selectEventsForEra,
     renderEvents: renderEvents,
     showEraOverview: showEraOverview,
+    guideForYear: guideForYear,
+    regionalNotesForYear: regionalNotesForYear,
+    buildEraGuideHtml: buildEraGuideHtml,
     setEra: setEra,
     setCurrentYear: setCurrentYear,
     stepYear: stepYear,
