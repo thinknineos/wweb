@@ -5,13 +5,15 @@
   var DATA = {
     eras: 'data/eras.json',
     aliases: 'data/aliases.json',
-    markers: 'data/markers.json'
+    markers: 'data/markers.json',
+    searchIndex: 'data/search_index.json'
   };
 
   var state = {
     eras: [],
     aliases: [],
     markers: [],
+    searchIndex: [],
     eraIndex: 0,
     sliceCache: {},     // file -> GeoJSON
     sliceLayer: null,   // L.GeoJSON for the current era
@@ -82,7 +84,9 @@
 
   function fmtYear(y) {
     if (y == null || isNaN(y)) return '—';
-    return y < 0 ? '기원전 ' + Math.abs(y) + '년' : y + '년';
+    if (y < 0) return '기원전 ' + Math.abs(y) + '년';
+    if (y >= 1000) return y + '년';
+    return '기원후 ' + y + '년';
   }
 
   function fmtLatLon(lat, lon) {
@@ -382,6 +386,13 @@
     return null;
   }
 
+  // 한글 이름 우선: 데이터에 들어 있는 name_ko → (없으면) 한글 별칭 → 영문 원명
+  function koreanNameFor(props, year) {
+    if (props && props.name_ko) return props.name_ko;
+    var fallback = koreanAliasFor((props && props.name) || '', year);
+    return fallback || (props && props.name) || '';
+  }
+
   function updateCount(n) {
     var era = state.eras[state.eraIndex];
     if (!era) return;
@@ -438,12 +449,12 @@
         onEachFeature: function (feature, lyr) {
           var p = feature.properties || {};
           if (p.name) {
-            var tipLabel = p.name;
-            if (era.source === 'cliopatria') {
-              var koTip = koreanAliasFor(p.name, era.year);
-              if (koTip) tipLabel = koTip + ' · ' + p.name;
+            var koTip = koreanNameFor(p, era.year);
+            var tipHtml = '<span class="tip-ko">' + escapeHtml(koTip) + '</span>';
+            if (p.name && p.name !== koTip) {
+              tipHtml += ' <span class="tip-en">' + escapeHtml(p.name) + '</span>';
             }
-            lyr.bindTooltip(tipLabel, { sticky: true, className: 'poly-tip', direction: 'auto' });
+            lyr.bindTooltip(tipHtml, { sticky: true, className: 'poly-tip', direction: 'auto' });
           }
           lyr.on('click', function (e) {
             L.DomEvent.stopPropagation(e);
@@ -498,7 +509,8 @@
     }
   }
 
-  function typeLabel(raw, source) {
+  function typeLabel(raw, source, typeKo) {
+    if (typeKo) return typeKo;
     var t = String(raw || '').trim();
     if (!t) return source === 'historical-basemaps' ? '문화권 (유형 미표기)' : '정치체';
     var mapTypes = {
@@ -551,7 +563,8 @@
 
     var hue = hueOf(p.name || '');
     var swatch = 'hsl(' + hue + ', 48%, 46%)';
-    var koName = era.source === 'cliopatria' ? koreanAliasFor(p.name || '', era.year) : null;
+    var koName = koreanNameFor(p, era.year);
+    var enName = p.name || '';
 
     var period;
     var desc;
@@ -581,13 +594,13 @@
       '<div class="panel-title-row">' +
         '<span class="panel-swatch" style="background:' + swatch + '"></span>' +
         '<div>' +
-          '<h2 class="panel-name">' + escapeHtml(p.name || '이름 없는 영역') + '</h2>' +
-          (koName ? '<div class="panel-ko">한글 검색어: ' + escapeHtml(koName) + '</div>' : '') +
+          '<h2 class="panel-name">' + escapeHtml(koName || '이름 없는 영역') + '</h2>' +
+          (enName && enName !== koName ? '<div class="panel-en">' + escapeHtml(enName) + '</div>' : '') +
         '</div>' +
       '</div>' +
       '<span class="panel-era">' + escapeHtml(era.label) + ' · ' + escapeHtml(era.title) + '</span>' +
       '<dl class="panel-meta">' +
-        '<dt>유형</dt><dd>' + escapeHtml(typeLabel(p.type, era.source)) + '</dd>' +
+        '<dt>유형</dt><dd>' + escapeHtml(typeLabel(p.type, era.source, p.type_ko)) + '</dd>' +
         '<dt>존속 기간</dt><dd>' + escapeHtml(period) + '</dd>' +
         '<dt>중심 좌표</dt><dd>' + escapeHtml(fmtLatLon(lat, lon)) + '</dd>' +
         '<dt>데이터</dt><dd>' + (era.source === 'historical-basemaps' ? 'historical-basemaps (GPL-3.0)' : 'Cliopatria (CC BY 4.0)') + '</dd>' +
@@ -666,6 +679,18 @@
   /* ---------------- 검색 ---------------- */
   function buildSearchBase() {
     var items = [];
+    state.searchIndex.forEach(function (n) {
+      var idx = getEraIndexByYear(n.year);
+      var era = idx >= 0 ? state.eras[idx] : null;
+      items.push({
+        kind: 'name',
+        main: n.ko,
+        sub: n.en + (n.type_ko ? ' · ' + n.type_ko : '') + (era ? ' · ' + era.label + ' · ' + era.title : ''),
+        tag: '시대 이동',
+        keys: [n.ko.toLowerCase(), n.en.toLowerCase(), (n.type_ko || '').toLowerCase()],
+        data: n
+      });
+    });
     state.aliases.forEach(function (a) {
       var idx = getEraIndexByYear(a.year);
       var era = idx >= 0 ? state.eras[idx] : null;
@@ -673,7 +698,7 @@
         kind: 'alias',
         main: a.ko,
         sub: a.en + (era ? ' · ' + era.label + ' · ' + era.title : ''),
-        tag: '시대 이동',
+        tag: '별칭',
         keys: [a.ko.toLowerCase(), a.en.toLowerCase()],
         data: a
       });
@@ -715,33 +740,27 @@
       return;
     }
     var results = [];
+    var era = state.eras[state.eraIndex];
     state.searchBase.forEach(function (item) {
       var sc = scoreItem(q, item.main, item.keys);
-      if (sc >= 0) results.push({ score: sc, item: item });
-    });
-    // current slice polities
-    var era = state.eras[state.eraIndex];
-    state.layers.forEach(function (lyr) {
-      var name = (lyr.feature.properties && lyr.feature.properties.name) || '';
-      if (!name) return;
-      var sc = scoreItem(q, name, [name.toLowerCase()]);
-      if (sc >= 0) {
-        results.push({
-          score: sc + 0.5,
-          item: {
-            kind: 'feature',
-            main: name,
-            sub: era.label + ' · ' + era.title + ' · 지금 보고 있는 시대의 경계',
-            tag: '현재 시대',
-            data: lyr
-          }
-        });
+      if (sc < 0) return;
+      var it = item;
+      if (item.kind === 'name') {
+        var inEra = !!(era && item.data.year === era.year);
+        if (inEra) sc -= 0.25;
+        it = {
+          kind: item.kind, main: item.main, sub: item.sub,
+          tag: inEra ? '지금 시대' : '시대 이동', keys: item.keys, data: item.data
+        };
+      } else if (item.kind === 'alias' && era && item.data.year === era.year) {
+        sc -= 0.1;
       }
+      results.push({ score: sc, item: it });
     });
 
     results.sort(function (a, b) {
       if (a.score !== b.score) return a.score - b.score;
-      return a.item.main.length - b.item.main.length;
+      return String(a.item.main).length - String(b.item.main).length;
     });
 
     // dedupe by kind + main + sub
@@ -792,9 +811,28 @@
       goToAlias(item.data);
     } else if (item.kind === 'marker') {
       goToMarker(item.data);
+    } else if (item.kind === 'name') {
+      goToName(item.data);
     } else if (item.kind === 'feature') {
       selectFeature(item.data, item.data.feature, { fly: true, zoom: Math.max(map.getZoom(), 4.5) });
     }
+  }
+
+  function goToName(n) {
+    var idx = getEraIndexByYear(n.year);
+    var p = idx >= 0 ? setEra(idx) : Promise.resolve();
+    return p.then(function () {
+      var layer = null;
+      for (var i = 0; i < state.layers.length; i++) {
+        var f = state.layers[i].feature;
+        if (f && f.properties && f.properties.name === n.en) { layer = state.layers[i]; break; }
+      }
+      if (layer) {
+        selectFeature(layer, layer.feature, { fly: true, zoom: Math.max(map.getZoom(), 4.5) });
+      } else {
+        toast('‘' + n.ko + '’ 경계를 이 시대에서 찾지 못했습니다.');
+      }
+    });
   }
 
   function goToAlias(a) {
@@ -995,11 +1033,13 @@
   Promise.all([
     fetchJson(DATA.eras),
     fetchJson(DATA.aliases),
-    fetchJson(DATA.markers)
+    fetchJson(DATA.markers),
+    fetchJson(DATA.searchIndex)
   ]).then(function (res) {
     state.eras = res[0];
     state.aliases = res[1];
     state.markers = res[2];
+    state.searchIndex = res[3];
 
     buildQuickButtons();
     renderMarkers();
@@ -1038,6 +1078,7 @@
     terrainLayer: terrainLayer,
     iceLayer: iceLayer,
     goToAlias: goToAlias,
+    goToName: goToName,
     goToMarker: goToMarker,
     setEra: setEra,
     setBasemap: setBasemap
