@@ -1,0 +1,922 @@
+/* 시대별 세계 지도 탐색 — Leaflet EPSG:4326 + 빙하기 지형도 + 시대별 역사 경계 */
+(function () {
+  'use strict';
+
+  var DATA = {
+    eras: 'data/eras.json',
+    aliases: 'data/aliases.json',
+    markers: 'data/markers.json'
+  };
+
+  var state = {
+    eras: [],
+    aliases: [],
+    markers: [],
+    eraIndex: 0,
+    sliceCache: {},     // file -> GeoJSON
+    sliceLayer: null,   // L.GeoJSON for the current era
+    layers: [],         // feature layers of the current slice
+    selectedLayer: null,
+    selectedMarkerId: null,
+    showMarkers: true,
+    showBorders: true,
+    searchBase: [],
+    searchItems: [],
+    searchActive: -1,
+    loadToken: 0,
+    rendered: false
+  };
+
+  var SOURCE_CLIO = {
+    label: 'Cliopatria — Seshat Global History Databank (CC BY 4.0)',
+    url: 'https://github.com/Seshat-Global-History-Databank/cliopatria',
+    paper: {
+      label: 'Bennett et al. 2025, Scientific Data (DOI 10.1038/s41597-025-04516-9)',
+      url: 'https://doi.org/10.1038/s41597-025-04516-9'
+    }
+  };
+  var SOURCE_HB = {
+    label: 'historical-basemaps — A. Ourednik (GPL-3.0)',
+    url: 'https://github.com/aourednik/historical-basemaps'
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  var els = {
+    searchInput: $('search-input'),
+    searchResults: $('search-results'),
+    toggleMarkers: $('toggle-markers'),
+    toggleBorders: $('toggle-borders'),
+    btnAbout: $('btn-about'),
+    map: $('map'),
+    badgeLabel: $('era-badge-label'),
+    badgeTitle: $('era-badge-title'),
+    badgeNote: $('era-badge-note'),
+    badgeCount: $('era-badge-count'),
+    coords: $('coords'),
+    loading: $('loading'),
+    panel: $('panel'),
+    panelBody: $('panel-body'),
+    panelClose: $('panel-close'),
+    prevEra: $('prev-era'),
+    nextEra: $('next-era'),
+    eraLabel: $('era-label'),
+    eraTitle: $('era-title'),
+    yearSlider: $('year-slider'),
+    quickButtons: $('quick-buttons'),
+    aboutModal: $('about-modal'),
+    aboutClose: $('about-close'),
+    toast: $('toast')
+  };
+
+  /* ---------------- 유틸 ---------------- */
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function fmtYear(y) {
+    if (y == null || isNaN(y)) return '—';
+    return y < 0 ? '기원전 ' + Math.abs(y) + '년' : y + '년';
+  }
+
+  function fmtLatLon(lat, lon) {
+    var ns = lat >= 0 ? 'N' : 'S';
+    var ew = lon >= 0 ? 'E' : 'W';
+    return '위도 ' + Math.abs(lat).toFixed(2) + '°' + ns + ' · 경도 ' + Math.abs(lon).toFixed(2) + '°' + ew;
+  }
+
+  function fmtCoordShort(lat, lon) {
+    return Math.abs(lat).toFixed(1) + '°' + (lat >= 0 ? 'N' : 'S') + ' ' + Math.abs(lon).toFixed(1) + '°' + (lon >= 0 ? 'E' : 'W');
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    els.toast.textContent = msg;
+    els.toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.hidden = true; }, 3200);
+  }
+
+  function showLoading(on) {
+    els.loading.hidden = !on;
+  }
+
+  function hashName(name) {
+    var h = 2166136261;
+    var s = String(name || '');
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function hueOf(name) { return hashName(name) % 360; }
+
+  /* ---------------- 지도 초기화 ---------------- */
+  var map = L.map('map', {
+    crs: L.CRS.EPSG4326,
+    minZoom: -1,
+    maxZoom: 7,
+    zoomSnap: 0,
+    zoomDelta: 0.5,
+    wheelPxPerZoomLevel: 90,
+    preferCanvas: true,
+    zoomControl: false,
+    attributionControl: true,
+    maxBounds: [[-92, -182], [92, 182]],
+    maxBoundsViscosity: 0.8,
+    worldCopyJump: false
+  });
+
+  map.attributionControl.setPrefix('Leaflet');
+  map.attributionControl.addAttribution(
+    '경계: <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> (CC BY 4.0) · ' +
+    '<a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (GPL-3.0)'
+  );
+
+  L.control.zoom({ position: 'bottomleft' }).addTo(map);
+
+  L.imageOverlay('assets/ice-age-world.jpg', [[-90, -180], [90, 180]], {
+    interactive: false,
+    className: 'ice-overlay',
+    alt: '빙하기 해안선 세계 지형도'
+  }).addTo(map);
+
+  var WORLD_BOUNDS = [[-90, -180], [90, 180]];
+  map.fitBounds(WORLD_BOUNDS, { animate: false });
+  map.setMaxBounds([[-95, -185], [95, 185]]);
+
+  var markerLayer = L.layerGroup().addTo(map);
+  var polygonLayer = L.layerGroup().addTo(map);
+
+  /* ---------------- 스타일 ---------------- */
+  function baseStyle(feature) {
+    var name = (feature.properties && feature.properties.name) || '';
+    var h = hashName(name);
+    var hue = h % 360;
+    return {
+      fillColor: 'hsl(' + hue + ', 48%, 46%)',
+      fillOpacity: 0.28 + (h % 6) * 0.012,
+      color: 'hsl(' + hue + ', 42%, 26%)',
+      weight: 1.2,
+      opacity: 0.85,
+      lineJoin: 'round'
+    };
+  }
+
+  function selectedStyle(feature) {
+    var s = baseStyle(feature);
+    return {
+      fillColor: s.fillColor,
+      fillOpacity: Math.min(0.58, s.fillOpacity + 0.22),
+      color: '#7c2d12',
+      weight: 2.8,
+      opacity: 1,
+      lineJoin: 'round'
+    };
+  }
+
+  /* ---------------- 마커 ---------------- */
+  var markerObjs = {};
+
+  var TIP_DIR = {
+    beringia: 'top', doggerland: 'top', sundaland: 'top', sahul: 'top',
+    gulf_oasis: 'bottom', yellow_sea: 'top', nile_delta: 'left', mesopotamia: 'top'
+  };
+
+  function updateLabelVisibility() {
+    var c = map.getContainer();
+    c.classList.toggle('labels-off', map.getZoom() < 3.25);
+  }
+
+  function renderMarkers() {
+    markerLayer.clearLayers();
+    markerObjs = {};
+    state.markers.forEach(function (m) {
+      var dir = TIP_DIR[m.id] || 'top';
+      var icon = L.divIcon({
+        className: 'site-marker',
+        html: '<span class="dot"></span>',
+        iconSize: [16, 16],
+        iconAnchor: [8, 8]
+      });
+      var mk = L.marker([m.lat, m.lon], {
+        icon: icon,
+        title: m.name + ' (' + m.en + ')',
+        riseOnHover: true,
+        zIndexOffset: 500
+      });
+      mk.bindTooltip(m.name, {
+        permanent: true,
+        direction: dir,
+        offset: dir === 'left' ? [-8, 0] : dir === 'bottom' ? [0, 10] : [0, -10],
+        className: 'site-tip'
+      });
+      mk.on('click', function (e) {
+        L.DomEvent.stopPropagation(e);
+        goToMarker(m);
+      });
+      mk.addTo(markerLayer);
+      markerObjs[m.id] = mk;
+    });
+  }
+
+  function setActiveMarker(id) {
+    state.selectedMarkerId = id || null;
+    Object.keys(markerObjs).forEach(function (k) {
+      var el = markerObjs[k].getElement();
+      if (el) el.classList.toggle('active', k === id);
+    });
+  }
+
+  /* ---------------- 시대 렌더 ---------------- */
+  function getEraIndexByYear(year) {
+    for (var i = 0; i < state.eras.length; i++) {
+      if (state.eras[i].year === year) return i;
+    }
+    return -1;
+  }
+
+  function updateEraUI() {
+    var era = state.eras[state.eraIndex];
+    if (!era) return;
+    els.yearSlider.value = String(state.eraIndex);
+    Array.prototype.forEach.call(els.quickButtons.children, function (btn) {
+      var active = Number(btn.getAttribute('data-idx')) === state.eraIndex;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      if (active && btn.scrollIntoView) {
+        try {
+          btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        } catch (err) { /* ignore */ }
+      }
+    });
+    els.eraLabel.textContent = era.label;
+    els.eraTitle.textContent = era.title;
+    els.badgeLabel.textContent = era.label;
+    els.badgeTitle.textContent = era.title;
+    var note = era.note || '';
+    if (era.source !== 'ice-age-map') {
+      note += ' 배경 지도의 빙상·빙하기 해안선(주황·진회색)은 약 2만 년 전~기원전 5000년경 기준입니다.';
+    }
+    els.badgeNote.textContent = note;
+    els.prevEra.disabled = state.eraIndex === 0;
+    els.nextEra.disabled = state.eraIndex === state.eras.length - 1;
+    document.title = era.label + ' ' + era.title + ' · 🌍 시대별 세계 지도 탐색';
+  }
+
+  function koreanAliasFor(name, year) {
+    for (var i = 0; i < state.aliases.length; i++) {
+      var a = state.aliases[i];
+      if (a.year === year && a.en === name) return a.ko;
+    }
+    return null;
+  }
+
+  function updateCount(n) {
+    var era = state.eras[state.eraIndex];
+    if (!era) return;
+    if (era.source === 'cliopatria') {
+      els.badgeCount.textContent = '이 시대 정치체 경계 ' + n + '개 · 경계를 클릭하면 상세 정보가 열립니다';
+    } else if (era.source === 'historical-basemaps') {
+      els.badgeCount.textContent = '문화권·집단 ' + n + '개 (historical-basemaps) · 클릭하면 상세 정보';
+    } else if (era.source === 'ice-age-map') {
+      els.badgeCount.textContent = '빙상·해안선은 배경 지도 참고 · 표시된 핀 ' + state.markers.length + '곳을 눌러 설명 보기';
+    } else {
+      els.badgeCount.textContent = '';
+    }
+  }
+
+  function clearCurrentSlice() {
+    if (state.sliceLayer) {
+      polygonLayer.removeLayer(state.sliceLayer);
+      state.sliceLayer = null;
+    }
+    state.layers = [];
+    state.selectedLayer = null;
+  }
+
+  function loadSliceData(era) {
+    if (!era.file) return Promise.resolve(null);
+    if (state.sliceCache[era.file]) return Promise.resolve(state.sliceCache[era.file]);
+    return fetch(era.file).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (json) {
+      state.sliceCache[era.file] = json;
+      return json;
+    });
+  }
+
+  function renderEra() {
+    var era = state.eras[state.eraIndex];
+    var token = ++state.loadToken;
+    clearCurrentSlice();
+    updateEraUI();
+    updateCount(0);
+    updateHash();
+
+    if (!era.file) {
+      state.rendered = true;
+      return Promise.resolve();
+    }
+
+    showLoading(true);
+    return loadSliceData(era).then(function (data) {
+      if (token !== state.loadToken) return;
+      state.sliceLayer = L.geoJSON(data, {
+        style: baseStyle,
+        onEachFeature: function (feature, lyr) {
+          var p = feature.properties || {};
+          if (p.name) {
+            var tipLabel = p.name;
+            if (era.source === 'cliopatria') {
+              var koTip = koreanAliasFor(p.name, era.year);
+              if (koTip) tipLabel = koTip + ' · ' + p.name;
+            }
+            lyr.bindTooltip(tipLabel, { sticky: true, className: 'poly-tip', direction: 'auto' });
+          }
+          lyr.on('click', function (e) {
+            L.DomEvent.stopPropagation(e);
+            selectFeature(lyr, feature, { fly: false });
+          });
+          lyr.on('mouseover', function () {
+            if (lyr !== state.selectedLayer) {
+              lyr.setStyle({ weight: 2, fillOpacity: Math.min(0.5, baseStyle(feature).fillOpacity + 0.14) });
+            }
+          });
+          lyr.on('mouseout', function () {
+            if (lyr !== state.selectedLayer) lyr.setStyle(baseStyle(feature));
+          });
+        }
+      });
+      state.layers = [];
+      state.sliceLayer.eachLayer(function (l) {
+        if (l.feature) state.layers.push(l);
+      });
+      if (state.showBorders) polygonLayer.addLayer(state.sliceLayer);
+      if (token === state.loadToken) {
+        updateCount(state.layers.length);
+        state.rendered = true;
+      }
+    }).catch(function (err) {
+      if (token !== state.loadToken) return;
+      toast('경계 데이터를 불러오지 못했습니다: ' + err.message);
+    }).then(function () {
+      if (token === state.loadToken) showLoading(false);
+    });
+  }
+
+  function setEra(idx, opts) {
+    opts = opts || {};
+    idx = Math.max(0, Math.min(state.eras.length - 1, idx));
+    state.eraIndex = idx;
+    clearSelection();
+    closePanel();
+    setActiveMarker(null);
+    var p = renderEra();
+    if (opts.focus) {
+      try { els.yearSlider.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+    }
+    return p;
+  }
+
+  /* ---------------- 선택·패널 ---------------- */
+  function clearSelection() {
+    if (state.selectedLayer) {
+      try { state.selectedLayer.setStyle(baseStyle(state.selectedLayer.feature)); } catch (e) { /* ignore */ }
+      state.selectedLayer = null;
+    }
+  }
+
+  function typeLabel(raw, source) {
+    var t = String(raw || '').trim();
+    if (!t) return source === 'historical-basemaps' ? '문화권 (유형 미표기)' : '정치체';
+    var mapTypes = {
+      'POLITY': '정치체 (국가·도시국가·부족 연맹 등)',
+      'RELATION': '관계 (연합·속령 관계)',
+      'culture': '문화권',
+      'state society': '국가 사회',
+      'kingdoms': '왕국',
+      'complex farming society / chiefdom': '농경 사회 / 추장 사회',
+      'Hunter-Foragers': '수렵채집 집단',
+      'hunter-gatherers': '수렵채집 집단'
+    };
+    return mapTypes[t] || t;
+  }
+
+  function precisionLabel(p) {
+    if (p === 1) return '근사 경계';
+    if (p === 2) return '중간 정밀도';
+    if (p === 3) return '비교적 정밀';
+    return '';
+  }
+
+  function openPanel(html) {
+    els.panelBody.innerHTML = html;
+    els.panel.hidden = false;
+    els.panel.scrollTop = 0;
+  }
+
+  function closePanel() {
+    els.panel.hidden = true;
+    els.panelBody.innerHTML = '';
+  }
+
+  function selectFeature(layer, feature, opts) {
+    opts = opts || {};
+    ensureBordersVisible();
+    if (state.selectedLayer && state.selectedLayer !== layer) {
+      try { state.selectedLayer.setStyle(baseStyle(state.selectedLayer.feature)); } catch (e) { /* ignore */ }
+    }
+    state.selectedLayer = layer;
+    layer.setStyle(selectedStyle(feature));
+    setActiveMarker(null);
+
+    var p = feature.properties || {};
+    var era = state.eras[state.eraIndex];
+    var bounds = layer.getBounds();
+    var center = bounds.isValid() ? bounds.getCenter() : null;
+    var lat = center ? center.lat : 0;
+    var lon = center ? center.lng : 0;
+
+    var hue = hueOf(p.name || '');
+    var swatch = 'hsl(' + hue + ', 48%, 46%)';
+    var koName = era.source === 'cliopatria' ? koreanAliasFor(p.name || '', era.year) : null;
+
+    var period;
+    var desc;
+    var sources = [];
+
+    if (era.source === 'historical-basemaps') {
+      period = era.label + ' 기준';
+      desc = 'historical-basemaps의 ' + era.label + ' 슬라이스에 표시된 문화권·집단 영역입니다. ' +
+        '이 자료는 작업 중인 데이터로, 경계는 학술적 추정을 단순화한 근사값입니다.';
+      if (precisionLabel(p.precision)) desc += ' (경계 정밀도: ' + precisionLabel(p.precision) + ')';
+      sources.push(SOURCE_HB);
+    } else {
+      period = fmtYear(p.from) + ' ~ ' + fmtYear(p.to);
+      if (p.type === 'RELATION') {
+        desc = 'Cliopatria(Seshat Global History Databank)의 ' + era.label + ' 스냅샷에 포함된 관계 영역으로, 두 정치체 사이의 연합·속령 등의 관계를 나타냅니다. ' +
+          '경계는 여러 역사 해석 가운데 하나를 단순화한 근사값입니다.';
+      } else {
+        desc = 'Cliopatria(Seshat Global History Databank)의 ' + era.label + ' 스냅샷에 포함된 정치체 영역입니다. ' +
+          '경계는 역사가들의 해석을 바탕으로 단순화한 근사값이며, 실제 지배 범위와 다를 수 있습니다.';
+      }
+      sources.push(SOURCE_CLIO);
+      sources.push(SOURCE_CLIO.paper);
+    }
+
+    var html = '' +
+      '<div class="panel-kicker">선택한 역사 경계 · ' + escapeHtml(era.label) + ' ' + escapeHtml(era.title) + '</div>' +
+      '<div class="panel-title-row">' +
+        '<span class="panel-swatch" style="background:' + swatch + '"></span>' +
+        '<div>' +
+          '<h2 class="panel-name">' + escapeHtml(p.name || '이름 없는 영역') + '</h2>' +
+          (koName ? '<div class="panel-ko">한글 검색어: ' + escapeHtml(koName) + '</div>' : '') +
+        '</div>' +
+      '</div>' +
+      '<span class="panel-era">' + escapeHtml(era.label) + ' · ' + escapeHtml(era.title) + '</span>' +
+      '<dl class="panel-meta">' +
+        '<dt>유형</dt><dd>' + escapeHtml(typeLabel(p.type, era.source)) + '</dd>' +
+        '<dt>존속 기간</dt><dd>' + escapeHtml(period) + '</dd>' +
+        '<dt>중심 좌표</dt><dd>' + escapeHtml(fmtLatLon(lat, lon)) + '</dd>' +
+        '<dt>데이터</dt><dd>' + (era.source === 'historical-basemaps' ? 'historical-basemaps (GPL-3.0)' : 'Cliopatria (CC BY 4.0)') + '</dd>' +
+      '</dl>' +
+      '<p class="panel-desc">' + escapeHtml(desc) + '</p>' +
+      '<div class="panel-sec-title">출처</div>' +
+      '<ul class="panel-sources">' +
+        sources.map(function (s) {
+          return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.label) + '</a></li>';
+        }).join('') +
+      '</ul>' +
+      '<p class="panel-note">※ 역사 경계는 참고용 근사값이며 법적 효력이 없습니다. 위치를 클릭하면 그 지점의 위도·경도를 왼쪽 아래에 표시합니다.</p>';
+
+    openPanel(html);
+    updateHash(p.name || '');
+
+    if (opts.fly) {
+      var z = opts.zoom || Math.max(map.getZoom(), 4);
+      map.flyTo([lat, lon], z, { duration: 0.75 });
+    }
+  }
+
+  function showMarkerPanel(m) {
+    var idx = getEraIndexByYear(m.year);
+    var era = idx >= 0 ? state.eras[idx] : null;
+    var html = '' +
+      '<div class="panel-kicker">빙하기·고대 핵심 지역</div>' +
+      '<div class="panel-title-row">' +
+        '<span class="panel-swatch" style="background:#d97706"></span>' +
+        '<div>' +
+          '<h2 class="panel-name">' + escapeHtml(m.name) + '</h2>' +
+          '<div class="panel-en">' + escapeHtml(m.en) + '</div>' +
+        '</div>' +
+      '</div>' +
+      (era ? '<span class="panel-era">' + escapeHtml(era.label) + ' · ' + escapeHtml(era.title) + '</span>' : '') +
+      '<dl class="panel-meta">' +
+        '<dt>위치</dt><dd>' + escapeHtml(fmtLatLon(m.lat, m.lon)) + '</dd>' +
+        '<dt>보는 시대</dt><dd>' + (era ? escapeHtml(era.label) + ' (' + escapeHtml(era.title) + ')' : '—') + '</dd>' +
+      '</dl>' +
+      '<p class="panel-desc">' + escapeHtml(m.desc) + '</p>' +
+      '<div class="panel-sec-title">학술 출처</div>' +
+      '<ul class="panel-sources">' +
+        m.sources.map(function (s) {
+          return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.label) + '</a></li>';
+        }).join('') +
+      '</ul>' +
+      '<p class="panel-note">※ 수치와 연대는 각 출처 페이지에 적힌 내용을 요약한 것입니다. 해수면·해안선 복원은 연구마다 차이가 있습니다.</p>';
+    openPanel(html);
+    updateHash('');
+  }
+
+  function ensureBordersVisible() {
+    if (!state.showBorders) {
+      state.showBorders = true;
+      els.toggleBorders.checked = true;
+      if (state.sliceLayer) polygonLayer.addLayer(state.sliceLayer);
+    }
+  }
+
+  function ensureMarkersVisible() {
+    if (!state.showMarkers) {
+      state.showMarkers = true;
+      els.toggleMarkers.checked = true;
+      markerLayer.addTo(map);
+    }
+  }
+
+  /* ---------------- 검색 ---------------- */
+  function buildSearchBase() {
+    var items = [];
+    state.aliases.forEach(function (a) {
+      var idx = getEraIndexByYear(a.year);
+      var era = idx >= 0 ? state.eras[idx] : null;
+      items.push({
+        kind: 'alias',
+        main: a.ko,
+        sub: a.en + (era ? ' · ' + era.label + ' · ' + era.title : ''),
+        tag: '시대 이동',
+        keys: [a.ko.toLowerCase(), a.en.toLowerCase()],
+        data: a
+      });
+    });
+    state.markers.forEach(function (m) {
+      var idx = getEraIndexByYear(m.year);
+      var era = idx >= 0 ? state.eras[idx] : null;
+      items.push({
+        kind: 'marker',
+        main: m.name,
+        sub: m.en + ' · 빙하기·고대 지역' + (era ? ' · ' + era.label : ''),
+        tag: '지역 핀',
+        keys: [m.name.toLowerCase(), m.en.toLowerCase()],
+        data: m
+      });
+    });
+    state.searchBase = items;
+  }
+
+  function scoreItem(q, main, keys) {
+    var m = main.toLowerCase();
+    if (m === q) return 0;
+    if (m.indexOf(q) === 0) return 1;
+    if (m.indexOf(q) > 0) return 2;
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (k === q) return 0;
+      if (k.indexOf(q) === 0) return 3;
+      if (k.indexOf(q) > 0) return 4;
+    }
+    return -1;
+  }
+
+  function runSearch(q) {
+    q = q.trim().toLowerCase();
+    state.searchActive = -1;
+    if (!q) {
+      closeSearch();
+      return;
+    }
+    var results = [];
+    state.searchBase.forEach(function (item) {
+      var sc = scoreItem(q, item.main, item.keys);
+      if (sc >= 0) results.push({ score: sc, item: item });
+    });
+    // current slice polities
+    var era = state.eras[state.eraIndex];
+    state.layers.forEach(function (lyr) {
+      var name = (lyr.feature.properties && lyr.feature.properties.name) || '';
+      if (!name) return;
+      var sc = scoreItem(q, name, [name.toLowerCase()]);
+      if (sc >= 0) {
+        results.push({
+          score: sc + 0.5,
+          item: {
+            kind: 'feature',
+            main: name,
+            sub: era.label + ' · ' + era.title + ' · 지금 보고 있는 시대의 경계',
+            tag: '현재 시대',
+            data: lyr
+          }
+        });
+      }
+    });
+
+    results.sort(function (a, b) {
+      if (a.score !== b.score) return a.score - b.score;
+      return a.item.main.length - b.item.main.length;
+    });
+
+    // dedupe by kind + main + sub
+    var seen = {};
+    var out = [];
+    for (var i = 0; i < results.length && out.length < 16; i++) {
+      var it = results[i].item;
+      var key = it.kind + '|' + it.main + '|' + it.sub;
+      if (seen[key]) continue;
+      seen[key] = true;
+      out.push(it);
+    }
+    state.searchItems = out;
+    renderSearchResults(q);
+  }
+
+  function renderSearchResults(q) {
+    if (!state.searchItems.length) {
+      els.searchResults.innerHTML = '<li class="search-empty">‘' + escapeHtml(q) + '’에 맞는 지역·국가·시대가 없습니다. 다른 이름(예: 고조선, 로마, 조선)으로 검색해 보세요.</li>';
+      els.searchResults.hidden = false;
+      els.searchInput.setAttribute('aria-expanded', 'true');
+      return;
+    }
+    els.searchResults.innerHTML = state.searchItems.map(function (it, i) {
+      return '<li class="search-item' + (i === state.searchActive ? ' active' : '') + '" role="option" data-idx="' + i + '">' +
+        '<span class="res-main">' + escapeHtml(it.main) + '<em class="res-tag">' + escapeHtml(it.tag) + '</em></span>' +
+        '<span class="res-sub">' + escapeHtml(it.sub) + '</span>' +
+      '</li>';
+    }).join('');
+    els.searchResults.hidden = false;
+    els.searchInput.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeSearch() {
+    els.searchResults.hidden = true;
+    els.searchResults.innerHTML = '';
+    els.searchInput.setAttribute('aria-expanded', 'false');
+    state.searchItems = [];
+    state.searchActive = -1;
+  }
+
+  function handleSearchSelect(item) {
+    if (!item) return;
+    closeSearch();
+    els.searchInput.value = item.kind === 'feature' ? item.main : item.main;
+    els.searchInput.blur();
+    if (item.kind === 'alias') {
+      goToAlias(item.data);
+    } else if (item.kind === 'marker') {
+      goToMarker(item.data);
+    } else if (item.kind === 'feature') {
+      selectFeature(item.data, item.data.feature, { fly: true, zoom: Math.max(map.getZoom(), 4.5) });
+    }
+  }
+
+  function goToAlias(a) {
+    var idx = getEraIndexByYear(a.year);
+    var p = idx >= 0 ? setEra(idx) : Promise.resolve();
+    return p.then(function () {
+      var layer = null;
+      for (var i = 0; i < state.layers.length; i++) {
+        var f = state.layers[i].feature;
+        if (f && f.properties && f.properties.name === a.en) { layer = state.layers[i]; break; }
+      }
+      if (layer) {
+        selectFeature(layer, layer.feature, { fly: true, zoom: a.zoom });
+      } else {
+        ensureBordersVisible();
+        map.flyTo([a.lat, a.lon], a.zoom, { duration: 0.75 });
+        var era = state.eras[state.eraIndex];
+        openPanel('' +
+          '<div class="panel-kicker">검색 결과 · ' + escapeHtml(era.label) + ' ' + escapeHtml(era.title) + '</div>' +
+          '<div class="panel-title-row"><span class="panel-swatch" style="background:#d97706"></span><div><h2 class="panel-name">' + escapeHtml(a.ko) + '</h2><div class="panel-en">' + escapeHtml(a.en) + '</div></div></div>' +
+          '<span class="panel-era">' + escapeHtml(era.label) + ' · ' + escapeHtml(era.title) + '</span>' +
+          '<dl class="panel-meta"><dt>중심 좌표</dt><dd>' + escapeHtml(fmtLatLon(a.lat, a.lon)) + '</dd></dl>' +
+          '<p class="panel-desc">이 시대 슬라이스에서 ‘' + escapeHtml(a.en) + '’ 경계를 찾지 못했습니다. 대략적인 위치로 이동했습니다.</p>');
+      }
+    });
+  }
+
+  function goToMarker(m) {
+    var idx = getEraIndexByYear(m.year);
+    var p = idx >= 0 ? setEra(idx) : Promise.resolve();
+    return p.then(function () {
+      ensureMarkersVisible();
+      setActiveMarker(m.id);
+      map.flyTo([m.lat, m.lon], m.zoom, { duration: 0.8 });
+      showMarkerPanel(m);
+    });
+  }
+
+  /* ---------------- 해시 ---------------- */
+  function updateHash(featureName) {
+    var era = state.eras[state.eraIndex];
+    if (!era) return;
+    var parts = ['y=' + era.year];
+    var name = featureName !== undefined ? featureName : (state.selectedLayer && state.selectedLayer.feature && state.selectedLayer.feature.properties.name);
+    if (name) parts.push('p=' + encodeURIComponent(name));
+    try {
+      history.replaceState(null, '', '#' + parts.join('&'));
+    } catch (e) { /* ignore */ }
+  }
+
+  function readHash() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    var out = { year: null, name: '' };
+    if (!raw) return out;
+    raw.split('&').forEach(function (kv) {
+      var i = kv.indexOf('=');
+      if (i < 0) return;
+      var k = kv.slice(0, i);
+      var v = decodeURIComponent(kv.slice(i + 1));
+      if (k === 'y' && v !== '' && !isNaN(Number(v))) out.year = Number(v);
+      if (k === 'p') out.name = v;
+    });
+    return out;
+  }
+
+  /* ---------------- UI 이벤트 ---------------- */
+  function buildQuickButtons() {
+    els.quickButtons.innerHTML = '';
+    state.eras.forEach(function (era, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'qbtn';
+      b.setAttribute('data-idx', String(i));
+      b.setAttribute('role', 'tab');
+      b.textContent = era.short;
+      b.title = era.label + ' · ' + era.title;
+      b.addEventListener('click', function () { setEra(i); });
+      els.quickButtons.appendChild(b);
+    });
+    els.yearSlider.max = String(state.eras.length - 1);
+  }
+
+  els.yearSlider.addEventListener('input', function () {
+    setEra(Number(els.yearSlider.value));
+  });
+  els.prevEra.addEventListener('click', function () { setEra(state.eraIndex - 1); });
+  els.nextEra.addEventListener('click', function () { setEra(state.eraIndex + 1); });
+  els.panelClose.addEventListener('click', function () {
+    clearSelection();
+    closePanel();
+    updateHash('');
+  });
+
+  els.toggleMarkers.addEventListener('change', function () {
+    state.showMarkers = els.toggleMarkers.checked;
+    if (state.showMarkers) markerLayer.addTo(map);
+    else map.removeLayer(markerLayer);
+    if (!state.showMarkers) setActiveMarker(null);
+  });
+
+  els.toggleBorders.addEventListener('change', function () {
+    state.showBorders = els.toggleBorders.checked;
+    if (state.showBorders) {
+      if (state.sliceLayer) polygonLayer.addLayer(state.sliceLayer);
+    } else {
+      polygonLayer.clearLayers();
+      clearSelection();
+    }
+  });
+
+  els.btnAbout.addEventListener('click', function () {
+    els.aboutModal.hidden = false;
+  });
+  els.aboutClose.addEventListener('click', function () {
+    els.aboutModal.hidden = true;
+  });
+  els.aboutModal.addEventListener('click', function (e) {
+    if (e.target === els.aboutModal) els.aboutModal.hidden = true;
+  });
+
+  // 검색
+  els.searchInput.addEventListener('input', function () {
+    runSearch(els.searchInput.value);
+  });
+  els.searchInput.addEventListener('focus', function () {
+    if (els.searchInput.value.trim()) runSearch(els.searchInput.value);
+  });
+  els.searchInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeSearch(); els.searchInput.blur(); return; }
+    if (!state.searchItems.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      var n = state.searchItems.length;
+      var next = e.key === 'ArrowDown'
+        ? (state.searchActive + 1 + n) % n
+        : (state.searchActive - 1 + n) % n;
+      state.searchActive = next;
+      Array.prototype.forEach.call(els.searchResults.children, function (li, i) {
+        li.classList.toggle('active', i === next);
+        if (i === next && li.scrollIntoView) li.scrollIntoView({ block: 'nearest' });
+      });
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      var i = state.searchActive >= 0 ? state.searchActive : 0;
+      handleSearchSelect(state.searchItems[i]);
+    }
+  });
+  els.searchResults.addEventListener('mousedown', function (e) {
+    var li = e.target.closest ? e.target.closest('.search-item') : null;
+    if (!li) return;
+    e.preventDefault();
+    var idx = Number(li.getAttribute('data-idx'));
+    handleSearchSelect(state.searchItems[idx]);
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.search-wrap')) closeSearch();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (!els.aboutModal.hidden) { els.aboutModal.hidden = true; return; }
+      if (!els.panel.hidden) { clearSelection(); closePanel(); updateHash(''); return; }
+      if (!els.searchResults.hidden) closeSearch();
+    }
+  });
+
+  // 지도 이벤트
+  map.on('mousemove', function (e) {
+    els.coords.textContent = '위도 ' + Math.abs(e.latlng.lat).toFixed(2) + '°' + (e.latlng.lat >= 0 ? 'N' : 'S') +
+      ' · 경도 ' + Math.abs(e.latlng.lng).toFixed(2) + '°' + (e.latlng.lng >= 0 ? 'E' : 'W');
+  });
+  map.on('click', function (e) {
+    els.coords.textContent = '위도 ' + Math.abs(e.latlng.lat).toFixed(2) + '°' + (e.latlng.lat >= 0 ? 'N' : 'S') +
+      ' · 경도 ' + Math.abs(e.latlng.lng).toFixed(2) + '°' + (e.latlng.lng >= 0 ? 'E' : 'W');
+    if (!els.panel.hidden) {
+      clearSelection();
+      closePanel();
+      setActiveMarker(null);
+      updateHash('');
+    }
+  });
+  map.on('zoomend', updateLabelVisibility);
+  map.on('zoom', updateLabelVisibility);
+
+  /* ---------------- 시작 ---------------- */
+  function fetchJson(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(url + ' HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
+  Promise.all([
+    fetchJson(DATA.eras),
+    fetchJson(DATA.aliases),
+    fetchJson(DATA.markers)
+  ]).then(function (res) {
+    state.eras = res[0];
+    state.aliases = res[1];
+    state.markers = res[2];
+
+    buildQuickButtons();
+    renderMarkers();
+    buildSearchBase();
+    updateLabelVisibility();
+
+    var h = readHash();
+    var idx = 0;
+    if (h.year !== null) {
+      var hi = getEraIndexByYear(h.year);
+      if (hi >= 0) idx = hi;
+    }
+    state.eraIndex = idx;
+    return renderEra().then(function () {
+      if (h.name) {
+        var found = null;
+        for (var i = 0; i < state.layers.length; i++) {
+          if (state.layers[i].feature.properties.name === h.name) { found = state.layers[i]; break; }
+        }
+        if (found) {
+          selectFeature(found, found.feature, { fly: true, zoom: Math.max(map.getZoom(), 4) });
+        }
+      }
+    });
+  }).catch(function (err) {
+    console.error(err);
+    toast('지도 데이터를 불러오지 못했습니다: ' + err.message);
+  });
+
+  // 디버깅·검증용으로 상태를 노출 (읽기 전용)
+  window.__atlas = {
+    state: state,
+    map: map,
+    markerLayer: markerLayer,
+    polygonLayer: polygonLayer,
+    goToAlias: goToAlias,
+    goToMarker: goToMarker,
+    setEra: setEra
+  };
+})();

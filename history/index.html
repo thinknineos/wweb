@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+  <meta name="theme-color" content="#2b2118">
+  <meta name="description" content="빙하기 해안선 세계 지형도 위에서 시대별 국가·지역 경계를 찾아보는 인터랙티브 지도. 기원전 2만 년부터 2020년까지.">
+  <title>🌍 시대별 세계 지도 탐색</title>
+  <link rel="stylesheet" href="assets/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">
+      <h1>🌍 시대별 세계 지도 탐색</h1>
+      <span class="brand-sub">빙하기 해안선 위에 얹은 역사 경계</span>
+    </div>
+
+    <div class="search-wrap" role="search">
+      <input id="search-input" type="search" placeholder="지역·국가·시대 검색 (예: 고조선, 로마, 조선)" autocomplete="off" spellcheck="false" aria-label="지역·국가·시대 검색" aria-controls="search-results" aria-expanded="false">
+      <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+    </div>
+
+    <div class="controls">
+      <label class="toggle" title="빙하기~기원전 5000년 핵심 지역 마커를 보여 줍니다">
+        <input type="checkbox" id="toggle-markers" checked>
+        <span class="switch"></span>
+        <span class="toggle-label">빙하기 지역 보기</span>
+      </label>
+      <label class="toggle" title="선택한 시대의 역사 경계(폴리곤)를 보여 줍니다">
+        <input type="checkbox" id="toggle-borders" checked>
+        <span class="switch"></span>
+        <span class="toggle-label">경계 표시</span>
+      </label>
+      <button id="btn-about" class="btn-ghost" type="button">출처·안내</button>
+    </div>
+  </header>
+
+  <main id="map-wrap">
+    <div id="map" aria-label="시대별 세계 지도"></div>
+
+    <section id="era-badge" aria-live="polite">
+      <div class="era-badge-head">
+        <strong id="era-badge-label">기원전 2만 년</strong>
+        <span id="era-badge-title">빙하기 극대기 (LGM)</span>
+      </div>
+      <p id="era-badge-note"></p>
+      <div id="era-badge-count" class="era-badge-count"></div>
+    </section>
+
+    <div id="coords" aria-hidden="true">위도 · 경도</div>
+    <div id="loading" hidden>불러오는 중…</div>
+
+    <aside id="panel" hidden aria-label="선택한 지역 정보">
+      <button id="panel-close" class="panel-close" type="button" aria-label="정보 닫기">×</button>
+      <div id="panel-body"></div>
+    </aside>
+  </main>
+
+  <footer id="timeline">
+    <div class="timeline-row">
+      <button id="prev-era" class="era-step" type="button" aria-label="이전 시대">◀</button>
+      <div class="era-readout">
+        <strong id="era-label">기원전 2만 년</strong>
+        <span id="era-title">빙하기 극대기 (LGM)</span>
+      </div>
+      <button id="next-era" class="era-step" type="button" aria-label="다음 시대">▶</button>
+    </div>
+    <div class="slider-row">
+      <span class="slider-end">BC 2만</span>
+      <input id="year-slider" type="range" min="0" max="16" step="1" value="0" aria-label="시대 슬라이더">
+      <span class="slider-end">2020</span>
+    </div>
+    <div id="quick-buttons" class="quick-buttons" role="tablist" aria-label="시대 빠른 이동"></div>
+  </footer>
+
+  <div id="about-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <div class="modal-card">
+      <button id="about-close" class="panel-close" type="button" aria-label="닫기">×</button>
+      <h2 id="about-title">출처·안내</h2>
+      <div class="about-body">
+        <h3>경계 데이터</h3>
+        <ul>
+          <li><strong>Cliopatria</strong> — Seshat Global History Databank, <em>CC BY 4.0</em>. Bennett et al. 2025, <em>Scientific Data</em>, DOI <a href="https://doi.org/10.1038/s41597-025-04516-9" target="_blank" rel="noopener">10.1038/s41597-025-04516-9</a> · <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">github.com/Seshat-Global-History-Databank/cliopatria</a></li>
+          <li><strong>historical-basemaps</strong> — A. Ourednik, <em>GPL-3.0</em> (기원전 5000년 슬라이스). <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">github.com/aourednik/historical-basemaps</a></li>
+        </ul>
+        <h3>배경 지도와 빙하기 자료</h3>
+        <ul>
+          <li>사용자 제작 <strong>빙하기 해안선 세계 지형도</strong> (WGS84 등거리원통투영, 2048×1024 축소본). 바탕 자료: Natural Earth, NOAA ETOPO 2022, ICE-6G_C (Peltier), 빙상 복원 Batchelor et al. (2019, <em>CC BY 4.0</em>, <a href="https://doi.org/10.1038/s41467-019-11601-2" target="_blank" rel="noopener">DOI 10.1038/s41467-019-11601-2</a>), NOAA 해수면 자료.</li>
+          <li>빙하기·고대 지역 설명: NPS, USGS, NSF, University of Bradford, Field Museum, Griffith University, University of Birmingham, National Museum of Australia, The Met, NOAA Ocean Explorer 등 각 지역 카드의 링크 참고.</li>
+        </ul>
+        <h3>지도 기술</h3>
+        <ul>
+          <li><strong>Leaflet 1.9.4</strong> (BSD-2-Clause) · 좌표계 <strong>EPSG:4326 (등거리원통)</strong> — 지도 이미지와 역사 경계가 같은 좌표계로 정확히 겹칩니다.</li>
+          <li>경계 파일은 좌표 소수점 2자리 반올림과 기하 단순화를 거쳐 용량을 줄였습니다. 데이터에는 위키 계열 출처·식별자를 사용하지 않았습니다.</li>
+        </ul>
+        <h3>꼭 읽어 주세요</h3>
+        <p class="notice">역사 경계는 역사학자들의 해석에 따른 <strong>근사 경계</strong>이며 학계에서도 논쟁이 있습니다. 위치와 경계는 참고용으로만 봐 주세요. 기원전 5000년 슬라이스는 historical-basemaps의 문화권 구분으로, 토폴로지가 겹치거나 이름이 없는 영역이 일부 있습니다(이름 없는 영역은 제외했습니다).</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" hidden></div>
+
+  <script src="assets/leaflet/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

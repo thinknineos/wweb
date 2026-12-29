@@ -1,0 +1,121 @@
+[
+  {
+    "id": "beringia",
+    "name": "베링기아",
+    "en": "Beringia",
+    "year": -20000,
+    "lat": 65.5,
+    "lon": -169.0,
+    "zoom": 4,
+    "desc": "마지막 빙하기 극대기(약 2만 5천~2만 1천 년 전)에 해수면이 지금보다 최대 약 300피트(약 91m) 낮아지며 시베리아와 알래스카 사이에 드러난 육교입니다. 약 18,000년 전부터 해수면이 오르며 잠기기 시작해 약 10,000년 전에 침수되었습니다. NSF가 소개한 연구는 육교가 형성된 시점을 약 35,700년 전으로 보기도 합니다.",
+    "sources": [
+      { "label": "NPS — Beringia", "url": "https://www.nps.gov/subjects/beringia/about.htm" },
+      { "label": "USGS (2023) — 해빙·해류와 초기 인류의 이동", "url": "https://www.usgs.gov/news/science-snippet/how-sea-ice-ocean-currents-and-climate-change-may-have-affected-early-human" },
+      { "label": "NSF (2023) — Bering Land Bridge formed surprisingly late", "url": "https://www.nsf.gov/news/bering-land-bridge-formed-surprisingly-late-during-last-ice" }
+    ]
+  },
+  {
+    "id": "doggerland",
+    "name": "도거랜드",
+    "en": "Doggerland",
+    "year": -20000,
+    "lat": 54.5,
+    "lon": 2.5,
+    "zoom": 5,
+    "desc": "지금의 북해 자리에 있던 육지로, 20,000년 전부터 5,000년 전까지의 변화가 브래드퍼드 대학의 인터랙티브 지도로 복원되었습니다. 약 8,150년 전 스토레가(Storegga) 쓰나미가 덮쳤고 일부 지역은 약 7,000년 전까지 육지로 남았습니다. 16,000년 전보다 이른 시기에 이미 온대 수종의 숲이 있었다는 연구도 발표되었습니다.",
+    "sources": [
+      { "label": "University of Bradford (2025) — Final days of Doggerland", "url": "https://www.bradford.ac.uk/news/archive/2025/final-days-of-doggerland-interactive-map-and-animation.php" },
+      { "label": "EU CORDIS — Europe's Lost Frontiers (ERC 670518)", "url": "https://cordis.europa.eu/project/id/670518" },
+      { "label": "University of Bradford (2026) — North Sea 'Lost World'", "url": "https://www.bradford.ac.uk/news/archive/2026/north-sea-lost-worldhadhabitableforeststhousandsofyears-earlier-than-thought.php" }
+    ]
+  },
+  {
+    "id": "sundaland",
+    "name": "순다랜드",
+    "en": "Sundaland",
+    "year": -20000,
+    "lat": 1.5,
+    "lon": 108.0,
+    "zoom": 4,
+    "desc": "해수면이 지금보다 120m 낮았을 때 보르네오·수마트라·자바·말레이반도가 하나로 이어졌던 대륙붕입니다. Field Museum의 Pleistocene Sea Level Maps는 해수면 −120m부터 −10m까지의 육지 면적과 21 ka~6 ka의 해안선 변화를 보여 줍니다.",
+    "sources": [
+      { "label": "Field Museum — Pleistocene Sea Level Maps", "url": "https://www.fieldmuseum.org/page/pleistocene-sea-level-maps" },
+      { "label": "Voris 2000, J. Biogeography (DOI)", "url": "https://doi.org/10.1046/j.1365-2699.2000.00489.x" },
+      { "label": "Sathiamurthy & Voris 2006 (DOI)", "url": "https://doi.org/10.58837/tnh.6.2.102930" }
+    ]
+  },
+  {
+    "id": "sahul",
+    "name": "사훌",
+    "en": "Sahul",
+    "year": -20000,
+    "lat": -7.0,
+    "lon": 138.0,
+    "zoom": 4,
+    "desc": "뉴기니·호주·태즈메이니아가 하나의 육지로 이어져 있던 대륙입니다. 인류는 약 50,000~65,000년 전 사훌에 도착했고, 북서 대륙붕은 최종빙기(29~14 ka)에 드러났다가 14.5~14.1 ka와 12~9 ka에 빠르게 잠겼습니다.",
+    "sources": [
+      { "label": "National Museum of Australia — Migration to Sahul", "url": "https://digital-classroom.nma.gov.au/learning-modules/1/migration-sahul" },
+      { "label": "Griffith University (2023) — Australian Atlantis", "url": "https://news.griffith.edu.au/2023/12/21/australian-atlantis-ancient-submerged-landscapes-reveal-a-mosaic-of-human-habitation/" },
+      { "label": "UNESCO World Heritage — Willandra Lakes Region", "url": "https://whc.unesco.org/en/list/167/" }
+    ]
+  },
+  {
+    "id": "gulf_oasis",
+    "name": "페르시아만 오아시스",
+    "en": "Gulf Oasis",
+    "year": -5000,
+    "lat": 27.0,
+    "lon": 51.0,
+    "zoom": 5,
+    "desc": "해수면이 낮았던 시기 페르시아만 자리에 드러나 있던 육지로, 최대 면적은 그레이트브리튼 섬만 했다고 추정됩니다. 버밍엄 대학 연구는 약 8,000년 전 바닷물에 잠기기 전까지 사람이 거주했을 가능성을 제시합니다.",
+    "sources": [
+      { "label": "University of Birmingham (2010) — Lost civilization under Persian Gulf?", "url": "https://www.birmingham.ac.uk/news-archive/2010/lost-civilization-under-persian-gulf" },
+      { "label": "Rose 2010, Current Anthropology (DOI)", "url": "https://doi.org/10.1086/657397" }
+    ]
+  },
+  {
+    "id": "yellow_sea",
+    "name": "황해 육교",
+    "en": "Yellow Sea Land Bridge",
+    "year": -20000,
+    "lat": 36.0,
+    "lon": 123.5,
+    "zoom": 5,
+    "desc": "최종빙기 극대기 동안 황해 대륙붕이 드러나 중국과 한반도, 일본을 잇는 통로가 되었을 가능성이 연구되고 있습니다. 고황하·고한강·고금강이 동중국해로 이어졌고 동중국해 대륙붕에는 초원·습지가 펼쳐졌다는 연구가 있습니다. LGM 해수면은 약 −130m로 추정되며 제주도도 한반도와 연결되었습니다.",
+    "sources": [
+      { "label": "Lee et al. 2026, Econ. Environ. Geol. — Yellow Sea Basin", "url": "https://www.kseeg.org/journal/view.html?uid=2394&vmd=Full" },
+      { "label": "Li et al. 2026, Quat. Sci. Rev. (DOI)", "url": "https://doi.org/10.1016/j.quascirev.2026.109835" },
+      { "label": "Seong & Kim 2022, J. Anthropol. Archaeol. (DOI)", "url": "https://doi.org/10.1016/j.jaa.2022.101407" }
+    ]
+  },
+  {
+    "id": "nile_delta",
+    "name": "나일 삼각주",
+    "en": "Nile Delta",
+    "year": -5000,
+    "lat": 31.0,
+    "lon": 31.0,
+    "zoom": 6,
+    "desc": "약 8,000년 전부터 나일강이 토사를 쌓아 형성되기 시작한 삼각주입니다. 1,640개 시추 자료를 분석한 연구는 삼각주의 진화 시기를 약 8,000~4,500 cal BP로 보고, 고대 이집트 국가의 성립을 약 5,050 cal BP로 봅니다.",
+    "sources": [
+      { "label": "Pennington et al. 2017, Quat. Sci. Rev. (DOI)", "url": "https://doi.org/10.1016/j.quascirev.2017.06.017" },
+      { "label": "Stanley, McRea & Waldron 1996, Smithsonian Contrib. Marine Sci. 37 (DOI)", "url": "https://doi.org/10.5479/si.01960768.37.1" },
+      { "label": "Marriner et al. 2013, PLOS ONE (DOI)", "url": "https://doi.org/10.1371/journal.pone.0069195" }
+    ]
+  },
+  {
+    "id": "mesopotamia",
+    "name": "메소포타미아 충적평야",
+    "en": "Mesopotamia Alluvial Plain",
+    "year": -5000,
+    "lat": 31.5,
+    "lon": 45.5,
+    "zoom": 5,
+    "desc": "티그리스·유프라테스강이 실어 온 흙이 쌓여 만들어진 남부 충적평야입니다. 해수면이 오르던 기원전 5000년경 이 지역에는 관개 농경과 정착 마을이 퍼져 나갔고, 이어서 수메르 도시국가가 등장합니다.",
+    "sources": [
+      { "label": "The Met — Heilbrunn Timeline of Art History", "url": "https://www.metmuseum.org/toah/" },
+      { "label": "NOAA Ocean Explorer — North Atlantic Stepping Stones (paleoclimate)", "url": "https://archive.oceanexplorer.noaa.gov/explorations/05stepstones/background/paleoclimate/paleoclimate.html" },
+      { "label": "Rose 2010, Current Anthropology (DOI)", "url": "https://doi.org/10.1086/657397" }
+    ]
+  }
+]

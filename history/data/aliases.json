@@ -1,0 +1,1114 @@
+[
+ {
+  "ko": "고조선",
+  "en": "Gojoseon",
+  "year": -100,
+  "lat": 39.547,
+  "lon": 126.349,
+  "zoom": 5
+ },
+ {
+  "ko": "한나라",
+  "en": "Han Dynasty",
+  "year": -100,
+  "lat": 29.44,
+  "lon": 111.468,
+  "zoom": 4
+ },
+ {
+  "ko": "전한",
+  "en": "Han Dynasty",
+  "year": -100,
+  "lat": 29.44,
+  "lon": 111.468,
+  "zoom": 4
+ },
+ {
+  "ko": "후한",
+  "en": "Han Dynasty",
+  "year": 100,
+  "lat": 29.987,
+  "lon": 111.364,
+  "zoom": 4
+ },
+ {
+  "ko": "진나라",
+  "en": "Qin",
+  "year": -500,
+  "lat": 35.741,
+  "lon": 109.956,
+  "zoom": 5
+ },
+ {
+  "ko": "초나라",
+  "en": "Chu",
+  "year": -500,
+  "lat": 32.043,
+  "lon": 113.592,
+  "zoom": 5
+ },
+ {
+  "ko": "제나라",
+  "en": "Qi",
+  "year": -500,
+  "lat": 37.255,
+  "lon": 121.151,
+  "zoom": 5
+ },
+ {
+  "ko": "연나라",
+  "en": "Yan",
+  "year": -500,
+  "lat": 39.579,
+  "lon": 117.638,
+  "zoom": 5
+ },
+ {
+  "ko": "오나라",
+  "en": "Wu",
+  "year": -500,
+  "lat": 33.136,
+  "lon": 119.734,
+  "zoom": 5
+ },
+ {
+  "ko": "월나라",
+  "en": "Yue",
+  "year": -500,
+  "lat": 30.951,
+  "lon": 119.438,
+  "zoom": 5
+ },
+ {
+  "ko": "춘추전국",
+  "en": "(Spring and Autumn States)",
+  "year": -500,
+  "lat": 35.065,
+  "lon": 113.836,
+  "zoom": 4
+ },
+ {
+  "ko": "전국시대",
+  "en": "(Warring States China)",
+  "year": -250,
+  "lat": 35.13,
+  "lon": 112.282,
+  "zoom": 4
+ },
+ {
+  "ko": "상나라",
+  "en": "Shang Dynasty",
+  "year": -1500,
+  "lat": 36.707,
+  "lon": 116.003,
+  "zoom": 4
+ },
+ {
+  "ko": "주나라",
+  "en": "Eastern Zhou",
+  "year": -500,
+  "lat": 34.969,
+  "lon": 112.767,
+  "zoom": 4
+ },
+ {
+  "ko": "당나라",
+  "en": "Tang Dynasty",
+  "year": 700,
+  "lat": 30.469,
+  "lon": 110.961,
+  "zoom": 4
+ },
+ {
+  "ko": "송나라",
+  "en": "Northern Song",
+  "year": 1000,
+  "lat": 29.601,
+  "lon": 111.532,
+  "zoom": 4
+ },
+ {
+  "ko": "원나라",
+  "en": "Yuan Dynasty",
+  "year": 1300,
+  "lat": 40.938,
+  "lon": 110.19,
+  "zoom": 4
+ },
+ {
+  "ko": "명나라",
+  "en": "Ming Dynasty",
+  "year": 1500,
+  "lat": 33.361,
+  "lon": 111.292,
+  "zoom": 4
+ },
+ {
+  "ko": "청나라",
+  "en": "Qing Dynasty",
+  "year": 1800,
+  "lat": 38.19,
+  "lon": 96.431,
+  "zoom": 4
+ },
+ {
+  "ko": "발해",
+  "en": "Balhae",
+  "year": 800,
+  "lat": 42.041,
+  "lon": 126.49,
+  "zoom": 5
+ },
+ {
+  "ko": "통일신라",
+  "en": "Unified Silla",
+  "year": 700,
+  "lat": 37.19,
+  "lon": 128.058,
+  "zoom": 5
+ },
+ {
+  "ko": "고구려",
+  "en": "Goguryeo",
+  "year": 100,
+  "lat": 41.879,
+  "lon": 126.522,
+  "zoom": 5
+ },
+ {
+  "ko": "백제",
+  "en": "Baekje",
+  "year": 500,
+  "lat": 35.58,
+  "lon": 127.06,
+  "zoom": 5
+ },
+ {
+  "ko": "신라",
+  "en": "Silla",
+  "year": 500,
+  "lat": 36.417,
+  "lon": 128.733,
+  "zoom": 5
+ },
+ {
+  "ko": "가야",
+  "en": "Kaya confederacy",
+  "year": 500,
+  "lat": 35.291,
+  "lon": 128.445,
+  "zoom": 5
+ },
+ {
+  "ko": "탐라",
+  "en": "Tamna",
+  "year": 500,
+  "lat": 33.425,
+  "lon": 126.606,
+  "zoom": 6
+ },
+ {
+  "ko": "고려",
+  "en": "Goryeo",
+  "year": 1000,
+  "lat": 36.9,
+  "lon": 127.838,
+  "zoom": 5
+ },
+ {
+  "ko": "조선",
+  "en": "Joseon",
+  "year": 1500,
+  "lat": 38.642,
+  "lon": 126.756,
+  "zoom": 4
+ },
+ {
+  "ko": "대한민국",
+  "en": "Republic of Korea",
+  "year": 2020,
+  "lat": 36.385,
+  "lon": 127.946,
+  "zoom": 5
+ },
+ {
+  "ko": "북한",
+  "en": "Democratic People's Republic of Korea",
+  "year": 2020,
+  "lat": 40.355,
+  "lon": 126.795,
+  "zoom": 5
+ },
+ {
+  "ko": "헤이안",
+  "en": "Heian Japan",
+  "year": 800,
+  "lat": 34.583,
+  "lon": 132.746,
+  "zoom": 4
+ },
+ {
+  "ko": "아스카",
+  "en": "Asuka Japan",
+  "year": 700,
+  "lat": 34.583,
+  "lon": 132.746,
+  "zoom": 4
+ },
+ {
+  "ko": "일본 제국",
+  "en": "Empire of Japan",
+  "year": 1914,
+  "lat": 36.321,
+  "lon": 138.402,
+  "zoom": 4
+ },
+ {
+  "ko": "가마쿠라 막부",
+  "en": "Kamakura Shogunate",
+  "year": 1300,
+  "lat": 36.321,
+  "lon": 138.402,
+  "zoom": 4
+ },
+ {
+  "ko": "에도 막부",
+  "en": "Tokugawa Shogunate",
+  "year": 1800,
+  "lat": 36.321,
+  "lon": 138.402,
+  "zoom": 4
+ },
+ {
+  "ko": "로마 공화정",
+  "en": "Roman Republic",
+  "year": -250,
+  "lat": 40.582,
+  "lon": 16.472,
+  "zoom": 4
+ },
+ {
+  "ko": "로마 제국",
+  "en": "Roman Empire",
+  "year": 100,
+  "lat": 37.738,
+  "lon": 32.793,
+  "zoom": 3
+ },
+ {
+  "ko": "동로마 제국",
+  "en": "Byzantine Empire",
+  "year": 1000,
+  "lat": 38.836,
+  "lon": 34.505,
+  "zoom": 4
+ },
+ {
+  "ko": "비잔틴 제국",
+  "en": "Byzantine Empire",
+  "year": 1000,
+  "lat": 38.836,
+  "lon": 34.505,
+  "zoom": 4
+ },
+ {
+  "ko": "비잔틴",
+  "en": "Eastern Roman Empire",
+  "year": 500,
+  "lat": 34.422,
+  "lon": 37.451,
+  "zoom": 4
+ },
+ {
+  "ko": "오스만 제국",
+  "en": "Ottoman Empire",
+  "year": 1500,
+  "lat": 41.36,
+  "lon": 24.12,
+  "zoom": 4
+ },
+ {
+  "ko": "페르시아",
+  "en": "Achaemenid Empire",
+  "year": -500,
+  "lat": 33.554,
+  "lon": 56.744,
+  "zoom": 4
+ },
+ {
+  "ko": "아케메네스",
+  "en": "Achaemenid Empire",
+  "year": -500,
+  "lat": 33.554,
+  "lon": 56.744,
+  "zoom": 4
+ },
+ {
+  "ko": "파르티아",
+  "en": "Parthian Empire",
+  "year": -100,
+  "lat": 31.915,
+  "lon": 52.489,
+  "zoom": 4
+ },
+ {
+  "ko": "사산 왕조",
+  "en": "Sasanian Empire",
+  "year": 500,
+  "lat": 32.332,
+  "lon": 51.982,
+  "zoom": 4
+ },
+ {
+  "ko": "마케도니아",
+  "en": "Macedonian Empire",
+  "year": -500,
+  "lat": 40.744,
+  "lon": 22.108,
+  "zoom": 5
+ },
+ {
+  "ko": "알렉산드로스",
+  "en": "Macedonian Empire",
+  "year": -500,
+  "lat": 40.744,
+  "lon": 22.108,
+  "zoom": 4
+ },
+ {
+  "ko": "셀레우코스",
+  "en": "Seleucid Empire",
+  "year": -100,
+  "lat": 34.647,
+  "lon": 37.109,
+  "zoom": 4
+ },
+ {
+  "ko": "프톨레마이오스",
+  "en": "Ptolemaic Kingdom",
+  "year": -100,
+  "lat": 27.479,
+  "lon": 30.868,
+  "zoom": 4
+ },
+ {
+  "ko": "카르타고",
+  "en": "Carthage",
+  "year": -500,
+  "lat": 33.811,
+  "lon": 9.66,
+  "zoom": 5
+ },
+ {
+  "ko": "그리스 도시국가",
+  "en": "Greek City-States",
+  "year": -500,
+  "lat": 38.933,
+  "lon": 16.508,
+  "zoom": 5
+ },
+ {
+  "ko": "이집트 중왕국",
+  "en": "Middle Kingdom of Egypt",
+  "year": -2000,
+  "lat": 28.014,
+  "lon": 30.786,
+  "zoom": 4
+ },
+ {
+  "ko": "이집트 신왕국",
+  "en": "New Kingdom of Egypt",
+  "year": -1500,
+  "lat": 26.772,
+  "lon": 30.93,
+  "zoom": 4
+ },
+ {
+  "ko": "수메르",
+  "en": "Sumerian City-States",
+  "year": -2000,
+  "lat": 31.818,
+  "lon": 46.109,
+  "zoom": 5
+ },
+ {
+  "ko": "바빌로니아",
+  "en": "Babylonia",
+  "year": -1500,
+  "lat": 32.011,
+  "lon": 46.086,
+  "zoom": 5
+ },
+ {
+  "ko": "아시리아",
+  "en": "Assyria",
+  "year": -1500,
+  "lat": 35.355,
+  "lon": 44.387,
+  "zoom": 5
+ },
+ {
+  "ko": "히타이트",
+  "en": "Hittites",
+  "year": -1500,
+  "lat": 38.707,
+  "lon": 36.189,
+  "zoom": 5
+ },
+ {
+  "ko": "미노아",
+  "en": "Minoan civilization",
+  "year": -1500,
+  "lat": 35.258,
+  "lon": 24.935,
+  "zoom": 6
+ },
+ {
+  "ko": "미케네",
+  "en": "Mycenaean Greece",
+  "year": -1500,
+  "lat": 38.19,
+  "lon": 22.865,
+  "zoom": 5
+ },
+ {
+  "ko": "엘람",
+  "en": "Elam",
+  "year": -2000,
+  "lat": 32.654,
+  "lon": 47.861,
+  "zoom": 5
+ },
+ {
+  "ko": "인더스 문명",
+  "en": "Indus Valley Civilization",
+  "year": -2000,
+  "lat": 27.287,
+  "lon": 67.634,
+  "zoom": 5
+ },
+ {
+  "ko": "마우리아",
+  "en": "Maurya Empire",
+  "year": -250,
+  "lat": 23.976,
+  "lon": 79.888,
+  "zoom": 4
+ },
+ {
+  "ko": "굽타 제국",
+  "en": "Gupta Empire",
+  "year": 500,
+  "lat": 25.036,
+  "lon": 82.361,
+  "zoom": 4
+ },
+ {
+  "ko": "쿠샨 제국",
+  "en": "Kushan Empire",
+  "year": 100,
+  "lat": 32.3,
+  "lon": 69.959,
+  "zoom": 4
+ },
+ {
+  "ko": "사타바하나",
+  "en": "Satavahana Dynasty",
+  "year": -100,
+  "lat": 18.286,
+  "lon": 78.579,
+  "zoom": 4
+ },
+ {
+  "ko": "촐라 제국",
+  "en": "Chola Empire",
+  "year": 1000,
+  "lat": 10.893,
+  "lon": 77.855,
+  "zoom": 5
+ },
+ {
+  "ko": "우마이야",
+  "en": "Umayyad Caliphate",
+  "year": 700,
+  "lat": 27.447,
+  "lon": 59.51,
+  "zoom": 4
+ },
+ {
+  "ko": "아바스",
+  "en": "Abbasid Caliphate",
+  "year": 800,
+  "lat": 28.187,
+  "lon": 60.488,
+  "zoom": 4
+ },
+ {
+  "ko": "파티마",
+  "en": "Fatimid Caliphate",
+  "year": 1000,
+  "lat": 27.447,
+  "lon": 30.904,
+  "zoom": 4
+ },
+ {
+  "ko": "셀주크",
+  "en": "Seljuk Dynasty",
+  "year": 1000,
+  "lat": 43.244,
+  "lon": 64.483,
+  "zoom": 4
+ },
+ {
+  "ko": "티무르",
+  "en": "Timurid Empire",
+  "year": 1500,
+  "lat": 34.358,
+  "lon": 62.276,
+  "zoom": 4
+ },
+ {
+  "ko": "맘루크",
+  "en": "Mamluk Sultanate",
+  "year": 1300,
+  "lat": 27.158,
+  "lon": 31.033,
+  "zoom": 4
+ },
+ {
+  "ko": "델리 술탄국",
+  "en": "Khalji Dynasty",
+  "year": 1300,
+  "lat": 27.93,
+  "lon": 74.204,
+  "zoom": 4
+ },
+ {
+  "ko": "몽골 제국",
+  "en": "Yuan Dynasty",
+  "year": 1300,
+  "lat": 40.938,
+  "lon": 110.19,
+  "zoom": 3
+ },
+ {
+  "ko": "황금 호르드",
+  "en": "Golden Horde",
+  "year": 1300,
+  "lat": 47.697,
+  "lon": 55.108,
+  "zoom": 4
+ },
+ {
+  "ko": "일 칸국",
+  "en": "Ilkhanate",
+  "year": 1300,
+  "lat": 33.554,
+  "lon": 54.924,
+  "zoom": 4
+ },
+ {
+  "ko": "티베트 제국",
+  "en": "Tibetan Empire",
+  "year": 700,
+  "lat": 34.036,
+  "lon": 90.746,
+  "zoom": 4
+ },
+ {
+  "ko": "키예프 루스",
+  "en": "Kievan Rus'",
+  "year": 1000,
+  "lat": 55.021,
+  "lon": 32.503,
+  "zoom": 4
+ },
+ {
+  "ko": "노브고로드",
+  "en": "Novgorod Republic",
+  "year": 1300,
+  "lat": 60.805,
+  "lon": 32.872,
+  "zoom": 4
+ },
+ {
+  "ko": "러시아 제국",
+  "en": "Russian Empire",
+  "year": 1800,
+  "lat": 60.171,
+  "lon": 92.278,
+  "zoom": 3
+ },
+ {
+  "ko": "신성 로마 제국",
+  "en": "Holy Roman Empire",
+  "year": 1000,
+  "lat": 48.027,
+  "lon": 11.205,
+  "zoom": 4
+ },
+ {
+  "ko": "프랑크 왕국",
+  "en": "Kingdom of the Franks",
+  "year": 500,
+  "lat": 50.213,
+  "lon": 5.215,
+  "zoom": 4
+ },
+ {
+  "ko": "카롤링거 제국",
+  "en": "(Carolingian Empire)",
+  "year": 800,
+  "lat": 48.027,
+  "lon": 7.685,
+  "zoom": 4
+ },
+ {
+  "ko": "잉글랜드",
+  "en": "Kingdom of England",
+  "year": 1000,
+  "lat": 52.956,
+  "lon": -1.567,
+  "zoom": 5
+ },
+ {
+  "ko": "영국",
+  "en": "United Kingdom",
+  "year": 1914,
+  "lat": 54.444,
+  "lon": -2.059,
+  "zoom": 4
+ },
+ {
+  "ko": "프랑스",
+  "en": "Kingdom of France",
+  "year": 1500,
+  "lat": 46.644,
+  "lon": 0.183,
+  "zoom": 4
+ },
+ {
+  "ko": "프랑스 공화국",
+  "en": "French Third Republic",
+  "year": 1914,
+  "lat": 46.776,
+  "lon": 2.118,
+  "zoom": 4
+ },
+ {
+  "ko": "스페인",
+  "en": "Kingdom of Spain",
+  "year": 1800,
+  "lat": 39.87,
+  "lon": -3.565,
+  "zoom": 4
+ },
+ {
+  "ko": "카스티야",
+  "en": "Crown of Castile",
+  "year": 1500,
+  "lat": 39.838,
+  "lon": -4.051,
+  "zoom": 4
+ },
+ {
+  "ko": "포르투갈",
+  "en": "Kingdom of Portugal",
+  "year": 1500,
+  "lat": 39.579,
+  "lon": -8.287,
+  "zoom": 5
+ },
+ {
+  "ko": "네덜란드",
+  "en": "Netherlands",
+  "year": 1914,
+  "lat": 52.15,
+  "lon": 5.46,
+  "zoom": 5
+ },
+ {
+  "ko": "독일 제국",
+  "en": "German Empire",
+  "year": 1914,
+  "lat": 51.647,
+  "lon": 11.938,
+  "zoom": 4
+ },
+ {
+  "ko": "프로이센",
+  "en": "Kingdom of Prussia",
+  "year": 1800,
+  "lat": 52.687,
+  "lon": 16.331,
+  "zoom": 4
+ },
+ {
+  "ko": "오스트리아-헝가리",
+  "en": "Austria-Hungary",
+  "year": 1914,
+  "lat": 46.743,
+  "lon": 18.181,
+  "zoom": 4
+ },
+ {
+  "ko": "합스부르크",
+  "en": "Habsburg Monarchy",
+  "year": 1500,
+  "lat": 51.246,
+  "lon": 4.083,
+  "zoom": 4
+ },
+ {
+  "ko": "베네치아",
+  "en": "Republic of Venice",
+  "year": 1300,
+  "lat": 35.258,
+  "lon": 24.935,
+  "zoom": 5
+ },
+ {
+  "ko": "교황령",
+  "en": "Papal States",
+  "year": 1500,
+  "lat": 43.049,
+  "lon": 12.914,
+  "zoom": 5
+ },
+ {
+  "ko": "아즈텍",
+  "en": "Aztec Triple Alliance",
+  "year": 1500,
+  "lat": 19.058,
+  "lon": -98.161,
+  "zoom": 5
+ },
+ {
+  "ko": "잉카",
+  "en": "Inca Empire",
+  "year": 1500,
+  "lat": -17.393,
+  "lon": -67.1,
+  "zoom": 5
+ },
+ {
+  "ko": "마야",
+  "en": "Mayan City-States",
+  "year": -100,
+  "lat": 15.908,
+  "lon": -90.895,
+  "zoom": 5
+ },
+ {
+  "ko": "테오티우아칸",
+  "en": "Teotihuacan",
+  "year": 100,
+  "lat": 19.251,
+  "lon": -98.492,
+  "zoom": 5
+ },
+ {
+  "ko": "올멕",
+  "en": "Olmec Civilization",
+  "year": -500,
+  "lat": 18.19,
+  "lon": -93.762,
+  "zoom": 5
+ },
+ {
+  "ko": "미국",
+  "en": "United States of America",
+  "year": 1800,
+  "lat": 38.481,
+  "lon": -81.167,
+  "zoom": 3
+ },
+ {
+  "ko": "브라질",
+  "en": "Republic of Brazil",
+  "year": 2020,
+  "lat": -14.211,
+  "lon": -49.787,
+  "zoom": 4
+ },
+ {
+  "ko": "중국",
+  "en": "People's Republic of China",
+  "year": 2020,
+  "lat": 36.868,
+  "lon": 98.575,
+  "zoom": 4
+ },
+ {
+  "ko": "인도",
+  "en": "Republic of India",
+  "year": 2020,
+  "lat": 21.822,
+  "lon": 80.254,
+  "zoom": 4
+ },
+ {
+  "ko": "이란",
+  "en": "Islamic Republic of Iran",
+  "year": 2020,
+  "lat": 32.397,
+  "lon": 54.13,
+  "zoom": 4
+ },
+ {
+  "ko": "멕시코",
+  "en": "Mexico",
+  "year": 2020,
+  "lat": 23.59,
+  "lon": -102.176,
+  "zoom": 4
+ },
+ {
+  "ko": "캐나다",
+  "en": "Canada",
+  "year": 2020,
+  "lat": 58.181,
+  "lon": -113.109,
+  "zoom": 4
+ },
+ {
+  "ko": "호주",
+  "en": "Commonwealth of Australia",
+  "year": 2020,
+  "lat": -24.947,
+  "lon": 132.913,
+  "zoom": 4
+ },
+ {
+  "ko": "크메르 제국",
+  "en": "Khmer Empire",
+  "year": 1000,
+  "lat": 12.565,
+  "lon": 104.734,
+  "zoom": 5
+ },
+ {
+  "ko": "스리위자야",
+  "en": "Srivijaya",
+  "year": 1000,
+  "lat": -1.675,
+  "lon": 102.921,
+  "zoom": 5
+ },
+ {
+  "ko": "대월",
+  "en": "Đại Việt",
+  "year": 1000,
+  "lat": 20.536,
+  "lon": 105.582,
+  "zoom": 5
+ },
+ {
+  "ko": "파간 왕국",
+  "en": "Pagan Kingdom",
+  "year": 1000,
+  "lat": 21.018,
+  "lon": 95.272,
+  "zoom": 5
+ },
+ {
+  "ko": "가나 제국",
+  "en": "Ghana Empire",
+  "year": 1000,
+  "lat": 15.168,
+  "lon": -6.138,
+  "zoom": 5
+ },
+ {
+  "ko": "말리 제국",
+  "en": "Mali Empire",
+  "year": 1300,
+  "lat": 13.754,
+  "lon": -10.478,
+  "zoom": 5
+ },
+ {
+  "ko": "에티오피아",
+  "en": "Ethiopian Empire",
+  "year": 1300,
+  "lat": 13.015,
+  "lon": 38.475,
+  "zoom": 4
+ },
+ {
+  "ko": "악숨",
+  "en": "Kingdom of Axum",
+  "year": 500,
+  "lat": 14.204,
+  "lon": 39.818,
+  "zoom": 5
+ },
+ {
+  "ko": "흉노",
+  "en": "Xiongnu",
+  "year": -100,
+  "lat": 46.579,
+  "lon": 93.079,
+  "zoom": 4
+ },
+ {
+  "ko": "나바테아",
+  "en": "Nabataeans",
+  "year": -100,
+  "lat": 29.344,
+  "lon": 33.811,
+  "zoom": 5
+ },
+ {
+  "ko": "유대",
+  "en": "Judea",
+  "year": -100,
+  "lat": 31.915,
+  "lon": 35.242,
+  "zoom": 6
+ },
+ {
+  "ko": "아르메니아",
+  "en": "Kingdom of Armenia",
+  "year": -100,
+  "lat": 39.708,
+  "lon": 41.669,
+  "zoom": 5
+ },
+ {
+  "ko": "누미디아",
+  "en": "Kingdom of Numidia",
+  "year": -100,
+  "lat": 33.554,
+  "lon": 10.032,
+  "zoom": 5
+ },
+ {
+  "ko": "스키타이",
+  "en": "Scythia",
+  "year": -500,
+  "lat": 48.986,
+  "lon": 37.551,
+  "zoom": 4
+ },
+ {
+  "ko": "아이슬란드",
+  "en": "Icelandic Commonwealth",
+  "year": 1000,
+  "lat": 64.968,
+  "lon": -18.912,
+  "zoom": 5
+ },
+ {
+  "ko": "스웨덴",
+  "en": "Kingdom of Sweden",
+  "year": 1000,
+  "lat": 59.82,
+  "lon": 15.47,
+  "zoom": 4
+ },
+ {
+  "ko": "덴마크",
+  "en": "Kingdom of Denmark",
+  "year": 1000,
+  "lat": 56.045,
+  "lon": 9.171,
+  "zoom": 5
+ },
+ {
+  "ko": "폴란드",
+  "en": "Kingdom of Poland",
+  "year": 1000,
+  "lat": 51.982,
+  "lon": 18.729,
+  "zoom": 4
+ },
+ {
+  "ko": "헝가리",
+  "en": "Kingdom of Hungary",
+  "year": 1000,
+  "lat": 47.039,
+  "lon": 20.764,
+  "zoom": 4
+ },
+ {
+  "ko": "보헤미아",
+  "en": "Duchy of Bohemia",
+  "year": 1000,
+  "lat": 49.781,
+  "lon": 15.382,
+  "zoom": 5
+ },
+ {
+  "ko": "아유타야",
+  "en": "Ayutthaya Kingdom",
+  "year": 1500,
+  "lat": 12.918,
+  "lon": 101.675,
+  "zoom": 5
+ },
+ {
+  "ko": "미얀마",
+  "en": "Konbaung Dynasty",
+  "year": 1800,
+  "lat": 19.315,
+  "lon": 95.718,
+  "zoom": 4
+ },
+ {
+  "ko": "마자파힛",
+  "en": "Majapahit",
+  "year": 1300,
+  "lat": -1.675,
+  "lon": 102.921,
+  "zoom": 5
+ },
+ {
+  "ko": "말라카",
+  "en": "Sultanate of Malacca",
+  "year": 1500,
+  "lat": 4.143,
+  "lon": 101.994,
+  "zoom": 6
+ },
+ {
+  "ko": "무굴 제국",
+  "en": "Mughal Empire",
+  "year": 1800,
+  "lat": 28.026,
+  "lon": 73.505,
+  "zoom": 4
+ },
+ {
+  "ko": "마라타",
+  "en": "Maratha Empire",
+  "year": 1800,
+  "lat": 21.533,
+  "lon": 80.06,
+  "zoom": 4
+ },
+ {
+  "ko": "오구즈 투르크",
+  "en": "Oghuz Turks",
+  "year": 1000,
+  "lat": 44.353,
+  "lon": 54.276,
+  "zoom": 4
+ },
+ {
+  "ko": "헝가리 왕국",
+  "en": "Kingdom of Hungary",
+  "year": 1300,
+  "lat": 46.283,
+  "lon": 20.777,
+  "zoom": 4
+ },
+ {
+  "ko": "리투아니아",
+  "en": "Grand Duchy of Lithuania",
+  "year": 1300,
+  "lat": 54.478,
+  "lon": 24.175,
+  "zoom": 4
+ }
+]
