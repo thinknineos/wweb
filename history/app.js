@@ -20,6 +20,7 @@
     selectedMarkerId: null,
     showMarkers: true,
     showBorders: true,
+    basemap: 'terrain',   // 'terrain' = 고해상도 지형도(기본) · 'ice' = 빙하기 해안선
     searchBase: [],
     searchItems: [],
     searchActive: -1,
@@ -48,6 +49,9 @@
     toggleMarkers: $('toggle-markers'),
     toggleBorders: $('toggle-borders'),
     btnAbout: $('btn-about'),
+    bmTerrain: $('bm-terrain'),
+    bmIce: $('bm-ice'),
+    basemapBadge: $('basemap-badge'),
     map: $('map'),
     badgeLabel: $('era-badge-label'),
     badgeTitle: $('era-badge-title'),
@@ -119,7 +123,7 @@
   var map = L.map('map', {
     crs: L.CRS.EPSG4326,
     minZoom: -1,
-    maxZoom: 7,
+    maxZoom: 6,
     zoomSnap: 0,
     zoomDelta: 0.5,
     wheelPxPerZoomLevel: 90,
@@ -139,11 +143,90 @@
 
   L.control.zoom({ position: 'bottomleft' }).addTo(map);
 
-  L.imageOverlay('assets/ice-age-world.jpg', [[-90, -180], [90, 180]], {
+  /* ---------------- 배경 지도 (고해상도 지형도 ↔ 빙하기 해안선) ---------------- */
+  // 배경 지도는 전용 pane(타일 200, 역사 경계 400 사이)에 두어 어떤 순서로 전환해도
+  // 역사 경계·마커가 항상 배경 위에 그려지게 합니다.
+  map.createPane('basemapPane');
+  map.getPane('basemapPane').style.zIndex = 250;
+
+  // 고해상도 지형도: 16200×8100 원본을 512px WebP 타일 682장(z=0..4)으로 잘라 두었습니다.
+  // Leaflet EPSG:4326 배율은 256·2^zoom 이므로 tileSize 512 + zoomOffset -1 이면
+  // 지도 zoom 1 → 타일 z=0(2×1, 1024×512), 지도 zoom 5 → 타일 z=4(32×16, 16384×8192)입니다.
+  var terrainLayer = L.tileLayer('tiles/v3/{z}/{x}/{y}.webp', {
+    pane: 'basemapPane',
+    tileSize: 512,
+    zoomOffset: -1,
+    minNativeZoom: 1,
+    maxNativeZoom: 5,
+    minZoom: -1,   // 지도 minZoom(-1)·모바일 초기 줌(-0.39)에서도 타일이 지워지지 않도록
+    maxZoom: 6,
+    bounds: [[-90, -180], [90, 180]],
+    noWrap: true,
+    keepBuffer: 2,
+    updateWhenIdle: false,
+    className: 'terrain-tiles',
+    attribution: '고해상도 지형도: 사용자 제작 16,200×8,100 지형도'
+  });
+
+  var iceLayer = L.imageOverlay('assets/ice-age-world.jpg', [[-90, -180], [90, 180]], {
+    pane: 'basemapPane',
     interactive: false,
     className: 'ice-overlay',
     alt: '빙하기 해안선 세계 지형도'
-  }).addTo(map);
+  });
+
+  var BASEMAP_TEXT = {
+    terrain: {
+      badge: '배경 지도: 고해상도 지형도 활성 · 빙하기 해안선은 상단 버튼으로 전환',
+      toast: '고해상도 지형도로 전환했습니다.'
+    },
+    ice: {
+      badge: '배경 지도: 빙하기 해안선 활성 · 고해상도 지형도는 상단 버튼으로 전환',
+      toast: '빙하기 해안선 지도로 전환했습니다.'
+    }
+  };
+
+  function updateBasemapUI() {
+    var isTerrain = state.basemap === 'terrain';
+    if (els.bmTerrain) {
+      els.bmTerrain.classList.toggle('active', isTerrain);
+      els.bmTerrain.setAttribute('aria-pressed', isTerrain ? 'true' : 'false');
+    }
+    if (els.bmIce) {
+      els.bmIce.classList.toggle('active', !isTerrain);
+      els.bmIce.setAttribute('aria-pressed', !isTerrain ? 'true' : 'false');
+    }
+    var txt = BASEMAP_TEXT[state.basemap];
+    if (els.basemapBadge) els.basemapBadge.textContent = txt ? txt.badge : '';
+    if (els.basemapBadge) els.basemapBadge.setAttribute('data-basemap', state.basemap);
+  }
+
+  function setBasemap(name, opts) {
+    opts = opts || {};
+    if (!BASEMAP_TEXT[name]) return;
+    var changed = state.basemap !== name;
+    state.basemap = name;
+    if (name === 'terrain') {
+      if (map.hasLayer(iceLayer)) map.removeLayer(iceLayer);
+      if (!map.hasLayer(terrainLayer)) terrainLayer.addTo(map);
+    } else {
+      if (map.hasLayer(terrainLayer)) map.removeLayer(terrainLayer);
+      if (!map.hasLayer(iceLayer)) iceLayer.addTo(map);
+    }
+    updateBasemapUI();
+    updateEraUI();
+    var era = state.eras[state.eraIndex];
+    if (era) updateCount(state.layers.length);
+    // 빙하기 지역 패널이 열려 있으면 배경 안내 문구도 함께 갱신
+    if (state.selectedMarkerId && els.panel && !els.panel.hidden) {
+      for (var i = 0; i < state.markers.length; i++) {
+        if (state.markers[i].id === state.selectedMarkerId) { showMarkerPanel(state.markers[i]); break; }
+      }
+    }
+    if (opts.toast && changed) toast(BASEMAP_TEXT[name].toast);
+  }
+
+  setBasemap('terrain');
 
   var WORLD_BOUNDS = [[-90, -180], [90, 180]];
   map.fitBounds(WORLD_BOUNDS, { animate: false });
@@ -260,7 +343,18 @@
     els.badgeTitle.textContent = era.title;
     var note = era.note || '';
     if (era.source !== 'ice-age-map') {
-      note += ' 배경 지도의 빙상·빙하기 해안선(주황·진회색)은 약 2만 년 전~기원전 5000년경 기준입니다.';
+      if (state.basemap === 'ice') {
+        note += ' 배경 지도의 빙상·빙하기 해안선(주황·진회색)은 약 2만 년 전~기원전 5000년경 기준입니다.';
+      } else {
+        note += ' 배경은 현재 해안선·지형을 담은 고해상도 지형도입니다. 빙하기 해안선 지도는 상단 「빙하기 해안선」 버튼으로 전환할 수 있습니다.';
+      }
+    } else if (state.basemap === 'terrain') {
+      var iceSentence = '배경 지도의 빙상(점선)과 주황색 육지, 진회색 바다를 참고하세요.';
+      if (note.indexOf(iceSentence) >= 0) {
+        note = note.replace(iceSentence, '지금 배경은 현재의 고해상도 지형도이며, 빙상(점선)·주황색 육지·진회색 바다로 복원한 빙하기 해안선 지도는 상단 「빙하기 해안선」 버튼으로 볼 수 있습니다.');
+      } else {
+        note += ' 지금 배경은 현재 지형도이며, 빙하기 해안선·빙상 지도는 상단 「빙하기 해안선」 버튼으로 볼 수 있습니다.';
+      }
     }
     els.badgeNote.textContent = note;
     els.prevEra.disabled = state.eraIndex === 0;
@@ -284,7 +378,7 @@
     } else if (era.source === 'historical-basemaps') {
       els.badgeCount.textContent = '문화권·집단 ' + n + '개 (historical-basemaps) · 클릭하면 상세 정보';
     } else if (era.source === 'ice-age-map') {
-      els.badgeCount.textContent = '빙상·해안선은 배경 지도 참고 · 표시된 핀 ' + state.markers.length + '곳을 눌러 설명 보기';
+      els.badgeCount.textContent = '표시된 핀 ' + state.markers.length + '곳을 눌러 설명 보기';
     } else {
       els.badgeCount.textContent = '';
     }
@@ -528,8 +622,16 @@
           return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.label) + '</a></li>';
         }).join('') +
       '</ul>' +
-      '<p class="panel-note">※ 수치와 연대는 각 출처 페이지에 적힌 내용을 요약한 것입니다. 해수면·해안선 복원은 연구마다 차이가 있습니다.</p>';
+      '<p class="panel-note">※ 수치와 연대는 각 출처 페이지에 적힌 내용을 요약한 것입니다. 해수면·해안선 복원은 연구마다 차이가 있습니다.</p>' +
+      (state.basemap === 'terrain'
+        ? '<div class="panel-basemap-hint">이 지역의 빙하기 해안선·육교는 <strong>빙하기 해안선 지도</strong>에서 더 잘 보입니다. ' +
+          '<button type="button" class="link-btn" id="panel-switch-ice">빙하기 해안선 지도로 보기</button></div>'
+        : '<div class="panel-basemap-hint is-ice">지금 배경: <strong>빙하기 해안선 지도</strong></div>');
     openPanel(html);
+    var swBtn = document.getElementById('panel-switch-ice');
+    if (swBtn) {
+      swBtn.addEventListener('click', function () { setBasemap('ice', { toast: true }); });
+    }
     updateHash('');
   }
 
@@ -791,6 +893,12 @@
     }
   });
 
+  Array.prototype.forEach.call(document.querySelectorAll('.bm-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      setBasemap(btn.getAttribute('data-basemap'), { toast: true });
+    });
+  });
+
   els.btnAbout.addEventListener('click', function () {
     els.aboutModal.hidden = false;
   });
@@ -915,8 +1023,11 @@
     map: map,
     markerLayer: markerLayer,
     polygonLayer: polygonLayer,
+    terrainLayer: terrainLayer,
+    iceLayer: iceLayer,
     goToAlias: goToAlias,
     goToMarker: goToMarker,
-    setEra: setEra
+    setEra: setEra,
+    setBasemap: setBasemap
   };
 })();
