@@ -94,13 +94,13 @@
         <h3>배경 지도와 빙하기 자료</h3>
         <ul>
           <li>사용자 제작 <strong>고해상도 세계 지형도</strong> (WGS84 등거리원통투영, 16,200×8,100 원본, 현재 해안선·국경선·고도·하천 표현)를 512×512 WebP 타일 682장(32×16 격자까지, 최고 해상도 16,384×8,192)으로 잘라 기본 배경으로 사용합니다. 상단 <strong>배경 지도</strong> 버튼으로 전환합니다.</li>
-          <li>사용자 제작 <strong>빙하기 해안선 세계 지형도</strong> (WGS84 등거리원통투영, 2048×1024 축소본). 바탕 자료: Natural Earth, NOAA ETOPO 2022, ICE-6G_C (Peltier), 빙상 복원 Batchelor et al. (2019, <em>CC BY 4.0</em>, <a href="https://doi.org/10.1038/s41467-019-11601-2" target="_blank" rel="noopener">DOI 10.1038/s41467-019-11601-2</a>), NOAA 해수면 자료.</li>
+          <li>사용자 제작 <strong>빙하기 해안선 세계 지형도</strong> (WGS84 등거리원통투영, 16,384×8,192 원본)를 같은 512×512 WebP 타일 682장(z=0~4)으로 잘라 빙하기 배경으로 사용합니다. 바탕 자료: Natural Earth, NOAA <strong>ETOPO 2022 60s</strong>(−120m 해안선), 빙상 복원 <strong>Batchelor et al. 2019</strong>(<em>CC BY 4.0</em>, <a href="https://doi.org/10.1038/s41467-019-11601-2" target="_blank" rel="noopener">DOI 10.1038/s41467-019-11601-2</a>), 남반구 빙상 <strong>ICE-6G_C</strong>(Peltier), 기원전 5000년경 해수면 상승 구역 <strong>ICE-7G_NA</strong>.</li>
           <li>빙하기·고대 지역 설명: NPS, USGS, NSF, University of Bradford, Field Museum, Griffith University, University of Birmingham, National Museum of Australia, The Met, NOAA Ocean Explorer 등 각 지역 카드의 링크 참고.</li>
         </ul>
         <h3>지도 기술</h3>
         <ul>
           <li><strong>Leaflet 1.9.4</strong> (BSD-2-Clause) · 좌표계 <strong>EPSG:4326 (등거리원통)</strong> — 지도 이미지·타일과 역사 경계가 같은 좌표계로 정확히 겹칩니다.</li>
-          <li>고해상도 지형도 타일: 512×512 WebP, 품질 84, z=0(2×1)~z=4(32×16). 빙하기 해안선 원본을 같은 크기로 받으면 같은 타일 스크립트로 교체할 수 있습니다.</li>
+          <li>고해상도 지형도·빙하기 해안선 타일: 512×512 WebP, 품질 84, z=0(2×1)~z=4(32×16) — 각각 682장, 최고 해상도 16,384×8,192.</li>
           <li>경계 파일은 좌표 소수점 2자리 반올림과 기하 단순화를 거쳐 용량을 줄였습니다. 데이터에는 위키 계열 출처·식별자를 사용하지 않았습니다.</li>
         </ul>
         <h3>꼭 읽어 주세요</h3>

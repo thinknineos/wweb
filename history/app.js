@@ -177,13 +177,11 @@
   // 고해상도 지형도: 16200×8100 원본을 512px WebP 타일 682장(z=0..4)으로 잘라 두었습니다.
   var terrainLayer = makeWorldTileLayer('tiles/v3', 'terrain-tiles', '고해상도 지형도: 사용자 제작 16,200×8,100 지형도');
 
-  // 빙하기 해안선: 지금은 2048×1024 축소본 이미지.
-  // 빙하기 원본(16200×8100)을 받으면
-  //   python3 work/history-atlas-build/build_tiles.py <빙하기_원본.jpg> work/history-atlas-site/tiles/ice --clean
-  // 로 타일을 만든 뒤 아래 ICE_TILES_DIR 을 'tiles/ice' 로만 바꾸면 고해상도 타일로 전환됩니다.
-  var ICE_TILES_DIR = null;
+  // 빙하기 해안선: 16,384×8,192 마스터(ETOPO 2022 60s −120m 해안선 + Batchelor 2019 · ICE-6G_C · ICE-7G_NA 빙상)를
+  // 512px WebP 타일 682장(z=0..4)으로 잘라 두었습니다. (assets/ice-age-world.jpg는 축소본 대체용)
+  var ICE_TILES_DIR = 'tiles/ice';
   var iceLayer = ICE_TILES_DIR
-    ? makeWorldTileLayer(ICE_TILES_DIR, 'ice-tiles', '빙하기 해안선: 사용자 제작 지형도')
+    ? makeWorldTileLayer(ICE_TILES_DIR, 'ice-tiles', '빙하기 해안선: ETOPO 2022 60s · Batchelor 2019 · ICE-6G_C · ICE-7G_NA 기반 재구성')
     : L.imageOverlay('assets/ice-age-world.jpg', [[-90, -180], [90, 180]], {
         pane: 'basemapPane',
         interactive: false,
