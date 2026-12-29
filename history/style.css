@@ -503,6 +503,9 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   pointer-events: none;
 }
 
+/* 모바일 전용 지도 상단 토글 바 — 데스크톱에서는 숨김 */
+#m-tabbar { display: none; }
+
 /* 사이드바: 상세 정보(상단) + 주요 사건(하단 고정) */
 #sidebar {
   position: absolute;
@@ -541,6 +544,7 @@ button:focus-visible, input:focus-visible, a:focus-visible {
 
 /* 주요 사건 블록 */
 #events-panel {
+  position: relative;
   flex: 0 1 auto;
   min-height: 0;
   max-height: 62%;
@@ -653,6 +657,11 @@ button:focus-visible, input:focus-visible, a:focus-visible {
 .era-overview-title { margin: 7px 0 0; font-size: 17px; line-height: 1.3; font-weight: 800; color: var(--ink); word-break: keep-all; }
 .era-overview-note { margin: 7px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-soft); word-break: keep-all; }
 .panel-hint { margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--sand-2); font-size: 11.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+/* 모바일 「시기 설명」 드로어에만 상단 시대 배지의 저밀도 안내를 보여 줍니다(데스크톱은 배지가 직접 표시). */
+.era-overview-extra { display: none; }
+.era-overview-count { margin: 8px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--muted); word-break: keep-all; }
+.era-overview-basemap { margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--sand-2); font-size: 11.5px; line-height: 1.4; color: #7c5a2c; word-break: keep-all; }
+.era-overview-basemap::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #b45309; margin-right: 5px; }
 
 .panel-close {
   position: absolute;
@@ -670,6 +679,7 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   padding: 0;
 }
 .panel-close:hover { background: #f0e4cf; color: var(--ink); }
+.events-close { display: none; }
 
 .panel-kicker {
   font-size: 11px;
@@ -1029,91 +1039,156 @@ button:focus-visible, input:focus-visible, a:focus-visible {
 
 @media (max-width: 760px) {
   #topbar {
-    gap: 7px 10px;
-    padding: 7px 10px;
+    gap: 6px 10px;
+    padding: 6px 10px;
   }
   .brand { order: 1; }
   .brand h1 { font-size: 15px; }
   .basemap-switch { order: 2; margin-left: auto; }
-  .controls { order: 3; margin-left: 0; flex: 1 1 100%; gap: 8px; }
+  .controls { order: 3; margin-left: 0; flex: 1 1 100%; gap: 6px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 1px; }
+  .toggle { font-size: 11.5px; gap: 4px; }
+  .switch { width: 26px; height: 15px; }
+  .switch::after { width: 11px; height: 11px; }
+  .toggle input:checked + .switch::after { transform: translateX(11px); }
+  .btn-ghost { padding: 5px 9px; font-size: 11.5px; }
   .search-wrap {
     order: 4;
     flex: 1 1 100%;
     max-width: none;
   }
-  #search-input { padding: 8px 14px; font-size: 14px; } /* iOS 확대 방지 */
+  #search-input { padding: 7px 14px; font-size: 14px; } /* iOS 확대 방지 */
 
-  #era-badge {
-    top: 8px;
-    left: 8px;
-    right: 8px;
-    max-width: none;
-    padding: 8px 11px;
-    border-radius: 10px;
-  }
-  #era-badge-label { font-size: 13.5px; }
-  #era-badge-title { font-size: 12px; }
-  #era-badge-note {
-    font-size: 11px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .era-badge-count { font-size: 10.5px; margin-top: 3px; }
-  .basemap-badge { font-size: 10px; margin-top: 3px; padding-top: 3px; }
+  /* 모바일에서는 지도 위 시대 배지를 숨기고, 연대 정보는「시기 설명」드로어와 하단 타임라인에 담습니다. */
+  #era-badge { display: none; }
 
-  #coords { left: auto; right: 10px; bottom: 8px; font-size: 10.5px; padding: 3px 8px; }
+  #coords { left: auto; right: 8px; bottom: 28px; font-size: 10.5px; padding: 3px 8px; }
 
-  #panel {
-    max-height: 50%;
-    border-radius: 16px 16px 0 0;
-    border-left: none;
-    border-right: none;
-    border-bottom: none;
-    padding: 12px 14px 10px;
-    animation: panel-up 0.22s ease-out;
-  }
-  #panel[data-kind="era"] { display: none; }
-  #sidebar {
-    top: auto;
+  /* 지도 상단 버튼 바: 「시기 설명」·「주요 사건」 (얇은 한 줄) */
+  #m-tabbar {
+    display: flex;
+    gap: 6px;
+    position: absolute;
+    top: 0;
     left: 0;
     right: 0;
-    bottom: 0;
+    z-index: 1000;
+    padding: 5px 8px;
+    pointer-events: none;
+  }
+  .m-toggle {
+    pointer-events: auto;
+    flex: 1 1 0;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--sand);
+    background: rgba(255, 253, 248, 0.96);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    box-shadow: 0 3px 10px rgba(45, 32, 14, 0.28);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+  }
+  .m-toggle:active { transform: translateY(1px); }
+  .m-toggle.is-open {
+    background: var(--amber);
+    border-color: #f0b877;
+    color: #2b2118;
+    box-shadow: 0 3px 12px rgba(208, 138, 78, 0.5);
+  }
+  .m-toggle-label { flex: none; }
+  .m-arrow { flex: none; font-size: 12px; line-height: 1; opacity: 0.85; }
+  .m-dot {
+    display: none;
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .m-toggle.has-selection .m-dot { display: inline-block; }
+  .m-toggle.is-open .m-dot { background: #2b2118; }
+  .m-sub {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .m-toggle.is-open .m-sub { color: #4a2c0c; }
+
+  /* 지도 상단 버튼 바 바로 아래로 펼쳐지는 드로어 (한 번에 하나만) */
+  #sidebar {
+    top: 44px;
+    left: 8px;
+    right: 8px;
+    bottom: auto;
     width: auto;
     max-width: none;
-    max-height: 58%;
-    gap: 0;
-    justify-content: flex-end;
+    max-height: 55vh;
+    display: block;
+    pointer-events: none;
   }
+  #sidebar > * { pointer-events: auto; }
+  #sidebar #panel,
+  #sidebar #events-panel { display: none; }
+  #sidebar[data-open="panel"] #panel { display: block; }
+  #sidebar[data-open="events"] #events-panel { display: flex; }
+
+  #panel {
+    max-height: 55vh;
+    border-radius: 14px;
+    border: 1px solid var(--sand);
+    padding: 12px 14px 12px;
+    box-shadow: 0 10px 28px rgba(45, 32, 14, 0.34);
+    animation: drawer-down 0.2s ease-out;
+  }
+  #panel[data-kind="era"] { max-height: 55vh; }
+  #panel[data-kind="era"] .panel-close { display: block; }
   #events-panel {
-    max-height: 40%;
-    border-radius: 16px 16px 0 0;
-    border-left: none;
-    border-right: none;
-    border-bottom: none;
-    box-shadow: 0 -6px 22px rgba(45, 32, 14, 0.28);
-    padding: 9px 12px 7px;
+    position: relative;
+    max-height: 55vh;
+    border-radius: 14px;
+    border: 1px solid var(--sand);
+    box-shadow: 0 10px 28px rgba(45, 32, 14, 0.34);
+    padding: 10px 12px 8px;
+    animation: drawer-down 0.2s ease-out;
   }
-  #panel:not([data-kind="era"]) ~ #events-panel { border-radius: 0; border-top: 2px solid var(--sand-2); box-shadow: none; }
+  .events-close { display: block; top: 4px; right: 5px; }
+  .events-head { padding-right: 30px; }
   .events-title { font-size: 13.5px; }
   .event-title { font-size: 12.5px; }
   .event-summary { font-size: 11.5px; }
   .events-note { display: none; }
-  @keyframes panel-up {
-    from { opacity: 0.4; transform: translateY(28px); }
+  @keyframes drawer-down {
+    from { opacity: 0; transform: translateY(-8px); }
     to { opacity: 1; transform: translateY(0); }
   }
   .panel-name { font-size: 18px; }
+  .era-overview-extra { display: block; }
 
-  #timeline { padding: 6px 10px 8px; gap: 4px; }
+  /* Leaflet 기본 컨트롤은 버튼 바를 피해 아래로 */
+  /* (현재 줌 버튼은 .leaflet-bottom.leaflet-left에 있어 버튼 바와 겹치지 않습니다) */
+
+  /* 하단 타임라인: 여백 최소화 */
+  #timeline { padding: 5px 10px 6px; gap: 3px; }
   .timeline-row { gap: 7px; }
   .era-readout { min-width: 0; flex: 1 1 auto; }
   #era-label { font-size: 16.5px; }
   #era-title { font-size: 11px; }
-  .era-step { min-width: 0; width: auto; height: 36px; padding: 0 9px; font-size: 12px; border-radius: 8px; }
+  .era-step { min-width: 0; width: auto; height: 34px; padding: 0 9px; font-size: 12px; border-radius: 8px; }
   .slider-end { display: none; }
-  .qbtn { font-size: 11px; padding: 4px 10px; }
+  #year-slider { height: 20px; }
+  .qbtn { font-size: 11px; padding: 3px 10px; }
 }
 
 @media (max-height: 520px) {

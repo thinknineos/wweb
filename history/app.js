@@ -36,7 +36,9 @@
     searchItems: [],
     searchActive: -1,
     loadToken: 0,
-    rendered: false
+    rendered: false,
+    mobileDrawer: null,   // 모바일 상단 드로어: null | 'panel' | 'events'
+    panelTitle: ''        // 현재 선택된 항목 이름 (모바일 「시기 설명」 버튼에 간략 표시)
   };
 
   var SOURCE_CLIO = {
@@ -83,10 +85,54 @@
     quickButtons: $('quick-buttons'),
     eventsEra: $('events-era'),
     eventsList: $('events-list'),
+    eventsClose: $('events-close'),
+    sidebar: $('sidebar'),
+    mTabbar: $('m-tabbar'),
+    mToggleDesc: $('m-toggle-desc'),
+    mToggleEvents: $('m-toggle-events'),
+    mDescArrow: $('m-desc-arrow'),
+    mEventsArrow: $('m-events-arrow'),
+    mDescSub: $('m-desc-sub'),
     aboutModal: $('about-modal'),
     aboutClose: $('about-close'),
     toast: $('toast')
   };
+
+  /* ---------------- 모바일 상단 드로어 ---------------- */
+  var MOBILE_MQ = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
+  function isMobileLayout() { return !!(MOBILE_MQ && MOBILE_MQ.matches); }
+
+  function updateMobileDrawerUI() {
+    var open = state.mobileDrawer;
+    var descOpen = open === 'panel';
+    var evOpen = open === 'events';
+    if (els.sidebar) els.sidebar.setAttribute('data-open', open || '');
+    if (els.mToggleDesc) {
+      els.mToggleDesc.setAttribute('aria-expanded', descOpen ? 'true' : 'false');
+      els.mToggleDesc.setAttribute('aria-label', '시기 설명 ' + (descOpen ? '접기' : '펼치기'));
+      els.mToggleDesc.classList.toggle('is-open', descOpen);
+      var title = state.panelTitle || '';
+      els.mToggleDesc.classList.toggle('has-selection', !!title);
+      if (els.mDescSub) {
+        els.mDescSub.textContent = title;
+        els.mDescSub.hidden = !title;
+      }
+    }
+    if (els.mDescArrow) els.mDescArrow.textContent = descOpen ? '▴' : '▾';
+    if (els.mToggleEvents) {
+      els.mToggleEvents.setAttribute('aria-expanded', evOpen ? 'true' : 'false');
+      els.mToggleEvents.setAttribute('aria-label', '주요 사건 ' + (evOpen ? '접기' : '펼치기'));
+      els.mToggleEvents.classList.toggle('is-open', evOpen);
+    }
+    if (els.mEventsArrow) els.mEventsArrow.textContent = evOpen ? '▴' : '▾';
+  }
+
+  function setMobileDrawer(which) {
+    if (which !== 'panel' && which !== 'events') which = null;
+    state.mobileDrawer = which;
+    if (which === 'panel' && els.panel) els.panel.scrollTop = 0;
+    updateMobileDrawerUI();
+  }
 
   /* ---------------- 유틸 ---------------- */
   function escapeHtml(s) {
@@ -226,6 +272,7 @@
     var txt = BASEMAP_TEXT[state.basemap];
     if (els.basemapBadge) els.basemapBadge.textContent = txt ? txt.badge : '';
     if (els.basemapBadge) els.basemapBadge.setAttribute('data-basemap', state.basemap);
+    syncEraOverviewExtra();
   }
 
   function setBasemap(name, opts) {
@@ -454,7 +501,7 @@
       '</ul>' +
       '<p class="panel-note">※ 인구는 사료·연구에 따른 추정치이며 집계 기준이 시대와 자료마다 다릅니다. 도시 위치는 각 데이터셋이 제시한 좌표를 따랐습니다.</p>' +
       (era.source === 'approx-bc5000' ? '<p class="panel-note">※ 이 시대는 별도 경계·도시 자료가 없어 근접 기준 시점(기원전 5,000년)의 슬라이스·도시 정보를 참고용으로 표시합니다.</p>' : '');
-    openPanel(html, 'city');
+    openPanel(html, 'city', c.ko);
     updateHash('');
   }
 
@@ -556,6 +603,18 @@
     } else {
       els.badgeCount.textContent = '';
     }
+    syncEraOverviewExtra();
+  }
+
+  // 모바일 「시기 설명」 드로어의 연대 개요에 상단 배지(개수·배경 지도 안내)를 옮겨 담습니다.
+  function syncEraOverviewExtra() {
+    var host = document.getElementById('era-overview-extra');
+    if (!host) return;
+    var cnt = els.badgeCount ? els.badgeCount.textContent : '';
+    var bm = els.basemapBadge ? els.basemapBadge.textContent : '';
+    host.innerHTML =
+      (cnt ? '<p class="era-overview-count">' + escapeHtml(cnt) + '</p>' : '') +
+      (bm ? '<div class="era-overview-basemap">' + escapeHtml(bm) + '</div>' : '');
   }
 
   function clearCurrentSlice() {
@@ -654,6 +713,7 @@
     closePanel();
     setActiveMarker(null);
     clearCityState();
+    if (isMobileLayout()) setMobileDrawer(null);
     var p = renderEra();
     if (opts.focus) {
       try { els.yearSlider.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
@@ -702,16 +762,24 @@
       (era.title ? '<h2 class="era-overview-title">' + escapeHtml(era.title) + '</h2>' : '') +
       '<p class="era-overview-note">' + escapeHtml(era.note || '') + '</p>' +
       (era.approx_note ? '<p class="panel-note">※ ' + escapeHtml(era.approx_note) + '</p>' : '') +
-      '<p class="panel-hint">지도에서 지역 경계·도시·빙하기 핀을 클릭하면 상세 정보가 이곳에 표시됩니다. 아래 <strong>📌 주요 사건</strong> 카드를 누르면 관련 지역으로 지도가 이동합니다.</p>';
+      '<div id="era-overview-extra" class="era-overview-extra"></div>' +
+      '<p class="panel-hint">지도에서 지역 경계·도시·빙하기 핀을 클릭하면 상세 정보가 이곳에 표시됩니다. <strong>📌 주요 사건</strong> 카드를 누르면 관련 지역으로 지도가 이동합니다.</p>';
     els.panelBody.innerHTML = html;
     els.panel.setAttribute('data-kind', 'era');
     els.panel.scrollTop = 0;
+    state.panelTitle = '';
+    syncEraOverviewExtra();
+    updateMobileDrawerUI();
   }
 
-  function openPanel(html, kind) {
+  function openPanel(html, kind, title) {
     els.panelBody.innerHTML = html;
     els.panel.setAttribute('data-kind', kind || 'feature');
     els.panel.scrollTop = 0;
+    state.panelTitle = title || '';
+    // 모바일에서는 항목을 누르면 「시기 설명」 드로어가 지도 상단에서 펼쳐집니다.
+    if (isMobileLayout()) setMobileDrawer('panel');
+    else updateMobileDrawerUI();
   }
 
   function closePanel() {
@@ -794,6 +862,8 @@
       if (e.target && e.target.closest && e.target.closest('a')) return;
       var card = e.target && e.target.closest ? e.target.closest('.event-card') : null;
       focusEventCard(card);
+      // 모바일: 사건 카드를 누르면 드로어를 접어 이동한 지도를 바로 보여 줍니다.
+      if (card && isMobileLayout() && state.mobileDrawer === 'events') setMobileDrawer(null);
     });
     els.eventsList.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -802,6 +872,7 @@
       if (!card || !card.classList.contains('is-clickable')) return;
       e.preventDefault();
       focusEventCard(card);
+      if (isMobileLayout() && state.mobileDrawer === 'events') setMobileDrawer(null);
     });
   }
 
@@ -891,7 +962,7 @@
       '</ul>' +
       '<p class="panel-note">※ 역사 경계는 참고용 근사값이며 법적 효력이 없습니다. 위치를 클릭하면 그 지점의 위도·경도를 왼쪽 아래에 표시합니다.</p>';
 
-    openPanel(html, 'feature');
+    openPanel(html, 'feature', koName || '이름 없는 영역');
     updateHash(p.name || '');
 
     if (opts.fly) {
@@ -929,7 +1000,7 @@
         ? '<div class="panel-basemap-hint">이 지역의 빙하기 해안선·육교는 <strong>빙하기 해안선 지도</strong>에서 더 잘 보입니다. ' +
           '<button type="button" class="link-btn" id="panel-switch-ice">빙하기 해안선 지도로 보기</button></div>'
         : '<div class="panel-basemap-hint is-ice">지금 배경: <strong>빙하기 해안선 지도</strong></div>');
-    openPanel(html, 'marker');
+    openPanel(html, 'marker', m.name);
     var swBtn = document.getElementById('panel-switch-ice');
     if (swBtn) {
       swBtn.addEventListener('click', function () { setBasemap('ice', { toast: true }); });
@@ -1151,7 +1222,7 @@
           '<div class="panel-title-row"><span class="panel-swatch" style="background:#d97706"></span><div><h2 class="panel-name">' + escapeHtml(a.ko) + '</h2><div class="panel-en">' + escapeHtml(a.en) + '</div></div></div>' +
           '<span class="panel-era">' + escapeHtml(era.label) + ' · ' + escapeHtml(era.title) + '</span>' +
           '<dl class="panel-meta"><dt>중심 좌표</dt><dd>' + escapeHtml(fmtLatLon(a.lat, a.lon)) + '</dd></dl>' +
-          '<p class="panel-desc">이 시대 슬라이스에서 ‘' + escapeHtml(a.en) + '’ 경계를 찾지 못했습니다. 대략적인 위치로 이동했습니다.</p>', 'alias');
+          '<p class="panel-desc">이 시대 슬라이스에서 ‘' + escapeHtml(a.en) + '’ 경계를 찾지 못했습니다. 대략적인 위치로 이동했습니다.</p>', 'alias', a.ko);
       }
     });
   }
@@ -1238,7 +1309,28 @@
     clearSelection();
     closePanel();
     updateHash('');
+    if (isMobileLayout()) setMobileDrawer(null);
   });
+  if (els.eventsClose) {
+    els.eventsClose.addEventListener('click', function () {
+      setMobileDrawer(null);
+    });
+  }
+  if (els.mToggleDesc) {
+    els.mToggleDesc.addEventListener('click', function () {
+      setMobileDrawer(state.mobileDrawer === 'panel' ? null : 'panel');
+    });
+  }
+  if (els.mToggleEvents) {
+    els.mToggleEvents.addEventListener('click', function () {
+      setMobileDrawer(state.mobileDrawer === 'events' ? null : 'events');
+    });
+  }
+  if (MOBILE_MQ) {
+    var onMqChange = function () { state.mobileDrawer = null; updateMobileDrawerUI(); };
+    if (MOBILE_MQ.addEventListener) MOBILE_MQ.addEventListener('change', onMqChange);
+    else if (MOBILE_MQ.addListener) MOBILE_MQ.addListener(onMqChange);
+  }
 
   els.toggleMarkers.addEventListener('change', function () {
     state.showMarkers = els.toggleMarkers.checked;
@@ -1331,6 +1423,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       if (!els.aboutModal.hidden) { els.aboutModal.hidden = true; return; }
+      if (isMobileLayout() && state.mobileDrawer) { setMobileDrawer(null); return; }
       if (els.panel.getAttribute('data-kind') !== 'era') { clearSelection(); closePanel(); updateHash(''); return; }
       if (!els.searchResults.hidden) closeSearch();
     }
@@ -1344,6 +1437,7 @@
   map.on('click', function (e) {
     els.coords.textContent = '위도 ' + Math.abs(e.latlng.lat).toFixed(2) + '°' + (e.latlng.lat >= 0 ? 'N' : 'S') +
       ' · 경도 ' + Math.abs(e.latlng.lng).toFixed(2) + '°' + (e.latlng.lng >= 0 ? 'E' : 'W');
+    if (isMobileLayout() && state.mobileDrawer) setMobileDrawer(null);
     if (els.panel.getAttribute('data-kind') !== 'era') {
       clearSelection();
       closePanel();
@@ -1427,6 +1521,8 @@
     renderEvents: renderEvents,
     showEraOverview: showEraOverview,
     setEra: setEra,
-    setBasemap: setBasemap
+    setBasemap: setBasemap,
+    setMobileDrawer: setMobileDrawer,
+    isMobileLayout: isMobileLayout
   };
 })();

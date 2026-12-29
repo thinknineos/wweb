@@ -64,12 +64,27 @@
     <div id="coords" aria-hidden="true">위도 · 경도</div>
     <div id="loading" hidden>불러오는 중…</div>
 
-    <aside id="sidebar" aria-label="시대 상세 정보와 주요 사건">
+    <!-- 모바일 전용: 지도 상단 접기/펼치기 버튼 바 (데스크톱에서는 숨김) -->
+    <nav id="m-tabbar" aria-label="지도 정보 접기·펼치기">
+      <button type="button" id="m-toggle-desc" class="m-toggle" aria-expanded="false" aria-controls="panel" aria-label="시기 설명 펼치기">
+        <span class="m-dot" aria-hidden="true"></span>
+        <span class="m-toggle-label">시기 설명</span>
+        <span id="m-desc-sub" class="m-sub" hidden></span>
+        <span id="m-desc-arrow" class="m-arrow" aria-hidden="true">▾</span>
+      </button>
+      <button type="button" id="m-toggle-events" class="m-toggle" aria-expanded="false" aria-controls="events-panel" aria-label="주요 사건 펼치기">
+        <span class="m-toggle-label">주요 사건</span>
+        <span id="m-events-arrow" class="m-arrow" aria-hidden="true">▾</span>
+      </button>
+    </nav>
+
+    <aside id="sidebar" aria-label="시대 상세 정보와 주요 사건" data-open="">
       <section id="panel" data-kind="era" aria-label="선택한 지역 상세 정보">
-        <button id="panel-close" class="panel-close" type="button" aria-label="상세 정보 닫기">×</button>
+        <button id="panel-close" class="panel-close" type="button" aria-label="시기 설명 닫기">×</button>
         <div id="panel-body"></div>
       </section>
       <section id="events-panel" aria-label="주요 사건">
+        <button id="events-close" class="panel-close events-close" type="button" aria-label="주요 사건 닫기">×</button>
         <header class="events-head">
           <h2 class="events-title">📌 주요 사건</h2>
           <span id="events-era" class="events-era"></span>
