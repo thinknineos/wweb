@@ -8,7 +8,8 @@
   "note": "약 2만 년 전 마지막 빙하기 극대기. 해수면이 약 120m 낮아 육교와 넓은 대륙붕이 드러났습니다. 배경 지도의 빙상(점선)과 주황색 육지, 진회색 바다를 참고하세요.",
   "file": null,
   "source": "ice-age-map",
-  "count": 0
+  "count": 0,
+  "quick": true
  },
  {
   "year": -5000,
@@ -16,10 +17,11 @@
   "label": "기원전 5000년",
   "short": "기원전 5000",
   "title": "신석기 해수면 상승기",
-  "note": "기원전 5000년경. 해수면이 빠르게 오르며 육교가 잠기고 농경·목축이 확산되던 시기입니다.",
+  "note": "기원전 5000년경. 해수면이 빠르게 오르며 육교가 잠기고 농경·목축이 확산되던 시기입니다. 예리코·차탈회위크·에리두 같은 초기 취락과 양사오 문화가 형성되기 시작했습니다.",
   "file": "data/slice_bc5000.json",
   "source": "historical-basemaps",
-  "count": 28
+  "count": 28,
+  "quick": true
  },
  {
   "year": -2000,
@@ -30,7 +32,56 @@
   "note": "수메르 도시국가·이집트 중왕국·인더스 문명·하(夏)·엘람이 함께 존재하던 청동기 시대입니다.",
   "file": "data/slice_2000bc.json",
   "source": "cliopatria",
-  "count": 5
+  "count": 5,
+  "quick": true
+ },
+ {
+  "year": -1900,
+  "key": "1900bc",
+  "label": "기원전 1900년",
+  "short": "기원전 1900",
+  "title": "청동기 도시국가 시대",
+  "note": "인더스 문명·이집트 중왕국·하(夏)·수메르 도시국가·엘람이 자리하던 시기입니다.",
+  "file": "data/slice_1900bc.json",
+  "source": "cliopatria",
+  "count": 5,
+  "quick": false
+ },
+ {
+  "year": -1800,
+  "key": "1800bc",
+  "label": "기원전 1800년",
+  "short": "기원전 1800",
+  "title": "중왕국 이집트와 인더스",
+  "note": "이집트 중왕국과 인더스 문명이 크게 확장하고 엘람·아시리아·바빌로니아·히크소스가 세력을 키우던 시기입니다.",
+  "file": "data/slice_1800bc.json",
+  "source": "cliopatria",
+  "count": 8,
+  "quick": false
+ },
+ {
+  "year": -1700,
+  "key": "1700bc",
+  "label": "기원전 1700년",
+  "short": "기원전 1700",
+  "title": "중왕국과 바빌로니아",
+  "note": "이집트 중왕국·바빌로니아·히크소스·엘람·아시리아·하(夏)가 공존하던 시기입니다.",
+  "file": "data/slice_1700bc.json",
+  "source": "cliopatria",
+  "count": 7,
+  "quick": false
+ },
+ {
+  "year": -1600,
+  "key": "1600bc",
+  "label": "기원전 1600년",
+  "short": "기원전 1600",
+  "title": "상나라와 히타이트의 등장",
+  "note": "상(商)나라·히타이트·바빌로니아·엘람·아시리아와 이집트 제15·17왕조가 있던 시기입니다.",
+  "file": "data/slice_1600bc.json",
+  "source": "cliopatria",
+  "count": 12,
+  "quick": false
  },
  {
   "year": -1500,
@@ -38,10 +89,119 @@
   "label": "기원전 1500년",
   "short": "기원전 1500",
   "title": "청동기 후기",
-  "note": "바빌로니아·아시리아·히타이트·이집트 신왕국·미노아/미케네·상(商)나라가 경쟁하던 시기입니다.",
+  "note": "신왕국 이집트·미탄니·상나라·바빌로니아·히타이트·미케네 그리스가 경쟁하던 시기입니다.",
   "file": "data/slice_1500bc.json",
   "source": "cliopatria",
-  "count": 10
+  "count": 10,
+  "quick": false
+ },
+ {
+  "year": -1400,
+  "key": "1400bc",
+  "label": "기원전 1400년",
+  "short": "기원전 1400",
+  "title": "신왕국 이집트와 미탄니",
+  "note": "신왕국 이집트·미탄니·히타이트·바빌로니아·상나라·미케네 그리스가 경쟁하던 시기입니다.",
+  "file": "data/slice_1400bc.json",
+  "source": "cliopatria",
+  "count": 8,
+  "quick": false
+ },
+ {
+  "year": -1300,
+  "key": "1300bc",
+  "label": "기원전 1300년",
+  "short": "기원전 1300",
+  "title": "신왕국 이집트와 히타이트",
+  "note": "신왕국 이집트·히타이트·아시리아·바빌로니아·상나라·미케네 그리스가 세력을 다투던 시기입니다.",
+  "file": "data/slice_1300bc.json",
+  "source": "cliopatria",
+  "count": 9,
+  "quick": false
+ },
+ {
+  "year": -1200,
+  "key": "1200bc",
+  "label": "기원전 1200년",
+  "short": "기원전 1200",
+  "title": "청동기 후기 붕괴 전야",
+  "note": "신왕국 이집트·아시리아·히타이트·바빌로니아·상나라·미케네 그리스가 있던 청동기 후기 말기입니다.",
+  "file": "data/slice_1200bc.json",
+  "source": "cliopatria",
+  "count": 8,
+  "quick": false
+ },
+ {
+  "year": -1100,
+  "key": "1100bc",
+  "label": "기원전 1100년",
+  "short": "기원전 1100",
+  "title": "청동기 붕괴와 새 질서",
+  "note": "신왕국 이집트·아시리아·상나라·바빌로니아·엘람과 그리스 암흑기, 신히타이트 제국들이 있던 시기입니다.",
+  "file": "data/slice_1100bc.json",
+  "source": "cliopatria",
+  "count": 10,
+  "quick": false
+ },
+ {
+  "year": -1000,
+  "key": "1000bc",
+  "label": "기원전 1000년",
+  "short": "기원전 1000",
+  "title": "주나라와 고대 이집트 제21왕조",
+  "note": "주(周)나라·이집트 제21왕조·쿠시 왕국·아시리아·바빌로니아·이스라엘 왕국이 있던 시기입니다.",
+  "file": "data/slice_1000bc.json",
+  "source": "cliopatria",
+  "count": 12,
+  "quick": true
+ },
+ {
+  "year": -900,
+  "key": "900bc",
+  "label": "기원전 900년",
+  "short": "기원전 900",
+  "title": "주나라와 신아시리아 제국",
+  "note": "주나라·신아시리아 제국·이집트 제22왕조·쿠시 왕국·바빌로니아·프리기아가 있던 시기입니다.",
+  "file": "data/slice_900bc.json",
+  "source": "cliopatria",
+  "count": 15,
+  "quick": false
+ },
+ {
+  "year": -800,
+  "key": "800bc",
+  "label": "기원전 800년",
+  "short": "기원전 800",
+  "title": "신아시리아의 팽창",
+  "note": "주나라·신아시리아 제국·우라르투·이집트 제22·23왕조·그리스 도시국가들이 있던 시기입니다.",
+  "file": "data/slice_800bc.json",
+  "source": "cliopatria",
+  "count": 16,
+  "quick": false
+ },
+ {
+  "year": -700,
+  "key": "700bc",
+  "label": "기원전 700년",
+  "short": "기원전 700",
+  "title": "춘추시대와 신아시리아",
+  "note": "춘추시대 제후국·신아시리아 제국·쿠시 왕국·프리기아·그리스 도시국가들이 있던 시기입니다.",
+  "file": "data/slice_700bc.json",
+  "source": "cliopatria",
+  "count": 31,
+  "quick": false
+ },
+ {
+  "year": -600,
+  "key": "600bc",
+  "label": "기원전 600년",
+  "short": "기원전 600",
+  "title": "춘추시대와 메디아·신바빌로니아",
+  "note": "메디아·스키타이·춘추시대 제후국·신바빌로니아·이집트 제26왕조·리디아가 있던 시기입니다. 요동·만주 남부와 한반도 북부에는 고조선이 정치체로 존재한 것으로 논의됩니다.",
+  "file": "data/slice_600bc.json",
+  "source": "cliopatria",
+  "count": 54,
+  "quick": false
  },
  {
   "year": -500,
@@ -49,21 +209,47 @@
   "label": "기원전 500년",
   "short": "기원전 500",
   "title": "고대 제국과 춘추전국",
-  "note": "아케메네스 페르시아·그리스 도시국가·로마 공화정 초기·춘추시대 제후국·마가다·올멕이 있던 시기입니다.",
+  "note": "아케메네스 페르시아·그리스 도시국가·로마 공화정 초기·춘추시대 제후국·마가다·올멕이 있던 시기입니다. 한반도 북부~요동에는 고조선이 있었습니다.",
   "file": "data/slice_500bc.json",
   "source": "cliopatria",
-  "count": 47
+  "count": 48,
+  "quick": true
  },
  {
-  "year": -250,
-  "key": "250bc",
-  "label": "기원전 250년",
-  "short": "기원전 250",
-  "title": "헬레니즘과 전국시대",
-  "note": "마우리아 제국·한(漢)·로마 공화정·셀레우코스·프톨레마이오스·전국시대 제후국이 공존하던 시기입니다.",
-  "file": "data/slice_250bc.json",
+  "year": -400,
+  "key": "400bc",
+  "label": "기원전 400년",
+  "short": "기원전 400",
+  "title": "전국시대와 아케메네스",
+  "note": "아케메네스 제국·전국시대 제후국·마가다·월지·스키타이·카르타고가 있던 시기입니다. 고조선은 요동~한반도 북부의 정치체로 남아 있었습니다.",
+  "file": "data/slice_400bc.json",
   "source": "cliopatria",
-  "count": 45
+  "count": 36,
+  "quick": false
+ },
+ {
+  "year": -300,
+  "key": "300bc",
+  "label": "기원전 300년",
+  "short": "기원전 300",
+  "title": "헬레니즘과 전국시대",
+  "note": "셀레우코스 제국·마우리아 제국·전국시대 제후국·진(秦)·프톨레마이오스 왕국이 있던 시기입니다.",
+  "file": "data/slice_300bc.json",
+  "source": "cliopatria",
+  "count": 41,
+  "quick": false
+ },
+ {
+  "year": -200,
+  "key": "200bc",
+  "label": "기원전 200년",
+  "short": "기원전 200",
+  "title": "한의 건국과 흉노",
+  "note": "흉노·한나라·셀레우코스 제국·마우리아 제국·프톨레마이오스 왕국·로마 공화정이 있던 시기입니다.",
+  "file": "data/slice_200bc.json",
+  "source": "cliopatria",
+  "count": 41,
+  "quick": false
  },
  {
   "year": -100,
@@ -74,7 +260,20 @@
   "note": "로마 공화정·전한·고조선·파르티아·프톨레마이오스 이집트·흉노가 있던 시기입니다.",
   "file": "data/slice_100bc.json",
   "source": "cliopatria",
-  "count": 38
+  "count": 38,
+  "quick": true
+ },
+ {
+  "year": 1,
+  "key": "1ad",
+  "label": "기원후 1년",
+  "short": "기원후 1",
+  "title": "로마 제국과 한나라",
+  "note": "로마 제국·한나라·파르티아 제국·흉노와 한반도의 고구려·진한(辰韓)이 있던 시기입니다.",
+  "file": "data/slice_1ad.json",
+  "source": "cliopatria",
+  "count": 45,
+  "quick": true
  },
  {
   "year": 100,
@@ -82,10 +281,47 @@
   "label": "100년",
   "short": "기원후 100",
   "title": "로마 제국과 후한",
-  "note": "로마 제국·후한·파르티아·쿠샨 제국·고구려·백제/신라 성장기·테오티우아칸이 있던 시기입니다.",
+  "note": "로마 제국·후한·파르티아·쿠샨 제국·고구려·진한과 아메리카의 테오티우아칸이 있던 시기입니다.",
   "file": "data/slice_100ad.json",
   "source": "cliopatria",
-  "count": 41
+  "count": 41,
+  "quick": false
+ },
+ {
+  "year": 200,
+  "key": "200ad",
+  "label": "200년",
+  "short": "기원후 200",
+  "title": "삼국시대 전개와 후한 말",
+  "note": "선비·로마 제국·후한·파르티아 제국·쿠샨 제국과 한반도의 고구려·진한이 있던 시기입니다.",
+  "file": "data/slice_200ad.json",
+  "source": "cliopatria",
+  "count": 40,
+  "quick": false
+ },
+ {
+  "year": 300,
+  "key": "300ad",
+  "label": "300년",
+  "short": "기원후 300",
+  "title": "서진과 사산 제국",
+  "note": "서진(西晉)·로마 제국·사산 제국과 고구려·진한·탐라, 중앙아메리카의 마야 도시국가들이 있던 시기입니다.",
+  "file": "data/slice_300ad.json",
+  "source": "cliopatria",
+  "count": 41,
+  "quick": false
+ },
+ {
+  "year": 400,
+  "key": "400ad",
+  "label": "400년",
+  "short": "기원후 400",
+  "title": "남북조와 서로마",
+  "note": "사산 제국·서진·서로마 제국·동로마 제국·굽타 제국·훈 제국과 고구려·백제·신라가 있던 시기입니다.",
+  "file": "data/slice_400ad.json",
+  "source": "cliopatria",
+  "count": 53,
+  "quick": false
  },
  {
   "year": 500,
@@ -96,7 +332,20 @@
   "note": "동로마 제국·사산 왕조·굽타 제국·남북조·고구려·백제·신라·가야가 있던 시기입니다.",
   "file": "data/slice_500ad.json",
   "source": "cliopatria",
-  "count": 60
+  "count": 60,
+  "quick": true
+ },
+ {
+  "year": 600,
+  "key": "600ad",
+  "label": "600년",
+  "short": "기원후 600",
+  "title": "수나라와 동돌궐",
+  "note": "사산 제국·수나라·서돌궐·동돌궐·동로마 제국·아바르 칸국과 고구려·백제·신라가 있던 시기입니다.",
+  "file": "data/slice_600ad.json",
+  "source": "cliopatria",
+  "count": 72,
+  "quick": false
  },
  {
   "year": 700,
@@ -107,7 +356,8 @@
   "note": "당나라·통일신라·발해 성립 전후·우마이야 칼리프·비잔틴 제국·티베트 제국이 있던 시기입니다.",
   "file": "data/slice_700ad.json",
   "source": "cliopatria",
-  "count": 71
+  "count": 71,
+  "quick": false
  },
  {
   "year": 800,
@@ -118,7 +368,20 @@
   "note": "아바스 칼리프·카롤링거 제국·당나라·발해·통일신라·비잔틴 제국이 있던 시기입니다.",
   "file": "data/slice_800ad.json",
   "source": "cliopatria",
-  "count": 82
+  "count": 82,
+  "quick": false
+ },
+ {
+  "year": 900,
+  "key": "900ad",
+  "label": "900년",
+  "short": "기원후 900",
+  "title": "당의 쇠퇴와 발해",
+  "note": "당나라·사만 제국·아바스 칼리프·카라한 왕조·발해·통일신라가 있던 시기입니다.",
+  "file": "data/slice_900ad.json",
+  "source": "cliopatria",
+  "count": 117,
+  "quick": false
  },
  {
   "year": 1000,
@@ -129,7 +392,32 @@
   "note": "북송·고려·비잔틴 제국·파티마 칼리프·셀주크·키예프 루스·촐라 제국·헤이안 일본이 있던 시기입니다.",
   "file": "data/slice_1000ad.json",
   "source": "cliopatria",
-  "count": 132
+  "count": 132,
+  "quick": true
+ },
+ {
+  "year": 1100,
+  "key": "1100ad",
+  "label": "1100년",
+  "short": "기원후 1100",
+  "title": "셀주크 대제국과 북송",
+  "note": "셀주크 대제국·북송·요나라·알모라비드 왕조·고려·비잔틴 제국이 있던 시기입니다.",
+  "file": "data/slice_1100ad.json",
+  "source": "cliopatria",
+  "count": 143,
+  "quick": false
+ },
+ {
+  "year": 1200,
+  "key": "1200ad",
+  "label": "1200년",
+  "short": "기원후 1200",
+  "title": "몽골 제국 전야",
+  "note": "금나라·남송·서하·카라 키타이·고려·아이유브 술탄국·호라즘 왕조가 있던 시기입니다.",
+  "file": "data/slice_1200ad.json",
+  "source": "cliopatria",
+  "count": 140,
+  "quick": false
  },
  {
   "year": 1300,
@@ -137,10 +425,23 @@
   "label": "1300년",
   "short": "기원후 1300",
   "title": "몽골 제국과 원",
-  "note": "원나라·고려·킵차크 칸국·일 칸국·차가타이 칸국·맘루크 술탄국·잉카(쿠스코)가 있던 시기입니다.",
+  "note": "원나라·킵차크 칸국·일 칸국·차가타이 칸국·맘루크 술탄국·크메르 제국·말리 제국·쿠스코(잉카)가 있던 시기입니다.",
   "file": "data/slice_1300ad.json",
   "source": "cliopatria",
-  "count": 153
+  "count": 153,
+  "quick": false
+ },
+ {
+  "year": 1400,
+  "key": "1400ad",
+  "label": "1400년",
+  "short": "기원후 1400",
+  "title": "명과 조선, 티무르 제국",
+  "note": "명나라·조선·티무르 제국·황금 호르드·북원·오스만 제국·아시카가 막부가 있던 시기입니다.",
+  "file": "data/slice_1400ad.json",
+  "source": "cliopatria",
+  "count": 164,
+  "quick": false
  },
  {
   "year": 1500,
@@ -148,10 +449,35 @@
   "label": "1500년",
   "short": "기원후 1500",
   "title": "조선과 명, 대항해시대",
-  "note": "조선·명나라·오스만 제국·티무르 제국·아즈텍·잉카·포르투갈·스페인·베네치아가 있던 시기입니다.",
+  "note": "조선·명나라·오스만 제국·티무르 제국·아즈텍 삼국 동맹·잉카 제국·포르투갈 왕국·베네치아 공화국이 있던 시기입니다.",
   "file": "data/slice_1500ad.json",
   "source": "cliopatria",
-  "count": 140
+  "count": 140,
+  "quick": true
+ },
+ {
+  "year": 1600,
+  "key": "1600ad",
+  "label": "1600년",
+  "short": "기원후 1600",
+  "title": "에도 막부와 무굴 제국",
+  "note": "스페인 제국·러시아 차르국·오스만 제국·명나라·무굴 제국·에도 막부·조선이 있던 시기입니다.",
+  "file": "data/slice_1600ad.json",
+  "source": "cliopatria",
+  "count": 104,
+  "quick": false
+ },
+ {
+  "year": 1700,
+  "key": "1700ad",
+  "label": "1700년",
+  "short": "기원후 1700",
+  "title": "청과 무굴, 표트르의 러시아",
+  "note": "러시아 차르국·청나라·무굴 제국·오스만 제국·사파비 왕조·스페인 왕국·조선이 있던 시기입니다.",
+  "file": "data/slice_1700ad.json",
+  "source": "cliopatria",
+  "count": 111,
+  "quick": false
  },
  {
   "year": 1800,
@@ -159,21 +485,35 @@
   "label": "1800년",
   "short": "기원후 1800",
   "title": "청과 조선, 나폴레옹 시대",
-  "note": "청나라·조선·프랑스 공화국(통령정부)·영국·러시아 제국·오스만·미국·무굴 제국이 있던 시기입니다.",
+  "note": "청나라·조선·프랑스 통령정부·영국·러시아 제국·오스만 제국·미국·무굴 제국이 있던 시기입니다.",
   "file": "data/slice_1800ad.json",
   "source": "cliopatria",
-  "count": 128
+  "count": 128,
+  "quick": true
  },
  {
-  "year": 1914,
-  "key": "1914ad",
-  "label": "1914년",
-  "short": "1914년",
-  "title": "제1차 세계대전 직전",
-  "note": "제1차 세계대전 발발 직전. 대영제국·독일 제국·러시아 제국·오스트리아-헝가리·오스만·미국·일제강점기 전후의 아시아가 있습니다.",
-  "file": "data/slice_1914ad.json",
+  "year": 1900,
+  "key": "1900ad",
+  "label": "1900년",
+  "short": "기원후 1900",
+  "title": "제국주의 시대와 대한제국",
+  "note": "대영제국·러시아 제국·청나라·미국·브라질 공화국·프랑스 제3공화국·독일 제국·대한제국이 있던 시기입니다.",
+  "file": "data/slice_1900ad.json",
   "source": "cliopatria",
-  "count": 84
+  "count": 92,
+  "quick": true
+ },
+ {
+  "year": 2000,
+  "key": "2000ad",
+  "label": "2000년",
+  "short": "기원후 2000",
+  "title": "21세기 초",
+  "note": "러시아 연방·캐나다·미국·중국·브라질·오스트레일리아·인도와 남북한이 있던 시기입니다.",
+  "file": "data/slice_2000ad.json",
+  "source": "cliopatria",
+  "count": 191,
+  "quick": true
  },
  {
   "year": 2020,
@@ -184,6 +524,7 @@
   "note": "2020년대 현재의 나라들입니다.",
   "file": "data/slice_2020ad.json",
   "source": "cliopatria",
-  "count": 196
+  "count": 196,
+  "quick": true
  }
 ]
