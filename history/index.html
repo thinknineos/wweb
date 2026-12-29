@@ -7,7 +7,7 @@
   <meta name="description" content="고해상도 세계 지형도와 빙하기 해안선 지도 위에서 시대별 국가·지역 경계와 주요 도시, 주요 역사 사건을 찾아보는 인터랙티브 지도. 약 2만 년 전부터 2020년까지, 100년 간격 시간축 위에서 1·10·50·100·1000년 단위로 이동.">
   <title>🌍 시대별 세계 지도 탐색</title>
   <link rel="stylesheet" href="assets/leaflet/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=20261230b">
+  <link rel="stylesheet" href="style.css?v=20261230c">
 </head>
 <body>
   <header id="topbar">
@@ -150,6 +150,12 @@
           <li><strong>🌏 이 시기 주요 지역 흐름</strong>에는 한국·중국·일본·유럽·서아시아의 대표 시대(예: 1500·1550년의 <strong>일본 · 센고쿠 시대</strong>, 기원전 500년의 <strong>한국 · 고조선</strong>과 <strong>중국 · 춘추전국</strong>)를 카드로 보여 주며, 카드를 펼치면 정치·문화·대표 사건이 나옵니다. 연대가 겹치는 시대는 우선순위가 높은 카드 5장까지 표시합니다.</li>
           <li>데이터는 <code>data/era_guides.json</code>에 있으며, <strong>유네스코 세계유산</strong>, <strong>한국민족문화대백과사전</strong>(한국학중앙연구원), <strong>우리역사넷</strong>(국사편찬위원회), <strong>동북아역사재단</strong>, <strong>메트로폴리탄박물관</strong>, <strong>Encyclopædia Britannica</strong>, 미국 국무부 역사관·미국 국립기록관리청·NASA·UN·WHO 등 공신력 있는 기관 자료를 바탕으로 정리했으며, 카드마다 출처 링크를 달았습니다. 위키 계열 출처·식별자는 사용하지 않았습니다.</li>
         </ul>
+        <h3>정치체 역사 프로필 (지도 경계 클릭)</h3>
+        <ul>
+          <li>지도에서 정치체 경계를 클릭하거나 검색으로 이동하면 해당 정치체의 <strong>한눈에 보기(요약)</strong>, <strong>유형·수도·역사적 존속·지도 경계 구간·중심 좌표·데이터</strong>, <strong>🏛 정치·사회 형태</strong>, <strong>📚 사상·문화</strong>, <strong>⚡ 대표 사건</strong>, <strong>출처</strong>를 카드에 보여 줍니다. ‘역사적 존속’은 실제 역사적 존속 기간이고, ‘지도 경계 구간’은 Cliopatria 스냅샷 조각의 기간입니다.</li>
+          <li>데이터는 <code>data/polity_profiles.json</code>(영문: <code>data/polity_profiles_en.json</code>)에 177개 대표 정치체 프로필을 수록했으며, 유네스코 세계유산, Encyclopædia Britannica, 메트로폴리탄박물관, Encyclopaedia Iranica, Pleiades, 한국민족문화대백과사전, 우리역사넷, 동북아역사재단 등 공신력 있는 기관 자료를 바탕으로 정리했습니다. 위키 계열 출처는 사용하지 않았습니다.</li>
+          <li>개별 프로필이 없는 소규모 정치체는 같은 시점의 <strong>시대 설명</strong>과 <strong>지역 흐름</strong>을 맥락 안내로 함께 보여 줍니다. 한국어 | EN 전환 시 열린 카드도 즉시 해당 언어로 다시 표시됩니다.</li>
+        </ul>
         <h3>주요 사건 데이터</h3>
         <ul>
           <li><strong>📌 주요 사건</strong> 블록은 선택한 연대에 해당하는 핵심 사건 2~4건을 사이드바 아래에 보여 줍니다. 사건의 연대는 학계 통설·추정에 따른 대략적인 값이며, 카드마다 원문 출처 링크를 달았습니다.</li>
@@ -201,6 +207,12 @@
           <li><strong>🌏 Regional Highlights in This Period</strong> shows cards for representative eras of Korea, China, Japan, Europe and Western Asia (e.g. <strong>Japan · Sengoku period</strong> in 1500 and 1550, <strong>Korea · Gojoseon</strong> and <strong>China · Spring and Autumn / Warring States</strong> in 500 BCE); expand a card for its politics, culture and key events. Up to five cards with the highest priority are shown when eras overlap.</li>
           <li>The data is in <code>data/era_guides.json</code> (English: <code>data/era_guides_en.json</code>), compiled from authoritative sources such as <strong>UNESCO World Heritage</strong>, the <strong>Encyclopedia of Korean Culture</strong> (Academy of Korean Studies), <strong>Korean History On-line</strong> (National Institute of Korean History), the <strong>Northeast Asian History Foundation</strong>, <strong>The Metropolitan Museum of Art</strong>, <strong>Encyclopædia Britannica</strong>, the U.S. Department of State Office of the Historian, NARA, NASA, the UN and WHO, with source links on each card. Openly user-edited encyclopedia sites and their identifiers are not used as sources.</li>
         </ul>
+        <h3>Polity History Profiles (click a map border)</h3>
+        <ul>
+          <li>Clicking a polity border (or jumping from search) shows the polity’s <strong>At a Glance summary</strong>, <strong>type, capital, historical span, map slice, center and data</strong>, <strong>🏛 Politics &amp; Society</strong>, <strong>📚 Ideas &amp; Culture</strong>, <strong>⚡ Key Events</strong> and <strong>sources</strong>. “Historical Span” is the polity’s actual lifespan, while “Map Slice” is the period of the Cliopatria snapshot polygon.</li>
+          <li>The data is in <code>data/polity_profiles.json</code> (English: <code>data/polity_profiles_en.json</code>) with 177 representative polity profiles compiled from UNESCO World Heritage, Encyclopædia Britannica, The Metropolitan Museum of Art, Encyclopaedia Iranica, Pleiades, the Encyclopedia of Korean Culture, Korean History On-line and the Northeast Asian History Foundation. Openly user-edited encyclopedia sites are not used.</li>
+          <li>Smaller polities without a dedicated profile show the period guide and regional highlights for context. Switching 한국어 | EN re-renders an open card immediately.</li>
+        </ul>
         <h3>Key Events data</h3>
         <ul>
           <li>The <strong>📌 Key Events</strong> block shows 2–4 core events for the selected era below the sidebar. Event dates are approximate values following scholarly consensus or estimates, and each card carries a link to its original source.</li>
@@ -242,6 +254,6 @@
   <div id="toast" hidden></div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261230b"></script>
+  <script src="app.js?v=20261230c"></script>
 </body>
 </html>

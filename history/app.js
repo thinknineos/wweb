@@ -17,7 +17,9 @@
     citiesEn: 'data/cities_en.json',
     cityProfilesEn: 'data/city_profiles_en.json',
     markersEn: 'data/markers_en.json',
-    polyEn: 'data/poly_en.json'
+    polyEn: 'data/poly_en.json',
+    polityProfiles: 'data/polity_profiles.json',
+    polityProfilesEn: 'data/polity_profiles_en.json'
   };
 
   var state = {
@@ -33,6 +35,9 @@
     eventItems: [],
     eraGuides: [],       // 시대별 특징 가이드 (정치·사상·문화·대표 사건)
     regionalNotes: [],   // 연도별 지역 대표 시대 노트
+    polityProfiles: {},  // 정치체별 역사 프로필 (data/polity_profiles.json)
+    polityAlias: {},     // 정규화된 이름 → 프로필 id
+    polityProfileMeta: {},
     yearToEraIndex: {},
     eraIndex: 0,
     currentYear: -20000,  // 연속 연도 상태 (기본: 빙하기 극대기)
@@ -1687,6 +1692,129 @@
     return (l && l[label]) || label;
   }
 
+  /* ---------------- 정치체 역사 프로필 (data/polity_profiles.json) ---------------- */
+  function normPolityName(s) {
+    return String(s == null ? '' : s).trim()
+      .replace(/^[\s(]+/, '').replace(/[\s)]+$/, '')
+      .replace(/\s+/g, ' ').toLowerCase();
+  }
+
+  function polityIdFor(props) {
+    var idx = state.polityAlias || {};
+    if (!props) return null;
+    var cands = [props.name, props.name_ko];
+    for (var i = 0; i < cands.length; i++) {
+      var k = normPolityName(cands[i]);
+      if (k && idx[k]) return idx[k];
+    }
+    return null;
+  }
+
+  function polityProfileFor(props) {
+    var id = polityIdFor(props);
+    if (!id || !state.polityProfiles) return null;
+    return state.polityProfiles[id] || null;
+  }
+
+  function polityEnProfileFor(prof) {
+    var map = state.en && state.en.polityProfiles && state.en.polityProfiles.profiles;
+    return (prof && map && map[prof.id]) || null;
+  }
+
+  // 중심 좌표로 대략의 지역을 판별해 era_guides.json의 지역 흐름(한국·중국·일본·서아시아·유럽)과 연결합니다.
+  function regionKeyForLatLon(lat, lon) {
+    if (lat >= 33 && lat <= 43 && lon >= 124 && lon <= 131) return '한국';
+    if (lat >= 24 && lat <= 46 && lon > 127 && lon <= 146) return '일본';
+    if (lat >= 18 && lat <= 54 && lon >= 73 && lon <= 135) return '중국';
+    if (lat >= 12 && lat <= 45 && lon >= 25 && lon <= 75) return '서아시아';
+    if (lat >= 35 && lat <= 72 && lon >= -12 && lon <= 60) return '유럽';
+    return '';
+  }
+
+  function buildPolityProfileHtml(prof, profEn, meta) {
+    var en = isEn();
+    var d = (en && profEn) ? profEn : prof;
+    var events = d.events || [];
+    var eventsHtml = events.map(function (ev) { return '<li>' + escapeHtml(ev) + '</li>'; }).join('');
+    var sources = (prof.sources || []).map(function (s, i) {
+      return { label: (en && profEn && profEn.source_labels && profEn.source_labels[i]) || s.label, url: s.url };
+    });
+    var note = en
+      ? ('Note: the border shown is an approximate polygon from the Cliopatria (Seshat Global History Databank) ' + meta.eraShortLabel + ' snapshot; the Historical Span above is the polity\u2019s actual lifespan.')
+      : ('※ 지도 경계는 Cliopatria(Seshat Global History Databank)의 ' + meta.eraShortLabel + ' 스냅샷에 포함된 근사 경계이며, 위 ‘역사적 존속’은 이 정치체의 실제 존속 기간입니다.');
+    return '' +
+      '<p class="polity-summary"><span class="polity-summary-tag">' + tr('한눈에 보기', 'At a Glance') + '</span>' + escapeHtml(d.summary || '') + '</p>' +
+      '<dl class="panel-meta polity-meta">' +
+        '<dt>' + tr('유형', 'Type') + '</dt><dd>' + escapeHtml(meta.typeLabel) + '</dd>' +
+        (d.capital ? '<dt>' + tr('수도', 'Capital') + '</dt><dd>' + escapeHtml(d.capital) + '</dd>' : '') +
+        '<dt>' + tr('역사적 존속', 'Historical Span') + '</dt><dd>' + escapeHtml(d.span || '') + '</dd>' +
+        '<dt>' + tr('지도 경계 구간', 'Map Slice') + '</dt><dd>' + escapeHtml(meta.snapshotPeriod) + ' <span class="polity-snap-tag">' + tr('Cliopatria 스냅샷', 'Cliopatria snapshot') + '</span></dd>' +
+        '<dt>' + tr('중심 좌표', 'Center') + '</dt><dd>' + escapeHtml(meta.center) + '</dd>' +
+        '<dt>' + tr('데이터', 'Data') + '</dt><dd>' + escapeHtml(meta.dataSource) + '</dd>' +
+      '</dl>' +
+      '<section class="guide-block polity-block"><h3 class="guide-h">' + tr('🏛 정치·사회 형태', '🏛 Politics &amp; Society') + '</h3><p class="guide-p">' + escapeHtml(d.politics || '') + '</p></section>' +
+      '<section class="guide-block polity-block"><h3 class="guide-h">' + tr('📚 사상·문화', '📚 Ideas &amp; Culture') + '</h3><p class="guide-p">' + escapeHtml(d.culture || '') + '</p></section>' +
+      '<section class="guide-block polity-block"><h3 class="guide-h">' + tr('⚡ 대표 사건', '⚡ Key Events') + '</h3><ul class="guide-events">' + eventsHtml + '</ul></section>' +
+      '<div class="panel-sec-title">' + tr('출처', 'Sources') + '</div>' +
+      '<ul class="panel-sources polity-sources">' +
+        sources.map(function (s) {
+          return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.label) + '</a></li>';
+        }).join('') +
+      '</ul>' +
+      '<p class="polity-clio-note">' + escapeHtml(note) + '</p>';
+  }
+
+  // 개별 프로필이 없는 소규모 정치체: 같은 시점·좌표의 시대 가이드 요약 + 관련 지역 흐름을 함께 보여 줍니다.
+  function buildPolityContextHtml(year, lat, lon) {
+    var guide = guideForYear(year);
+    var gEn = (isEn() && guide) ? guideEnFor(guide.id) : null;
+    var g = gEn || guide;
+    var region = regionKeyForLatLon(lat, lon);
+    var active = regionalNotesForYear(year);
+    var related = [];
+    for (var i = 0; i < active.length; i++) {
+      if (region && active[i].region === region) related.push(active[i]);
+    }
+    related = related.slice(0, 2);
+    var html = '<div class="polity-fallback">' +
+      '<div class="polity-fb-head"><span class="polity-fb-title">' + tr('🏛 이 정치체를 둘러싼 시대 맥락', '🏛 Historical Context Around This Polity') + '</span></div>' +
+      '<p class="polity-fb-lead">' + tr('이 정치체의 개별 역사 설명은 아직 준비되지 않았습니다. 같은 시대의 시대 설명과 지역 흐름을 참고하세요.', 'A dedicated profile for this polity is not available yet. See the period guide and regional highlights below for context.') + '</p>';
+    if (g) {
+      var evHtml = (g.events || []).slice(0, 3).map(function (ev) { return '<li>' + escapeHtml(ev) + '</li>'; }).join('');
+      html += '<div class="polity-fb-box">' +
+        '<div class="polity-fb-box-title"><span>' + escapeHtml(g.title || '') + '</span><span class="region-range">' + escapeHtml(g.range_label || '') + '</span></div>' +
+        '<p class="region-line"><span class="region-tag">' + tr('🏛 정치', '🏛 Politics') + '</span>' + escapeHtml(g.politics || '') + '</p>' +
+        '<p class="region-line"><span class="region-tag">' + tr('📚 문화', '📚 Culture') + '</span>' + escapeHtml(g.culture || '') + '</p>' +
+        (evHtml ? '<ul class="region-events">' + evHtml + '</ul>' : '') +
+      '</div>';
+    }
+    if (related.length) {
+      html += '<div class="polity-fb-regions">' + related.map(function (n) {
+        var nEn = isEn() ? regionalEnFor(n.id) : null;
+        var r = nEn || n;
+        var evs = (r.events || []).map(function (ev) { return '<li>' + escapeHtml(ev) + '</li>'; }).join('');
+        var regionName = r.region ? escapeHtml(r.region) + ' · ' : '';
+        return '<details class="region-card" open>' +
+          '<summary class="region-summary">' +
+            '<span class="region-title"><span class="region-name">' + regionName + '</span>' + escapeHtml(r.title) + '</span>' +
+            '<span class="region-range">' + escapeHtml(r.range_label || '') + '</span>' +
+          '</summary>' +
+          '<div class="region-body">' +
+            '<p class="region-line"><span class="region-tag">' + tr('🏛 정치', '🏛 Politics') + '</span>' + escapeHtml(r.politics || '') + '</p>' +
+            '<p class="region-line"><span class="region-tag">' + tr('📚 문화', '📚 Culture') + '</span>' + escapeHtml(r.culture || '') + '</p>' +
+            '<ul class="region-events">' + evs + '</ul>' +
+            '<div class="region-sources">' + guideSourceLinks(n.sources, nEn && nEn.source_labels) + '</div>' +
+          '</div>' +
+        '</details>';
+      }).join('') + '</div>';
+    }
+    if (guide && guide.sources) {
+      html += '<div class="guide-sources"><span class="guide-src-label">' + tr('출처', 'Sources') + '</span>' + guideSourceLinks(guide.sources, gEn && gEn.source_labels) + '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
   function selectFeature(layer, feature, opts) {
     opts = opts || {};
     ensureBordersVisible();
@@ -1704,6 +1832,10 @@
     var center = bounds.isValid() ? bounds.getCenter() : null;
     var lat = center ? center.lat : 0;
     var lon = center ? center.lng : 0;
+    var prof = polityProfileFor(p);
+    var profEn = prof ? polityEnProfileFor(prof) : null;
+    var dataYear = era.dataYear != null ? era.dataYear : era.year;
+    var centerTxt = fmtLatLon(lat, lon);
 
     var hue = hueOf(p.name || '');
     var swatch = 'hsl(' + hue + ', 48%, 46%)';
@@ -1769,19 +1901,22 @@
           '</div>' +
         '</div>' +
         '<span class="panel-era">' + escapeHtml(era.label) + ' · ' + escapeHtml(era.title) + '</span>' +
-        '<dl class="panel-meta">' +
-          '<dt>Type</dt><dd>' + escapeHtml(typeLabel(p.type, era.source, p.type_ko)) + '</dd>' +
-          '<dt>Period</dt><dd>' + escapeHtml(period) + '</dd>' +
-          '<dt>Center</dt><dd>' + escapeHtml(fmtLatLon(lat, lon)) + '</dd>' +
-          '<dt>Data</dt><dd>' + escapeHtml(dataSource) + '</dd>' +
-        '</dl>' +
-        '<p class="panel-desc">' + escapeHtml(desc) + '</p>' +
-        '<div class="panel-sec-title">Sources</div>' +
-        '<ul class="panel-sources">' +
-          sources.map(function (s) {
-            return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.label) + '</a></li>';
-          }).join('') +
-        '</ul>' +
+        (prof
+          ? buildPolityProfileHtml(prof, profEn, { typeLabel: typeLabel(p.type, era.source, p.type_ko), snapshotPeriod: period, center: centerTxt, dataSource: dataSource, eraShortLabel: era.label })
+          : ('<dl class="panel-meta">' +
+              '<dt>Type</dt><dd>' + escapeHtml(typeLabel(p.type, era.source, p.type_ko)) + '</dd>' +
+              '<dt>Period</dt><dd>' + escapeHtml(period) + '</dd>' +
+              '<dt>Center</dt><dd>' + escapeHtml(centerTxt) + '</dd>' +
+              '<dt>Data</dt><dd>' + escapeHtml(dataSource) + '</dd>' +
+            '</dl>' +
+            '<p class="panel-desc">' + escapeHtml(desc) + '</p>' +
+            (era.source === 'cliopatria' ? buildPolityContextHtml(dataYear, lat, lon) : '') +
+            '<div class="panel-sec-title">Sources</div>' +
+            '<ul class="panel-sources">' +
+              sources.map(function (s) {
+                return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.label) + '</a></li>';
+              }).join('') +
+            '</ul>')) +
         '<p class="panel-note">※ Historical borders are approximate references with no legal force. Click any spot to see its latitude and longitude at the bottom left.</p>';
       openPanel(html, 'feature', mainName);
       updateHash(p.name || '');
@@ -1836,19 +1971,28 @@
         '</div>' +
       '</div>' +
       '<span class="panel-era">' + escapeHtml(era.label) + ' · ' + escapeHtml(era.title) + '</span>' +
-      '<dl class="panel-meta">' +
-        '<dt>유형</dt><dd>' + escapeHtml(typeLabel(p.type, era.source, p.type_ko)) + '</dd>' +
-        '<dt>존속 기간</dt><dd>' + escapeHtml(period) + '</dd>' +
-        '<dt>중심 좌표</dt><dd>' + escapeHtml(fmtLatLon(lat, lon)) + '</dd>' +
-        '<dt>데이터</dt><dd>' + (era.source === 'historical-basemaps' ? 'historical-basemaps (GPL-3.0)' : (era.source === 'approx-bc5000' ? 'historical-basemaps 기원전 5,000년 슬라이스 재사용 (GPL-3.0)' : (p.note ? '학술 근사 경계 (기관 자료 기반)' : 'Cliopatria (CC BY 4.0)'))) + '</dd>' +
-      '</dl>' +
-      '<p class="panel-desc">' + escapeHtml(desc) + '</p>' +
-      '<div class="panel-sec-title">출처</div>' +
-      '<ul class="panel-sources">' +
-        sources.map(function (s) {
-          return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.label) + '</a></li>';
-        }).join('') +
-      '</ul>' +
+      (prof
+        ? buildPolityProfileHtml(prof, profEn, {
+            typeLabel: typeLabel(p.type, era.source, p.type_ko),
+            snapshotPeriod: period,
+            center: centerTxt,
+            dataSource: (era.source === 'historical-basemaps' ? 'historical-basemaps (GPL-3.0)' : (era.source === 'approx-bc5000' ? 'historical-basemaps 기원전 5,000년 슬라이스 재사용 (GPL-3.0)' : (p.note ? '학술 근사 경계 (기관 자료 기반)' : 'Cliopatria (CC BY 4.0)'))),
+            eraShortLabel: era.label
+          })
+        : ('<dl class="panel-meta">' +
+            '<dt>유형</dt><dd>' + escapeHtml(typeLabel(p.type, era.source, p.type_ko)) + '</dd>' +
+            '<dt>존속 기간</dt><dd>' + escapeHtml(period) + '</dd>' +
+            '<dt>중심 좌표</dt><dd>' + escapeHtml(centerTxt) + '</dd>' +
+            '<dt>데이터</dt><dd>' + (era.source === 'historical-basemaps' ? 'historical-basemaps (GPL-3.0)' : (era.source === 'approx-bc5000' ? 'historical-basemaps 기원전 5,000년 슬라이스 재사용 (GPL-3.0)' : (p.note ? '학술 근사 경계 (기관 자료 기반)' : 'Cliopatria (CC BY 4.0)'))) + '</dd>' +
+          '</dl>' +
+          '<p class="panel-desc">' + escapeHtml(desc) + '</p>' +
+          (era.source === 'cliopatria' ? buildPolityContextHtml(dataYear, lat, lon) : '') +
+          '<div class="panel-sec-title">출처</div>' +
+          '<ul class="panel-sources">' +
+            sources.map(function (s) {
+              return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.label) + '</a></li>';
+            }).join('') +
+          '</ul>')) +
       '<p class="panel-note">※ 역사 경계는 참고용 근사값이며 법적 효력이 없습니다. 위치를 클릭하면 그 지점의 위도·경도를 왼쪽 아래에 표시합니다.</p>';
 
     openPanel(html, 'feature', koName || '이름 없는 영역');
@@ -2508,11 +2652,12 @@
       fetchJson(DATA.citiesEn),
       fetchJson(DATA.cityProfilesEn),
       fetchJson(DATA.markersEn),
-      fetchJson(DATA.polyEn)
+      fetchJson(DATA.polyEn),
+      fetchJson(DATA.polityProfilesEn)
     ]).then(function (r) {
       state.en = {
         eras: r[0], eraGuides: r[1], events: r[2], cities: r[3],
-        cityProfiles: r[4], markers: r[5], poly: r[6]
+        cityProfiles: r[4], markers: r[5], poly: r[6], polityProfiles: r[7]
       };
       return state.en;
     }).catch(function (err) {
@@ -2792,7 +2937,8 @@
     fetchJson(DATA.cities),
     fetchJson(DATA.events),
     fetchJson(DATA.cityProfiles),
-    fetchJson(DATA.eraGuides)
+    fetchJson(DATA.eraGuides),
+    fetchJson(DATA.polityProfiles).catch(function () { return {}; })
   ]).then(function (res) {
     state.eras = res[0];
     state.aliases = res[1];
@@ -2804,6 +2950,9 @@
     state.cityProfileMeta = (res[6] && res[6].meta) || {};
     state.eraGuides = (res[7] && res[7].guides) || [];
     state.regionalNotes = (res[7] && res[7].regional_notes) || [];
+    state.polityProfiles = (res[8] && res[8].profiles) || {};
+    state.polityAlias = (res[8] && res[8].alias_index) || {};
+    state.polityProfileMeta = (res[8] && res[8].meta) || {};
     state.extraCities = Object.keys(state.cityProfiles).map(function (k) {
       return state.cityProfiles[k];
     }).filter(function (p) { return p && p.map === false; });
@@ -2881,6 +3030,10 @@
     selectEventsForEra: selectEventsForEra,
     renderEvents: renderEvents,
     showEraOverview: showEraOverview,
+    polityIdFor: polityIdFor,
+    polityProfileFor: polityProfileFor,
+    buildPolityContextHtml: buildPolityContextHtml,
+    selectFeature: selectFeature,
     guideForYear: guideForYear,
     regionalNotesForYear: regionalNotesForYear,
     buildEraGuideHtml: buildEraGuideHtml,

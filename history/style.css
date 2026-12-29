@@ -1600,3 +1600,101 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   .nt-note { font-size: 11px; }
   .city-history-summary { font-size: 12px; }
 }
+
+/* ---------------- 정치체 역사 프로필 (polity_profiles.json) ---------------- */
+.polity-summary {
+  margin: 12px 0 0;
+  padding: 9px 11px;
+  background: #fffaf0;
+  border: 1px solid #dcc39a;
+  border-left: 3px solid var(--amber);
+  border-radius: 9px;
+  font-size: 12.8px;
+  line-height: 1.6;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.polity-summary-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #f3e6cf;
+  color: var(--amber-deep);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  vertical-align: 1px;
+}
+.polity-meta { margin-top: 10px; }
+.polity-snap-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #f3e6cf;
+  color: #a07844;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.polity-block { margin-top: 9px; }
+.polity-block .guide-h { font-size: 12px; }
+.polity-block .guide-p { font-size: 12.5px; line-height: 1.6; }
+.polity-sources { margin-top: 2px; }
+.polity-clio-note {
+  margin: 10px 0 0;
+  padding-top: 7px;
+  border-top: 1px dashed var(--sand-2);
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* 프로필이 없는 소규모 정치체 — 시대 맥락 안내 박스 */
+.polity-fallback {
+  margin: 13px 0 0;
+  padding: 10px 11px 11px;
+  border: 1px solid #dcc39a;
+  border-radius: 10px;
+  background: #fffaf0;
+}
+.polity-fb-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.polity-fb-title { font-size: 12.5px; font-weight: 800; color: var(--amber-deep); letter-spacing: 0.01em; }
+.polity-fb-lead { margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.polity-fb-box {
+  margin-top: 8px;
+  padding: 8px 9px;
+  border: 1px solid var(--sand-2);
+  border-radius: 9px;
+  background: #fffdf8;
+}
+.polity-fb-box-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 5px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.polity-fb-regions { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+.polity-fallback .guide-sources { margin-top: 8px; }
+.polity-fallback .region-events { margin-top: 3px; }
+
+@media (max-width: 760px) {
+  .polity-summary { padding: 8px 9px; font-size: 12.3px; line-height: 1.55; }
+  .polity-block .guide-h { font-size: 11.5px; }
+  .polity-block .guide-p { font-size: 12px; line-height: 1.5; }
+  .polity-clio-note { font-size: 10px; }
+  .polity-fallback { padding: 8px 9px 9px; }
+  .polity-fb-title { font-size: 12px; }
+  .polity-fb-lead { font-size: 11px; }
+  .polity-fb-box { padding: 7px 8px; }
+  .polity-fb-box-title { font-size: 12px; }
+}
