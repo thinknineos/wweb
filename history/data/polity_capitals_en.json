@@ -15,7 +15,8 @@
    "lat": 39.02,
    "lon": 125.75,
    "from": -600,
-   "to": -108
+   "to": -108,
+   "city_id": "pyongyang"
   },
   {
    "id": "goguryeo",
@@ -48,7 +49,8 @@
    "lat": 39.02,
    "lon": 125.75,
    "from": 427,
-   "to": 668
+   "to": 668,
+   "city_id": "pyongyang"
   },
   {
    "id": "baekje",
@@ -59,7 +61,8 @@
    "lat": 37.52,
    "lon": 127.1,
    "from": -18,
-   "to": 474
+   "to": 474,
+   "city_id": "seoul"
   },
   {
    "id": "baekje",
@@ -92,7 +95,8 @@
    "lat": 35.84,
    "lon": 129.21,
    "from": 300,
-   "to": 675
+   "to": 675,
+   "city_id": "gyeongju"
   },
   {
    "id": "unified-silla",
@@ -103,7 +107,8 @@
    "lat": 35.84,
    "lon": 129.21,
    "from": 676,
-   "to": 935
+   "to": 935,
+   "city_id": "gyeongju"
   },
   {
    "id": "balhae",
@@ -147,7 +152,8 @@
    "lat": 37.97,
    "lon": 126.55,
    "from": 918,
-   "to": 1392
+   "to": 1392,
+   "city_id": "kaesong"
   },
   {
    "id": "joseon",
@@ -158,7 +164,8 @@
    "lat": 37.57,
    "lon": 126.98,
    "from": 1392,
-   "to": 1897
+   "to": 1897,
+   "city_id": "seoul"
   },
   {
    "id": "korean-empire",
@@ -169,7 +176,8 @@
    "lat": 37.57,
    "lon": 126.98,
    "from": 1897,
-   "to": 1910
+   "to": 1910,
+   "city_id": "seoul"
   },
   {
    "id": "republic-of-korea",
@@ -180,7 +188,8 @@
    "lat": 37.57,
    "lon": 126.98,
    "from": 1948,
-   "to": 2020
+   "to": 2020,
+   "city_id": "seoul"
   },
   {
    "id": "dprk",
@@ -191,7 +200,8 @@
    "lat": 39.02,
    "lon": 125.75,
    "from": 1948,
-   "to": 2020
+   "to": 2020,
+   "city_id": "pyongyang"
   },
   {
    "id": "xia-dynasty",
@@ -459,7 +469,8 @@
    "lat": 39.9,
    "lon": 116.4,
    "from": 1271,
-   "to": 1368
+   "to": 1368,
+   "city_id": "beijing"
   },
   {
    "id": "ming-dynasty",
@@ -481,7 +492,8 @@
    "lat": 39.9,
    "lon": 116.4,
    "from": 1421,
-   "to": 1644
+   "to": 1644,
+   "city_id": "beijing"
   },
   {
    "id": "qing-dynasty",
@@ -492,7 +504,8 @@
    "lat": 39.9,
    "lon": 116.4,
    "from": 1644,
-   "to": 1912
+   "to": 1912,
+   "city_id": "beijing"
   },
   {
    "id": "republic-of-china",
@@ -547,7 +560,8 @@
    "lat": 39.9,
    "lon": 116.4,
    "from": 1949,
-   "to": 2020
+   "to": 2020,
+   "city_id": "beijing"
   },
   {
    "id": "tibet",
@@ -591,7 +605,8 @@
    "lat": 35.01,
    "lon": 135.77,
    "from": 794,
-   "to": 1185
+   "to": 1185,
+   "city_id": "kyoto"
   },
   {
    "id": "kamakura-shogunate",
@@ -613,7 +628,8 @@
    "lat": 35.01,
    "lon": 135.77,
    "from": 1336,
-   "to": 1573
+   "to": 1573,
+   "city_id": "kyoto"
   },
   {
    "id": "sengoku-japan",
@@ -626,7 +642,8 @@
    "from": 1467,
    "to": 1603,
    "note_ko": "센고쿠 시대에는 다이묘들이 각자의 거점을 두었습니다. 교토를 대표 위치로 표시합니다.",
-   "note_en": "In the Sengoku period daimyo held their own strongholds; Kyoto is shown as the representative location."
+   "note_en": "In the Sengoku period daimyo held their own strongholds; Kyoto is shown as the representative location.",
+   "city_id": "kyoto"
   },
   {
    "id": "tokugawa-shogunate",
@@ -637,7 +654,8 @@
    "lat": 35.68,
    "lon": 139.75,
    "from": 1603,
-   "to": 1867
+   "to": 1867,
+   "city_id": "tokyo"
   },
   {
    "id": "empire-of-japan",
@@ -648,7 +666,8 @@
    "lat": 35.68,
    "lon": 139.75,
    "from": 1868,
-   "to": 1947
+   "to": 1947,
+   "city_id": "tokyo"
   },
   {
    "id": "japan",
@@ -659,7 +678,8 @@
    "lat": 35.68,
    "lon": 139.75,
    "from": 1947,
-   "to": 2020
+   "to": 2020,
+   "city_id": "tokyo"
   },
   {
    "id": "ryukyu-kingdom",
@@ -938,7 +958,8 @@
    "lat": 28.61,
    "lon": 77.21,
    "from": 1206,
-   "to": 1526
+   "to": 1526,
+   "city_id": "delhi"
   },
   {
    "id": "mughal-empire",
@@ -951,7 +972,8 @@
    "from": 1526,
    "to": 1857,
    "note_ko": "무굴 제국은 델리·아그라·파테푸르 시크리를 수도로 삼았으므로 아그라를 대표 핀으로 표시합니다.",
-   "note_en": "The Mughal Empire used Delhi, Agra and Fatehpur Sikri as capitals; Agra is shown as the representative pin."
+   "note_en": "The Mughal Empire used Delhi, Agra and Fatehpur Sikri as capitals; Agra is shown as the representative pin.",
+   "city_id": "agra"
   },
   {
    "id": "vijayanagara-empire",
@@ -1210,7 +1232,8 @@
    "lat": 30.04,
    "lon": 31.24,
    "from": 909,
-   "to": 1171
+   "to": 1171,
+   "city_id": "cairo"
   },
   {
    "id": "caliphate-of-cordoba",
@@ -1254,7 +1277,8 @@
    "lat": 30.04,
    "lon": 31.24,
    "from": 1250,
-   "to": 1517
+   "to": 1517,
+   "city_id": "cairo"
   },
   {
    "id": "golden-horde",
@@ -1386,7 +1410,8 @@
    "lat": 30.04,
    "lon": 31.24,
    "from": 1953,
-   "to": 2020
+   "to": 2020,
+   "city_id": "cairo"
   },
   {
    "id": "state-of-israel",
@@ -1454,7 +1479,8 @@
    "lat": 41.89,
    "lon": 12.49,
    "from": -753,
-   "to": -509
+   "to": -509,
+   "city_id": "rome"
   },
   {
    "id": "roman-republic",
@@ -1465,7 +1491,8 @@
    "lat": 41.89,
    "lon": 12.49,
    "from": -509,
-   "to": -27
+   "to": -27,
+   "city_id": "rome"
   },
   {
    "id": "roman-empire",
@@ -1476,7 +1503,8 @@
    "lat": 41.89,
    "lon": 12.49,
    "from": -27,
-   "to": 329
+   "to": 329,
+   "city_id": "rome"
   },
   {
    "id": "roman-empire",
@@ -1577,7 +1605,8 @@
    "lat": 48.85,
    "lon": 2.35,
    "from": 987,
-   "to": 1792
+   "to": 1792,
+   "city_id": "paris"
   },
   {
    "id": "kingdom-of-england",
@@ -1599,7 +1628,8 @@
    "lat": 51.51,
    "lon": -0.13,
    "from": 1066,
-   "to": 1707
+   "to": 1707,
+   "city_id": "london"
   },
   {
    "id": "crown-of-castile",
@@ -1698,7 +1728,8 @@
    "lat": 41.89,
    "lon": 12.49,
    "from": 754,
-   "to": 1870
+   "to": 1870,
+   "city_id": "rome"
   },
   {
    "id": "kingdom-of-hungary",
@@ -1830,7 +1861,8 @@
    "lat": 48.21,
    "lon": 16.37,
    "from": 1526,
-   "to": 1918
+   "to": 1918,
+   "city_id": "vienna"
   },
   {
    "id": "austria-hungary",
@@ -1843,7 +1875,8 @@
    "from": 1867,
    "to": 1918,
    "note_ko": "오스트리아-헝가리 이중제국의 공동 수도는 빈과 부다페스트 두 곳이므로 빈을 대표 핀으로 표시합니다.",
-   "note_en": "The dual monarchy had two co-capitals, Vienna and Budapest; Vienna is shown as the representative pin."
+   "note_en": "The dual monarchy had two co-capitals, Vienna and Budapest; Vienna is shown as the representative pin.",
+   "city_id": "vienna"
   },
   {
    "id": "kingdom-of-prussia",
@@ -1964,7 +1997,8 @@
    "lat": 55.75,
    "lon": 37.62,
    "from": 1283,
-   "to": 1547
+   "to": 1547,
+   "city_id": "moscow"
   },
   {
    "id": "tsardom-of-russia",
@@ -1975,7 +2009,8 @@
    "lat": 55.75,
    "lon": 37.62,
    "from": 1547,
-   "to": 1721
+   "to": 1721,
+   "city_id": "moscow"
   },
   {
    "id": "russian-empire",
@@ -1997,7 +2032,8 @@
    "lat": 55.75,
    "lon": 37.62,
    "from": 1991,
-   "to": 2020
+   "to": 2020,
+   "city_id": "moscow"
   },
   {
    "id": "united-kingdom",
@@ -2008,7 +2044,8 @@
    "lat": 51.51,
    "lon": -0.13,
    "from": 1707,
-   "to": 2020
+   "to": 2020,
+   "city_id": "london"
   },
   {
    "id": "netherlands",
@@ -2065,7 +2102,8 @@
    "lat": 41.89,
    "lon": 12.49,
    "from": 1871,
-   "to": 1946
+   "to": 1946,
+   "city_id": "rome"
   },
   {
    "id": "republic-of-italy",
@@ -2076,7 +2114,8 @@
    "lat": 41.89,
    "lon": 12.49,
    "from": 1946,
-   "to": 2020
+   "to": 2020,
+   "city_id": "rome"
   },
   {
    "id": "swiss-confederation",
@@ -2120,7 +2159,8 @@
    "lat": 48.85,
    "lon": 2.35,
    "from": 1870,
-   "to": 1940
+   "to": 1940,
+   "city_id": "paris"
   },
   {
    "id": "french-fifth-republic",
@@ -2131,7 +2171,8 @@
    "lat": 48.85,
    "lon": 2.35,
    "from": 1958,
-   "to": 2020
+   "to": 2020,
+   "city_id": "paris"
   },
   {
    "id": "second-republic-of-austria",
@@ -2142,7 +2183,8 @@
    "lat": 48.21,
    "lon": 16.37,
    "from": 1945,
-   "to": 2020
+   "to": 2020,
+   "city_id": "vienna"
   },
   {
    "id": "republic-of-poland",
