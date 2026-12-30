@@ -1,0 +1,341 @@
+{
+ "meta": {
+  "generated": "2026-12-30",
+  "note": "English labels for the prehistoric / early Neolithic archaeological sites. Display span (from–to, inclusive) follows the 100-year timeline; period gives the activity dates reported by the sources.",
+  "count": 24
+ },
+ "by_id": {
+  "gobekli_tepe": {
+   "name": "Göbekli Tepe",
+   "type": "Pre-Pottery Neolithic megalithic complex",
+   "period": "c. 9600–8200 BCE (c. 11,500–10,200 years ago; UNESCO)",
+   "location": "Şanlıurfa, southeastern Türkiye (Germuş Mountains)",
+   "summary": "A monumental complex of megalithic enclosures on a hill in Upper Mesopotamia, southeastern Türkiye. Built by hunter-gatherers in the Pre-Pottery Neolithic (PPN) period before farming began, it features round, oval and rectangular enclosures with T-shaped limestone pillars, reliefs of wild animals and evidence of ritual and funerary use. UNESCO World Heritage (2018, No. 1572).",
+   "society": "It shows that hunter-gatherer communities already had the social organisation and cooperation needed for large-scale communal construction. UNESCO notes that the site points to specialised craftsmen and possibly emerging hierarchical forms of society.",
+   "culture": "Massive round, oval and rectangular stone enclosures with T-shaped limestone pillars up to 5.50 m tall. Some pillars show belts and loincloths as well as high and low reliefs of wild animals; remains of non-monumental domestic buildings have also been found.",
+   "discoveries": "Several megalithic enclosures with T-shaped pillars, pillars carved with wild animals, stone vessels and shaft-straighteners.",
+   "source_labels": [
+    "UNESCO World Heritage Centre — Göbekli Tepe (No. 1572)"
+   ]
+  },
+  "jericho": {
+   "name": "Jericho / Tell es-Sultan",
+   "type": "Neolithic urban mound (tell)",
+   "period": "c. 10,000 BCE to the present (from c. 12,000 years ago; UNESCO)",
+   "location": "Jordan Valley, Palestine; northwest of present-day Jericho",
+   "summary": "One of the world's oldest continuously settled places. An oval tell (mound of occupation debris) beside the perennial 'Ain es-Sultan spring, it layers thousands of years from a Neolithic settlement to a Bronze Age city-state. UNESCO World Heritage (2023, No. 1687).",
+   "society": "By the 9th–8th millennium BCE it was already a sizable permanent settlement with a monumental wall, ditch and tower, reflecting the shift to sedentary communal life and new subsistence economies. In the Early Bronze Age it shows urban planning, and in the Middle Bronze Age a large Canaanite city-state with innovative rampart fortifications.",
+   "culture": "Mud-brick dwellings; ritual and religious practices attested by skulls and statues; Bronze Age urban planning and rampart fortifications.",
+   "discoveries": "Neolithic wall, ditch and tower, plastered skulls and statues, and Bronze Age urban remains.",
+   "source_labels": [
+    "UNESCO World Heritage Centre — Ancient Jericho/Tell es-Sultan (No. 1687)"
+   ]
+  },
+  "tell_qaramel": {
+   "name": "Tell Qaramel",
+   "type": "Proto-Neolithic / Early Pre-Pottery Neolithic settlement",
+   "period": "c. 10,900–8800 BCE (radiocarbon dates)",
+   "location": "Northern Syria, north of Aleppo",
+   "summary": "A Proto-Neolithic and Early Pre-Pottery Neolithic (PPNA) settlement in northern Syria, excavated by a joint Syrian–Polish mission in 1999–2011. Five circular stone towers were radiocarbon-dated to the mid-11th millennium to about 9650 BCE, making them the oldest structures of their kind.",
+   "society": "The circular stone towers and monumental structures are interpreted as communal gathering and ritual places, showing community organisation at the transition from hunting-gathering to early farming.",
+   "culture": "Five circular stone towers, round and rectangular dwellings, monumental communal and ritual spaces, and the distinct lithic industry of the 'Qaramelian' tradition.",
+   "discoveries": "Five radiocarbon-dated circular stone towers and five settlement horizons (H0–H4) based on more than 80 radiocarbon dates.",
+   "source_labels": [
+    "Polish Centre of Mediterranean Archaeology, University of Warsaw — Tell Qaramel",
+    "Mazurowski et al. 2009, Radiocarbon 51(2) — Chronology of Tell Qaramel"
+   ]
+  },
+  "karahan_tepe": {
+   "name": "Karahan Tepe",
+   "type": "Pre-Pottery Neolithic megalithic site",
+   "period": "c. 9600–8700 BCE (dates of early Neolithic sculptures)",
+   "location": "Tek Tek Mountains National Park, Şanlıurfa Province, southeastern Türkiye",
+   "summary": "A Pre-Pottery Neolithic site southeast of Göbekli Tepe. Discovered in 1997 and excavated since 2019 by Istanbul University's Department of Prehistoric Archaeology, it has bedrock-cut structures and more than 250 T-shaped megalith blocks. Carved limestone sculptures of humans, heads and predators date to 9600–8700 BCE. It is part of the Republic of Türkiye Ministry of Culture and Tourism's Taş Tepeler project.",
+   "society": "It shows that the hunter-gatherer communities who built monumental sites at the same time as Göbekli Tepe formed a close regional network rather than a single centre.",
+   "culture": "Bedrock-cut special structures (AA–AD), more than 250 T-shaped megalith blocks, sculptures of humans, heads and animals, and carved stones.",
+   "discoveries": "More than 250 T-shaped megalith blocks, sculptures dated 9600–8700 BCE, and a layout divided into four sectors.",
+   "source_labels": [
+    "Republic of Türkiye Ministry of Culture and Tourism — Taş Tepeler: Karahantepe",
+    "Archaeology Magazine (Mar/Apr 2024) — Discovering a New Neolithic World"
+   ]
+  },
+  "ain_ghazal": {
+   "name": "ʿAin Ghazal",
+   "type": "Large Pre-Pottery Neolithic B–C village site",
+   "period": "c. 8300–6000 BCE (calibrated dates)",
+   "location": "Outskirts of Amman, Jordan",
+   "summary": "A large Neolithic village on the outskirts of Amman, Jordan. Occupied for about 2,000 years, it is famous for life-size human figures modelled in lime plaster — among the world's oldest large-scale human statues.",
+   "society": "A large early farming village sustained for a long period, with burials beneath house floors and skull treatment linked to ancestors and ritual. It illustrates the farming and herding settlement society of the Pre-Pottery Neolithic B (PPNB).",
+   "culture": "Lime-plaster human statues (full-length figures about 90 cm tall and busts), clay animal and human figurines, plaster-floored houses, and skull burials.",
+   "discoveries": "32 lime-plaster statues from two burial pits found in 1983 and 1985, 126 animal figurines and 36 small human figurines.",
+   "source_labels": [
+    "The Jordan Museum — Oldest Large-Scale Statue in the World (ʿAin Ghazal)",
+    "Penn Museum, Expedition Magazine — Animal Symbols at 'Ain Ghazal"
+   ]
+  },
+  "catalhoyuk": {
+   "name": "Çatalhöyük",
+   "type": "Neolithic proto-urban settlement",
+   "period": "c. 7400–6200 BCE (Neolithic occupation; UNESCO)",
+   "location": "Southern Anatolian Plateau, Konya, Türkiye",
+   "summary": "A 37-hectare site of two mounds on the Southern Anatolian Plateau. The taller eastern mound contains eighteen levels of Neolithic occupation between 7400 and 6200 BCE, with wall paintings, reliefs and sculptures showing the shift from settled villages to urban agglomeration. UNESCO World Heritage (2012, No. 1405).",
+   "society": "A unique streetless settlement of houses clustered back to back, maintained at the same location for over 2,000 years. It documents the transition from settled villages to urban agglomeration.",
+   "culture": "Wall paintings, reliefs, sculptures and other symbolic and artistic features, with burial practices thought to relate to ancestors. The western mound shows Chalcolithic occupation from 6200 to 5200 BCE.",
+   "discoveries": "Eighteen Neolithic occupation levels, wall paintings, reliefs and sculptures, and clustered houses entered through the roof.",
+   "source_labels": [
+    "UNESCO World Heritage Centre — Neolithic Site of Çatalhöyük (No. 1405)",
+    "Çatalhöyük Research Project"
+   ]
+  },
+  "jarmo": {
+   "name": "Jarmo",
+   "type": "Neolithic village-farming site",
+   "period": "c. 7000–5000 BCE",
+   "location": "Foothills of the Zagros Mountains, east of Kirkuk, northeastern Iraq",
+   "summary": "One of the world's first village-farming communities. Excavated by the University of Chicago Oriental Institute (now ISAC) in 1948–1955, its roughly dozen layers of building and rebuilding show domesticated wheat and barley, the dog and goat, flint tools and mud-walled houses.",
+   "society": "A permanent farming village whose mud-walled buildings were repeatedly repaired and rebuilt across about twelve levels, showing the shift from food collection to food production.",
+   "culture": "Early farming tools such as flint sickle blades and milling stones, and handmade pottery appearing only in the uppermost layers.",
+   "discoveries": "Twelve architectural levels, evidence for domesticated wheat, barley, dog and goat, and early pottery.",
+   "source_labels": [
+    "Braidwood & Howe 1960, Prehistoric Investigations in Iraqi Kurdistan (SAOC 31, University of Chicago Press)",
+    "University of Chicago Library — Jarmo Expedition photographs (apf3-01641)"
+   ]
+  },
+  "gosanri": {
+   "name": "Gosan-ri Site, Jeju",
+   "type": "Terminal Palaeolithic–early Neolithic coastal site",
+   "period": "c. 12,000–8,000 years ago (upper 12,000–10,000 BP; lower 8,000–6,000 BP)",
+   "location": "Gosan-ri, Hangyeong-myeon, Jeju City, Republic of Korea (coastal terrace before Suwolbong)",
+   "summary": "State-designated Historic Site No. 412, showing the earliest Neolithic culture on the Korean Peninsula. Its coastal terrace yielded about 99,000 stone tools and 1,000 pottery fragments, including the distinctive plant-fibre-tempered 'Gosan-ri pottery' and microblades. It is a key reference site for the terminal Palaeolithic–early Neolithic transition in Northeast Asia, linked to Siberia, Manchuria and Japan.",
+   "society": "It shows coastal inhabitants who mainly hunted and gathered while also fishing. Pits thought to be hearths, a stone-tool workshop and possible postholes have been identified.",
+   "culture": "Plant-fibre-tempered Gosan-ri pottery and raised-band pottery; microblades, scrapers, cutters and arrowheads; a microlithic blade tradition.",
+   "discoveries": "About 99,000 stone tools, 1,000 pottery fragments, microblades and cores, and features interpreted as hearths and a tool-making area.",
+   "source_labels": [
+    "Korea Heritage Service, Heritage Portal — Historic Site: Gosan-ri Site, Jeju",
+    "Encyclopedia of Korean Culture (Academy of Korean Studies) — Gosan-ri Site, Jeju",
+    "Korea Heritage Digital Service — Gosan-ri Site, Jeju"
+   ]
+  },
+  "amsadong": {
+   "name": "Amsa-dong Prehistoric Settlement, Seoul",
+   "type": "Neolithic village site",
+   "period": "c. 4000–2000 BCE (radiocarbon 6200–3400 BP; centred around 5000 BP)",
+   "location": "Amsa-dong, Gangdong-gu, Seoul, Republic of Korea (sand dunes by the Han River)",
+   "summary": "A representative Neolithic site by the Han River and the largest known Neolithic village site in Korea (Historic Site No. 267). Three cultural layers and about 20 pit-dwellings have been found, along with comb-pattern pottery, stone axes, net sinkers and charred acorns, revealing the life of Neolithic people in the Han River basin.",
+   "society": "Its proximity to a Bronze Age plain-pottery site on the nearby hill shows contact between the two cultures, and farming tools such as ploughs and stone sickles hint at the beginnings of small-scale field cultivation.",
+   "culture": "Pointed-base comb-pattern pottery; pit-dwellings (5–6 m long, 70–100 cm deep) with stone-lined hearths, south-facing entrances and four postholes.",
+   "discoveries": "About 20 pit-dwellings, comb-pattern pottery, stone axes, net sinkers and harpoons, charred acorns, and grinding stones.",
+   "source_labels": [
+    "Korea Heritage Service, Heritage Portal — Historic Site: Amsa-dong Prehistoric Settlement, Seoul",
+    "Encyclopedia of Korean Culture (Academy of Korean Studies) — Amsa-dong Site, Seoul",
+    "Gangdong Culture Portal (Gangdong-gu, Seoul) — Amsa-dong Prehistoric Settlement"
+   ]
+  },
+  "jiahu": {
+   "name": "Jiahu",
+   "type": "Early Neolithic settlement and cemetery",
+   "period": "c. 7000–5700 BCE (calibrated dates)",
+   "location": "Wuyang County, Henan Province, China (Sha and Ni river basins)",
+   "summary": "An early Neolithic site of the Peiligang-related tradition in Henan, China, occupied from 7000 to 5700 BCE in three sub-periods. Excavations found 45 house foundations, 370 cellars, nine pottery kilns, more than 300 graves and thousands of artefacts. Its crane-bone flutes with five to eight holes are among the world's earliest complete, playable multinote instruments.",
+   "society": "A substantial, organised sedentary village persisted for more than a millennium; differences in grave goods point to early social stratification, and residential, workshop and cemetery areas were distinguished.",
+   "culture": "Crane-bone flutes (5–8 holes) showing sophisticated early music; a mixed economy of rice cultivation, animal domestication, hunting, fishing and gathering; pottery, stone and bone tools.",
+   "discoveries": "Six complete bone flutes and fragments of about 30 more, 45 house foundations, 370 cellars, nine kilns and more than 300 graves.",
+   "source_labels": [
+    "Zhang et al. 1999, Nature 401 — Oldest playable musical instruments found at Jiahu early Neolithic site in China"
+   ]
+  },
+  "hemudu": {
+   "name": "Hemudu",
+   "type": "Neolithic site (Hemudu culture)",
+   "period": "c. 7,000–5,000 years ago (c. 5000–3000 BCE)",
+   "location": "Yuyao, Zhejiang Province, China (Yao River basin, Ningbo)",
+   "summary": "A Neolithic site on the south bank of the lower Yangtze in Zhejiang, China. Because its deposits lay below the water table, large amounts of carbonized rice, rice straw and wooden building parts were preserved. It is known for stilted timber houses and bone spades, and is key evidence that China is a homeland of rice cultivation.",
+   "society": "A settled society living by wetlands and rivers, combining rice farming, fishing and gathering. The National Museum of China describes its life as one of 'rice as staple and fish as soup'.",
+   "culture": "Stilted timber architecture; black and carbon-tempered pottery including pig-pattern bowls; bone spades, bone sickles and wooden spades; a butterfly-shaped vessel decorated with birds and the sun.",
+   "discoveries": "Rice remains up to 20–50 cm (over 1 m at the thickest) including grains, husks and straw; mortise-and-tenon timber components; a lineage traced back to the 8,000-year-old Jingtoushan site.",
+   "source_labels": [
+    "National Museum of China — Hemudu Culture special exhibition",
+    "Ningbo Museum — 50th anniversary exhibition of the discovery of Hemudu Culture"
+   ]
+  },
+  "banpo": {
+   "name": "Banpo (Yangshao)",
+   "type": "Neolithic village (Banpo phase of Yangshao)",
+   "period": "c. 4800–4300 BCE (Banpo phase; Yangshao culture c. 5000–3000 BCE)",
+   "location": "East of Xi'an, Shaanxi Province, China (by the Ba River)",
+   "summary": "The type site of the Banpo phase of the Yangshao culture in the Yellow River valley, and the first Neolithic site to be extensively excavated in China (discovered 1953, excavated 1954–1957). Its roughly 50,000 m² area held a moated village, communal cemetery and pottery kilns; China's first on-site Neolithic museum opened here in 1958.",
+   "society": "Some 45 houses stood inside the moat, with a communal cemetery and kilns outside the settlement. The Getty Art & Architecture Thesaurus dates this early Yangshao phase to c. 4800–4300 BCE.",
+   "culture": "Hand-shaped pottery with black or grey slip and geometric patterns, about 20 kinds of incised marks on vessel rims, and houses oriented south with wooden roof frames.",
+   "discoveries": "45 houses, six kilns, about 200 storage pits, 250 adult and child burials, and nearly 10,000 tools and artefacts.",
+   "source_labels": [
+    "Getty Research Institute — Art & Architecture Thesaurus: Banpo",
+    "China Culture (Ministry of Culture) — Banpo Site"
+   ]
+  },
+  "liangzhu": {
+   "name": "Liangzhu",
+   "type": "Late Neolithic early-state urban site",
+   "period": "c. 3300–2300 BCE",
+   "location": "Yuhang, Hangzhou, Zhejiang Province, China (lower Yangtze)",
+   "summary": "A late Neolithic urban site in Zhejiang, China, revealing an early regional state with a unified belief system based on rice cultivation. It shows earthen monuments, urban planning, a water-conservation system and social hierarchy expressed through differentiated burials. UNESCO World Heritage (2019, No. 1592).",
+   "society": "Differentiated burials reveal social hierarchy, while the huge earthen walls and water storage and drainage works show large-scale labour mobilisation and urban planning.",
+   "culture": "A water-conservation system of earthen walls, high dams and low dams; prestige goods such as jade and pottery; ritual sites reflecting a unified belief system.",
+   "discoveries": "Four areas: the Yaoshan site, the high dams at the valley mouth, the low dams on the plain, and the city site.",
+   "source_labels": [
+    "UNESCO World Heritage Centre — Archaeological Ruins of Liangzhu City (No. 1592)"
+   ]
+  },
+  "sannai_maruyama": {
+   "name": "Sannai-Maruyama",
+   "type": "Large Jomon period settlement",
+   "period": "c. 3900–2200 BCE (c. 5900–4200 years ago; Early–Middle Jomon)",
+   "location": "Aomori City, Aomori Prefecture, Japan (terrace along the Okidate River)",
+   "summary": "A large settlement representing the Jomon Prehistoric Sites in Northern Japan (UNESCO No. 1632, 2021). It shows a sedentary, pre-agricultural Jomon society based on hunting, fishing and gathering that lasted nearly 1,700 years, with a planned layout of pit dwellings, pillar-supported buildings, rows of graves, earthen mounds and roads.",
+   "society": "A large planned hub settlement. Jade and obsidian brought from distant regions show wide exchange networks and the developed ritual and spiritual world of Jomon society.",
+   "culture": "More than 2,000 clay figurines (dogu) — the most in Japan — lacquerware, clay tablets, Jomon pottery and stone tools, rows of graves and jar burials, and artificial earthen mounds.",
+   "discoveries": "Pit dwellings, pillar-supported buildings, earthen mounds and burial jars, over 2,000 dogu, and jade and obsidian from distant sources.",
+   "source_labels": [
+    "UNESCO World Heritage Centre — Jomon Prehistoric Sites in Northern Japan (No. 1632)",
+    "Aomori Prefecture — Special Historic Site Sannai Maruyama Site",
+    "Jomon Prehistoric Sites in Northern Japan — Sannai Maruyama Site"
+   ]
+  },
+  "lascaux": {
+   "name": "Lascaux Cave",
+   "type": "Upper Palaeolithic decorated cave",
+   "period": "c. 20,000–17,000 years ago (French Ministry of Culture: 20,000–18,000 BP; recent study 21,500–21,000 BP)",
+   "location": "Montignac-Lascaux, Dordogne, southwestern France (Vézère Valley)",
+   "summary": "A masterpiece of Palaeolithic cave art discovered in 1940. Its hunting scenes and some 100 animal figures are celebrated for their precise observation, rich colours and lifelike rendering. It is the centrepiece of the Prehistoric Sites and Decorated Caves of the Vézère Valley (UNESCO No. 85).",
+   "society": "It shows that Upper Palaeolithic hunter-gatherers used the cave for ritual and symbolic activity. The dating of the paintings and the society behind them remain debated.",
+   "culture": "A synthesis of prehistoric art — animals, human figures and signs — using polychrome pigments, engraving and painting techniques.",
+   "discoveries": "About 100 animal and hunting figures, discovered by four teenagers in 1940, inscribed by UNESCO in 1979.",
+   "source_labels": [
+    "UNESCO World Heritage Centre — Prehistoric Sites and Decorated Caves of the Vézère Valley (No. 85)",
+    "Ministère de la Culture (France) — La grotte de Lascaux nous émerveille depuis 80 ans"
+   ]
+  },
+  "chauvet": {
+   "name": "Chauvet-Pont d'Arc Cave",
+   "type": "Upper Palaeolithic decorated cave",
+   "period": "c. 32,000–30,000 BP (Aurignacian; sealed by a rockfall c. 20,000 BP)",
+   "location": "Vallon-Pont-d'Arc, Ardèche, southern France",
+   "summary": "Discovered in 1994, the cave preserves the earliest-known and best-preserved figurative drawings in the world, dated as early as the Aurignacian (30,000–32,000 BP). A rockfall sealed the entrance about 20,000 years BP until 1994, keeping it pristine. More than 1,000 images, 4,000 faunal remains and human footprints have been recorded. UNESCO World Heritage (2014, No. 1426).",
+   "society": "It reveals the symbolic world of Upper Palaeolithic people who depicted mammoth, cave bear, cave lion, rhinoceros, bison and aurochs in a cold Ice Age environment.",
+   "culture": "Skilful shading, combined paint and engraving, anatomical precision, three-dimensionality and movement; sealing kept it almost perfectly preserved.",
+   "discoveries": "More than 1,000 images, 4,000 prehistoric faunal remains, human footprints, and its discovery in 1994.",
+   "source_labels": [
+    "UNESCO World Heritage Centre — Decorated Cave of Pont d'Arc, known as Grotte Chauvet-Pont d'Arc (No. 1426)"
+   ]
+  },
+  "altamira": {
+   "name": "Altamira Cave",
+   "type": "Upper Palaeolithic decorated cave",
+   "period": "c. 35,000–11,000 BCE (span of European Palaeolithic cave art; UNESCO)",
+   "location": "Santillana del Mar, Cantabria, Spain",
+   "summary": "The centrepiece of the Cave of Altamira and Palaeolithic Cave Art of Northern Spain (UNESCO No. 310). It represents the apogee of European Palaeolithic cave art, which developed from 35,000 to 11,000 BCE, and its deep galleries preserved it as 'humanity's earliest accomplished art'.",
+   "society": "It shows the symbolic and ritual activity and long tradition of Upper Palaeolithic hunter-gatherer groups.",
+   "culture": "Palaeolithic cave painting represented by its polychrome bison; inscribed in 1985 and extended in 2008 to 17 decorated caves of northern Spain.",
+   "discoveries": "The polychrome paintings of Altamira, recognised in 1879, inscribed by UNESCO in 1985.",
+   "source_labels": [
+    "UNESCO World Heritage Centre — Cave of Altamira and Paleolithic Cave Art of Northern Spain (No. 310)",
+    "Museo Nacional y Centro de Investigación de Altamira"
+   ]
+  },
+  "skara_brae": {
+   "name": "Skara Brae",
+   "type": "Neolithic stone-built village",
+   "period": "c. 3180–2500 BCE (Bayesian-modelled 3360–3160 to 2545–2440 cal BC)",
+   "location": "West coast of Mainland, Orkney, Scotland, United Kingdom",
+   "summary": "Europe's most complete Neolithic village. Ten stone houses and four passages survive under the sand dunes, with stone beds, shelves and hearths preserved, revealing life on Orkney some 5,000 years ago. It is one of the monuments of the Heart of Neolithic Orkney (UNESCO No. 514, 1999).",
+   "society": "A village community of linked stone houses, reoccupied and remodelled several times after its first occupation (c. 3360–3160 cal BC) until it was abandoned around 2545–2440 cal BC.",
+   "culture": "Sunken stone houses with built-in stone furniture and storage, thick stone walls, and Late Neolithic Grooved Ware pottery.",
+   "discoveries": "Ten visible buildings and four passages among at least 28 structures, stone beds, shelves and hearths, and 149 radiocarbon assays.",
+   "source_labels": [
+    "UNESCO World Heritage Centre — Heart of Neolithic Orkney (No. 514)",
+    "Historic Environment Scotland — Skara Brae: History and stories"
+   ]
+  },
+  "stonehenge": {
+   "name": "Stonehenge",
+   "type": "Neolithic–Bronze Age megalithic monument",
+   "period": "Begun c. 3000 BCE and built in stages over about 1,500 years (stone circle c. 2500 BCE)",
+   "location": "Salisbury Plain, Wiltshire, England, United Kingdom",
+   "summary": "One of the world's most famous megalithic monuments. Work began about 5,000 years ago and continued in stages; the stone circle dates from about 2500 BCE in the Late Neolithic. Its bluestones came from the Preseli Hills in Wales, over 250 km away, and the monument is aligned with the summer-solstice sunrise and winter-solstice sunset. UNESCO World Heritage (1986, No. 373).",
+   "society": "It shows large-scale labour mobilisation and community organisation to move and raise the stones, and a connected complex of prehistoric sites across the Wiltshire landscape.",
+   "culture": "A stone circle of sarsens and bluestones, joints copied from woodworking, and a prehistoric temple aligned with the sun's movements.",
+   "discoveries": "The stone circle of c. 2500 BCE, bluestones transported over 250 km, and UNESCO inscription in 1986.",
+   "source_labels": [
+    "UNESCO World Heritage Centre — Stonehenge, Avebury and Associated Sites (No. 373)",
+    "English Heritage — History and Stories: Stonehenge"
+   ]
+  },
+  "lepenski_vir": {
+   "name": "Lepenski Vir",
+   "type": "Mesolithic–Neolithic riverbank settlement",
+   "period": "c. 9500–5500 BCE (Early–Middle Mesolithic to Early Neolithic)",
+   "location": "Danube Gorges (Iron Gates), near Donji Milanovac, Serbia",
+   "summary": "A Mesolithic–Neolithic transition site on a Danube terrace in the Iron Gates. Excavations in 1965–1970 uncovered 2,400 m² of settlement famous for trapezoidal limestone-floored houses and boulder sculptures. A recent AMS model dates the Early–Middle Mesolithic (Proto-Lepenski Vir) start to 9900–9280 cal BC (95% probability) and the trapezoidal buildings to 6170–6070 to 6010–5940 cal BC.",
+   "society": "It shows fisher-hunter-gatherers moving towards settled life and coming into contact with Europe's first farmers. Recent archaeogenetic research links house building and farming mainly to incoming Early European Farmers.",
+   "culture": "Trapezoidal limestone-floored houses, geometric and human-face reliefs on sandstone boulders, and extended supine burials.",
+   "discoveries": "Trapezoidal limestone-floored houses, boulder sculptures, multiple burials, and more than 100 radiocarbon dates.",
+   "source_labels": [
+    "Borić et al. 2018, Scientific Reports 8:14221 — High-Resolution AMS Dating at Lepenski Vir",
+    "Archeological Sites of Serbia (Ministry of Culture and Media) — Lepenski Vir"
+   ]
+  },
+  "mehrgarh": {
+   "name": "Mehrgarh",
+   "type": "Early farming site of South Asia",
+   "period": "c. 7000–2600 BCE (Neolithic I–II start debated: 8th–6th millennium vs 5250–4650 BCE)",
+   "location": "Kachi-Bolan region, Balochistan, Pakistan",
+   "summary": "A roughly 300-hectare site occupied from the 8th to the 3rd millennium BCE. The French archaeological mission found mud-brick, multi-room buildings with domesticated goat, sheep and cattle and barley and wheat — the earliest evidence of farming in South Asia. A recent tooth-enamel radiocarbon study proposes a later start for Period I (5250–4650 BCE), so the chronology remains debated.",
+   "society": "Aceramic Neolithic Period I has 7 m of deposits and 77 multi-roomed mud-brick buildings; from about 6000 BCE (Period II) pottery and large compartmented granaries appear.",
+   "culture": "Aceramic Neolithic I farming culture, Period II pottery, mud-brick architecture, and later occupation linked to the Indus civilisation.",
+   "discoveries": "Seven metres of aceramic Neolithic deposits, 77 multi-roomed mud-brick buildings, large granaries, and tooth-enamel dates from 23 burials.",
+   "source_labels": [
+    "Mission archéologique de l'Indus (MAI), HAL — Excavations at Mehrgarh (1974–1985, 1997–2000)",
+    "Mutin et al. 2025, Scientific Reports 15:11345 — New radiocarbon dates of human tooth enamel at Mehrgarh"
+   ]
+  },
+  "tassili_najjer": {
+   "name": "Tassili n'Ajjer",
+   "type": "Prehistoric rock-art site",
+   "period": "c. 6000 BCE to the first centuries CE (over 15,000 drawings and engravings)",
+   "location": "Tassili plateau, southeastern Sahara, Algeria",
+   "summary": "One of the world's most important groupings of prehistoric rock art, set in a lunar sandstone landscape at the edge of the Sahara. More than 15,000 drawings and engravings record climate change, animal migrations and the evolution of human life from 6000 BCE to the first centuries CE. UNESCO World Heritage (1982, No. 179).",
+   "society": "Made by hunters, herders and farmers when the Sahara was far wetter than today, the images show how ways of life changed with climate and economy.",
+   "culture": "Engravings and paintings of animals, humans and pastoral scenes, and eroded sandstone 'forests of rock'.",
+   "discoveries": "More than 15,000 prehistoric drawings and engravings, and eroded sandstone formations.",
+   "source_labels": [
+    "UNESCO World Heritage Centre — Tassili n'Ajjer (No. 179)"
+   ]
+  },
+  "caral_supe": {
+   "name": "Caral-Supe",
+   "type": "Late Archaic urban site",
+   "period": "c. 3000–1800 BCE (c. 5,000 years ago)",
+   "location": "Supe River valley, north of Lima, Peru (desert terrace)",
+   "summary": "A 626-hectare site on a dry desert terrace overlooking the green Supe valley, dating to the Late Archaic of the Central Andes and the oldest centre of civilisation in the Americas. It features six large pyramidal structures, sunken circular courts and elite residences, and a quipu (knot-record) was found there. UNESCO World Heritage (2009, No. 1269).",
+   "society": "Urban planning and monumental architecture reveal a powerful religious ideology and social differentiation. It was the centre of a group of 18 urban settlements in the same area.",
+   "culture": "Pyramidal platform mounds, sunken circular courts, elite residences, a quipu, and clear ceremonial functions.",
+   "discoveries": "The 626-hectare city, six large pyramidal structures, and a quipu.",
+   "source_labels": [
+    "UNESCO World Heritage Centre — Sacred City of Caral-Supe (No. 1269)"
+   ]
+  },
+  "monte_verde": {
+   "name": "Monte Verde",
+   "type": "Late Pleistocene human occupation site in the Americas",
+   "period": "c. 18,500–14,500 cal BP (conservative estimate c. 19,000–14,000 cal BP)",
+   "location": "Chinchihuapi Creek near Puerto Montt, Los Lagos, southern Chile",
+   "summary": "A Late Pleistocene site in southern Chile, long debated, where interdisciplinary work has confirmed human activity between at least about 18,500 and 14,500 cal BP. Burned features, scattered stone tools, animal bones and plant remains preserved in wetland sediments make it a key site for the first peopling of the Americas.",
+   "society": "Around 14,500 cal BP (MV-II) hunter-gatherers adapted to a cool temperate rainforest; earlier horizons (MV-I, CH-I) show sporadic ephemeral activity.",
+   "culture": "Burned features with charcoal and faunal remains, knapped flakes, plant foods such as seaweed and wild potatoes, and exotic stones brought from afar.",
+   "discoveries": "More than 27 radiocarbon and OSL dates, twelve burned features, 39 stone artefacts, and gomphothere bones.",
+   "source_labels": [
+    "Dillehay et al. 2015, PLOS ONE 10(11): e0141923 — New Archaeological Evidence for an Early Human Presence at Monte Verde, Chile",
+    "Pino & Dillehay 2023, Antiquity — Monte Verde II: an assessment of new radiocarbon dates"
+   ]
+  }
+ }
+}

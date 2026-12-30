@@ -7,7 +7,7 @@
   <meta name="description" content="고해상도 세계 지형도와 빙하기 해안선 지도 위에서 시대별 국가·지역 경계와 주요 도시, 주요 역사 사건을 찾아보는 인터랙티브 지도. 약 2만 년 전부터 2020년까지, 100년 간격 시간축 위에서 1·10·50·100·1000년 단위로 이동.">
   <title>🌍 시대별 세계 지도 탐색</title>
   <link rel="stylesheet" href="assets/leaflet/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=20261230e">
+  <link rel="stylesheet" href="style.css?v=20261230f">
 </head>
 <body>
   <header id="topbar">
@@ -39,10 +39,10 @@
         <span class="switch"></span>
         <span class="toggle-label" data-i18n="toggleMarkers">빙하기 지역 보기</span>
       </label>
-      <label class="toggle" title="선택한 시대의 세계 주요 도시 5곳을 보여 줍니다" data-i18n-title="toggleCitiesTitle">
+      <label class="toggle" title="선택한 시대의 세계 주요 도시 5곳과 그 시대에 활동한 선사·신석기 유적을 보여 줍니다" data-i18n-title="toggleCitiesTitle">
         <input type="checkbox" id="toggle-cities" checked>
         <span class="switch"></span>
-        <span class="toggle-label" data-i18n="toggleCities">주요 도시</span>
+        <span class="toggle-label" data-i18n="toggleCities">주요 도시 · 유적</span>
       </label>
       <label class="toggle" title="선택한 시대의 역사 경계(폴리곤)를 보여 줍니다" data-i18n-title="toggleBordersTitle">
         <input type="checkbox" id="toggle-borders" checked>
@@ -100,6 +100,7 @@
 
     <aside id="sidebar" aria-label="시대 상세 정보와 주요 사건" data-i18n-aria="sidebarAria" data-open="">
       <section id="panel" data-kind="era" aria-label="선택한 지역 상세 정보" data-i18n-aria="panelAria">
+        <button id="panel-hide" class="panel-hide" type="button" aria-label="시기 설명 패널 숨기기" data-i18n-aria="hidePanelAria" title="시기 설명 패널 숨기기" data-i18n-title="hidePanelTitle"><span data-i18n="hideLabel">숨기기</span><span class="ph-caret" aria-hidden="true">▾</span></button>
         <button id="panel-close" class="panel-close" type="button" aria-label="시기 설명 닫기" data-i18n-aria="panelCloseAria">×</button>
         <div id="panel-body"></div>
       </section>
@@ -108,11 +109,18 @@
         <header class="events-head">
           <h2 class="events-title" data-i18n="eventsTitle">📌 주요 사건</h2>
           <span id="events-era" class="events-era"></span>
+          <button id="events-hide" class="panel-hide events-hide" type="button" aria-label="주요 사건 패널 숨기기" data-i18n-aria="hideEventsAria" title="주요 사건 패널 숨기기" data-i18n-title="hideEventsTitle"><span data-i18n="hideLabel">숨기기</span><span class="ph-caret" aria-hidden="true">▾</span></button>
         </header>
         <ol id="events-list" class="events-list"></ol>
         <p class="events-note" data-i18n="eventsNote">사건 카드를 누르면 관련 지역으로 지도가 이동합니다. 출처는 카드의 링크를 참고하세요.</p>
       </section>
     </aside>
+
+    <!-- 데스크톱 전용: 숨긴 패널을 다시 여는 얇은 플로팅 버튼 (모바일에서는 숨김) -->
+    <div id="desktop-restore" class="desktop-restore">
+      <button type="button" id="restore-panel" class="restore-btn" aria-label="시기 설명 패널 다시 열기" data-i18n-aria="restorePanelAria" title="시기 설명 패널 다시 열기" data-i18n-title="restorePanelTitle" hidden><span data-i18n="mDescLabel">시기 설명</span><span class="rb-arrow" aria-hidden="true">▸</span></button>
+      <button type="button" id="restore-events" class="restore-btn" aria-label="주요 사건 패널 다시 열기" data-i18n-aria="restoreEventsAria" title="주요 사건 패널 다시 열기" data-i18n-title="restoreEventsTitle" hidden><span data-i18n="mEventsLabel">주요 사건</span><span class="rb-arrow" aria-hidden="true">▸</span></button>
+    </div>
   </main>
 
   <footer id="timeline">
@@ -208,6 +216,16 @@
           <li>인구는 모두 <strong>추정치</strong>이며 집계 기준이 시대와 자료마다 다릅니다. '소속 정체/지역'은 해당 시대 슬라이스 경계 안에서 계산한 값입니다.</li>
           <li><strong>도시 이름 이력</strong>: 도시 마커를 클릭하거나 검색하면 현재 시대의 이름과 <strong>🏛 시대별 도시명 이력</strong>(낙양·장안·에도 같은 옛 이름 포함), 검색 별칭, 기관 출처를 카드와 소형 팝업으로 보여 줍니다. 데이터는 <code>data/city_profiles.json</code>에 있으며, Encyclopædia Britannica, UNESCO World Heritage Centre, Pleiades, Encyclopaedia Iranica, 한국민족문화대백과사전, The Metropolitan Museum of Art, 독일고고학연구소(DAI), Hitit University, CNRS, LMU München, British Museum, Getty Research Institute 등 공신력 있는 기관·백과 자료를 바탕으로 정리했습니다. 위키 계열 백과·데이터베이스는 사용하지 않았습니다. 시대별 상위 5개 도시 자료에 없는 한국 역사 도시(서울·평양·개성·경주)와 주요 참고 도시도 검색·상세 카드로 볼 수 있습니다.</li>
         </ul>
+        <h3>선사·초기 신석기 유적지 (주요 도시 · 유적)</h3>
+        <ul>
+          <li>기원전 1만 년 전후~초기 신석기 시대의 세계 대표 유적지 <strong>24곳</strong>(괴베클리 테페, 예리코·텔 에스술탄, 차탈회위크, 제주 고산리 유적, 서울 암사동 유적, 자후, 허무두, 반포·양사오, 량주, 산나이 마루야마, 라스코·쇼베·알타미라 동굴, 스카라 브래, 스톤헨지, 레펜스키 비르, 메흐르가르, 타실리 나제르, 카랄-수페, 몬테 베르데 등)를 <strong>청록 다이아몬드</strong> 마커로 표시합니다.</li>
+          <li>현재 연도가 각 유적의 표시 구간(100년 단위 시간축에 맞춘 활동 연대) 안에 있을 때만 나타나며, 2D 지도(동서 복제 포함)와 3D 지구본 모두에서 클릭해 상세 카드(유형·활동 시기·위치·요약·정치·사회·문화·대표 발견·출처)를 볼 수 있습니다. 검색창에서 이름(예: 괴베클리 테페, 예리코, 라스코, 암사동)을 찾으면 첫 표시 연도로 이동합니다.</li>
+          <li>데이터는 <code>data/archaeo_sites.json</code>(영문: <code>data/archaeo_sites_en.json</code>)이며, UNESCO 세계유산, 각국 정부·국립 박물관·대학·학술지 자료만 사용했고 누구나 편집할 수 있는 백과 계열 출처는 사용하지 않았습니다. 상단 <strong>주요 도시 · 유적</strong> 토글로 도시와 함께 켜고 끌 수 있습니다.</li>
+        </ul>
+        <h3>PC 우측 패널 숨기기</h3>
+        <ul>
+          <li>넓은 화면(760px 초과)에서는 우측 <strong>현재 연대(시기 설명)</strong>와 <strong>주요 사건</strong> 패널의 <strong>숨기기 ▾</strong> 버튼으로 각각 접을 수 있습니다. 숨긴 패널은 지도 우측 상단의 얇은 <strong>시기 설명 ▸</strong> / <strong>주요 사건 ▸</strong> 버튼으로 다시 열며, 접힘 상태는 브라우저에 저장되어 새로고침해도 유지됩니다. 둘 다 숨기면 지도·3D 지구본이 화면 전체로 넓어지고, 경계·도시·유적·빙하기 마커를 클릭하면 시기 설명 패널이 자동으로 다시 펼쳐집니다.</li>
+        </ul>
         <h3>배경 지도와 빙하기 자료</h3>
         <ul>
           <li>사용자 제작 <strong>고해상도 세계 지형도</strong> (WGS84 등거리원통투영, 16,200×8,100 원본, 현재 해안선·국경선·고도·하천 표현)를 512×512 WebP 타일 682장(32×16 격자까지, 최고 해상도 16,384×8,192)으로 잘라 기본 배경으로 사용합니다. 상단 <strong>배경 지도</strong> 버튼으로 전환합니다.</li>
@@ -283,6 +301,16 @@
           <li>All population figures are <strong>estimates</strong>, and counting bases differ by era and source. “Polity / region” is calculated within the border slice of that era.</li>
           <li><strong>City name history</strong>: clicking a city marker or searching shows its name in the current era together with the <strong>🏛 City Name History</strong> (including former names such as Luoyang, Chang’an and Edo), search aliases and institutional sources in the card and small popup. The data is in <code>data/city_profiles.json</code> (English: <code>data/city_profiles_en.json</code>), compiled from Encyclopædia Britannica, UNESCO World Heritage Centre, Pleiades, Encyclopaedia Iranica, Encyclopedia of Korean Culture, The Metropolitan Museum of Art, DAI, Hitit University, CNRS, LMU München, British Museum, Getty Research Institute and other authoritative institutions and encyclopedias. Encyclopedias and databases open to anonymous editing are not used. Korean historical cities not in the top-five city lists (Seoul, Pyongyang, Kaesong, Gyeongju) and major reference cities can also be searched and viewed in detail cards.</li>
         </ul>
+        <h3>Prehistoric &amp; Early Neolithic Sites (Cities &amp; Sites)</h3>
+        <ul>
+          <li><strong>24</strong> representative sites from around 10,000 BCE to the early Neolithic (Göbekli Tepe, Jericho/Tell es-Sultan, Çatalhöyük, Gosan-ri in Jeju, Amsa-dong in Seoul, Jiahu, Hemudu, Banpo/Yangshao, Liangzhu, Sannai-Maruyama, Lascaux, Chauvet and Altamira caves, Skara Brae, Stonehenge, Lepenski Vir, Mehrgarh, Tassili n'Ajjer, Caral-Supe, Monte Verde and others) are shown as <strong>teal diamond</strong> markers.</li>
+          <li>A site appears only while the current year falls within its display span (activity dates aligned to the 100-year timeline), and can be clicked on the 2D map (including east–west copies) and the 3D globe for a detail card (type, period, location, summary, politics &amp; society, culture, key discoveries, sources). Searching a name (e.g. Göbekli Tepe, Jericho, Lascaux, Amsa-dong) jumps to the first year it appears.</li>
+          <li>The data is in <code>data/archaeo_sites.json</code> (English: <code>data/archaeo_sites_en.json</code>), compiled only from UNESCO World Heritage, government, national museum, university and journal sources, with no openly user-edited encyclopedias. Use the <strong>Cities &amp; Sites</strong> toggle to show or hide them together with cities.</li>
+        </ul>
+        <h3>Hiding the desktop side panels</h3>
+        <ul>
+          <li>On wide screens (over 760px), the <strong>Hide ▾</strong> button in the <strong>Period Guide (Current Era)</strong> and <strong>Key Events</strong> panels collapses each panel independently. Hidden panels reopen from the thin <strong>Period Guide ▸</strong> / <strong>Key Events ▸</strong> buttons at the top right of the map, and the collapsed state is saved in the browser across reloads. With both hidden, the 2D map and 3D globe use the full screen; clicking a border, city, site or Ice Age marker automatically reopens the Period Guide panel.</li>
+        </ul>
         <h3>Base maps and Ice Age data</h3>
         <ul>
           <li>The user-made <strong>high-resolution world relief map</strong> (WGS84 equirectangular, 16,200×8,100 original; modern coastlines, borders, elevation and rivers) is cut into 682 WebP tiles of 512×512 (up to a 32×16 grid, max resolution 16,384×8,192) and used as the default background. Switch with the <strong>Base map</strong> buttons at the top.</li>
@@ -304,6 +332,6 @@
   <div id="toast" hidden></div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261230e"></script>
+  <script src="app.js?v=20261230f"></script>
 </body>
 </html>

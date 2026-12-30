@@ -1,0 +1,804 @@
+{
+ "meta": {
+  "generated": "2026-12-30",
+  "title": "선사·초기 신석기 주요 유적지",
+  "note": "지도에는 현재 연도가 from~to(양 끝 포함) 범위 안일 때 표시합니다. from/to는 100년 단위 시간축에 맞춘 표시 구간이며, period에는 출처가 밝힌 실제 활동 연대를 적었습니다. 출처는 UNESCO 세계유산, 각국 정부·국립 박물관·대학·학술지 자료만 사용했고 누구나 편집할 수 있는 백과 계열 출처는 사용하지 않았습니다.",
+  "count": 24
+ },
+ "sites": [
+  {
+   "id": "gobekli_tepe",
+   "name": "괴베클리 테페",
+   "en": "Göbekli Tepe",
+   "aliases": [
+    "괴베클리테페",
+    "Gobekli Tepe",
+    "Göbeklitepe",
+    "Gobeklitepe"
+   ],
+   "type": "선도기 신석기 거석 유적",
+   "lat": 37.2239,
+   "lon": 38.9221,
+   "from": -9700,
+   "to": -8200,
+   "period": "약 기원전 9,600~8,200년 (약 1만 1,500~1만 200년 전, UNESCO)",
+   "location": "튀르키예 남동부 샨리우르파 · 게르무시 산맥",
+   "summary": "튀르키예 남동부 상메소포타미아의 언덕에 세워진 세계 최초급 거대 거석 건축군. 농경이 시작되기 전 선도기 신석기(PPN) 시대의 수렵채집민이 원형·타원형·사각형 울타리와 T자형 석주를 세웠고, 야생동물 부조와 의례·장례 흔적이 남아 있다. UNESCO 세계유산(2018, 제1572호).",
+   "society": "수렵채집 집단이 대규모 공동 건축을 가능하게 하는 사회적 조직과 협력을 이미 갖추었음을 보여 준다. UNESCO는 전문 장인 집단과 어느 정도 계층화된 사회의 출현을 시사한다고 평가한다.",
+   "culture": "원형·타원형·사각형의 거대 석조 울타리와 높이 최대 5.5m의 T자형 석회암 석주. 석주에는 허리띠·옷감과 야생동물의 고부조·저부조가 새겨져 있으며, 비기념적 주거 건물의 흔적도 확인된다.",
+   "discoveries": "T자형 석주로 이루어진 여러 거석 울타리, 야생동물 부조 석주, 석제 그릇과 화살대를 곧게 펴는 도구 등 공예품.",
+   "unesco": 1572,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "UNESCO World Heritage Centre — Göbekli Tepe (No. 1572)",
+     "url": "https://whc.unesco.org/en/list/1572/"
+    }
+   ]
+  },
+  {
+   "id": "jericho",
+   "name": "예리코 · 텔 에스술탄",
+   "en": "Jericho / Tell es-Sultan",
+   "aliases": [
+    "예리코",
+    "텔 에스술탄",
+    "여리고",
+    "Jericho",
+    "Tell es-Sultan"
+   ],
+   "type": "신석기 도시 유적(텔)",
+   "lat": 31.8709,
+   "lon": 35.444,
+   "from": -10000,
+   "to": 2020,
+   "period": "약 기원전 10,000년~현재 (약 1만 2천 년 전부터; UNESCO)",
+   "location": "팔레스타인 요르단 계곡, 오늘날 예리코 북서쪽",
+   "summary": "세계에서 가장 오래된 정착 도시 중 하나. '아인 에스술탄' 샘가에 형성된 타원형 텔(생활 퇴적 언덕)로, 신석기 정착촌에서 청동기 도시국가까지 수천 년의 층이 쌓여 있다. UNESCO 세계유산(2023, 제1687호).",
+   "society": "기원전 9~8천년기에는 이미 성벽·해자·탑을 갖춘 규모 있는 영구 정착촌이었고, 인류가 정착 공동체 생활과 새로운 생계 경제로 전환하는 모습을 보여 준다. 청동기 시대에는 도시 계획과 대규모 가나안 도시국가의 흙벽 요새가 등장한다.",
+   "culture": "생토 벽돌 주거, 두개골과 조각상으로 확인되는 의례·종교 관행, 청동기 시대의 도시 계획과 요새.",
+   "discoveries": "신석기 성벽·해자·탑, 회반죽을 두른 두개골과 조각상, 청동기 시대 도시 유적.",
+   "unesco": 1687,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "UNESCO World Heritage Centre — Ancient Jericho/Tell es-Sultan (No. 1687)",
+     "url": "https://whc.unesco.org/en/list/1687/"
+    }
+   ]
+  },
+  {
+   "id": "tell_qaramel",
+   "name": "텔 카라멜",
+   "en": "Tell Qaramel",
+   "aliases": [
+    "텔 쿠레이비",
+    "Tell Qaramel",
+    "Qaramel"
+   ],
+   "type": "원신석기·프로토신석기 정착 유적",
+   "lat": 36.3775,
+   "lon": 37.2753,
+   "from": -10900,
+   "to": -8800,
+   "period": "약 기원전 1만 900~8,800년 (방사성탄소 연대)",
+   "location": "시리아 북부 알레포 북쪽",
+   "summary": "시리아 북부의 원신석기(PPNA)·프로토신석기 정착 유적. 폴란드-시리아 공동 발굴팀이 1999~2011년 발굴했고, 5기의 원형 석탑이 기원전 11천년기 중엽~기원전 9,650년경으로 연대 측정되어 같은 유형의 세계 최고(最古) 구조물로 평가된다.",
+   "society": "원형 석탑과 기념적 구조물은 주민 공동체의 모임·의례 장소로 해석되며, 수렵채집에서 초기 농경으로 넘어가는 시기의 공동체 조직을 보여 준다.",
+   "culture": "원형 석탑 5기, 원형·직사각형 주거, 기념적 집회·의례 공간, 독자적 '카라멜 문화 전통'의 석기 산업.",
+   "discoveries": "방사성탄소 연대가 측정된 원형 석탑 5기, 80개 이상의 C14 연대에 기초한 5개 정착 지평(H0~H4).",
+   "unesco": null,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "Polish Centre of Mediterranean Archaeology, University of Warsaw — Tell Qaramel",
+     "url": "https://pcma.uw.edu.pl/en/2019/01/11/tell-qaramel-2/"
+    },
+    {
+     "label": "Mazurowski et al. 2009, Radiocarbon 51(2) — Chronology of Tell Qaramel",
+     "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/36D09CE01E680A8791774E2413C456B6/S0033822200056083a.pdf/div-class-title-chronology-of-the-early-pre-pottery-neolithic-settlement-tell-qaramel-northern-syria-in-the-light-of-radiocarbon-dating-div.pdf"
+    }
+   ]
+  },
+  {
+   "id": "karahan_tepe",
+   "name": "카라한 테페",
+   "en": "Karahan Tepe",
+   "aliases": [
+    "카라한테페",
+    "Karahantepe",
+    "Karahan Tepe"
+   ],
+   "type": "선도기 신석기 거석 유적",
+   "lat": 37.0917,
+   "lon": 39.3027,
+   "from": -9700,
+   "to": -8700,
+   "period": "약 기원전 9,600~8,700년 (초기 신석기 조각상 연대)",
+   "location": "튀르키예 남동부 샨리우르파주 테크테크 산맥 국립공원",
+   "summary": "괴베클리 테페 남동쪽의 선도기 신석기 유적. 1997년 발견되어 이스탄불대 선사고고학과 팀이 2019년부터 발굴 중이며, 암반을 깎아 만든 구조물과 T자형 거석 250기 이상이 확인된다. 탄산염 질감의 인체·두상·맹수 조각상은 기원전 9,600~8,700년으로 연대가 측정되었다. 튀르키예 문화관광부 '타슈 테펠레르(Taş Tepeler)' 프로젝트 대상지다.",
+   "society": "괴베클리 테페와 동시대의 거대 기념물을 세운 수렵채집 공동체가 단일 중심이 아니라 지역 전반에 걸쳐 밀접한 네트워크를 이루었음을 보여 준다.",
+   "culture": "암반을 깎아 만든 특수 구조물(AA~AD), T자형 거석 250기 이상, 인체·두상·동물 조각, 요철이 새겨진 돌.",
+   "discoveries": "T자형 거석 250기 이상, 기원전 9,600~8,700년의 조각상들, 4개 구역으로 나뉜 유적 배치.",
+   "unesco": null,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "Republic of Türkiye Ministry of Culture and Tourism — Taş Tepeler: Karahantepe",
+     "url": "https://tastepeler.org/en/settlements/karahantepe"
+    },
+    {
+     "label": "Archaeology Magazine (Mar/Apr 2024) — Discovering a New Neolithic World",
+     "url": "https://archaeology.org/issues/march-april-2024/features/discovering-a-new-neolithic-world/"
+    }
+   ]
+  },
+  {
+   "id": "ain_ghazal",
+   "name": "아인 가잘",
+   "en": "ʿAin Ghazal",
+   "aliases": [
+    "아인 가잘",
+    "아인가지",
+    "Ain Ghazal",
+    "'Ain Ghazal",
+    "Ayn Ghazal"
+   ],
+   "type": "선도기 신석기 B·C기 대형 마을 유적",
+   "lat": 31.9885,
+   "lon": 35.9763,
+   "from": -8300,
+   "to": -6000,
+   "period": "약 기원전 8,300~6,000년 (보정 연대)",
+   "location": "요르단 암만 외곽",
+   "summary": "요르단 암만 외곽의 대규모 신석기 마을. 약 2천 년 동안 이어진 거대한 정착촌으로, 석회 반죽(플라스터)으로 만든 실물 크기 인체 조각상이 출토되어 세계에서 가장 오래된 대형 인체 조각 중 하나로 꼽힌다.",
+   "society": "수천 명 규모의 이른 농경 마을이 오랫동안 유지되었고, 집 바닥 아래 조상·의례 관련 매장과 두개골 처리 관행이 확인된다. 도기 이전 신석기 B(PPNB)의 농경·목축 정착 사회를 보여 준다.",
+   "culture": "석회 반죽 인체 조각상(전신상 약 90cm, 흉상), 점토 동물·인형 조각, 회반죽 바닥 주거, 두개골 매장.",
+   "discoveries": "1983·1985년 두 곳의 매장 구덩이에서 나온 석회 반죽 조각상 32점, 동물 토우 126점, 인간 소상 36점 등.",
+   "unesco": null,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "The Jordan Museum — Oldest Large-Scale Statue in the World (ʿAin Ghazal)",
+     "url": "https://www.jm-qr-objects.jo/en/objects/ain-ghazal-statue"
+    },
+    {
+     "label": "Penn Museum, Expedition Magazine — Animal Symbols at 'Ain Ghazal",
+     "url": "https://www.penn.museum/sites/expedition/animal-symbols-at-ain-ghazal/"
+    }
+   ]
+  },
+  {
+   "id": "catalhoyuk",
+   "name": "차탈회위크",
+   "en": "Çatalhöyük",
+   "aliases": [
+    "차탈회위크",
+    "차탈휘위크",
+    "Catalhoyuk",
+    "Çatal Hüyük"
+   ],
+   "type": "신석기 도시형 취락 유적",
+   "lat": 37.6668,
+   "lon": 32.8253,
+   "from": -7400,
+   "to": -6000,
+   "period": "약 기원전 7,400~6,200년 (신석기 점유, UNESCO)",
+   "location": "튀르키예 중부 아나톨리아 고원(콘야)",
+   "summary": "37ha 규모의 두 언덕으로 이루어진 신석기 유적. 동쪽 언덕에는 기원전 7400~6200년의 신석기 점유층 18개 층이 쌓여 있으며, 거리 없는 밀집 주거·지붕 출입구·벽화·부조·조각상으로 정착 마을에서 도시적 집적으로 가는 전환을 보여 준다. UNESCO 세계유산(2012, 제1405호).",
+   "society": "집들이 서로 붙어 있고 거리가 없는 독특한 배치로, 2천 년 넘게 같은 자리에서 유지된 대규모 공동체다. 정착 마을에서 도시 집적으로의 전환을 보여 준다.",
+   "culture": "벽화·부조·조각상 등 상징·예술 유물과 조상 숭배로 추정되는 매장 관행. 서쪽 언덕은 기원전 6200~5200년의 초기 청동기(칼코리틱) 문화를 보여 준다.",
+   "discoveries": "18개 신석기 점유층, 벽화·부조·조각상, 밀집 주거지와 지붕 출입 구조.",
+   "unesco": 1405,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "UNESCO World Heritage Centre — Neolithic Site of Çatalhöyük (No. 1405)",
+     "url": "https://whc.unesco.org/en/list/1405/"
+    },
+    {
+     "label": "Çatalhöyük Research Project",
+     "url": "https://www.catalhoyuk.com/"
+    }
+   ]
+  },
+  {
+   "id": "jarmo",
+   "name": "자르모",
+   "en": "Jarmo",
+   "aliases": [
+    "Jarmo",
+    "Qalat Jarmo",
+    "Charmo"
+   ],
+   "type": "신석기 농경 마을 유적",
+   "lat": 35.5557,
+   "lon": 44.9304,
+   "from": -7000,
+   "to": -5000,
+   "period": "약 기원전 7,000~5,000년경",
+   "location": "이라크 북동부 키르쿠크 동쪽 자그로스 산기슭",
+   "summary": "세계 최초의 정착 농경 마을 중 하나. 시카고대 동양연구소(현 ISAC)가 1948~1955년 발굴했고, 약 12개 건축·보수 층에서 밀·보리 재배와 개·염소의 가축화 흔적, 석기와 흙벽 주거가 확인된다.",
+   "society": "약 12개 층의 흙벽 건축이 계속 보수·재건된 영구 농경 마을로, 수렵채집에서 식량 생산으로 넘어가는 사회 변화를 보여 준다.",
+   "culture": "부싯돌 낫날·맷돌 등 초기 농경 도구와 최상층에서만 나타나는 수제 토기.",
+   "discoveries": "12개 층의 흙벽 건축, 밀·보리 및 개·염소 사육 증거, 초기 토기.",
+   "unesco": null,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "Braidwood & Howe 1960, Prehistoric Investigations in Iraqi Kurdistan (SAOC 31, University of Chicago Press)",
+     "url": "https://isac-assets.s3.amazonaws.com/isac-publications/saoc31.pdf"
+    },
+    {
+     "label": "University of Chicago Library — Jarmo Expedition photographs (apf3-01641)",
+     "url": "https://pi.lib.uchicago.edu/1001/dig/apf2/apf3-01641"
+    }
+   ]
+  },
+  {
+   "id": "gosanri",
+   "name": "제주 고산리 유적",
+   "en": "Gosan-ri Site, Jeju",
+   "aliases": [
+    "고산리 유적",
+    "제주 고산리",
+    "고산리",
+    "Gosan-ri",
+    "Gosanri"
+   ],
+   "type": "후기 구석기 말~초기 신석기 해안 유적",
+   "lat": 33.3045,
+   "lon": 126.1669,
+   "from": -10000,
+   "to": -6000,
+   "period": "약 1만 2천~8천 년 전 (상한 12,000~10,000 BP, 하한 8,000~6,000 BP)",
+   "location": "대한민국 제주시 한경면 고산리, 수월봉 앞 해안단구",
+   "summary": "한반도에서 가장 이른 신석기 문화를 보여 주는 사적 제412호. 수월봉 앞 해안단구에서 식물성 섬유질을 섞어 만든 '고산리식 토기'와 좀돌날·화살촉 등 석기 9만 9천여 점이 출토되었다. 후기 구석기 석기 전통을 이어받은 수렵채집 집단이 초보적 토기를 만들던 전환기 유적으로, 시베리아·만주·일본과 이어지는 동북아 초기 신석기 연구의 기준 유적이다.",
+   "society": "수렵채집을 주로 하며 어로를 병행한 해안 정착민의 생활을 보여 준다. 화덕으로 추정되는 구덩이와 석기 제작소, 기둥 구멍 흔적이 확인된다.",
+   "culture": "식물성 섬유질 혼입 토기(고산리식 토기)와 융기문토기, 좀돌날·긁개·자르개·화살촉 등 석기, 세석인(細石刃) 기법 전통.",
+   "discoveries": "석기 99,000여 점, 토기 조각 1,000여 점, 좀돌날과 몸돌, 화덕·석기제작소 추정 유구.",
+   "unesco": null,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "국가유산포털(국가유산청) — 사적 제주 고산리 유적",
+     "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333904120000&pageNo=1_1_1_1"
+    },
+    {
+     "label": "한국민족문화대백과사전(한국학중앙연구원) — 제주 고산리 유적",
+     "url": "https://encykorea.aks.ac.kr/Article/E0024717"
+    },
+    {
+     "label": "국가유산 디지털 서비스 — 제주 고산리 유적",
+     "url": "https://digital.khs.go.kr/heri/heriDetail.do?ctptNo=1333904120000&ctptUid=13898859677757301020"
+    }
+   ]
+  },
+  {
+   "id": "amsadong",
+   "name": "서울 암사동 유적",
+   "en": "Amsa-dong Prehistoric Settlement, Seoul",
+   "aliases": [
+    "암사동 유적",
+    "서울 암사동",
+    "암사동",
+    "Amsa-dong",
+    "Amsadong"
+   ],
+   "type": "신석기 시대 마을 유적",
+   "lat": 37.557,
+   "lon": 127.1305,
+   "from": -4000,
+   "to": -2000,
+   "period": "약 기원전 4,000~2,000년경 (방사성탄소 연대 6,200~3,400 BP, 중심 약 5,000 BP)",
+   "location": "대한민국 서울 강동구 암사동, 한강변 모래언덕",
+   "summary": "한강변의 대표적 신석기 유적이자 국내 최대 규모의 신석기 마을 유적(사적 제267호). 3개 문화층과 20여 기의 움집터가 확인되었고, 빗살무늬 토기·돌도끼·그물추·탄 도토리 등이 출토되어 한강 유역 신석기 사람들의 생활상을 보여 준다.",
+   "society": "인근 구릉의 청동기 무문토기 유적과 맞닿아 두 시대 문화의 접촉을 보여 주며, 보습·돌낫 등 농기구 출토로 일부 밭농사의 시작도 엿보인다.",
+   "culture": "바닥이 뾰족한 빗살무늬 토기, 움집(길이 5~6m·깊이 70~100cm)과 돌을 두른 화덕, 남향 입구, 4개 기둥 구멍 구조.",
+   "discoveries": "움집터 20여 기, 빗살무늬 토기, 돌도끼·그물추·작살, 탄 도토리, 갈판·갈돌.",
+   "unesco": null,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "국가유산포털(국가유산청) — 사적 서울 암사동 유적",
+     "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331102670000&pageNo=1_1_1_1"
+    },
+    {
+     "label": "한국민족문화대백과사전(한국학중앙연구원) — 서울 암사동 유적",
+     "url": "https://encykorea.aks.ac.kr/Article/E0035155"
+    },
+    {
+     "label": "강동문화포털(서울 강동구) — 서울 암사동 유적",
+     "url": "https://gangdong.go.kr/web/culture/contents/gdc020_010_010"
+    }
+   ]
+  },
+  {
+   "id": "jiahu",
+   "name": "자후",
+   "en": "Jiahu",
+   "aliases": [
+    "지아후",
+    "Jiahu",
+    "賈湖",
+    "贾湖"
+   ],
+   "type": "초기 신석기 정착·묘지 유적",
+   "lat": 33.6,
+   "lon": 113.6667,
+   "from": -7000,
+   "to": -5700,
+   "period": "약 기원전 7,000~5,700년 (보정 연대)",
+   "location": "중국 허난성 우양현, 사하·니하 유역",
+   "summary": "중국 허난성의 초기 신석기(배리강 문화 계통) 유적. 기원전 7000~5700년의 3개 하위 시기로 나뉘며, 세 차례 발굴로 45기의 집터·370개의 저장 구덩이·9기의 도자 가마·300기 이상의 무덤과 수많은 유물이 확인되었다. 특히 두루미 뼈로 만든 5~8홀 뼈피리는 세계에서 가장 오래된 연주 가능한 악기로 꼽힌다.",
+   "society": "상당한 규모의 조직화된 정착 마을이 오랜 기간 유지되었고, 무덤 부장품의 차이로 초기 사회 계층화의 조짐이 보인다. 거주구역·작업장·묘지가 구분된다.",
+   "culture": "두루미 뼈피리(5~8홀)와 초기 음악, 벼 재배를 포함한 농경·목축·수렵·채집 복합 생계, 도기·석기·골기.",
+   "discoveries": "완형 뼈피리 6점과 단편 30여 점, 집터 45기, 저장 구덩이 370기, 가마 9기, 무덤 300기 이상.",
+   "unesco": null,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "Zhang et al. 1999, Nature 401 — Oldest playable musical instruments found at Jiahu early Neolithic site in China",
+     "url": "https://www.nature.com/articles/43865"
+    }
+   ]
+  },
+  {
+   "id": "hemudu",
+   "name": "허무두",
+   "en": "Hemudu",
+   "aliases": [
+    "하무도",
+    "Hemudu",
+    "河姆渡"
+   ],
+   "type": "신석기 문화 유적(허무두 문화)",
+   "lat": 29.9667,
+   "lon": 121.35,
+   "from": -5000,
+   "to": -3000,
+   "period": "약 7,000~5,000년 전 (약 기원전 5,000~3,000년)",
+   "location": "중국 저장성 위야오시, 닝보 요강 유역",
+   "summary": "중국 장강(양쯔강) 하류 남안의 신석기 유적. 물에 잠겨 있던 지하 수위 아래 문화층 덕분에 대량의 탄화 벼·볏짚·목제 건축 부재가 잘 보존되었고, 기둥을 세워 바닥을 띄운 '간란식(高欄式)' 목조 건축과 뼈 보습(골기)이 대표적이다. 중국이 벼 농경의 고향임을 보여 주는 핵심 유적이다.",
+   "society": "습지와 강가에 마을을 이루고 벼농사·어로·채집을 병행한 정착 사회. 중국국가박물관은 이 문화의 삶을 '밥이 주식이고 물고기국을 먹는(饭稻羹鱼)' 생활로 설명한다.",
+   "culture": "간란식 목조 건축, 흑연 도기·탄화 도기, 돼지 무늬 토기, 뼈 보습·뼈 낫·목삽 등 농기구, 새와 해를 표현한 나비형 그릇.",
+   "discoveries": "20~50cm(최대 1m 이상) 두께의 탄화 벼·겉껍질·볏짚 퇴적, 장부·주먹장 접합 목조 건축 부재, 8,000년 전 경두산 유적으로 이어지는 계보.",
+   "unesco": null,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "中国国家博物馆 (National Museum of China) — 远古江南·海陆山河 河姆渡文化特展",
+     "url": "https://www.chnmuseum.cn/portals/0/web/zt/202311hmdwh/"
+    },
+    {
+     "label": "宁波博物院 (Ningbo Museum) — 纪念河姆渡文化发现50周年考古成果特展",
+     "url": "https://www.nbmuseum.cn/art/2024/4/30/art_20380_3491.html"
+    }
+   ]
+  },
+  {
+   "id": "banpo",
+   "name": "반포 · 양사오",
+   "en": "Banpo (Yangshao)",
+   "aliases": [
+    "반포",
+    "양사오",
+    "반파",
+    "Banpo",
+    "Yangshao",
+    "半坡"
+   ],
+   "type": "신석기 마을 유적(양사오 문화 반포 유형)",
+   "lat": 34.2764,
+   "lon": 109.0511,
+   "from": -4800,
+   "to": -4300,
+   "period": "약 기원전 4,800~4,300년 (반포 유형; 양사오 문화 약 기원전 5,000~3,000년)",
+   "location": "중국 산시성 시안 동쪽 바이허 강변",
+   "summary": "황허(황하) 유역 양사오 문화의 대표 유적이자 중국 최초의 대규모 신석기 유적 발굴지(1953년 발견, 1954~1957년 발굴). 약 5만㎡에 해자로 둘러싸인 마을, 공동 묘지, 도기 가마가 배치되어 있었고 1958년 중국 최초의 유적 박물관이 세워졌다.",
+   "society": "해자 안에 원형·방형 움집 45기가 모여 살았고, 취락 밖에 공동 묘지와 가마를 두었다. Getty 미술용어사전은 이 시기를 양사오 문화의 이른 단계(약 기원전 4,800~4,300년)로 본다.",
+   "culture": "손으로 빚은 도기에 흑색·회색 도유와 기하 문양, 항아리 입술에 새긴 20여 종의 부호, 남향 출입문과 목조 지붕 틀의 건축 전통.",
+   "discoveries": "집터 45기, 가마 6기, 저장 구덩이 200여 개, 성인·어린이 무덤 250기, 석기·골기 등 1만여 점.",
+   "unesco": null,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "Getty Research Institute — Art & Architecture Thesaurus: Banpo",
+     "url": "https://www.getty.edu/research/vocabularies/aat/300264910"
+    },
+    {
+     "label": "China Culture (Ministry of Culture) — Banpo Site",
+     "url": "http://en.chinaculture.org/gb/en_artqa/2003-09/24/content_39104.htm"
+    }
+   ]
+  },
+  {
+   "id": "liangzhu",
+   "name": "량주",
+   "en": "Liangzhu",
+   "aliases": [
+    "양저",
+    "량주 고성",
+    "Liangzhu",
+    "良渚"
+   ],
+   "type": "후기 신석기 초기 국가 유적",
+   "lat": 30.3963,
+   "lon": 119.9901,
+   "from": -3300,
+   "to": -2300,
+   "period": "약 기원전 3,300~2,300년",
+   "location": "중국 저장성 항저우 위항구, 양쯔강 하류",
+   "summary": "중국 저장성의 후기 신석기 도시 유적. 벼농사를 기반으로 통일된 신앙 체계를 가진 초기 지역 국가의 모습을 보여 주며, 토성 유적·도시 계획·수리 시설·계층화된 묘지가 확인된다. UNESCO 세계유산(2019, 제1592호).",
+   "society": "묘지의 차등 매장으로 사회 계층화가 드러나고, 거대한 토성과 저수·배수 시설은 대규모 노동력 동원과 도시 계획을 보여 준다.",
+   "culture": "토성·고댐·저댐으로 이루어진 수리 체계, 옥기·도기 등 위신재, 통일된 신앙을 반영한 의례 유적.",
+   "discoveries": "야오산 유적, 계곡 입구 고댐, 평원 저댐, 성지(성터)의 4개 구역.",
+   "unesco": 1592,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "UNESCO World Heritage Centre — Archaeological Ruins of Liangzhu City (No. 1592)",
+     "url": "https://whc.unesco.org/en/list/1592/"
+    }
+   ]
+  },
+  {
+   "id": "sannai_maruyama",
+   "name": "산나이 마루야마",
+   "en": "Sannai-Maruyama",
+   "aliases": [
+    "산나이마루야마",
+    "Sannai-Maruyama",
+    "Sannai Maruyama",
+    "三内丸山"
+   ],
+   "type": "조몬 시대 대규모 정착 유적",
+   "lat": 40.811,
+   "lon": 140.6976,
+   "from": -3900,
+   "to": -2200,
+   "period": "약 기원전 3,900~2,200년 (약 5,900~4,200년 전, 조몬 시대 전·중기)",
+   "location": "일본 아오모리현 아오모리시, 오키다테 강변 대지",
+   "summary": "홋카이도·도호쿠 북부의 조몬 유적군(UNESCO 제1632호, 2021)을 대표하는 대규모 정착지. 농경 없이 수렵·어로·채집에 기반하면서도 1,700년 가까이 정주한 조몬 문화를 보여 주며, 움집·기둥 지지 건물·무덤 열·인공 흙더미·도로가 계획적으로 배치되어 있다.",
+   "society": "계획적 배치의 대규모 중심 취락. 흑요석·옥을 먼 지역에서 들여와 광범위한 교역망과 발전한 조몬 사회의 의례·정신 세계를 보여 준다.",
+   "culture": "토우 2,000점 이상(일본 최다), 칠기·흙판·조몬 도기와 석기, 열을 지은 무덤과 항아리 매장, 인공 흙더미.",
+   "discoveries": "움집·기둥 지지 건물·흙더미·무덤 항아리, 토우 2,000여 점, 원거리산 옥·흑요석.",
+   "unesco": 1632,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "UNESCO World Heritage Centre — Jomon Prehistoric Sites in Northern Japan (No. 1632)",
+     "url": "https://whc.unesco.org/en/list/1632/"
+    },
+    {
+     "label": "Aomori Prefecture — Special Historic Site Sannai Maruyama Site",
+     "url": "https://sannaimaruyama.pref.aomori.jp/english/information/"
+    },
+    {
+     "label": "Jomon Prehistoric Sites in Northern Japan — Sannai Maruyama Site",
+     "url": "https://jomon-japan.jp/en/learn/jomon-sites/sannai-maruyama"
+    }
+   ]
+  },
+  {
+   "id": "lascaux",
+   "name": "라스코 동굴",
+   "en": "Lascaux Cave",
+   "aliases": [
+    "라스코",
+    "라스꼬",
+    "Lascaux",
+    "Grotte de Lascaux",
+    "베제르 계곡"
+   ],
+   "type": "후기 구석기 동굴 벽화 유적",
+   "lat": 45.0538,
+   "lon": 1.171,
+   "from": -19000,
+   "to": -15000,
+   "period": "약 2만~1만 7천 년 전 (프랑스 문화부: 벽화 연대 2만~1만 8천 년 전, 최근 연구 2만 1,500~2만 1,000년 전)",
+   "location": "프랑스 남서부 도르도뉴 몽티냐크, 베제르 계곡",
+   "summary": "1940년 발견된 구석기 동굴 벽화의 걸작. 사냥 장면과 약 100점의 동물 형상이 세밀한 묘사와 풍부한 색채로 그려져 있으며, 베제르 계곡의 선사 유적·장식 동굴군(UNESCO 제85호)의 핵심이다.",
+   "society": "후기 구석기 수렵채집민이 동굴을 의례·상징 활동의 공간으로 삼았음을 보여 준다. 벽화 제작 시기와 관련 사회에 대해서는 연대 논쟁이 이어지고 있다.",
+   "culture": "동물 그림·인간상·기호 등 선사 예술의 종합. 다색 안료와 음각·채색 기법이 사용되었다.",
+   "discoveries": "약 100점의 사냥·동물 장면 벽화, 1940년 4명의 청소년에 의한 발견, 1979년 UNESCO 등재.",
+   "unesco": 85,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "UNESCO World Heritage Centre — Prehistoric Sites and Decorated Caves of the Vézère Valley (No. 85)",
+     "url": "https://whc.unesco.org/en/list/85/"
+    },
+    {
+     "label": "Ministère de la Culture (France) — La grotte de Lascaux nous émerveille depuis 80 ans",
+     "url": "https://www.culture.gouv.fr/regions/drac-nouvelle-aquitaine/actualites/la-grotte-de-lascaux-nous-emerveille-depuis-80-ans"
+    }
+   ]
+  },
+  {
+   "id": "chauvet",
+   "name": "쇼베 동굴",
+   "en": "Chauvet-Pont d'Arc Cave",
+   "aliases": [
+    "쇼베",
+    "쇼베-퐁다르크",
+    "Chauvet",
+    "Grotte Chauvet"
+   ],
+   "type": "후기 구석기 동굴 벽화 유적",
+   "lat": 44.3881,
+   "lon": 4.4157,
+   "from": -32000,
+   "to": -18000,
+   "period": "약 3만 2천~3만 년 전 (오리냐크기; 약 2만 년 전 낙석으로 봉쇄)",
+   "location": "프랑스 남부 아르데슈, 퐁다르크 계곡",
+   "summary": "1994년 발견된 동굴로, 아우리냐크기(3만~3만 2천 BP)의 세계에서 가장 오래되고 잘 보존된 구상 벽화를 간직하고 있다. 약 2만 년 전 낙석으로 입구가 막혀 1994년까지 봉쇄되어 있었고, 1,000점 이상의 그림과 4,000점의 동물 유해, 인간 발자국이 남아 있다. UNESCO 세계유산(2014, 제1426호).",
+   "society": "추운 빙하기 환경에서 매머드·동굴곰·동굴사자·코뿔소·들소·오록스를 그린 후기 구석기인의 상징 세계를 보여 준다.",
+   "culture": "음영 기법(여운 표현), 채색과 음각의 결합, 해부학적 정밀성, 입체감과 운동감 표현. 봉쇄 덕분에 거의 원형 그대로 보존.",
+   "discoveries": "1,000점 이상의 이미지, 4,000점의 선사 동물 유해, 인간 발자국, 1994년 발견.",
+   "unesco": 1426,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "UNESCO World Heritage Centre — Decorated Cave of Pont d'Arc, known as Grotte Chauvet-Pont d'Arc (No. 1426)",
+     "url": "https://whc.unesco.org/en/list/1426/"
+    }
+   ]
+  },
+  {
+   "id": "altamira",
+   "name": "알타미라 동굴",
+   "en": "Altamira Cave",
+   "aliases": [
+    "알타미라",
+    "Altamira",
+    "Cueva de Altamira"
+   ],
+   "type": "후기 구석기 동굴 벽화 유적",
+   "lat": 43.3768,
+   "lon": -4.1197,
+   "from": -35000,
+   "to": -11000,
+   "period": "약 기원전 3만 5천~1만 1천년 (유럽 구석기 벽화 발전 시기, UNESCO)",
+   "location": "스페인 칸타브리아 산티야나 델 마르",
+   "summary": "스페인 북부 구석기 동굴 벽화군(UNESCO 제310호)의 중심. 우랄에서 이베리아반도에 이르는 유럽 구석기 벽화가 기원전 3만 5천년~기원전 1만 1천년에 걸쳐 발전했음을 보여 주며, 깊은 동굴 내부 덕분에 잘 보존되어 '인류 최초의 완성된 예술'로 평가된다.",
+   "society": "후기 구석기 수렵채집 집단의 상징·의례 활동과 긴 전통을 보여 준다.",
+   "culture": "다색 들소 그림으로 대표되는 구석기 동굴 회화. 1985년 등재 후 2008년 북부 스페인의 구석기 동굴 미술 유적 17곳으로 확대되었다.",
+   "discoveries": "알타미라 동굴의 다색 벽화, 1879년 벽화 발견, 1985년 UNESCO 등재.",
+   "unesco": 310,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "UNESCO World Heritage Centre — Cave of Altamira and Paleolithic Cave Art of Northern Spain (No. 310)",
+     "url": "https://whc.unesco.org/en/list/310/"
+    },
+    {
+     "label": "Museo Nacional y Centro de Investigación de Altamira",
+     "url": "https://www.culturaydeporte.gob.es/mnaltamira/en/home.html"
+    }
+   ]
+  },
+  {
+   "id": "skara_brae",
+   "name": "스카라 브래",
+   "en": "Skara Brae",
+   "aliases": [
+    "스카라브래",
+    "Skara Brae",
+    "Skerrabrae"
+   ],
+   "type": "신석기 석조 마을 유적",
+   "lat": 59.0487,
+   "lon": -3.3418,
+   "from": -3200,
+   "to": -2500,
+   "period": "약 기원전 3,180~2,500년 (Bayesian 모델 3,360~3,160 ~ 2,545~2,440 cal BC)",
+   "location": "영국 스코틀랜드 오크니 제도 메인랜드 서해안",
+   "summary": "유럽에서 가장 잘 보존된 신석기 마을. 모래언덕에 파묻힌 석조 주거 10동과 통로 4개가 남아 있고, 돌 침대·선반·화덕 등 집기까지 원형에 가깝게 보존되어 약 5,000년 전 오크니의 생활상을 보여 준다. '오크니 신석기 유적의 중심'(UNESCO 제514호, 1999)을 이루는 유적 중 하나다.",
+   "society": "석조 주거가 이어진 마을 공동체로, 초기 점유(기원전 3,360~3,160년경)부터 여러 차례 재점유·개축이 이루어졌다. 기원전 2,545~2,440년경 버려졌다.",
+   "culture": "석조 가구와 저장 시설을 갖춘 매립형 주거, 두꺼운 석벽, 신석기 말기 그루브드 웨어 도기 문화.",
+   "discoveries": "잔존 건물 28동 중 확인 가능한 10동과 통로 4개, 돌 침대·선반·화덕, 149건의 방사성탄소 연대.",
+   "unesco": 514,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "UNESCO World Heritage Centre — Heart of Neolithic Orkney (No. 514)",
+     "url": "https://whc.unesco.org/en/list/514/"
+    },
+    {
+     "label": "Historic Environment Scotland — Skara Brae: History and stories",
+     "url": "https://www.historicenvironment.scot/visit/all/skara-brae/history-and-stories/"
+    }
+   ]
+  },
+  {
+   "id": "stonehenge",
+   "name": "스톤헨지",
+   "en": "Stonehenge",
+   "aliases": [
+    "스톤헨즈",
+    "Stonehenge"
+   ],
+   "type": "신석기·청동기 거석 기념물",
+   "lat": 51.1788,
+   "lon": -1.8262,
+   "from": -3000,
+   "to": -1500,
+   "period": "약 기원전 3,000년경 시작, 약 1,500년에 걸쳐 축조 (석조 원은 약 기원전 2,500년)",
+   "location": "영국 잉글랜드 윌트셔 솔즈베리 평원",
+   "summary": "세계에서 가장 유명한 거석 유적 중 하나. 약 5,000년 전 공사가 시작되어 여러 단계에 걸쳐 지어졌고, 돌 원은 기원전 2500년경 후기 신석기 시대에 세워졌다. 블루스톤은 250km 떨어진 웨일스 프레셀리 구릉에서 옮겨졌으며, 하지 일출·동지 일몰 축선에 맞춰져 있다. UNESCO 세계유산(1986, 제373호).",
+   "society": "거대한 돌을 운반·건립하기 위한 대규모 노동력 동원과 공동체 조직, 주변 윌트셔 경관의 연결된 선사 유적군을 보여 준다.",
+   "culture": "청회색 사암(사슨석)과 블루스톤의 돌 원, 나무 결합(장부·주먹장)을 본뜬 석재 접합, 태양 운동에 맞춘 선사 신전.",
+   "discoveries": "기원전 2500년경의 돌 원, 250km 넘게 운반된 블루스톤, 1986년 UNESCO 등재.",
+   "unesco": 373,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "UNESCO World Heritage Centre — Stonehenge, Avebury and Associated Sites (No. 373)",
+     "url": "https://whc.unesco.org/en/list/373/"
+    },
+    {
+     "label": "English Heritage — History and Stories: Stonehenge",
+     "url": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/"
+    }
+   ]
+  },
+  {
+   "id": "lepenski_vir",
+   "name": "레펜스키 비르",
+   "en": "Lepenski Vir",
+   "aliases": [
+    "레펜스키비르",
+    "Lepenski Vir"
+   ],
+   "type": "중석기·신석기 전환기 강변 정착 유적",
+   "lat": 44.5568,
+   "lon": 22.0264,
+   "from": -9500,
+   "to": -5500,
+   "period": "약 기원전 9,500~5,500년 (초기·중기 중석기~초기 신석기)",
+   "location": "세르비아 다뉴브강 철문 협곡, 돈지 밀라노바츠 부근",
+   "summary": "다뉴브강 철문 협곡의 테라스에 자리한 중석기·신석기 전환기 유적. 1965~1970년 발굴로 2,400㎡의 정착지를 확인했고, 사다리꼴 석회암 바닥 주거와 강돌 조각상이 유명하다. 최신 AMS 연대 모델에 따르면 초기·중기 중석기(프로토 레펜스키 비르)는 기원전 9,900~9,280년(95% 확률)에 시작되었고, 사다리꼴 주거지는 기원전 6,170~6,070년에 등장해 기원전 6,010~5,940년까지 이어졌다.",
+   "society": "어로 중심의 수렵채집 집단이 정착으로 가는 과정과, 유럽 첫 농경민 집단과의 접촉을 보여 준다. 최근 고고유전학 연구는 마을 형성과 농경이 외부에서 들어온 초기 유럽 농경민과 주로 관련된다고 본다.",
+   "culture": "사다리꼴 석회암 바닥 주거, 사암 강돌에 새긴 기하·인면 부조, 확장 배장.",
+   "discoveries": "사다리꼴 석회암 바닥 주거와 강돌 조각품, 다층 매장, 100건이 넘는 방사성탄소 연대.",
+   "unesco": null,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "Borić et al. 2018, Scientific Reports 8:14221 — High-Resolution AMS Dating at Lepenski Vir",
+     "url": "https://www.nature.com/articles/s41598-018-31884-7"
+    },
+    {
+     "label": "Archeological Sites of Serbia (Ministry of Culture and Media) — Lepenski Vir",
+     "url": "https://artsandculture.google.com/story/lepenski-vir-%D0%90rcheological-site-archeological-sites-of-serbia/tQWxNEG-qeJCng?hl=en"
+    }
+   ]
+  },
+  {
+   "id": "mehrgarh",
+   "name": "메흐르가르",
+   "en": "Mehrgarh",
+   "aliases": [
+    "메르가르",
+    "Mehrgarh",
+    "مہرگڑھ"
+   ],
+   "type": "남아시아 초기 농경 유적",
+   "lat": 29.4008,
+   "lon": 67.5996,
+   "from": -7000,
+   "to": -2600,
+   "period": "약 기원전 7,000~2,600년 (신석기 I~II기 시작은 8~6천년기설과 기원전 5,250~4,650년설이 논쟁 중)",
+   "location": "파키스탄 발루치스탄 카치-볼란 평원",
+   "summary": "약 300ha에 걸친 유적으로 기원전 8천~3천년기에 걸쳐 계속 점유되었다. 프랑스 고고학 발굴단이 신석기 층에서 흙벽돌 다실 건물과 함께 염소·양·소·보리·밀의 사육·재배 흔적을 확인해 남아시아 농경의 최초 증거를 제공했다. 최근 치아 에나멜 방사성탄소 연대 연구는 신석기 I기 시작을 기원전 5,250~4,650년으로 늦춰 보는 견해를 제시해 연대 논쟁이 이어지고 있다.",
+   "society": "신석기 I기(도기 이전)에는 7m 두께의 퇴적층과 77기의 흙벽돌 다실 건물이 확인되고, 기원전 6,000년경 II기부터 토기와 대형 곡물 저장고가 등장한다.",
+   "culture": "신석기 I기 도기 이전 농경 문화, II기 토기 문화, 흙벽돌 건축, 후기에는 인더스 문명과 연결되는 정착.",
+   "discoveries": "7m 두께의 도기 이전 신석기 퇴적층, 77기 흙벽돌 다실 건물, 대형 저장고, 23개 무덤의 치아 에나멜 연대.",
+   "unesco": null,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "Mission archéologique de l'Indus (MAI), HAL — Excavations at Mehrgarh (1974–1985, 1997–2000)",
+     "url": "https://shs.hal.science/halshs-02986833"
+    },
+    {
+     "label": "Mutin et al. 2025, Scientific Reports 15:11345 — New radiocarbon dates of human tooth enamel at Mehrgarh",
+     "url": "https://www.nature.com/articles/s41598-025-92621-5"
+    }
+   ]
+  },
+  {
+   "id": "tassili_najjer",
+   "name": "타실리 나제르",
+   "en": "Tassili n'Ajjer",
+   "aliases": [
+    "타실리나제르",
+    "Tassili n'Ajjer",
+    "타실리"
+   ],
+   "type": "선사 암각화·암화 유적",
+   "lat": 24.5,
+   "lon": 9.5,
+   "from": -6000,
+   "to": 200,
+   "period": "약 기원전 6,000년~기원후 초기 세기 (15,000점 이상 암각화)",
+   "location": "알제리 남동부 사하라, 타실리 고원",
+   "summary": "사하라 사막 가장자리의 달 표면 같은 사암 지대에 자리한 세계 최대급 선사 암각화군. 15,000점 이상의 그림·각화가 기원전 6,000년부터 기원후 초기 세기까지의 기후 변화·동물 이동·인간 삶의 변화를 기록해 '사하라 습윤기'의 풍경을 보여 준다. UNESCO 세계유산(1982, 제179호).",
+   "society": "사하라가 지금보다 훨씬 습윤했던 시기에 사냥꾼·목동·농경민이 사암 고원에 남긴 그림으로, 환경·경제 변화에 따른 생활 방식의 변화를 보여 준다.",
+   "culture": "동물·인간·목축 장면의 암각화와 암화, 풍화된 사암의 '바위 숲' 경관.",
+   "discoveries": "15,000점 이상의 선사 암각화·암화, 사암 침식 지형.",
+   "unesco": 179,
+   "zoom": 5,
+   "sources": [
+    {
+     "label": "UNESCO World Heritage Centre — Tassili n'Ajjer (No. 179)",
+     "url": "https://whc.unesco.org/en/list/179/"
+    }
+   ]
+  },
+  {
+   "id": "caral_supe",
+   "name": "카랄-수페",
+   "en": "Caral-Supe",
+   "aliases": [
+    "카랄",
+    "카랄 수페",
+    "Caral",
+    "Caral-Supe"
+   ],
+   "type": "후기 고대 도시 유적",
+   "lat": -10.8987,
+   "lon": -77.5235,
+   "from": -3000,
+   "to": -1800,
+   "period": "약 기원전 3,000~1,800년 (약 5,000년 전)",
+   "location": "페루 리마 북쪽 수페 강 계곡 사막 테라스",
+   "summary": "수페 강의 푸른 계곡을 내려다보는 건조 사막 테라스에 있는 626ha의 유적. 안데스 후기 고대(문명 형성기)에 속하며 아메리카에서 가장 오래된 문명 중심지로 평가된다. 6개의 거대 피라미드형 건축물, 원형 지하 광장, 귀족 거주지가 남아 있고, 매듭 기록인 '키푸'도 출토되었다. UNESCO 세계유산(2009, 제1269호).",
+   "society": "도시 계획과 기념비적 건축은 강력한 종교 이데올로기와 사회 분화를 보여 준다. 같은 지역의 18개 도시 정착지 중 중심지 역할을 했다.",
+   "culture": "피라미드형 플랫폼 마운드, 원형 지하 광장, 귀족 주거지, 키푸(매듭 기록), 의례 기능.",
+   "discoveries": "626ha 도시 유적, 6개 대형 피라미드 구조, 키푸.",
+   "unesco": 1269,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "UNESCO World Heritage Centre — Sacred City of Caral-Supe (No. 1269)",
+     "url": "https://whc.unesco.org/en/list/1269/"
+    }
+   ]
+  },
+  {
+   "id": "monte_verde",
+   "name": "몬테 베르데",
+   "en": "Monte Verde",
+   "aliases": [
+    "몬테베르데",
+    "Monte Verde",
+    "Monte Verde II"
+   ],
+   "type": "후기 구석기 아메리카 정착 유적",
+   "lat": -41.505,
+   "lon": -73.205,
+   "from": -17500,
+   "to": -12000,
+   "period": "약 1만 8,500~1만 4,500 cal BP (보수적 추정 1만 9,000~1만 4,000 cal BP)",
+   "location": "칠레 남부 로스라고스, 푸에르토몬트 부근 친치와피 개울가",
+   "summary": "칠레 남부의 후기 구석기 유적. 오랫동안 논쟁의 대상이었으나 다학제 연구로 약 1만 8,500~1만 4,500 cal BP의 인류 활동 흔적이 확인되었다. 불 땐 자리, 흩어진 석기, 짐승 뼈와 식물 유체가 습지 퇴적층에 보존되어 아메리카 인류 진출 시기 연구의 핵심 유적이 되었다.",
+   "society": "기원전 1만 4,500년경(MV-II)에는 비옥한 냉온대 우림 환경에 적응한 사냥꾼·채집민이 계절적으로 머물렀고, 더 이른 지층(MV-I·CH-I)에서도 드문드문 활동 흔적이 나온다.",
+   "culture": "불 땐 자리와 목탄·짐승 뼈, 석기 쪼갠 조각, 해조류·야생 감자 등 식물 유체, 먼 곳에서 가져온 돌.",
+   "discoveries": "27개 이상의 방사성탄소·OSL 연대, 12곳의 불 땐 자리, 석기 39점, 대형 짐승(곰포테리움) 뼈.",
+   "unesco": null,
+   "zoom": 6,
+   "sources": [
+    {
+     "label": "Dillehay et al. 2015, PLOS ONE 10(11): e0141923 — New Archaeological Evidence for an Early Human Presence at Monte Verde, Chile",
+     "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0141923"
+    },
+    {
+     "label": "Pino & Dillehay 2023, Antiquity — Monte Verde II: an assessment of new radiocarbon dates",
+     "url": "https://www.cambridge.org/core/journals/antiquity/article/monte-verde-ii-an-assessment-of-new-radiocarbon-dates-and-their-sedimentological-context/CF19BDBDE1ECE700EE59C7BF7CF502FF"
+    }
+   ]
+  }
+ ]
+}

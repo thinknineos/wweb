@@ -4,8 +4,8 @@
    - 드래그: 화면 축 기준 트랙볼 회전 — 북극·남극을 넘어 반대편까지 제한 없음
    - 휠 / 핀치: 확대·축소
    - 경계 오버레이: 현재 시대 GeoJSON을 4096×2048 캔버스에 그려 CanvasTexture로 얹음
-   - 마커·도시: 2D 캔버스에 투영해 표시(지구 반대편·지평선 너머는 자동 숨김)
-   - 클릭: Raycaster로 구체 교차점 → 위경도 → 마커/도시/정치체 선택
+   - 마커·유적·도시: 2D 캔버스에 투영해 표시(지구 반대편·지평선 너머는 자동 숨김)
+   - 클릭: Raycaster로 구체 교차점 → 위경도 → 마커/유적/도시/정치체 선택
    app.js가 사용자가 「3D」 버튼을 처음 눌렀을 때만 이 파일과
    assets/three/three.min.js 를 불러옵니다(기본 2D 화면은 그대로).
    ===================================================================== */
@@ -516,6 +516,38 @@
 
       var FONT_MARK = '600 10.5px "Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif';
       var FONT_CITY = '800 10.5px "Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif';
+      var FONT_SITE = '700 10.5px "Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif';
+
+      // 선사·초기 신석기 유적지: 청록 다이아몬드 (활성 시 테라코타)
+      function drawSiteDiamond(pt, isActive) {
+        var r = isActive ? 7.6 : 6.4;
+        ctx.save();
+        ctx.translate(pt.x, pt.y);
+        ctx.rotate(Math.PI / 4);
+        ctx.shadowColor = 'rgba(0,0,0,0.35)';
+        ctx.shadowBlur = 5;
+        ctx.shadowOffsetY = 2;
+        if (isActive) {
+          ctx.fillStyle = '#b45309';
+        } else {
+          var gg = ctx.createLinearGradient(-r, -r, r, r);
+          gg.addColorStop(0, '#14b8a6');
+          gg.addColorStop(1, '#0f766e');
+          ctx.fillStyle = gg;
+        }
+        ctx.fillRect(-r, -r, r * 2, r * 2);
+        ctx.restore();
+        ctx.save();
+        ctx.translate(pt.x, pt.y);
+        ctx.rotate(Math.PI / 4);
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = '#fffdf8';
+        ctx.strokeRect(-r, -r, r * 2, r * 2);
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = isActive ? 'rgba(180,83,9,0.6)' : 'rgba(15,118,110,0.6)';
+        ctx.strokeRect(-(r + 2), -(r + 2), (r + 2) * 2, (r + 2) * 2);
+        ctx.restore();
+      }
 
       // 1) 빙하기 지역 마커 (아래층)
       if (sceneData.showMarkers && sceneData.markers) {
@@ -528,6 +560,21 @@
           drawLabelBox(m.name, mp.x, mp.y - 11 - 17, {
             font: FONT_MARK, padX: 6, h: 17, radius: 6,
             bg: 'rgba(43,33,24,0.86)', color: '#f6ecd8', border: null
+          });
+        }
+      }
+
+      // 1.5) 선사·초기 신석기 유적지 (마커 위, 도시 아래)
+      if (sceneData.showCities && sceneData.sites) {
+        for (var si = 0; si < sceneData.sites.length; si++) {
+          var st = sceneData.sites[si];
+          var sp = project(st.lat, st.lon);
+          if (!sp) continue;
+          drawSiteDiamond(sp, st.active);
+          hitPoints.push({ x: sp.x, y: sp.y, r: 16, kind: 'site', ref: st.ref });
+          drawLabelBox(st.name, sp.x - 8, sp.y + 10, {
+            font: FONT_SITE, padX: 5, h: 16, radius: 5,
+            bg: 'rgba(240,253,250,0.94)', color: '#115e59', border: '#5eaaa0'
           });
         }
       }
@@ -658,6 +705,7 @@
       var hp = hitPoint(x, y);
       if (hp) {
         if (hp.kind === 'city') { if (api.onSelectCity) api.onSelectCity(hp.ref); }
+        else if (hp.kind === 'site') { if (api.onSelectSite) api.onSelectSite(hp.ref); }
         else { if (api.onSelectMarker) api.onSelectMarker(hp.ref); }
         return;
       }
