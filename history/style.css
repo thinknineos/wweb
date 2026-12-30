@@ -517,6 +517,54 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   word-break: keep-all;
 }
 #era-badge-title:empty { display: none; }
+/* 연대 배지 접기 / 펼치기 */
+.era-badge-toggle {
+  pointer-events: auto;
+  margin-left: auto;
+  align-self: center;
+  border: 1px solid var(--sand-2);
+  background: #fffaf0;
+  color: #8a4a16;
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.era-badge-toggle:hover { background: #f3e6cf; }
+.era-badge-toggle:focus-visible,
+.era-badge-chip:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.era-badge-chip {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.era-badge-chip[hidden] { display: none; }
+.era-badge-chip-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--amber-deep);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 360px;
+  letter-spacing: -0.01em;
+}
+.era-badge-chip-arrow { color: #8a4a16; font-size: 11px; flex: none; }
+#era-badge.is-collapsed { padding: 6px 10px; }
+#era-badge.is-collapsed .era-badge-head { display: none; }
+#era-badge.is-collapsed #era-badge-body { display: none; }
 
 #coords {
   position: absolute;
@@ -2093,3 +2141,48 @@ button:focus-visible, input:focus-visible, a:focus-visible {
 }
 .capital-panel .capital-alt { color: #8a6a2a; font-weight: 600; font-size: 0.9em; }
 .panel-meta .capital-alt { color: #8a6a2a; font-weight: 600; font-size: 0.92em; }
+
+
+/* ---------------- 영역 변경 사건 (Boundary Change) ---------------- */
+.bnd-cell { font-weight: 500 !important; }
+.bnd-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.bnd-range { font-size: 12px; font-weight: 800; color: #3c2f22; font-variant-numeric: tabular-nums; }
+.bnd-head .polity-snap-tag { margin-left: 0; }
+.bnd-list { list-style: none; margin: 5px 0 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.bnd-ev {
+  border: 1px solid var(--sand-2);
+  border-left: 3px solid #c17a2b;
+  border-radius: 7px;
+  background: #fffdf8;
+  padding: 5px 8px 6px;
+}
+.bnd-ev.is-end { border-left-color: #8a4a16; }
+.bnd-ev-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 6px; }
+.bnd-year {
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  background: #b45309;
+  border-radius: 999px;
+  padding: 0 6px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.bnd-ev.is-end .bnd-year { background: #7c4a17; }
+.bnd-role { font-size: 10px; font-weight: 800; color: #8a6a2a; letter-spacing: 0.02em; }
+.bnd-title { font-size: 12px; font-weight: 800; color: var(--ink); }
+.bnd-desc { margin: 2px 0 0; font-size: 11.8px; line-height: 1.5; font-weight: 500; color: #4a3a29; word-break: keep-all; }
+.bnd-src { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.4; color: var(--muted); font-weight: 500; }
+.bnd-src a { color: #8a4a16; text-decoration: none; }
+.bnd-src a:hover { text-decoration: underline; }
+.bnd-src-label { font-weight: 700; color: var(--amber-deep); margin-right: 2px; }
+.bnd-src-sep { color: #b79b78; }
+.bnd-note { margin: 5px 0 0; font-size: 11px; line-height: 1.5; color: #6b5a45; font-weight: 500; word-break: keep-all; }
+.bnd-fallback { margin: 4px 0 0; font-size: 11.3px; line-height: 1.5; color: var(--muted); font-weight: 500; }
+
+@media (max-width: 760px) {
+  .bnd-title { font-size: 11.5px; }
+  .bnd-desc { font-size: 11.3px; }
+  .bnd-note { font-size: 10.5px; }
+  .era-badge-chip-label { max-width: 260px; }
+}

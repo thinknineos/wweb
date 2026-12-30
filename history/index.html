@@ -74,11 +74,18 @@
       <div class="era-badge-head">
         <strong id="era-badge-label">빙하기 극대기 · 약 2만 년 전</strong>
         <span id="era-badge-title"></span>
+        <button type="button" id="era-badge-toggle" class="era-badge-toggle" aria-expanded="true" aria-controls="era-badge-body" aria-label="연대 배지 접기" title="연대 배지 접기">접기 ▾</button>
       </div>
-      <p id="era-badge-note"></p>
-      <div id="era-badge-count" class="era-badge-count"></div>
-      <div id="era-approx" class="era-approx" hidden></div>
-      <div id="basemap-badge" class="basemap-badge" aria-live="polite"></div>
+      <button type="button" id="era-badge-chip" class="era-badge-chip" hidden aria-expanded="false" aria-controls="era-badge-body" aria-label="연대 배지 펼치기" title="연대 배지 펼치기">
+        <span id="era-badge-chip-label" class="era-badge-chip-label"></span>
+        <span class="era-badge-chip-arrow" aria-hidden="true">▸</span>
+      </button>
+      <div id="era-badge-body" class="era-badge-body">
+        <p id="era-badge-note"></p>
+        <div id="era-badge-count" class="era-badge-count"></div>
+        <div id="era-approx" class="era-approx" hidden></div>
+        <div id="basemap-badge" class="basemap-badge" aria-live="polite"></div>
+      </div>
     </section>
 
     <div id="coords" aria-hidden="true" data-i18n="coordsInit">위도 · 경도</div>
@@ -192,7 +199,7 @@
         </ul>
         <h3>정치체 역사 프로필 (지도 경계 클릭)</h3>
         <ul>
-          <li>지도에서 정치체 경계를 클릭하거나 검색으로 이동하면 해당 정치체의 <strong>한눈에 보기(요약)</strong>, <strong>유형·수도·역사적 존속·지도 경계 구간·중심 좌표·데이터</strong>, <strong>🏛 정치·사회 형태</strong>, <strong>📚 사상·문화</strong>, <strong>⚡ 대표 사건</strong>, <strong>출처</strong>를 카드에 보여 줍니다. ‘역사적 존속’은 실제 역사적 존속 기간이고, ‘지도 경계 구간’은 Cliopatria 스냅샷 조각의 기간입니다.</li>
+          <li>지도에서 정치체 경계를 클릭하거나 검색으로 이동하면 해당 정치체의 <strong>한눈에 보기(요약)</strong>, <strong>유형·수도·역사적 존속·영역 변경 사건·중심 좌표·데이터</strong>, <strong>🏛 정치·사회 형태</strong>, <strong>📚 사상·문화</strong>, <strong>⚡ 대표 사건</strong>, <strong>출처</strong>를 카드에 보여 줍니다. ‘역사적 존속’은 실제 역사적 존속 기간이고, ‘영역 변경 사건’은 Cliopatria 스냅샷 조각(지도 경계 구간)의 시작·종료 연도마다 실제로 있었던 역사적 전환(예: 346년 근초고왕 즉위와 백제의 남부 재편)을 설명합니다. Cliopatria가 사건 없이 구간만 나눈 시점은 그 사실을 그대로 표시합니다(<code>data/boundary_events.json</code>·<code>_en.json</code>). 좌측 상단 연대 배지는 <strong>접기 / 펼치기</strong>가 되며 상태가 기억됩니다.</li>
           <li>데이터는 <code>data/polity_profiles.json</code>(영문: <code>data/polity_profiles_en.json</code>)에 183개 대표 정치체 프로필(대표 177 + 한사군 5 + 오스로에네 왕국 1)을 수록했으며, 유네스코 세계유산, Encyclopædia Britannica, 메트로폴리탄박물관, Encyclopaedia Iranica, Pleiades, 한국민족문화대백과사전, 우리역사넷, 동북아역사재단 등 공신력 있는 기관 자료를 바탕으로 정리했습니다. 위키 계열 출처는 사용하지 않았습니다.</li>
           <li>개별 프로필이 없는 소규모 정치체는 같은 시점의 <strong>시대 설명</strong>과 <strong>지역 흐름</strong>을 맥락 안내로 함께 보여 줍니다. 한국어 | EN 전환 시 열린 카드도 즉시 해당 언어로 다시 표시됩니다.</li>
         </ul>
@@ -285,7 +292,7 @@
         </ul>
         <h3>Polity History Profiles (click a map border)</h3>
         <ul>
-          <li>Clicking a polity border (or jumping from search) shows the polity’s <strong>At a Glance summary</strong>, <strong>type, capital, historical span, map slice, center and data</strong>, <strong>🏛 Politics &amp; Society</strong>, <strong>📚 Ideas &amp; Culture</strong>, <strong>⚡ Key Events</strong> and <strong>sources</strong>. “Historical Span” is the polity’s actual lifespan, while “Map Slice” is the period of the Cliopatria snapshot polygon.</li>
+          <li>Clicking a polity border (or jumping from search) shows the polity’s <strong>At a Glance summary</strong>, <strong>type, capital, historical span, boundary change, center and data</strong>, <strong>🏛 Politics &amp; Society</strong>, <strong>📚 Ideas &amp; Culture</strong>, <strong>⚡ Key Events</strong> and <strong>sources</strong>. “Historical Span” is the polity’s actual lifespan, while “Boundary Change” explains what actually changed at the start and end of each Cliopatria snapshot polygon segment (e.g. Geunchogo’s accession in 346 and Baekje’s reorganisation of the south). Where Cliopatria simply split the snapshot with no recorded event, the card says so. The era badge at the top left can be collapsed and expanded, and remembers its state.</li>
           <li>The data is in <code>data/polity_profiles.json</code> (English: <code>data/polity_profiles_en.json</code>) with 183 representative polity profiles (177 core + 5 Han commanderies + Kingdom of Osroene) compiled from UNESCO World Heritage, Encyclopædia Britannica, The Metropolitan Museum of Art, Encyclopaedia Iranica, Pleiades, the Encyclopedia of Korean Culture, Korean History On-line and the Northeast Asian History Foundation. Openly user-edited encyclopedia sites are not used.</li>
           <li>Smaller polities without a dedicated profile show the period guide and regional highlights for context. Switching 한국어 | EN re-renders an open card immediately.</li>
         </ul>
