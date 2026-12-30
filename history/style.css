@@ -1698,3 +1698,87 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   .polity-fb-box { padding: 7px 8px; }
   .polity-fb-box-title { font-size: 12px; }
 }
+
+/* ---------- 기후변화 이벤트 카드 (시기 설명 상단) ---------- */
+.climate-card {
+  margin: 0 0 10px;
+  padding: 10px 12px 9px;
+  border-radius: 12px;
+  border: 1px solid #c98f3d;
+  background: linear-gradient(160deg, #fdf3e0 0%, #f7e4c3 100%);
+  box-shadow: 0 1px 6px rgba(124, 82, 24, 0.14);
+}
+.climate-kicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #a0622a;
+  text-transform: uppercase;
+}
+.climate-title {
+  margin-top: 3px;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 800;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.climate-period {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e7c993;
+  color: #4a3413;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.climate-summary {
+  margin: 7px 0 0;
+  font-size: 12.3px;
+  line-height: 1.58;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.climate-points { margin: 6px 0 0; padding: 0 0 0 16px; }
+.climate-points li {
+  margin: 3px 0 0;
+  font-size: 11.8px;
+  line-height: 1.52;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.climate-points li::marker { color: #b97b2e; }
+.climate-caution {
+  margin: 8px 0 0;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: #fbf7ee;
+  border: 1px dashed #c9a25f;
+  font-size: 11.3px;
+  line-height: 1.55;
+  color: #6b4a1c;
+  word-break: keep-all;
+}
+.climate-ice-hint { margin-top: 8px; }
+.climate-sources {
+  margin-top: 9px;
+  padding-top: 6px;
+  border-top: 1px dashed #d8bc8a;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: break-word;
+}
+.climate-sources a { color: #8a4a16; text-decoration: none; border-bottom: 1px dotted #c8a36d; }
+.climate-sources a:hover { text-decoration: underline; }
+
+/* 기후변화 빠른 이동 버튼: 🌡️ 표시로 일반 시대 이동과 구별 */
+.qbtn.climate-qbtn { border-color: #8a6a3f; background: #463422; }
+.qbtn.climate-qbtn:hover { background: #5a4429; }
+.qbtn.climate-qbtn.active {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #2b2118;
+}

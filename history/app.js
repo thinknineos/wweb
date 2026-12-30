@@ -19,7 +19,9 @@
     markersEn: 'data/markers_en.json',
     polyEn: 'data/poly_en.json',
     polityProfiles: 'data/polity_profiles.json',
-    polityProfilesEn: 'data/polity_profiles_en.json'
+    polityProfilesEn: 'data/polity_profiles_en.json',
+    climateEvents: 'data/climate_events.json',
+    climateEventsEn: 'data/climate_events_en.json'
   };
 
   var state = {
@@ -63,7 +65,10 @@
     panelTitle: '',       // 현재 선택된 항목 이름 (모바일 「시기 설명」 버튼에 간략 표시)
     lang: 'ko',           // 'ko' | 'en' (localStorage 'atlas_lang' / ?lang=en)
     en: null,             // English data bundle (lazy-loaded when EN is selected)
-    viewExact: true       // 현재 viewEra가 정확히 일치하는 시대인지
+    viewExact: true,      // 현재 viewEra가 정확히 일치하는 시대인지
+    climateEvents: [],    // 기후변화 이벤트 빠른 이동 버튼 15개 (data/climate_events.json)
+    markerCopies: {},     // 마커 동서 복제본 (id → [-360, 0, +360] 오프셋 마커 배열)
+    sliceClones: []       // 현재 슬라이스 폴리곤의 동서 복제본
   };
 
   var SOURCE_CLIO = {
@@ -366,6 +371,41 @@
   var MAX_YEAR = 2020;
   var STEP_UNITS = [1, 10, 50, 100, 1000];
 
+  // 동서 무한 순환 복제본 오프셋 (날짜변견선 좌우 연결)
+  var WRAP_OFFSETS = [-360, 0, 360];
+
+  // GeoJSON 좌표를 경도 기준 off도 평행이동 (사본 렌더용; properties는 원본 참조를 유지)
+  function shiftGeometry(g, off) {
+    if (!g) return g;
+    function shiftCoords(c) {
+      if (typeof c[0] === 'number') return [c[0] + off, c[1]];
+      return c.map(shiftCoords);
+    }
+    switch (g.type) {
+      case 'GeometryCollection':
+        return { type: g.type, geometries: g.geometries.map(function (x) { return shiftGeometry(x, off); }) };
+      case 'Point':
+      case 'LineString':
+      case 'Polygon':
+      case 'MultiPoint':
+      case 'MultiLineString':
+      case 'MultiPolygon':
+        return { type: g.type, coordinates: shiftCoords(g.coordinates) };
+      default:
+        return g;
+    }
+  }
+
+  function shiftFeatureCollection(data, off) {
+    if (!data || !data.features) return data;
+    return {
+      type: 'FeatureCollection',
+      features: data.features.map(function (f) {
+        return { type: 'Feature', properties: f.properties, geometry: shiftGeometry(f.geometry, off) };
+      })
+    };
+  }
+
   // 한국어 연대 표기: -20000 → 빙하기 극대기 · 약 2만 년 전, -3500 이전 → N만 N천 N백 N십 N년 전,
   // 기원전 3,500~1년 → 기원전 X,XXX년, 1년 → 기원후 1년, 2년 이상 → X년
   function formatKoreanYear(y) {
@@ -491,14 +531,43 @@
     return v;
   }
 
+  // 경도를 -180~+180으로 정규화 (동서 무한 순환 지도에서 날짜변경선 너머 좌표 표기용)
+  function normLng(lng) {
+    lng = Number(lng);
+    if (isNaN(lng)) return lng;
+    return ((lng + 540) % 360) - 180;
+  }
+
   function fmtLatLon(lat, lon) {
+    lon = normLng(lon);
     var ns = lat >= 0 ? 'N' : 'S';
     var ew = lon >= 0 ? 'E' : 'W';
     return tr('위도 ', 'Lat ') + Math.abs(lat).toFixed(2) + '°' + ns + tr(' · 경도 ', ' · Lon ') + Math.abs(lon).toFixed(2) + '°' + ew;
   }
 
   function fmtCoordShort(lat, lon) {
+    lon = normLng(lon);
     return Math.abs(lat).toFixed(1) + '°' + (lat >= 0 ? 'N' : 'S') + ' ' + Math.abs(lon).toFixed(1) + '°' + (lon >= 0 ? 'E' : 'W');
+  }
+
+  // 화면 중심에서 가장 가까운 동서 사본 좌표로 이동 (날짜변경선 너머 끊김 없이)
+  // 호출 형태는 Leaflet과 동일: flyToWrapped([lat, lon], zoom, opts)
+  function flyToWrapped(center, zoom, opts) {
+    var lat = center ? center[0] : null;
+    var lon = center ? center[1] : null;
+    if (lat == null || lon == null || isNaN(lat) || isNaN(lon)) {
+      map.flyTo(center, zoom, opts);
+      return;
+    }
+    try {
+      var c = map.getCenter();
+      if (c && typeof c.lng === 'number') {
+        var d = ((lon - c.lng + 540) % 360) - 180;
+        map.flyTo([lat, c.lng + d], zoom, opts);
+        return;
+      }
+    } catch (e) { /* 아래 폴백으로 계속 */ }
+    map.flyTo([lat, normLng(lon)], zoom, opts);   // 맵이 아직 준비 전이면 정규화된 좌표로 이동
   }
 
   var toastTimer = null;
@@ -536,9 +605,11 @@
     preferCanvas: true,
     zoomControl: false,
     attributionControl: true,
-    maxBounds: [[-92, -182], [92, 182]],
-    maxBoundsViscosity: 0.8,
-    worldCopyJump: false
+    // 동서 무한 순환: maxBounds로 경도를 묶지 않고(타일 noWrap:false + worldCopyJump),
+    // 남북(위도)만 maxBounds로 부드럽게 ±90 안으로 유지합니다.
+    worldCopyJump: true,
+    maxBounds: [[-90, -1000000], [90, 1000000]],
+    maxBoundsViscosity: 1.0
   });
 
   map.attributionControl.setPrefix('Leaflet');
@@ -573,10 +644,9 @@
       zoomOffset: -1,
       minNativeZoom: 1,
       maxNativeZoom: 5,
-      minZoom: -1,   // 지도 minZoom(-1)·모바일 초기 줌(-0.39)에서도 타일이 지워지지 않도록
+      minZoom: -1,   // 지도 minZoom(-1)·모바일 초기 줌에서도 타일이 지워지지 않도록
       maxZoom: 6,
-      bounds: [[-90, -180], [90, 180]],
-      noWrap: true,
+      noWrap: false,   // 동서 무한 순환: 경도 방향 타일 반복 허용
       keepBuffer: 2,
       updateWhenIdle: false,
       className: className,
@@ -651,6 +721,8 @@
     updateEraUI();
     var era = state.viewEra || state.eras[state.eraIndex];
     if (era) updateCount(state.layers.length);
+    // 기후변화 카드의 「빙하기 해안선 지도로 보기」 버튼 상태를 맞추기 위해 시대 개요를 다시 그립니다.
+    if (els.panel && els.panel.getAttribute('data-kind') === 'era') showEraOverview();
     // 빙하기 지역 패널이 열려 있으면 배경 안내 문구도 함께 갱신
     if (state.selectedMarkerId && els.panel && els.panel.getAttribute('data-kind') === 'marker') {
       for (var i = 0; i < state.markers.length; i++) {
@@ -663,8 +735,16 @@
   setBasemap('terrain');
 
   var WORLD_BOUNDS = [[-90, -180], [90, 180]];
-  map.fitBounds(WORLD_BOUNDS, { animate: false });
-  map.setMaxBounds([[-95, -185], [95, 185]]);
+  // 기본 초기 뷰: 한반도 정중앙 + 첨부 스크린샷(IMG_1884) 구도
+  // 서쪽 ~100°E(황허·양사오) ~ 동쪽 ~155°E(일본·홋카이도),
+  // 남쪽 ~12°N(대만·필리핀 북부) ~ 북쪽 ~65°N(만주·연해주).
+  var DEFAULT_VIEW_BOUNDS = [[12, 100], [65, 155]];
+  map.fitBounds(DEFAULT_VIEW_BOUNDS, { animate: false });
+
+  // 리셋 기준 뷰 (디버깅·검증용으로도 노출)
+  function setDefaultView(opts) {
+    map.fitBounds(DEFAULT_VIEW_BOUNDS, opts || { animate: true });
+  }
 
   var markerLayer = L.layerGroup().addTo(map);
   var polygonLayer = L.layerGroup().addTo(map);
@@ -721,6 +801,7 @@
   function renderMarkers() {
     markerLayer.clearLayers();
     markerObjs = {};
+    state.markerCopies = {};
     state.markers.forEach(function (m) {
       var dir = TIP_DIR[m.id] || 'top';
       var icon = L.divIcon({
@@ -729,32 +810,42 @@
         iconSize: [16, 16],
         iconAnchor: [8, 8]
       });
-      var mk = L.marker([m.lat, m.lon], {
-        icon: icon,
-        title: isEn() ? markerEnName(m) : (m.name + ' (' + m.en + ')'),
-        riseOnHover: true,
-        zIndexOffset: 500
+      // 동서 무한 순환: 날짜변경선(베링기아~알래스카~추코트카) 좌우에서도
+      // 마커가 끊기지 않도록 [-360, 0, +360] 오프셋 사본을 함께 그립니다.
+      var copies = WRAP_OFFSETS.map(function (off) {
+        var mk = L.marker([m.lat, m.lon + off], {
+          icon: icon,
+          title: isEn() ? markerEnName(m) : (m.name + ' (' + m.en + ')'),
+          riseOnHover: true,
+          zIndexOffset: 500
+        });
+        mk.bindTooltip(markerDisplayName(m), {
+          permanent: true,
+          direction: dir,
+          offset: dir === 'left' ? [-8, 0] : dir === 'bottom' ? [0, 10] : [0, -10],
+          className: 'site-tip'
+        });
+        mk.on('click', function (e) {
+          L.DomEvent.stopPropagation(e);
+          goToMarker(m);
+        });
+        mk.addTo(markerLayer);
+        return mk;
       });
-      mk.bindTooltip(markerDisplayName(m), {
-        permanent: true,
-        direction: dir,
-        offset: dir === 'left' ? [-8, 0] : dir === 'bottom' ? [0, 10] : [0, -10],
-        className: 'site-tip'
-      });
-      mk.on('click', function (e) {
-        L.DomEvent.stopPropagation(e);
-        goToMarker(m);
-      });
-      mk.addTo(markerLayer);
-      markerObjs[m.id] = mk;
+      markerObjs[m.id] = copies[WRAP_OFFSETS.indexOf(0)];
+      state.markerCopies[m.id] = copies;
     });
   }
 
   function setActiveMarker(id) {
     state.selectedMarkerId = id || null;
-    Object.keys(markerObjs).forEach(function (k) {
-      var el = markerObjs[k].getElement();
-      if (el) el.classList.toggle('active', k === id);
+    Object.keys(state.markerCopies).forEach(function (k) {
+      state.markerCopies[k].forEach(function (mk) {
+        var el = mk.getElement();
+        if (el) el.classList.toggle('active', k === id);
+      });
+      var el0 = markerObjs[k] && markerObjs[k].getElement();
+      if (el0) el0.classList.toggle('active', k === id);
     });
   }
 
@@ -764,8 +855,10 @@
   function setActiveCity(key) {
     state.selectedCityKey = key || null;
     state.cityItems.forEach(function (it) {
-      var el = it.mk.getElement();
-      if (el) el.classList.toggle('active', cityKey(it.city, it.year) === key);
+      (it.copies || [it.mk]).forEach(function (mk) {
+        var el = mk.getElement();
+        if (el) el.classList.toggle('active', cityKey(it.city, it.year) === key);
+      });
     });
   }
 
@@ -784,27 +877,31 @@
         iconSize: [12, 12],
         iconAnchor: [6, 6]
       });
-      var mk = L.marker([c.lat, c.lon], {
-        icon: icon,
-        title: isEn()
-          ? c.en + (c.country_en ? ' · ' + c.country_en : '') + (c.pop ? ' · ' + tr('약 ', '~') + Number(c.pop).toLocaleString('en-US') : '')
-          : (c.ko + ' (' + c.en + ')' + (c.pop_text ? ' · ' + c.pop_text : '')),
-        riseOnHover: true,
-        zIndexOffset: 800,
-        keyboard: true
+      // 동서 무한 순환: 도시 마커도 날짜변경선 좌우 사본을 함께 그립니다.
+      var copies = WRAP_OFFSETS.map(function (off) {
+        var mk = L.marker([c.lat, c.lon + off], {
+          icon: icon,
+          title: isEn()
+            ? c.en + (c.country_en ? ' · ' + c.country_en : '') + (c.pop ? ' · ' + tr('약 ', '~') + Number(c.pop).toLocaleString('en-US') : '')
+            : (c.ko + ' (' + c.en + ')' + (c.pop_text ? ' · ' + c.pop_text : '')),
+          riseOnHover: true,
+          zIndexOffset: 800,
+          keyboard: true
+        });
+        mk.bindTooltip(cityDisplayName(c), {
+          permanent: true,
+          direction: 'right',
+          offset: [7, 0],
+          className: 'city-tip'
+        });
+        mk.on('click', function (e) {
+          L.DomEvent.stopPropagation(e);
+          selectCity(c, era);
+        });
+        mk.addTo(cityLayer);
+        return mk;
       });
-      mk.bindTooltip(cityDisplayName(c), {
-        permanent: true,
-        direction: 'right',
-        offset: [7, 0],
-        className: 'city-tip'
-      });
-      mk.on('click', function (e) {
-        L.DomEvent.stopPropagation(e);
-        selectCity(c, era);
-      });
-      mk.addTo(cityLayer);
-      state.cityItems.push({ mk: mk, city: c, year: era.year });
+      state.cityItems.push({ mk: copies[WRAP_OFFSETS.indexOf(0)], copies: copies, city: c, year: era.year });
     });
     setTimeout(updateCityLabelCollision, 30);
   }
@@ -1107,7 +1204,7 @@
       '<p class="panel-note">' + tr('※ 시대별 이름 이력은 주요 왕조·시대 구분을 요약한 것으로, 연대와 명칭은 사료에 따라 차이가 있을 수 있습니다.', '※ The name history summarizes major dynasties and periods; dates and names may vary between sources.') + '</p>';
     openPanel(html, 'city', hereName);
     updateHash('');
-    if (opts.fly) map.flyTo([profile.lat, profile.lon], profile.zoom || 4.5, { duration: 0.8 });
+    if (opts.fly) flyToWrapped([profile.lat, profile.lon], profile.zoom || 4.5, { duration: 0.8 });
   }
 
   function ensureCitiesVisible() {
@@ -1144,7 +1241,8 @@
     if (!era) return;
     els.yearSlider.value = String(state.eraIndex);
     Array.prototype.forEach.call(els.quickButtons.children, function (btn) {
-      var active = Number(btn.getAttribute('data-idx')) === state.eraIndex;
+      var yr = btn.getAttribute('data-year');
+      var active = yr !== null && Number(yr) === state.currentYear;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-selected', active ? 'true' : 'false');
       if (active && btn.scrollIntoView) {
@@ -1269,6 +1367,10 @@
       polygonLayer.removeLayer(state.sliceLayer);
       state.sliceLayer = null;
     }
+    if (state.sliceClones && state.sliceClones.length) {
+      state.sliceClones.forEach(function (cl) { polygonLayer.removeLayer(cl); });
+      state.sliceClones = [];
+    }
     state.layers = [];
     state.selectedLayer = null;
   }
@@ -1343,6 +1445,28 @@
       state.layers = [];
       state.sliceLayer.eachLayer(function (l) {
         if (l.feature) state.layers.push(l);
+      });
+      // 동서 무한 순환: 슬라이스 폴리곤의 [-360, +360] 사본. 사본을 눌러도 원본 경계를 선택합니다.
+      state.sliceClones = [];
+      WRAP_OFFSETS.forEach(function (off) {
+        if (!off) return;
+        var clone = L.geoJSON(shiftFeatureCollection(data, off), {
+          style: baseStyle,
+          onEachFeature: function (feature, lyr) {
+            var p = feature.properties || {};
+            if (p.name) lyr.bindTooltip(escapeHtml(String(p.name)), { sticky: true, className: 'poly-tip', direction: 'auto' });
+            lyr.on('click', function (e) {
+              L.DomEvent.stopPropagation(e);
+              var orig = null;
+              for (var i = 0; i < state.layers.length; i++) {
+                if (state.layers[i].feature && state.layers[i].feature.properties === p) { orig = state.layers[i]; break; }
+              }
+              if (orig) selectFeature(orig, orig.feature, { fly: false });
+            });
+          }
+        });
+        state.sliceClones.push(clone);
+        if (state.showBorders) polygonLayer.addLayer(clone);
       });
       if (state.showBorders) polygonLayer.addLayer(state.sliceLayer);
       if (token === state.loadToken) {
@@ -1554,12 +1678,54 @@
     return html;
   }
 
+  /* ---------------- 기후변화 이벤트 (빠른 이동 버튼 + 시기 설명 카드) ---------------- */
+  function climateEventForYear(y) {
+    var list = state.climateEvents || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].year === y) return list[i];
+    }
+    return null;
+  }
+
+  function climateEnFor(id) {
+    var m = state.en && state.en.climateEvents && state.en.climateEvents.events;
+    return (m && m[id]) || null;
+  }
+
+  function buildClimateCardHtml(year) {
+    var ev = climateEventForYear(year);
+    if (!ev) return '';
+    var eEn = isEn() ? climateEnFor(ev.id) : null;
+    var d = eEn || ev;
+    var points = (d.points || []).map(function (p) { return '<li>' + escapeHtml(p) + '</li>'; }).join('');
+    var sources = (ev.sources || []).map(function (s, i) {
+      var lab = (isEn() && eEn && eEn.source_labels && eEn.source_labels[i]) || s.label;
+      return '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener" title="' + escapeHtml(lab) + '">' + escapeHtml(lab) + ' ↗</a>';
+    }).join('<span class="guide-src-sep"> · </span>');
+    var iceBtn = ev.ice_hint && state.basemap === 'terrain'
+      ? '<div class="climate-ice-hint">' +
+          '<button type="button" class="link-btn climate-ice-btn">' + tr('빙하기 해안선 지도로 보기', 'View on the Ice Age Coast map') + '</button>' +
+        '</div>' : '';
+    return '' +
+      '<div class="climate-card" data-climate-id="' + escapeHtml(ev.id) + '">' +
+        '<div class="climate-kicker">🌡️ ' + tr('기후변화 이벤트', 'Climate Event') + '</div>' +
+        '<div class="climate-title">' + escapeHtml(d.title) + '</div>' +
+        '<div class="climate-period">' + escapeHtml(d.period) + '</div>' +
+        '<p class="climate-summary">' + escapeHtml(d.summary) + '</p>' +
+        (points ? '<ul class="climate-points">' + points + '</ul>' : '') +
+        (d.caution ? '<p class="climate-caution">⚠️ ' + escapeHtml(d.caution) + '</p>' : '') +
+        iceBtn +
+        '<div class="climate-sources"><span class="guide-src-label">' + tr('출처', 'Sources') + '</span>' + sources + '</div>' +
+      '</div>';
+  }
+
   function renderEraGuideBlock() {
     var host = document.getElementById('era-guide');
     if (!host) return;
+    var climateHtml = buildClimateCardHtml(state.currentYear);
     var html = buildEraGuideHtml(state.currentYear);
-    host.innerHTML = html;
-    host.hidden = !html;
+    host.innerHTML = climateHtml + html;
+    host.hidden = !(climateHtml || html);
   }
 
   function openPanel(html, kind, title) {
@@ -1660,7 +1826,7 @@
       c.classList.remove('active');
     });
     card.classList.add('active');
-    map.flyTo([lat, lon], Math.max(zoom, 3), { duration: 0.9 });
+    flyToWrapped([lat, lon], Math.max(zoom, 3), { duration: 0.9 });
   }
 
   if (els.eventsList) {
@@ -1922,7 +2088,7 @@
       updateHash(p.name || '');
       if (opts.fly) {
         var z = opts.zoom || Math.max(map.getZoom(), 4);
-        map.flyTo([lat, lon], z, { duration: 0.75 });
+        flyToWrapped([lat, lon], z, { duration: 0.75 });
       }
       return;
     }
@@ -2000,7 +2166,7 @@
 
     if (opts.fly) {
       var zk = opts.zoom || Math.max(map.getZoom(), 4);
-      map.flyTo([lat, lon], zk, { duration: 0.75 });
+      flyToWrapped([lat, lon], zk, { duration: 0.75 });
     }
   }
 
@@ -2416,7 +2582,7 @@
         selectFeature(layer, layer.feature, { fly: true, zoom: a.zoom });
       } else {
         ensureBordersVisible();
-        map.flyTo([a.lat, a.lon], a.zoom, { duration: 0.75 });
+        flyToWrapped([a.lat, a.lon], a.zoom, { duration: 0.75 });
         var era = state.viewEra || state.eras[state.eraIndex];
         openPanel('' +
           '<div class="panel-kicker">' + tr('검색 결과 · ', 'Search Result · ') + escapeHtml(era.label) + ' ' + escapeHtml(era.title) + '</div>' +
@@ -2434,7 +2600,7 @@
     return p.then(function () {
       ensureMarkersVisible();
       setActiveMarker(m.id);
-      map.flyTo([m.lat, m.lon], m.zoom, { duration: 0.8 });
+      flyToWrapped([m.lat, m.lon], m.zoom, { duration: 0.8 });
       showMarkerPanel(m);
     });
   }
@@ -2539,7 +2705,7 @@
       // 왕검성처럼 옛 이름으로 검색하면 그 이름이 처음 등장한 연도(고조선 전승 시기)로 이동합니다.
       var target = firstAppearanceYear(p, ql, null);
       return setCurrentYear(target).then(function () {
-        map.flyTo([p.lat, p.lon], p.zoom || 4.5, { duration: 0.8 });
+        flyToWrapped([p.lat, p.lon], p.zoom || 4.5, { duration: 0.8 });
         showExtraCityPanel(p);
       });
     }
@@ -2568,7 +2734,7 @@
         }
       }
       if (!full) return;
-      map.flyTo([full.lat, full.lon], 4.5, { duration: 0.8 });
+      flyToWrapped([full.lat, full.lon], 4.5, { duration: 0.8 });
       selectCity(full, era);
     });
   }
@@ -2580,7 +2746,7 @@
       ensureCitiesVisible();
       var era = state.viewEra || state.eras[state.eraIndex];
       if (!era) return;
-      map.flyTo([c.lat, c.lon], 4.5, { duration: 0.8 });
+      flyToWrapped([c.lat, c.lon], 4.5, { duration: 0.8 });
       var list = (state.cities.by_year && state.cities.by_year[String(c.year)]) || [];
       var full = null;
       for (var i = 0; i < list.length; i++) {
@@ -2619,23 +2785,24 @@
   /* ---------------- UI 이벤트 ---------------- */
   function buildQuickButtons() {
     els.quickButtons.innerHTML = '';
-    var enMode = isEn();
-    state.eras.forEach(function (era, i) {
-      if (!era.quick) return;   // 주요 분기점만 표시 (100년 단위 전체는 슬라이더·◀▶ 버튼으로 이동)
+    var list = state.climateEvents || [];
+    list.forEach(function (ev) {
+      var eEn = isEn() ? climateEnFor(ev.id) : null;
+      var d = eEn || ev;
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'qbtn';
-      b.setAttribute('data-idx', String(i));
+      b.className = 'qbtn climate-qbtn';
+      b.setAttribute('data-year', String(ev.year));
       b.setAttribute('role', 'tab');
-      if (enMode) {
-        var ee = enEra(era.year);
-        b.textContent = (ee && ee.short) || formatEnShort(era.year);
-        b.title = ((ee && ee.label) || formatEnYear(era.year)) + (ee && ee.title ? ' · ' + ee.title : '');
-      } else {
-        b.textContent = era.short;
-        b.title = era.label + (era.title ? ' · ' + era.title : '');
-      }
-      b.addEventListener('click', function () { setEra(i); });
+      b.textContent = '🌡️ ' + d.btn;
+      b.title = d.title + ' · ' + d.period;
+      b.addEventListener('click', function () {
+        setCurrentYear(ev.year).then(function () {
+          // 기후변화 버튼을 누르면 시기 설명(기후 카드)을 바로 보여 줍니다.
+          if (isMobileLayout()) setMobileDrawer('panel');
+          else if (els.sidebar) els.sidebar.scrollTop = 0;
+        });
+      });
       els.quickButtons.appendChild(b);
     });
     els.yearSlider.max = String(state.eras.length - 1);
@@ -2653,11 +2820,13 @@
       fetchJson(DATA.cityProfilesEn),
       fetchJson(DATA.markersEn),
       fetchJson(DATA.polyEn),
-      fetchJson(DATA.polityProfilesEn)
+      fetchJson(DATA.polityProfilesEn),
+      fetchJson(DATA.climateEventsEn).catch(function () { return { events: {} }; })
     ]).then(function (r) {
       state.en = {
         eras: r[0], eraGuides: r[1], events: r[2], cities: r[3],
-        cityProfiles: r[4], markers: r[5], poly: r[6], polityProfiles: r[7]
+        cityProfiles: r[4], markers: r[5], poly: r[6], polityProfiles: r[7],
+        climateEvents: r[8]
       };
       return state.en;
     }).catch(function (err) {
@@ -2814,6 +2983,7 @@
     state.showBorders = els.toggleBorders.checked;
     if (state.showBorders) {
       if (state.sliceLayer) polygonLayer.addLayer(state.sliceLayer);
+      if (state.sliceClones) state.sliceClones.forEach(function (cl) { polygonLayer.addLayer(cl); });
     } else {
       polygonLayer.clearLayers();
       clearSelection();
@@ -2875,6 +3045,12 @@
   });
   // 도시 팝업의 「상세 이력 보기」 버튼: 데스크톱은 카드 상단으로, 모바일은 「시기 설명」 드로어를 다시 연다.
   document.addEventListener('click', function (e) {
+    var iceBtn = e.target && e.target.closest ? e.target.closest('.climate-ice-btn') : null;
+    if (iceBtn) {
+      e.preventDefault();
+      setBasemap('ice', { toast: true });
+      return;
+    }
     var btn = e.target && e.target.closest ? e.target.closest('.cp-more') : null;
     if (!btn) return;
     e.preventDefault();
@@ -2903,12 +3079,14 @@
 
   // 지도 이벤트
   map.on('mousemove', function (e) {
+    var lng = normLng(e.latlng.lng);
     els.coords.textContent = tr('위도 ', 'Lat ') + Math.abs(e.latlng.lat).toFixed(2) + '°' + (e.latlng.lat >= 0 ? 'N' : 'S') +
-      tr(' · 경도 ', ' · Lon ') + Math.abs(e.latlng.lng).toFixed(2) + '°' + (e.latlng.lng >= 0 ? 'E' : 'W');
+      tr(' · 경도 ', ' · Lon ') + Math.abs(lng).toFixed(2) + '°' + (lng >= 0 ? 'E' : 'W');
   });
   map.on('click', function (e) {
+    var lng = normLng(e.latlng.lng);
     els.coords.textContent = tr('위도 ', 'Lat ') + Math.abs(e.latlng.lat).toFixed(2) + '°' + (e.latlng.lat >= 0 ? 'N' : 'S') +
-      tr(' · 경도 ', ' · Lon ') + Math.abs(e.latlng.lng).toFixed(2) + '°' + (e.latlng.lng >= 0 ? 'E' : 'W');
+      tr(' · 경도 ', ' · Lon ') + Math.abs(lng).toFixed(2) + '°' + (lng >= 0 ? 'E' : 'W');
     if (isMobileLayout() && state.mobileDrawer) setMobileDrawer(null);
     if (els.panel.getAttribute('data-kind') !== 'era') {
       clearSelection();
@@ -2938,7 +3116,8 @@
     fetchJson(DATA.events),
     fetchJson(DATA.cityProfiles),
     fetchJson(DATA.eraGuides),
-    fetchJson(DATA.polityProfiles).catch(function () { return {}; })
+    fetchJson(DATA.polityProfiles).catch(function () { return {}; }),
+    fetchJson(DATA.climateEvents).catch(function () { return { events: [] }; })
   ]).then(function (res) {
     state.eras = res[0];
     state.aliases = res[1];
@@ -2953,6 +3132,7 @@
     state.polityProfiles = (res[8] && res[8].profiles) || {};
     state.polityAlias = (res[8] && res[8].alias_index) || {};
     state.polityProfileMeta = (res[8] && res[8].meta) || {};
+    state.climateEvents = (res[9] && res[9].events) || [];
     state.extraCities = Object.keys(state.cityProfiles).map(function (k) {
       return state.cityProfiles[k];
     }).filter(function (p) { return p && p.map === false; });
@@ -3050,6 +3230,9 @@
     firstYearForAlias: firstYearForAlias,
     setBasemap: setBasemap,
     setMobileDrawer: setMobileDrawer,
-    isMobileLayout: isMobileLayout
+    isMobileLayout: isMobileLayout,
+    setDefaultView: setDefaultView,
+    climateEventForYear: climateEventForYear,
+    buildClimateCardHtml: buildClimateCardHtml
   };
 })();

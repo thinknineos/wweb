@@ -1,0 +1,253 @@
+{
+ "meta": {
+  "desc": "World Map Through the Ages — cards for the 15 climate-event quick-jump buttons. Institutional and scholarly sources only (no openly user-edited encyclopedias)."
+ },
+ "events": {
+  "lgm": {
+   "btn": "19k ago",
+   "title": "Last Glacial Maximum (LGM)",
+   "period": "c. 26,500–19,000 yrs ago",
+   "summary": "The peak of the last ice age, when vast continental ice sheets covered the Northern Hemisphere and global sea level stood far lower (c. 120 m below today). North American and Eurasian ice sheets reached their greatest extent, and the lowered sea level exposed wide land bridges such as Beringia, Sundaland and Doggerland.",
+   "points": [
+    "Laurentide (North America) and Eurasian ice sheets kilometres thick covered the land",
+    "Sea level ~120 m lower, reconstructed from Barbados coral records (Peltier & Fairbanks 2006)",
+    "Atmospheric CO2 ~180 ppm; global mean temperature well below pre-industrial (IPCC AR6)",
+    "Exposed land bridges — Beringia, Sundaland, Doggerland — served as migration routes"
+   ],
+   "caution": "The timing of the ‘maximum’ differs by region and indicator, spanning c. 26,500–19,000 yrs ago; IPCC AR6 uses 23,000–19,000 yrs ago as its reference window — the same period as this site’s timeline start (‘LGM · ~20,000 yrs ago’).",
+   "source_labels": [
+    "NOAA NCEI — Barbados extended LGM sea-level record (Peltier & Fairbanks 2006)",
+    "IPCC AR6 WGI Chapter 2 (Changing State of the Climate System)"
+   ]
+  },
+  "hs1": {
+   "btn": "14.7k ago",
+   "title": "Heinrich Stadial 1 (HS1)",
+   "period": "c. 19,000–14,700 yrs ago",
+   "summary": "A long, pronounced cold stadial near the end of the last ice age. The North Atlantic surface cooled, icebergs were discharged in great armadas, and the Atlantic Meridional Overturning Circulation (AMOC) weakened strongly — until the Bølling warming began c. 14,700 yrs ago.",
+   "points": [
+    "Ice-rafted debris and meltwater cooled and stratified the North Atlantic surface",
+    "Weakened AMOC stalled Northern Hemisphere warming for millennia",
+    "Sediment studies (Hodell et al. 2022): iceberg discharge within HS1 came in two distinct phases, c. 16,200 yrs ago (H1.1) and c. 15,100 yrs ago (H1.2)"
+   ],
+   "caution": "Heinrich Event 1 (HE1, the iceberg-discharge episode around c. 16,000 yrs ago) is not the same as Heinrich Stadial 1 (HS1, the whole 19,000–14,700 yrs ago interval). HE1 was a shorter episode within HS1.",
+   "source_labels": [
+    "NOAA NCEI/WDS — North Atlantic Heinrich Layer 1 geochemical & isotope data (Hodell et al. 2022)",
+    "Nature — Deep-ocean warming and circulation change before the Bølling–Allerød (Thiagarajan et al. 2014)"
+   ]
+  },
+  "ba": {
+   "btn": "12.9k ago",
+   "title": "End of the Bølling–Allerød warm period",
+   "period": "c. 14,700–12,900 yrs ago",
+   "summary": "An abrupt warm interstadial during the collapse of the ice age. From 14,700 yrs ago Greenland temperatures rose sharply within decades to about a century, glaciers retreated rapidly and sea level rose. It ended at 12,900 yrs ago with a return to cold (the Younger Dryas).",
+   "points": [
+    "Sharp Greenland warming as the AMOC restarted (Thiagarajan et al. 2014)",
+    "Glacier retreat, vegetation expansion and sea-level rise (including meltwater pulse 1A)",
+    "Antarctica cooled transiently in the opposite phase (bipolar see-saw)"
+   ],
+   "caution": "Shorter cold oscillations (e.g. the Older Dryas) interrupted the interstadial several times; it was not a single stable warm phase.",
+   "source_labels": [
+    "NOAA NCEI — The Younger Dryas explainer (incl. surrounding abrupt changes)",
+    "Nature — Deep-water origin of the Bølling–Allerød warming (Thiagarajan et al. 2014)"
+   ]
+  },
+  "yd": {
+   "btn": "11.7k ago",
+   "title": "End of the Younger Dryas · start of the Holocene",
+   "period": "c. 12,900–11,700 yrs ago",
+   "summary": "The warming suddenly stalled and cold conditions returned for about 1,200 years before the last ice age ended for good at 11,700 yrs ago, opening the Holocene interglacial. The leading explanation is that North American meltwater routed into the North Atlantic and weakened the AMOC.",
+   "points": [
+    "Meltwater rerouting (Mississippi → St. Lawrence etc.) is hypothesized to have weakened the AMOC (NOAA NCEI)",
+    "In Greenland the cold phase ended extremely abruptly — c. 10 °C rise recorded within about a decade (Alley 2000)",
+    "The Holocene epoch begins at 11,700 yrs ago — agriculture and settlement unfolded under this climate"
+   ],
+   "caution": "The debate continues: the meltwater route (St. Lawrence vs Mackenzie) and discharge size are not settled, and factors other than a weakened AMOC may have contributed.",
+   "source_labels": [
+    "NOAA NCEI — The Younger Dryas: causes and global records",
+    "UCAR Center for Science Education — The Big Freeze: rapid cooling during the Younger Dryas"
+   ]
+  },
+  "e82": {
+   "btn": "8.2k ago",
+   "title": "The 8.2 ka event",
+   "period": "c. 8,300–8,000 yrs ago (centered c. 8,200 yrs ago)",
+   "summary": "The most prominent abrupt cooling of the Holocene, centered on the North Atlantic. Giant meltwater lakes trapped by remnant ice (including glacial Lake Agassiz) burst out around Hudson Bay and weakened the Atlantic overturning circulation.",
+   "points": [
+    "A distinct cooling of decades to about a century in Greenland ice cores (locally >1 °C)",
+    "Drying and wind-strength shifts beyond the North Atlantic — Europe, tropics, parts of Asia (Alley et al. 1997)",
+    "Re-analysis of 1,142 paleoclimate datasets still finds 8.2 ka the most significant global excursion of the Holocene (McKay et al. 2024)"
+   ],
+   "caution": "The size and routing of the meltwater release are still debated. The event was short (decades to about a century), so its link to societal records is interpreted differently by region.",
+   "source_labels": [
+    "NOAA Climate.gov — Lake Agassiz outburst and the AMOC slowdown",
+    "Geology (Alley et al. 1997) — Holocene climatic instability: a prominent, widespread event 8200 yr ago",
+    "Nature Communications (McKay et al. 2024) — re-analysis of 1,142 Holocene datasets"
+   ]
+  },
+  "ahp": {
+   "btn": "5.9k ago",
+   "title": "End of the African Humid Period",
+   "period": "c. 11,000–5,000 yrs ago (desertification from c. 5,900 yrs ago)",
+   "summary": "The African Humid Period — when today’s Sahara held rivers, lakes and grassland — drew to a close as the African monsoon weakened. Marine sediments off West Africa record an abrupt drying within centuries around c. 5,500 yrs ago, while other regions transitioned more gradually.",
+   "points": [
+    "A weakened African monsoon shrank Saharan rivers, lakes and grassland",
+    "Marine record off Cap Blanc (Mauritania): termination within a few centuries (deMenocal et al. 2000)",
+    "Grassland loss pushed herders and farmers toward the Nile valley and Sahel — part of the backdrop of Egyptian civilization"
+   ],
+   "caution": "Termination timing and pace differ regionally across c. 6,500–4,500 yrs ago; 5,900 yrs ago marks the mainstream onset of the end, not a single instant when all of Africa dried at once.",
+   "source_labels": [
+    "Quaternary Science Reviews (deMenocal et al. 2000) — abrupt onset and termination of the African Humid Period",
+    "IPCC AR6 WGI Chapter 2 — mid-Holocene monsoon weakening and North African grassland loss"
+   ]
+  },
+  "e52": {
+   "btn": "5.2k ago",
+   "title": "The 5.2 ka event",
+   "period": "c. 5,300–5,000 yrs ago",
+   "summary": "A cooling and precipitation shift reported at the transition from the mid- to late Holocene, seen in Mediterranean and West Asian records (strong drying in Israel’s Soreq Cave), Irish peatlands (wetting) and Cyprus (cooling).",
+   "points": [
+    "Abrupt drying around 5,200 yrs ago in the Soreq Cave (Levant) isotope record",
+    "Irish peat records: a wet shift attributed to prolonged positive North Atlantic Oscillation (Roland et al. 2015)",
+    "Cyprus marine and cave records suggest c. 2 °C cooling (Kaniewski et al. 2020)"
+   ],
+   "caution": "Its cause (solar, volcanic, ocean circulation) and spatial coherence remain under study. Wet, dry and cold signatures mix across regions, so it is treated as a collection of regional cases rather than one global event.",
+   "source_labels": [
+    "Quaternary Science Reviews (Roland et al. 2015) — the 5.2 ka event in Irish multi-proxy peatland records",
+    "Geophysical Research Letters (Kaniewski et al. 2020) — 6,000-year climate–society chronicle of the eastern Mediterranean"
+   ]
+  },
+  "e42": {
+   "btn": "4.2k ago",
+   "title": "The 4.2 ka event",
+   "period": "c. 4,300–3,900 yrs ago",
+   "summary": "A drying/cooling interval reported around 4,200 yrs ago (c. 2200 BCE). It overlaps the decline of the Akkadian Empire, Egypt’s First Intermediate Period, the waning of Indus cities and records from the eastern Mediterranean and parts of China, and is often cited as an environmental backdrop of ancient societal transitions.",
+   "points": [
+    "The clearest drying evidence comes from the eastern Mediterranean and Levant (Bini et al. 2019 review)",
+    "Overlaps the Akkadian collapse (c. 2200 BCE) (Weiss 2017)",
+    "Discussed as the basis of the Meghalayan boundary dividing the Holocene into late/middle stages"
+   ],
+   "caution": "※ A 2024 Nature Communications re-analysis of 1,142 paleoclimate datasets (McKay et al.) found that while site-level excursions are common around 4.2 ka, evidence for a globally coherent, exceptionally large event is lacking — so it should be read as regional cases, not one synchronous global event.",
+   "source_labels": [
+    "Climate of the Past (Bini et al. 2019) — the 4.2 ka BP event in the Mediterranean region",
+    "Nature Communications (McKay et al. 2024) — 1,142 datasets: 4.2 ka lacks global coherence",
+    "Oxford University Press (Weiss, ed. 2017) — 4.2 ka megadrought and the Akkadian collapse"
+   ]
+  },
+  "lba": {
+   "btn": "3.2k ago",
+   "title": "Late Bronze Age cold interval",
+   "period": "13th–12th centuries BCE (c. 3,300–2,900 yrs ago)",
+   "summary": "An interval of reported cooling and drying in the eastern Mediterranean, overlapping the fall of the Hittite Empire, the decline of the Mycenaean palatial system, the weakening of Egypt’s New Kingdom and the reorganization of eastern Mediterranean trade (the ‘Late Bronze Age collapse’). Some studies estimate c. 2 °C cooling.",
+   "points": [
+    "Cyprus and Anatolian records show cooling and reduced rainfall around 1200 BCE (Kaniewski et al. 2013, 2020)",
+    "Overlaps the Late Bronze Age collapse (c. 1200–1150 BCE) — famine, migration and Sea Peoples incursions",
+    "Read as a force multiplier (Molloy 2022); the collapse itself had multiple causes — warfare, political instability and more"
+   ],
+   "caution": "The 3.2 ka climate signal itself varies strongly by region and is not confirmed as a single wide-scale event; explanations that attribute the collapse to climate alone are treated cautiously.",
+   "source_labels": [
+    "PLOS ONE (Kaniewski et al. 2013) — environmental roots of the Late Bronze Age crisis",
+    "Journal of Archaeological Research (Molloy 2022) — re-evaluating the 3.2 ka crisis in Europe",
+    "Geophysical Research Letters (Kaniewski et al. 2020) — 6,000-year record incl. the 3.2 ka cooling"
+   ]
+  },
+  "e28": {
+   "btn": "2.6k ago",
+   "title": "The 2.8 ka event (early Iron Age cold phase)",
+   "period": "c. 2,800–2,600 yrs ago",
+   "summary": "A cold phase attributed to a grand solar minimum (the ‘Homeric Minimum’) combined with volcanic eruptions. Alpine glaciers advanced, and lake, mire and East Asian monsoon records report cooling and shifts in precipitation patterns.",
+   "points": [
+    "Varved record of Meerfelder Maar, Germany: abrupt cooling tied to the solar minimum (Martin-Puertas et al. 2012)",
+    "Alpine glacier advances (e.g. Aletsch) indicate European cooling",
+    "Stalagmite records from East China show a weakened monsoon linked to North Atlantic cooling (Jin et al. 2023)"
+   ],
+   "caution": "The event’s magnitude and regional expression differ between records, and how reduced solar forcing was amplified into circulation changes remains under study. Regional differences are significant.",
+   "source_labels": [
+    "Nature Geoscience (Martin-Puertas et al. 2012) — grand solar minimum and the 2.8 ka cooling",
+    "Quaternary Science Reviews (Jin et al. 2023) — 2.8 ka monsoon weakening in East China"
+   ]
+  },
+  "rwp": {
+   "btn": "350 CE",
+   "title": "End of the Roman Warm Period (RWP)",
+   "period": "c. 250 BCE–350 CE (some authors c. 350 BCE–350 CE)",
+   "summary": "A comparatively warm, humid and stable period in the European–Mediterranean realm as Rome expanded. Alpine glaciers retreated and traces of viticulture appear as far north as Britain. Around 350 CE the warm phase entered its final stage before a sharp drying in the 4th–5th centuries.",
+   "points": [
+    "Mediterranean SST records: the Roman period among the warmest of the last two millennia (Margaritelli et al. 2020)",
+    "Italian stalagmites: warm and humid through the RWP, then abrupt 4th–5th century drying (Hu et al. 2022; McCormick et al. 2012)",
+    "Scholarly re-evaluation: the RWP was not uniformly warm and wet in space and time (Haldon et al. 2014)"
+   ],
+   "caution": "It is not a period when the whole globe was uniformly warm; the signal is clearest in the European–Mediterranean realm. Causation between late-RWP drying and Rome’s decline (476 CE) is treated cautiously.",
+   "source_labels": [
+    "Journal of Interdisciplinary History (McCormick et al. 2012) — climate change during and after the Roman Empire",
+    "Scientific Reports (Margaritelli et al. 2020) — persistent warm Mediterranean surface waters during the Roman period",
+    "Princeton Climate Change and History (Haldon et al. 2014) — regional variability of the RWP"
+   ]
+  },
+  "lalia": {
+   "btn": "660 CE",
+   "title": "End of the Late Antique Little Ice Age (LALIA)",
+   "period": "c. 536–660 CE",
+   "summary": "A cluster of large volcanic eruptions in 536, 540 and 547 CE, reinforced by a solar minimum and sea-ice feedbacks, depressed Northern Hemisphere summer temperatures for a century or more. Historically it overlaps the Justinianic plague (from 541 CE), the transformation of the eastern Roman Empire, the collapse of the Sasanian Empire and the spread of Slavic-speaking peoples.",
+   "points": [
+    "Altai and Alpine tree rings show pronounced summer cooling after the 536 eruption (Büntgen et al. 2016)",
+    "The 540 eruption’s instantaneous forcing may have exceeded Tambora’s (1815)",
+    "Cooling and poor harvests overlap the Justinianic plague’s spread (541–543) — environmental stress proposed as a background factor"
+   ],
+   "caution": "The plague’s direct cause was a pathogen — the climate did not ‘cause’ the plague. A re-analysis (Helama et al. 2017) finds clear cooling only into the 570s, with later cooling limited to particular regions.",
+   "source_labels": [
+    "Nature Geoscience (Büntgen et al. 2016) — defining the LALIA and its societal context",
+    "Nature Geoscience (Helama et al. 2017) — re-analysis: limited Late Antique cooling"
+   ]
+  },
+  "mca": {
+   "btn": "1250 CE",
+   "title": "End of the Medieval Climate Anomaly (MCA)",
+   "period": "c. 950–1250 CE",
+   "summary": "A relatively warm period around the North Atlantic and in parts of Europe: the Norse settled Greenland and viticulture expanded in Europe. Around 1250 CE the warm phase drew to a close, transitioning into the Little Ice Age.",
+   "points": [
+    "Norse settlement of Greenland (from c. 985 CE) reflecting relative North Atlantic warmth",
+    "Expanded viticulture in England and on the European continent",
+    "Regional contrasts: some Pacific and Southern Hemisphere records show dry or cold conditions at the same time"
+   ],
+   "caution": "It was not a period of uniform global warmth (IPCC AR6 notes the timing varies by region). Its magnitude was smaller than modern anthropogenic warming; recent decades are assessed as the warmest of the last millennium.",
+   "source_labels": [
+    "NOAA NCEI — a paleoclimate perspective on the medieval warm period and Little Ice Age",
+    "IPCC AR6 WGI Chapter 2 — the last millennium (850–1850 CE)"
+   ]
+  },
+  "lia": {
+   "btn": "1850 CE",
+   "title": "End of the Little Ice Age (LIA)",
+   "period": "c. 1300–1850 CE",
+   "summary": "Several centuries marked by cold winters and advancing Alpine and Norwegian glaciers. Weak solar activity (e.g. the Maunder Minimum, 1645–1715) and large volcanic eruptions contributed, but cold and warm phases alternated. It ended around 1850 CE, after which anthropogenic warming began.",
+   "points": [
+    "Major advances of Alpine (Aletsch, Mer de Glace) and Norwegian (Jostedalsbreen) glaciers",
+    "The Maunder Minimum (1645–1715) — near-absent sunspots — overlapped cold decades",
+    "Records of cold winters, poor harvests and glacier hazards in Europe, North America and China"
+   ],
+   "caution": "Not one continuous cold spell but alternating cold and warm centuries; start, end and intensity vary by region (as IPCC AR6 notes). Often called the coldest pre-industrial interval, its global mean cooling was nonetheless modest.",
+   "source_labels": [
+    "IPCC AR6 WGI Chapter 2 — climate variability of the last millennium",
+    "NOAA NCEI — overview of Holocene variability including the Little Ice Age"
+   ]
+  },
+  "modern": {
+   "btn": "2020 CE",
+   "title": "Modern (anthropogenic) global warming",
+   "period": "late 19th century–present",
+   "summary": "Human-caused global warming driven by fossil-fuel burning, greenhouse-gas emissions and land-use change. 2020 was among the warmest years on record, and the 2011–2020 mean is assessed as the warmest of the past c. 125,000 years (IPCC AR6).",
+   "points": [
+    "Atmospheric CO2 is at its highest in at least 800,000 years (ice cores and direct measurements)",
+    "Global mean temperature rose c. 1.1 °C above pre-industrial (2011–2020, IPCC AR6)",
+    "Sea-level rise, glacier retreat and polar sea-ice loss are observed directly"
+   ],
+   "caution": "Natural variability (solar, volcanic, El Niño) exists, but IPCC and major science bodies conclude that anthropogenic greenhouse-gas emissions dominate the multi-decadal warming trend.",
+   "source_labels": [
+    "IPCC AR6 WGI Summary for Policymakers",
+    "NASA — evidence of Earth’s changing climate",
+    "NOAA NCEI — 2020 annual global climate report"
+   ]
+  }
+ }
+}
