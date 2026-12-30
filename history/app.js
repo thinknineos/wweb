@@ -23,7 +23,12 @@
     climateEvents: 'data/climate_events.json',
     climateEventsEn: 'data/climate_events_en.json',
     archaeoSites: 'data/archaeo_sites.json',
-    archaeoSitesEn: 'data/archaeo_sites_en.json'
+    archaeoSitesEn: 'data/archaeo_sites_en.json',
+    periods: 'data/periods.json',
+    periodsEn: 'data/periods_en.json',
+    slicesIndex: 'data/slices_index.json',
+    polityCapitals: 'data/polity_capitals.json',
+    polityCapitalsEn: 'data/polity_capitals_en.json'
   };
 
   var state = {
@@ -76,6 +81,13 @@
     archaeoItems: [],     // 현재 연도에 표시 중인 유적 마커 [{mk, copies, site}]
     selectedSiteId: null,
     archaeoCopies: {},
+    periods: [],          // 연도 범위별 시기 제목·설명 (data/periods.json)
+    slicesIndex: null,    // 정확 연도 슬라이스 색인 (data/slices_index.json)
+    polityCapitals: [],   // 177개 정치체 수도 핀 (data/polity_capitals.json)
+    capitalItems: [],     // 현재 연도에 표시 중인 수도 마커
+    capitalActive: [],    // [{cap, idx}] 현재 연도 활성 수도
+    capitalCopies: {},
+    selectedCapitalId: null,
     desktopPanelOpen: true,   // PC 우측 「시기 설명」 패널 펼침 상태 (localStorage 'atlas_desktop_panel_open')
     desktopEventsOpen: true   // PC 우측 「주요 사건」 패널 펼침 상태 (localStorage 'atlas_desktop_events_open')
   };
@@ -598,6 +610,39 @@
     return b[String(year)] || null;
   }
 
+  // 정확 연도 슬라이스: Cliopatria 원본의 FromYear<=year<=ToYear 로 그 해에 존재하는 정치체만 담은 구간(100년 반올림 없음)
+  function exactSliceFor(year) {
+    var si = state.slicesIndex;
+    if (!si || !si.intervals || !si.intervals.length) return null;
+    var meta = si.meta || {};
+    if (meta.year_min != null && year < meta.year_min) return null;
+    if (meta.year_max != null && year > meta.year_max) return null;
+    var arr = si.intervals, lo = 0, hi = arr.length - 1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1, iv = arr[mid];
+      if (year < iv.from) hi = mid - 1;
+      else if (year > iv.to) lo = mid + 1;
+      else return iv;
+    }
+    return null;
+  }
+
+  // 연도가 속한 시기 제목·설명 (범위별 periods.json)
+  function periodForYear(year) {
+    var list = state.periods || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].from <= year && year <= list[i].to) return list[i];
+    }
+    return null;
+  }
+  function periodEnForYear(year) {
+    var list = (state.en && state.en.periods) || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].from <= year && year <= list[i].to) return list[i];
+    }
+    return null;
+  }
+
   function buildViewEra(idx, year, exact) {
     var base = state.eras[idx];
     if (!base) return null;
@@ -605,35 +650,49 @@
     for (var k in base) {
       if (Object.prototype.hasOwnProperty.call(base, k)) v[k] = base[k];
     }
-    v.dataYear = base.year;   // 슬라이스·도시·별칭 데이터 기준 연도
-    v.isApproxYear = !exact;
+    var sl = exactSliceFor(year);
+    var exactData = !!sl || exact;
+    v.year = year;
+    v.dataYear = sl ? sl.from : base.year;   // 슬라이스·별칭 데이터 기준 연도
+    v.isApproxYear = !exactData;
     if (v.cities_year == null) v.cities_year = base.year;
+    if (sl) {
+      v.file = sl.file;
+      v.source = 'cliopatria';
+      v.count = sl.count;
+      v.isExactSlice = true;
+      v.approx_note = '';
+    } else {
+      v.isExactSlice = false;
+    }
+    var per = periodForYear(year);
     if (isEn()) {
       var ee = enEra(base.year);
+      var pe = periodEnForYear(year);
       v.label = formatEnYear(year);
-      if (ee) {
-        v.title = ee.title || '';
-        v.note = ee.note || '';
-        v.approx_note = exact ? (ee.approx_note || '') : '';
-      }
-      if (!exact) {
-        v.year = year;
+      v.title = (pe && pe.title) || (ee && ee.title) || base.title || '';
+      v.note = (pe && pe.note) || (ee && ee.note) || base.note || '';
+      if (!exactData) {
         if (base.source === 'basemap-only' || base.source === 'ice-age-map') {
           v.approx_note = 'No borders/cities data · nearest reference: ' + formatEnYear(base.year);
         } else {
           v.approx_note = 'Nearest border/city reference: ' + formatEnYear(base.year) + (ee && ee.approx_note ? ' · ' + ee.approx_note : '');
         }
+      } else if (!sl) {
+        v.approx_note = (ee && ee.approx_note) || '';
       }
       return v;
     }
-    if (!exact) {
-      v.year = year;
-      v.label = formatKoreanYear(year);
+    v.label = formatKoreanYear(year);
+    if (per) { v.title = per.title; v.note = per.note; }
+    if (!exactData) {
       if (base.source === 'basemap-only' || base.source === 'ice-age-map') {
         v.approx_note = '경계·도시 자료 없음 · 근접 시점: ' + formatKoreanYear(base.year);
       } else {
         v.approx_note = '경계·도시 근접 기준: ' + formatKoreanYear(base.year) + (base.approx_note ? ' · ' + base.approx_note : '');
       }
+    } else if (!sl) {
+      v.approx_note = base.approx_note || '';
     }
     return v;
   }
@@ -864,6 +923,7 @@
   var polygonLayer = L.layerGroup().addTo(map);
   var cityLayer = L.layerGroup().addTo(map);
   var archaeoLayer = L.layerGroup().addTo(map);
+  var capitalLayer = L.layerGroup().addTo(map);
 
   /* ---------------- 스타일 ---------------- */
   function baseStyle(feature) {
@@ -904,6 +964,7 @@
     var c = map.getContainer();
     c.classList.toggle('labels-off', map.getZoom() < 3.25);
     c.classList.toggle('city-labels-off', map.getZoom() < 2);
+    c.classList.toggle('capital-labels-off', map.getZoom() < 2.4);
     if (typeof updateCityLabelCollision === 'function') updateCityLabelCollision();
   }
 
@@ -988,7 +1049,16 @@
     if (!era || !state.showCities) { notifyGlobe(); return; }
     var cityYear = era.cities_year != null ? era.cities_year : era.year;
     var list = (state.cities && state.cities.by_year && state.cities.by_year[String(cityYear)]) || [];
+    // 같은 위치에 표시 중인 수도 핀이 있으면 도시 핀은 생략합니다(수도 핀 우선 병합).
+    var capPts = (state.capitalActive || []).map(function (it) { return [it.cap.lat, it.cap.lon]; });
+    function nearCapital(c) {
+      for (var i = 0; i < capPts.length; i++) {
+        if (Math.abs(capPts[i][0] - c.lat) < 0.45 && Math.abs(capPts[i][1] - c.lon) < 0.45) return true;
+      }
+      return false;
+    }
     list.forEach(function (c) {
+      if (nearCapital(c)) return;
       var icon = L.divIcon({
         className: 'city-marker',
         html: '<span class="cdot"></span>',
@@ -1025,10 +1095,24 @@
     notifyGlobe();
   }
 
-  // 겹치는 도시·유적 라벨은 인구가 큰 도시를 우선해 낮은 쪽을 접습니다 (현재 줌 기준).
+  // 겹치는 라벨은 중요도(수도 > 인구 큰 도시 > 유적) 순으로 배치하고 낮은 쪽을 접습니다 (현재 줌 기준).
   function updateCityLabelCollision() {
-    if (!state.cityItems.length && !state.archaeoItems.length) return;
+    if (!state.cityItems.length && !state.archaeoItems.length && !(state.capitalItems || []).length) return;
     var placed = [];
+    // 1) 수도 핀 라벨이 최우선
+    (state.capitalItems || []).forEach(function (it) {
+      var tip = it.mk.getTooltip && it.mk.getTooltip();
+      var el = tip && tip.getElement && tip.getElement();
+      if (!el) return;
+      var p = map.latLngToContainerPoint([it.cap.lat, it.cap.lon]);
+      var w = (String(capitalName(it.cap, it.idx)).length * (isEn() ? 7 : 10.5)) + 14;
+      var rect = { x: p.x - w / 2, y: p.y - 30, w: w, h: 17 };
+      var hit = placed.some(function (r) {
+        return !(rect.x + rect.w < r.x || r.x + r.w < rect.x || rect.y + rect.h < r.y || r.y + r.h < rect.y);
+      });
+      el.classList.toggle('capital-tip-collapsed', hit);
+      if (!hit) placed.push(rect);
+    });
     var ordered = state.cityItems.slice().sort(function (a, b) {
       return (b.city.pop || 0) - (a.city.pop || 0);
     });
@@ -1160,6 +1244,7 @@
     clearSelection();
     setActiveMarker(null);
     setActiveCity(null);
+    setActiveCapital(null);
     ensureArchaeoSitesVisible();
     setActiveSite(s.id);
     showArchaeoSitePanel(s);
@@ -1224,6 +1309,222 @@
     openPanel(html, 'site', mainName);
     updateHash('');
     notifyGlobe();
+  }
+
+  /* ---------------- 177개 정치체 수도 핀 ---------------- */
+  function capitalEnList() {
+    return (state.en && state.en.polityCapitals) || null;
+  }
+  function capitalName(cap, idx) {
+    if (isEn()) {
+      var en = capitalEnList();
+      var e = en && en[idx];
+      return (e && e.capital_en) || cap.capital_en || cap.capital_ko;
+    }
+    return cap.capital_ko;
+  }
+  function capitalPolityName(cap, idx) {
+    if (isEn()) {
+      var en = capitalEnList();
+      var e = en && en[idx];
+      return (e && e.polity_en) || cap.polity_en || cap.polity_ko;
+    }
+    return cap.polity_ko;
+  }
+  function capitalNote(cap, idx) {
+    if (isEn()) {
+      var en = capitalEnList();
+      var e = en && en[idx];
+      return (e && e.note_en) || cap.note_en || '';
+    }
+    return cap.note_ko || '';
+  }
+  function activeCapitals(year) {
+    var out = [];
+    if (year == null) return out;
+    (state.polityCapitals || []).forEach(function (c, i) {
+      if (c.from != null && year < c.from) return;
+      if (c.to != null && year > c.to) return;
+      out.push({ cap: c, idx: i });
+    });
+    return out;
+  }
+  function setActiveCapital(idx) {
+    state.selectedCapitalId = (idx == null) ? null : idx;
+    var primary = (idx == null) ? null : ((state.capitalGroupOf || {})[idx] != null ? state.capitalGroupOf[idx] : idx);
+    (state.capitalItems || []).forEach(function (it) {
+      var on = primary != null && it.idx === primary;
+      (it.copies || [it.mk]).forEach(function (mk) {
+        var el = mk.getElement();
+        if (el) el.classList.toggle('active', on);
+      });
+    });
+    notifyGlobe();
+  }
+  function renderCapitals(era) {
+    capitalLayer.clearLayers();
+    state.capitalItems = [];
+    state.capitalCopies = {};
+    state.capitalGroupOf = {};
+    state.capitalActive = activeCapitals(state.currentYear);
+    if (!state.showCities || !state.capitalActive.length) { notifyGlobe(); return; }
+    // 같은 자리(약 0.12° 이내)에 여러 정치체의 수도가 겹치면 별 핀 하나로 묶고, 카드에서 전환합니다.
+    var groups = [], keyMap = {};
+    state.capitalActive.forEach(function (it) {
+      var k = Math.round(it.cap.lat * 8) + '_' + Math.round(it.cap.lon * 8);
+      var g = keyMap[k];
+      if (!g) { g = keyMap[k] = { primary: it, members: [] }; groups.push(g); }
+      g.members.push(it.idx);
+    });
+    groups.forEach(function (g) {
+      g.members.forEach(function (mi) { state.capitalGroupOf[mi] = g.primary.idx; });
+      var it = g.primary;
+      var c = it.cap;
+      var nm = capitalName(c, it.idx);
+      var icon = L.divIcon({
+        className: 'capital-marker',
+        html: '<span class="capstar">★</span>',
+        iconSize: [18, 18],
+        iconAnchor: [9, 9]
+      });
+      var copies = WRAP_OFFSETS.map(function (off) {
+        var mk = L.marker([c.lat, c.lon + off], {
+          icon: icon,
+          title: capitalPolityName(c, it.idx) + ' · ' + nm,
+          riseOnHover: true,
+          zIndexOffset: 900,
+          keyboard: true
+        });
+        mk.bindTooltip(nm, {
+          permanent: true,
+          direction: 'top',
+          offset: [0, -11],
+          className: 'capital-tip'
+        });
+        mk.on('click', function (e) {
+          L.DomEvent.stopPropagation(e);
+          selectCapital(it.idx);
+        });
+        mk.addTo(capitalLayer);
+        return mk;
+      });
+      state.capitalItems.push({ mk: copies[WRAP_OFFSETS.indexOf(0)], copies: copies, cap: c, idx: it.idx, members: g.members });
+      state.capitalCopies[it.idx] = copies;
+    });
+    if (state.selectedCapitalId != null) setActiveCapital(state.selectedCapitalId);
+    setTimeout(updateCityLabelCollision, 30);
+    notifyGlobe();
+  }
+  function ensureCapitalsVisible() {
+    if (!state.showCities) {
+      state.showCities = true;
+      if (els.toggleCities) els.toggleCities.checked = true;
+      cityLayer.addTo(map);
+      var era = state.viewEra || state.eras[state.eraIndex];
+      renderCapitals(era);
+      renderCities(era);
+      renderArchaeoSites(era);
+    }
+  }
+  function selectCapital(idx) {
+    var c = (state.polityCapitals || [])[idx];
+    if (!c) return;
+    clearSelection();
+    setActiveMarker(null);
+    setActiveCity(null);
+    setActiveSite(null);
+    ensureCapitalsVisible();
+    setActiveCapital(idx);
+    showCapitalPanel(c, idx);
+  }
+  function cityIdForCapital(cap, idx) {
+    if (cap.city_id) return cap.city_id;
+    if (isEn()) {
+      var en = capitalEnList();
+      return (en && en[idx] && en[idx].city_id) || null;
+    }
+    return null;
+  }
+  function showCapitalPanel(cap, idx) {
+    if (!cap) return;
+    var enMode = isEn();
+    var en = enMode ? capitalEnList() : null;
+    var ce = (en && en[idx]) || null;
+    var d = ce || cap;
+    var mainName = enMode ? ((ce && ce.capital_en) || cap.capital_en || cap.capital_ko) : cap.capital_ko;
+    var subName = enMode ? (ce ? ce.capital_ko : cap.capital_ko) : (cap.capital_en || '');
+    var polName = enMode ? ((ce && ce.polity_en) || cap.polity_en || cap.polity_ko) : cap.polity_ko;
+    var polSub = enMode ? cap.polity_ko : (cap.polity_en || '');
+    var prof = (state.polityProfiles || {})[cap.id] || null;
+    var profEn = prof ? polityEnProfileFor(prof) : null;
+    var era = state.viewEra || state.eras[state.eraIndex];
+    var spanTxt = enMode ? ((profEn && profEn.span) || (prof && prof.span) || '') : ((prof && prof.span) || '');
+    var noteTxt = capitalNote(cap, idx);
+    var periodTxt = fmtYear(cap.from) + ' ~ ' + (cap.to >= MAX_YEAR ? tr('현재', 'present') : fmtYear(cap.to));
+    var cityId = cityIdForCapital(cap, idx);
+    var cityProf = cityId ? state.cityProfiles[cityId] : null;
+    var cityProfEn = (enMode && cityId) ? profileEnFor(cityId) : null;
+    var samePlace = [];
+    var prim = (state.capitalGroupOf || {})[idx];
+    if (prim != null) {
+      (state.capitalActive || []).forEach(function (it) {
+        if (it.idx !== idx && (state.capitalGroupOf || {})[it.idx] === prim) samePlace.push(it.idx);
+      });
+    }
+    var sameHtml = '';
+    if (samePlace.length) {
+      var chips = samePlace.map(function (oi) {
+        var oc = (state.polityCapitals || [])[oi];
+        return '<button type="button" class="alias-chip capital-alt-btn" data-cap-idx="' + oi + '">' + escapeHtml(capitalPolityName(oc, oi)) + ' · ' + escapeHtml(capitalName(oc, oi)) + ' ★</button>';
+      }).join(' ');
+      sameHtml = '<div class="panel-sec-title">' + tr('같은 자리의 다른 수도 핀', 'Other capital pins at this spot') + '</div><div class="panel-aliases capital-same">' + chips + '</div>';
+    }
+    var html = '' +
+      '<div class="panel-kicker">' + tr('정치체 수도', 'Polity Capital') + ' · ' + escapeHtml(era.label) + '</div>' +
+      '<div class="panel-title-row">' +
+        '<span class="panel-swatch capital-swatch">★</span>' +
+        '<div>' +
+          '<h2 class="panel-name">' + escapeHtml(mainName) + '</h2>' +
+          (subName && subName !== mainName ? '<div class="panel-en">' + escapeHtml(subName) + '</div>' : '') +
+        '</div>' +
+      '</div>' +
+      '<span class="panel-era capital-era">' + escapeHtml(polName) + (polSub && polSub !== polName ? ' · ' + escapeHtml(polSub) : '') + '</span>' +
+      '<dl class="panel-meta capital-meta">' +
+        '<dt>' + tr('수도', 'Capital') + '</dt><dd>' + escapeHtml(mainName) + (subName && subName !== mainName ? ' <span class="capital-alt">' + escapeHtml(subName) + '</span>' : '') + '</dd>' +
+        '<dt>' + tr('소속 정치체', 'Polity') + '</dt><dd>' + escapeHtml(polName) + (polSub && polSub !== polName ? ' (' + escapeHtml(polSub) + ')' : '') + '</dd>' +
+        '<dt>' + tr('정치체 존속 기간', 'Polity span') + '</dt><dd>' + escapeHtml(spanTxt || '—') + '</dd>' +
+        '<dt>' + tr('이 수도 시기', 'This capital') + '</dt><dd>' + escapeHtml(periodTxt) + '</dd>' +
+        '<dt>' + tr('위경도', 'Coordinates') + '</dt><dd>' + escapeHtml(fmtLatLon(cap.lat, cap.lon)) + '</dd>' +
+        '<dt>' + tr('시대', 'Era') + '</dt><dd>' + escapeHtml(era.label) + (era.title ? ' · ' + escapeHtml(era.title) : '') + '</dd>' +
+      '</dl>' +
+      (noteTxt ? '<p class="panel-note capital-note">※ ' + escapeHtml(noteTxt) + '</p>' : '') +
+      sameHtml +
+      (prof ? buildPolityProfileHtml(prof, profEn, {
+          typeLabel: tr('정치체', 'Polity'),
+          snapshotPeriod: tr('수도 핀 기준 연도: ', 'Capital pin year: ') + era.label,
+          center: fmtLatLon(cap.lat, cap.lon),
+          dataSource: tr('Cliopatria 경계(CC BY 4.0) + 학술 수도 자료', 'Cliopatria borders (CC BY 4.0) + scholarly capital data'),
+          eraShortLabel: era.label
+        }) : '') +
+      (cityProf ? '<div class="panel-sec-title">' + tr('🏙 도시명 이력', '🏙 City Name History') + '</div>' +
+        '<p class="panel-note"><button type="button" class="link-btn" id="capital-city-link">' +
+          escapeHtml(enMode ? ((cityProfEn && cityProfEn.ko) || cityProf.ko || cityId) : (cityProf.ko || cityId)) + ' ' + tr('도시명 이력 보기', 'city name history') + ' →</button></p>' : '') +
+      '<p class="panel-note">' + tr('※ 고대·중세 수도의 좌표는 유적·도시의 대표 위치를 바탕으로 한 근사 좌표입니다. 수도가 옮겨진 경우는 시기별 핀으로 나눠 표시합니다.', '※ Coordinates of ancient and medieval capitals are approximate representative locations of the site or city. Where a capital moved, each phase has its own pin.') + '</p>';
+    openPanel(html, 'capital', mainName);
+    updateHash('');
+    notifyGlobe();
+    var linkBtn = document.getElementById('capital-city-link');
+    if (linkBtn && cityProf) {
+      linkBtn.addEventListener('click', function () {
+        showExtraCityPanel(cityProf);
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.capital-alt-btn'), function (btn) {
+      btn.addEventListener('click', function () {
+        var oi = Number(btn.getAttribute('data-cap-idx'));
+        if (!isNaN(oi)) selectCapital(oi);
+      });
+    });
   }
 
   /* ---------------- 도시 이름 이력 프로필 ---------------- */
@@ -1395,6 +1696,7 @@
     clearSelection();
     setActiveMarker(null);
     setActiveSite(null);
+    setActiveCapital(null);
     ensureCitiesVisible();
     setActiveCity(cityKey(c, era.year));
     showCityPanel(c, era);
@@ -1616,14 +1918,16 @@
     var cityYear = era.cities_year != null ? era.cities_year : era.year;
     var cityN = ((state.cities && state.cities.by_year && state.cities.by_year[String(cityYear)]) || []).length;
     var siteN = (state.archaeoItems || []).length;
+    var capN = (state.capitalItems || []).length;
     if (isEn()) {
       var cityTxtEn = cityN ? ' · Major cities: ' + cityN : '';
+      var capTxtEn = capN ? ' · Capitals: ' + capN : '';
       var siteTxtEn = siteN ? ' · Prehistoric sites: ' + siteN : '';
       var withSitesEn = siteN ? ' and ' + siteN + ' prehistoric sites' : '';
       if (era.source === 'cliopatria') {
-        els.badgeCount.textContent = 'Polity borders: ' + n + cityTxtEn + siteTxtEn + ' · Click a border for details';
+        els.badgeCount.textContent = 'Polity borders: ' + n + cityTxtEn + capTxtEn + siteTxtEn + ' · Click a border for details';
       } else if (era.source === 'historical-basemaps') {
-        els.badgeCount.textContent = 'Cultural regions / groups: ' + n + ' (historical-basemaps)' + cityTxtEn + siteTxtEn + ' · Click for details';
+        els.badgeCount.textContent = 'Cultural regions / groups: ' + n + ' (historical-basemaps)' + cityTxtEn + capTxtEn + siteTxtEn + ' · Click for details';
       } else if (era.source === 'approx-bc5000') {
         els.badgeCount.textContent = 'Cultural regions / groups: ' + n + ' (nearest reference: 5000 BCE)' + cityTxtEn + siteTxtEn + ' · No dataset for this period; the 5000 BCE slice is shown for reference';
       } else if (era.source === 'basemap-only') {
@@ -1638,13 +1942,14 @@
       return;
     }
     var cityTxt = cityN ? ' · 주요 도시 ' + cityN + '곳' : '';
+    var capTxt = capN ? ' · 수도 ' + capN + '곳' : '';
     var siteTxt = siteN ? ' · 선사·신석기 유적 ' + siteN + '곳' : '';
     var withSites = siteN ? '와 선사·신석기 유적 ' + siteN + '곳' : '';
     var andSites = siteN ? '과 선사·신석기 유적 ' + siteN + '곳' : '';
     if (era.source === 'cliopatria') {
-      els.badgeCount.textContent = '이 시대 정치체 경계 ' + n + '개' + cityTxt + siteTxt + ' · 경계를 클릭하면 상세 정보가 열립니다';
+      els.badgeCount.textContent = '이 시대 정치체 경계 ' + n + '개' + cityTxt + capTxt + siteTxt + ' · 경계를 클릭하면 상세 정보가 열립니다';
     } else if (era.source === 'historical-basemaps') {
-      els.badgeCount.textContent = '문화권·집단 ' + n + '개 (historical-basemaps)' + cityTxt + siteTxt + ' · 클릭하면 상세 정보';
+      els.badgeCount.textContent = '문화권·집단 ' + n + '개 (historical-basemaps)' + cityTxt + capTxt + siteTxt + ' · 클릭하면 상세 정보';
     } else if (era.source === 'approx-bc5000') {
       els.badgeCount.textContent = '문화권·집단 ' + n + '개 (근접 기준 시점: 기원전 5,000년)' + cityTxt + siteTxt + ' · 별도 자료가 없어 기원전 5,000년 슬라이스를 참고용으로 표시합니다';
     } else if (era.source === 'basemap-only') {
@@ -1694,6 +1999,13 @@
       return res.json();
     }).then(function (json) {
       state.sliceCache[era.file] = json;
+      // 정확 연도 슬라이스가 500여 개이므로 캐시는 최근 40개만 유지합니다.
+      var ks = Object.keys(state.sliceCache);
+      if (ks.length > 40) {
+        for (var ci = 0; ci < ks.length - 40; ci++) {
+          if (ks[ci] !== era.file) delete state.sliceCache[ks[ci]];
+        }
+      }
       return json;
     });
   }
@@ -1704,6 +2016,7 @@
     clearCurrentSlice();
     clearCityState();
     updateEraUI();
+    renderCapitals(era);
     renderCities(era);
     renderArchaeoSites(era);
     updateCount(0);
@@ -1802,6 +2115,7 @@
     closePanel();
     setActiveMarker(null);
     setActiveSite(null);
+    setActiveCapital(null);
     clearCityState();
     if (isMobileLayout()) setMobileDrawer(null);
     var p = renderEra();
@@ -1831,6 +2145,7 @@
       if (!te) return source === 'historical-basemaps' ? 'Cultural region (type not listed)' : 'Polity';
       var mapEn = {
         'POLITY': 'Polity (state, city-state, tribal confederation, etc.)',
+        'COMMANDERY': 'Han commandery (county-level commandery of Han China)',
         'RELATION': 'Relation (alliance, dependency)',
         'culture': 'Cultural region',
         'state society': 'State society',
@@ -1846,6 +2161,7 @@
     if (!t) return source === 'historical-basemaps' ? '문화권 (유형 미표기)' : '정치체';
     var mapTypes = {
       'POLITY': '정치체 (국가·도시국가·부족 연맹 등)',
+      'COMMANDERY': '한 군현 (중국의 군)',
       'RELATION': '관계 (연합·속령 관계)',
       'culture': '문화권',
       'state society': '국가 사회',
@@ -2219,9 +2535,6 @@
     var sources = (prof.sources || []).map(function (s, i) {
       return { label: (en && profEn && profEn.source_labels && profEn.source_labels[i]) || s.label, url: s.url };
     });
-    var note = en
-      ? ('Note: the border shown is an approximate polygon from the Cliopatria (Seshat Global History Databank) ' + meta.eraShortLabel + ' snapshot; the Historical Span above is the polity\u2019s actual lifespan.')
-      : ('※ 지도 경계는 Cliopatria(Seshat Global History Databank)의 ' + meta.eraShortLabel + ' 스냅샷에 포함된 근사 경계이며, 위 ‘역사적 존속’은 이 정치체의 실제 존속 기간입니다.');
     return '' +
       '<p class="polity-summary"><span class="polity-summary-tag">' + tr('한눈에 보기', 'At a Glance') + '</span>' + escapeHtml(d.summary || '') + '</p>' +
       '<dl class="panel-meta polity-meta">' +
@@ -2240,8 +2553,7 @@
         sources.map(function (s) {
           return '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.label) + '</a></li>';
         }).join('') +
-      '</ul>' +
-      '<p class="polity-clio-note">' + escapeHtml(note) + '</p>';
+      '</ul>';
   }
 
   // 개별 프로필이 없는 소규모 정치체: 같은 시점·좌표의 시대 가이드 요약 + 관련 지역 흐름을 함께 보여 줍니다.
@@ -2306,6 +2618,7 @@
     setActiveMarker(null);
     setActiveCity(null);
     setActiveSite(null);
+    setActiveCapital(null);
 
     var p = feature.properties || {};
     var era = state.viewEra || state.eras[state.eraIndex];
@@ -2356,13 +2669,7 @@
         }
       } else {
         period = fmtYear(p.from) + ' ~ ' + fmtYear(p.to);
-        if (p.type === 'RELATION') {
-          desc = 'A relation area in the Cliopatria (Seshat Global History Databank) ' + era.label + ' snapshot, representing an alliance or dependency between two polities. ' +
-            'Borders are simplified approximations of one interpretation among several.';
-        } else {
-          desc = 'A polity area in the Cliopatria (Seshat Global History Databank) ' + era.label + ' snapshot. ' +
-            'Borders are simplified approximations of historians\u2019 interpretations and may differ from actual rule.';
-        }
+        desc = '';
         sources.push(SOURCE_CLIO);
         sources.push(SOURCE_CLIO.paper);
       }
@@ -2390,7 +2697,7 @@
               '<dt>Center</dt><dd>' + escapeHtml(centerTxt) + '</dd>' +
               '<dt>Data</dt><dd>' + escapeHtml(dataSource) + '</dd>' +
             '</dl>' +
-            '<p class="panel-desc">' + escapeHtml(desc) + '</p>' +
+            (desc ? '<p class="panel-desc">' + escapeHtml(desc) + '</p>' : '') +
             (era.source === 'cliopatria' ? buildPolityContextHtml(dataYear, lat, lon) : '') +
             '<div class="panel-sec-title">Sources</div>' +
             '<ul class="panel-sources">' +
@@ -2432,13 +2739,7 @@
       }
     } else {
       period = fmtYear(p.from) + ' ~ ' + fmtYear(p.to);
-      if (p.type === 'RELATION') {
-        desc = 'Cliopatria(Seshat Global History Databank)의 ' + era.label + ' 스냅샷에 포함된 관계 영역으로, 두 정치체 사이의 연합·속령 등의 관계를 나타냅니다. ' +
-          '경계는 여러 역사 해석 가운데 하나를 단순화한 근사값입니다.';
-      } else {
-        desc = 'Cliopatria(Seshat Global History Databank)의 ' + era.label + ' 스냅샷에 포함된 정치체 영역입니다. ' +
-          '경계는 역사가들의 해석을 바탕으로 단순화한 근사값이며, 실제 지배 범위와 다를 수 있습니다.';
-      }
+      desc = '';
       sources.push(SOURCE_CLIO);
       sources.push(SOURCE_CLIO.paper);
     }
@@ -2467,7 +2768,7 @@
             '<dt>중심 좌표</dt><dd>' + escapeHtml(centerTxt) + '</dd>' +
             '<dt>데이터</dt><dd>' + (era.source === 'historical-basemaps' ? 'historical-basemaps (GPL-3.0)' : (era.source === 'approx-bc5000' ? 'historical-basemaps 기원전 5,000년 슬라이스 재사용 (GPL-3.0)' : (p.note ? '학술 근사 경계 (기관 자료 기반)' : 'Cliopatria (CC BY 4.0)'))) + '</dd>' +
           '</dl>' +
-          '<p class="panel-desc">' + escapeHtml(desc) + '</p>' +
+          (desc ? '<p class="panel-desc">' + escapeHtml(desc) + '</p>' : '') +
           (era.source === 'cliopatria' ? buildPolityContextHtml(dataYear, lat, lon) : '') +
           '<div class="panel-sec-title">출처</div>' +
           '<ul class="panel-sources">' +
@@ -3239,6 +3540,14 @@
         var s = it.site;
         return { lat: s.lat, lon: s.lon, name: archaeoDisplayName(s), active: s.id === state.selectedSiteId, ref: s };
       }),
+      capitals: (state.capitalItems || []).map(function (it) {
+        return {
+          lat: it.cap.lat, lon: it.cap.lon,
+          name: capitalName(it.cap, it.idx),
+          active: it.idx === state.selectedCapitalId,
+          ref: it.idx
+        };
+      }),
       markers: state.markers.map(function (m) {
         return { lat: m.lat, lon: m.lon, name: markerDisplayName(m), active: m.id === state.selectedMarkerId, ref: m };
       })
@@ -3267,6 +3576,7 @@
         if (c && era) selectCity(c, era, { popup: false });
       },
       onSelectSite: function (s) { selectArchaeoSite(s); },
+      onSelectCapital: function (idx) { selectCapital(idx); },
       onSelectMarker: function (m) { goToMarker(m); },
       onEmptyClick: function () {
         if (isMobileLayout() && state.mobileDrawer) setMobileDrawer(null);
@@ -3276,6 +3586,7 @@
           setActiveMarker(null);
           setActiveCity(null);
           setActiveSite(null);
+          setActiveCapital(null);
           updateHash('');
         }
       },
@@ -3416,12 +3727,16 @@
       fetchJson(DATA.polyEn),
       fetchJson(DATA.polityProfilesEn),
       fetchJson(DATA.climateEventsEn).catch(function () { return { events: {} }; }),
-      fetchJson(DATA.archaeoSitesEn).catch(function () { return { by_id: {} }; })
+      fetchJson(DATA.archaeoSitesEn).catch(function () { return { by_id: {} }; }),
+      fetchJson(DATA.periodsEn).catch(function () { return { periods: [] }; }),
+      fetchJson(DATA.polityCapitalsEn).catch(function () { return { capitals: [] }; })
     ]).then(function (r) {
       state.en = {
         eras: r[0], eraGuides: r[1], events: r[2], cities: r[3],
         cityProfiles: r[4], markers: r[5], poly: r[6], polityProfiles: r[7],
-        climateEvents: r[8], archaeoSites: r[9]
+        climateEvents: r[8], archaeoSites: r[9],
+        periods: (r[10] && r[10].periods) || [],
+        polityCapitals: (r[11] && r[11].capitals) || []
       };
       return state.en;
     }).catch(function (err) {
@@ -3593,17 +3908,23 @@
       var era = state.viewEra || state.eras[state.eraIndex];
       if (state.showCities) {
         cityLayer.addTo(map);
+        capitalLayer.addTo(map);
+        renderCapitals(era);
         renderCities(era);
         renderArchaeoSites(era);
       } else {
         cityLayer.clearLayers();
         state.cityItems = [];
+        capitalLayer.clearLayers();
+        state.capitalItems = [];
+        state.capitalActive = [];
+        setActiveCapital(null);
         archaeoLayer.clearLayers();
         state.archaeoItems = [];
         clearCityState();
         setActiveSite(null);
         var kind = els.panel.getAttribute('data-kind');
-        if (kind === 'city' || kind === 'site') {
+        if (kind === 'city' || kind === 'site' || kind === 'capital') {
           closePanel();
         }
       }
@@ -3734,6 +4055,7 @@
       setActiveMarker(null);
       setActiveCity(null);
       setActiveSite(null);
+      setActiveCapital(null);
       updateHash('');
     }
   });
@@ -3759,7 +4081,10 @@
     fetchJson(DATA.eraGuides),
     fetchJson(DATA.polityProfiles).catch(function () { return {}; }),
     fetchJson(DATA.climateEvents).catch(function () { return { events: [] }; }),
-    fetchJson(DATA.archaeoSites).catch(function () { return { sites: [] }; })
+    fetchJson(DATA.archaeoSites).catch(function () { return { sites: [] }; }),
+    fetchJson(DATA.periods).catch(function () { return { periods: [] }; }),
+    fetchJson(DATA.slicesIndex).catch(function () { return null; }),
+    fetchJson(DATA.polityCapitals).catch(function () { return { capitals: [] }; })
   ]).then(function (res) {
     state.eras = res[0];
     state.aliases = res[1];
@@ -3776,6 +4101,9 @@
     state.polityProfileMeta = (res[8] && res[8].meta) || {};
     state.climateEvents = (res[9] && res[9].events) || [];
     state.archaeoSites = (res[10] && res[10].sites) || [];
+    state.periods = (res[11] && res[11].periods) || [];
+    state.slicesIndex = res[12] || null;
+    state.polityCapitals = (res[13] && res[13].capitals) || [];
     state.extraCities = Object.keys(state.cityProfiles).map(function (k) {
       return state.cityProfiles[k];
     }).filter(function (p) { return p && p.map === false; });
@@ -3890,6 +4218,16 @@
     showArchaeoSitePanel: showArchaeoSitePanel,
     goToSite: goToSite,
     setActiveSite: setActiveSite,
+    capitalLayer: capitalLayer,
+    exactSliceFor: exactSliceFor,
+    periodForYear: periodForYear,
+    activeCapitals: activeCapitals,
+    renderCapitals: renderCapitals,
+    selectCapital: selectCapital,
+    showCapitalPanel: showCapitalPanel,
+    capitalName: capitalName,
+    capitalPolityName: capitalPolityName,
+    setActiveCapital: setActiveCapital,
     setDesktopPanelOpen: setDesktopPanelOpen,
     setDesktopEventsOpen: setDesktopEventsOpen,
     applyDesktopPanelsUI: applyDesktopPanelsUI

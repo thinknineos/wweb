@@ -564,6 +564,46 @@
         }
       }
 
+      // 1.8) 정치체 수도 핀: 금색 원형 별 (도시 위, 최상위)
+      function drawCapitalStar(pt, isActive) {
+        var r = isActive ? 8.8 : 7.2;
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.4)';
+        ctx.shadowBlur = 5;
+        ctx.shadowOffsetY = 2;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+        if (isActive) {
+          ctx.fillStyle = '#b45309';
+        } else {
+          var gc = ctx.createRadialGradient(pt.x - r * 0.35, pt.y - r * 0.4, r * 0.15, pt.x, pt.y, r * 1.05);
+          gc.addColorStop(0, '#ffe9a8');
+          gc.addColorStop(0.55, '#d9a13a');
+          gc.addColorStop(1, '#8a5a0a');
+          ctx.fillStyle = gc;
+        }
+        ctx.fill();
+        ctx.restore();
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+        ctx.lineWidth = 2; 
+        ctx.strokeStyle = '#fffdf6';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, r + 1.9, 0, Math.PI * 2);
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = isActive ? 'rgba(180,83,9,0.75)' : 'rgba(138,90,10,0.65)';
+        ctx.stroke();
+        ctx.fillStyle = isActive ? '#fff7e0' : '#5a3a05';
+        ctx.font = '700 9px "Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('★', pt.x, pt.y + 0.5);
+        ctx.textAlign = 'left';
+      }
+
+      var FONT_CAP = '800 10.5px "Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif';
+
       // 1.5) 선사·초기 신석기 유적지 (마커 위, 도시 아래)
       if (sceneData.showCities && sceneData.sites) {
         for (var si = 0; si < sceneData.sites.length; si++) {
@@ -590,6 +630,21 @@
           drawLabelBox(c.name, cp.x + 9, cp.y - 8, {
             font: FONT_CITY, padX: 5, h: 16, radius: 5,
             bg: 'rgba(255,252,243,0.94)', color: '#6b1d24', border: '#c9a86a'
+          });
+        }
+      }
+
+      // 3) 정치체 수도 (최상위: 금색 별 핀 + 라벨)
+      if (sceneData.showCities && sceneData.capitals) {
+        for (var ki = 0; ki < sceneData.capitals.length; ki++) {
+          var kc = sceneData.capitals[ki];
+          var kp = project(kc.lat, kc.lon);
+          if (!kp) continue;
+          drawCapitalStar(kp, kc.active);
+          hitPoints.push({ x: kp.x, y: kp.y, r: 16, kind: 'capital', ref: kc.ref });
+          drawLabelBox(kc.name, kp.x - 8, kp.y - 28, {
+            font: FONT_CAP, padX: 5, h: 16, radius: 5,
+            bg: 'rgba(255,250,235,0.95)', color: '#7a4a06', border: '#d9a441'
           });
         }
       }
@@ -704,7 +759,8 @@
     function handleClick(x, y) {
       var hp = hitPoint(x, y);
       if (hp) {
-        if (hp.kind === 'city') { if (api.onSelectCity) api.onSelectCity(hp.ref); }
+        if (hp.kind === 'capital') { if (api.onSelectCapital) api.onSelectCapital(hp.ref); }
+        else if (hp.kind === 'city') { if (api.onSelectCity) api.onSelectCity(hp.ref); }
         else if (hp.kind === 'site') { if (api.onSelectSite) api.onSelectSite(hp.ref); }
         else { if (api.onSelectMarker) api.onSelectMarker(hp.ref); }
         return;

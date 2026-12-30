@@ -1,0 +1,1010 @@
+{
+ "meta": {
+  "generated": "2026-12-30",
+  "note": "Range-based period headline and summary; the period containing the current year is shown, so no neighbouring century's polities are misapplied."
+ },
+ "periods": [
+  {
+   "from": -20000,
+   "to": -13001,
+   "title": "",
+   "note": "The last ice age maximum about 20,000 years ago. The sea level was about 120 meters lower, exposing land bridges and a wide continental shelf. Note the ice sheet (dotted line), orange land, and dark gray ocean on the background map."
+  },
+  {
+   "from": -13000,
+   "to": -12901,
+   "title": "Late Paleolithic · End of the Ice Age",
+   "note": "Immediately after the last Ice Age Maximum. As the ice sheets slowly retreated, hunter-gatherers moved along the coasts and rivers, continuing the Upper Paleolithic culture."
+  },
+  {
+   "from": -12900,
+   "to": -12801,
+   "title": "Late Paleolithic · End of the Ice Age",
+   "note": "Immediately after the last Ice Age Maximum. As the ice sheets slowly retreated, hunter-gatherers moved along the coasts and rivers, continuing the Upper Paleolithic culture."
+  },
+  {
+   "from": -12800,
+   "to": -12701,
+   "title": "Late Paleolithic · End of the Ice Age",
+   "note": "Immediately after the last Ice Age Maximum. As the ice sheets slowly retreated, hunter-gatherers moved along the coasts and rivers, continuing the Upper Paleolithic culture."
+  },
+  {
+   "from": -12700,
+   "to": -12601,
+   "title": "Late Paleolithic · End of the Ice Age",
+   "note": "Immediately after the last Ice Age Maximum. As the ice sheets slowly retreated, hunter-gatherers moved along the coasts and rivers, continuing the Upper Paleolithic culture."
+  },
+  {
+   "from": -12600,
+   "to": -12501,
+   "title": "Late Paleolithic · Rising Sea Levels",
+   "note": "As the ice sheets melted, sea levels began to rise rapidly. This was the time when land bridges such as Beringia, Doggerland, and Sundaland gradually began to be submerged in sea water."
+  },
+  {
+   "from": -12500,
+   "to": -12401,
+   "title": "Late Paleolithic · Rising Sea Levels",
+   "note": "As the ice sheets melted, sea levels began to rise rapidly. This was the time when land bridges such as Beringia, Doggerland, and Sundaland gradually began to be submerged in sea water."
+  },
+  {
+   "from": -12400,
+   "to": -12301,
+   "title": "Late Paleolithic · Rising Sea Levels",
+   "note": "As the ice sheets melted, sea levels began to rise rapidly. This was the time when land bridges such as Beringia, Doggerland, and Sundaland gradually began to be submerged in sea water."
+  },
+  {
+   "from": -12300,
+   "to": -12201,
+   "title": "Late Paleolithic · Rising Sea Levels",
+   "note": "As the ice sheets melted, sea levels began to rise rapidly. This was the time when land bridges such as Beringia, Doggerland, and Sundaland gradually began to be submerged in sea water."
+  },
+  {
+   "from": -12200,
+   "to": -12101,
+   "title": "Late Paleolithic · Rising Sea Levels",
+   "note": "As the ice sheets melted, sea levels began to rise rapidly. This was the time when land bridges such as Beringia, Doggerland, and Sundaland gradually began to be submerged in sea water."
+  },
+  {
+   "from": -12100,
+   "to": -12001,
+   "title": "Late Paleolithic · Rising Sea Levels",
+   "note": "As the ice sheets melted, sea levels began to rise rapidly. This was the time when land bridges such as Beringia, Doggerland, and Sundaland gradually began to be submerged in sea water."
+  },
+  {
+   "from": -12000,
+   "to": -11901,
+   "title": "Late Paleolithic · Rising Sea Levels",
+   "note": "As the ice sheets melted, sea levels began to rise rapidly. This was the time when land bridges such as Beringia, Doggerland, and Sundaland gradually began to be submerged in sea water."
+  },
+  {
+   "from": -11900,
+   "to": -11801,
+   "title": "Late Paleolithic · Rising Sea Levels",
+   "note": "As the ice sheets melted, sea levels began to rise rapidly. This was the time when land bridges such as Beringia, Doggerland, and Sundaland gradually began to be submerged in sea water."
+  },
+  {
+   "from": -11800,
+   "to": -11701,
+   "title": "End of the Late Paleolithic · Migration of Hunter-Gatherers",
+   "note": "It was a time when hunter-gatherer cultures in Europe and Asia continued, and humans migrated to the Americas along the Ice Age coastline."
+  },
+  {
+   "from": -11700,
+   "to": -11601,
+   "title": "End of the Late Paleolithic · Migration of Hunter-Gatherers",
+   "note": "It was a time when hunter-gatherer cultures in Europe and Asia continued, and humans migrated to the Americas along the Ice Age coastline."
+  },
+  {
+   "from": -11600,
+   "to": -11501,
+   "title": "End of the Late Paleolithic · Migration of Hunter-Gatherers",
+   "note": "It was a time when hunter-gatherer cultures in Europe and Asia continued, and humans migrated to the Americas along the Ice Age coastline."
+  },
+  {
+   "from": -11500,
+   "to": -11401,
+   "title": "End of the Late Paleolithic · Migration of Hunter-Gatherers",
+   "note": "It was a time when hunter-gatherer cultures in Europe and Asia continued, and humans migrated to the Americas along the Ice Age coastline."
+  },
+  {
+   "from": -11400,
+   "to": -11301,
+   "title": "End of the Late Paleolithic · Migration of Hunter-Gatherers",
+   "note": "It was a time when hunter-gatherer cultures in Europe and Asia continued, and humans migrated to the Americas along the Ice Age coastline."
+  },
+  {
+   "from": -11300,
+   "to": -11201,
+   "title": "End of the Late Paleolithic · Migration of Hunter-Gatherers",
+   "note": "It was a time when hunter-gatherer cultures in Europe and Asia continued, and humans migrated to the Americas along the Ice Age coastline."
+  },
+  {
+   "from": -11200,
+   "to": -11101,
+   "title": "End of the Late Paleolithic · Migration of Hunter-Gatherers",
+   "note": "It was a time when hunter-gatherer cultures in Europe and Asia continued, and humans migrated to the Americas along the Ice Age coastline."
+  },
+  {
+   "from": -11100,
+   "to": -11001,
+   "title": "End of the Late Paleolithic · Migration of Hunter-Gatherers",
+   "note": "It was a time when hunter-gatherer cultures in Europe and Asia continued, and humans migrated to the Americas along the Ice Age coastline."
+  },
+  {
+   "from": -11000,
+   "to": -10901,
+   "title": "End of the Late Paleolithic · Migration of Hunter-Gatherers",
+   "note": "It was a time when hunter-gatherer cultures in Europe and Asia continued, and humans migrated to the Americas along the Ice Age coastline."
+  },
+  {
+   "from": -10900,
+   "to": -10801,
+   "title": "End of the Late Paleolithic · Dawn of the Neolithic Revolution",
+   "note": "The sudden cold period of the Younger Dryas. In the Levant, the Natufian culture begins to take root, and in East Asia, early pottery cultures such as comb pattern pottery and Jomon pottery appear."
+  },
+  {
+   "from": -10800,
+   "to": -10701,
+   "title": "End of the Late Paleolithic · Dawn of the Neolithic Revolution",
+   "note": "The sudden cold period of the Younger Dryas. In the Levant, the Natufian culture begins to take root, and in East Asia, early pottery cultures such as comb pattern pottery and Jomon pottery appear."
+  },
+  {
+   "from": -10700,
+   "to": -10601,
+   "title": "End of the Late Paleolithic · Dawn of the Neolithic Revolution",
+   "note": "The sudden cold period of the Younger Dryas. In the Levant, the Natufian culture begins to take root, and in East Asia, early pottery cultures such as comb pattern pottery and Jomon pottery appear."
+  },
+  {
+   "from": -10600,
+   "to": -10501,
+   "title": "End of the Late Paleolithic · Dawn of the Neolithic Revolution",
+   "note": "The sudden cold period of the Younger Dryas. In the Levant, the Natufian culture begins to take root, and in East Asia, early pottery cultures such as comb pattern pottery and Jomon pottery appear."
+  },
+  {
+   "from": -10500,
+   "to": -10401,
+   "title": "End of the Late Paleolithic · Dawn of the Neolithic Revolution",
+   "note": "The sudden cold period of the Younger Dryas. In the Levant, the Natufian culture begins to take root, and in East Asia, early pottery cultures such as comb pattern pottery and Jomon pottery appear."
+  },
+  {
+   "from": -10400,
+   "to": -10301,
+   "title": "End of the Late Paleolithic · Dawn of the Neolithic Revolution",
+   "note": "The sudden cold period of the Younger Dryas. In the Levant, the Natufian culture begins to take root, and in East Asia, early pottery cultures such as comb pattern pottery and Jomon pottery appear."
+  },
+  {
+   "from": -10300,
+   "to": -10201,
+   "title": "End of the Late Paleolithic · Dawn of the Neolithic Revolution",
+   "note": "The sudden cold period of the Younger Dryas. In the Levant, the Natufian culture begins to take root, and in East Asia, early pottery cultures such as comb pattern pottery and Jomon pottery appear."
+  },
+  {
+   "from": -10200,
+   "to": -10101,
+   "title": "Neolithic Transition · First Settled Villages",
+   "note": "The New Leaf Period ended, the Holocene began, and the climate became warmer. Early settlements such as Jericho and Gobekli Tepe appear."
+  },
+  {
+   "from": -10100,
+   "to": -10001,
+   "title": "Neolithic Transition · First Settled Villages",
+   "note": "The New Leaf Period ended, the Holocene began, and the climate became warmer. Early settlements such as Jericho and Gobekli Tepe appear."
+  },
+  {
+   "from": -10000,
+   "to": -9901,
+   "title": "Neolithic Transition · First Settled Villages",
+   "note": "The New Leaf Period ended, the Holocene began, and the climate became warmer. Early settlements such as Jericho and Gobekli Tepe appear."
+  },
+  {
+   "from": -9900,
+   "to": -9801,
+   "title": "Neolithic Transition · First Settled Villages",
+   "note": "The New Leaf Period ended, the Holocene began, and the climate became warmer. Early settlements such as Jericho and Gobekli Tepe appear."
+  },
+  {
+   "from": -9800,
+   "to": -9701,
+   "title": "Neolithic Transition · First Settled Villages",
+   "note": "The New Leaf Period ended, the Holocene began, and the climate became warmer. Early settlements such as Jericho and Gobekli Tepe appear."
+  },
+  {
+   "from": -9700,
+   "to": -9601,
+   "title": "Neolithic Transition · First Settled Villages",
+   "note": "The New Leaf Period ended, the Holocene began, and the climate became warmer. Early settlements such as Jericho and Gobekli Tepe appear."
+  },
+  {
+   "from": -9600,
+   "to": -9501,
+   "title": "Early Neolithic · Beginnings of Farming and Herding",
+   "note": "In the Levant and northern Mesopotamia, wheat and barley farming and goat and sheep herding began, and settled villages spread."
+  },
+  {
+   "from": -9500,
+   "to": -9401,
+   "title": "Early Neolithic · Beginnings of Farming and Herding",
+   "note": "In the Levant and northern Mesopotamia, wheat and barley farming and goat and sheep herding began, and settled villages spread."
+  },
+  {
+   "from": -9400,
+   "to": -9301,
+   "title": "Early Neolithic · Beginnings of Farming and Herding",
+   "note": "In the Levant and northern Mesopotamia, wheat and barley farming and goat and sheep herding began, and settled villages spread."
+  },
+  {
+   "from": -9300,
+   "to": -9201,
+   "title": "Early Neolithic · Beginnings of Farming and Herding",
+   "note": "In the Levant and northern Mesopotamia, wheat and barley farming and goat and sheep herding began, and settled villages spread."
+  },
+  {
+   "from": -9200,
+   "to": -9101,
+   "title": "Early Neolithic · Beginnings of Farming and Herding",
+   "note": "In the Levant and northern Mesopotamia, wheat and barley farming and goat and sheep herding began, and settled villages spread."
+  },
+  {
+   "from": -9100,
+   "to": -9001,
+   "title": "Early Neolithic · Beginnings of Farming and Herding",
+   "note": "In the Levant and northern Mesopotamia, wheat and barley farming and goat and sheep herding began, and settled villages spread."
+  },
+  {
+   "from": -9000,
+   "to": -8901,
+   "title": "Early Neolithic · Beginnings of Farming and Herding",
+   "note": "In the Levant and northern Mesopotamia, wheat and barley farming and goat and sheep herding began, and settled villages spread."
+  },
+  {
+   "from": -8900,
+   "to": -8801,
+   "title": "Spread of Farming · Establishment of Agricultural Societies",
+   "note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active."
+  },
+  {
+   "from": -8800,
+   "to": -8701,
+   "title": "Spread of Farming · Establishment of Agricultural Societies",
+   "note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active."
+  },
+  {
+   "from": -8700,
+   "to": -8601,
+   "title": "Spread of Farming · Establishment of Agricultural Societies",
+   "note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active."
+  },
+  {
+   "from": -8600,
+   "to": -8501,
+   "title": "Spread of Farming · Establishment of Agricultural Societies",
+   "note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active."
+  },
+  {
+   "from": -8500,
+   "to": -8401,
+   "title": "Spread of Farming · Establishment of Agricultural Societies",
+   "note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active."
+  },
+  {
+   "from": -8400,
+   "to": -8301,
+   "title": "Spread of Farming · Establishment of Agricultural Societies",
+   "note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active."
+  },
+  {
+   "from": -8300,
+   "to": -8201,
+   "title": "Spread of Farming · Establishment of Agricultural Societies",
+   "note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active."
+  },
+  {
+   "from": -8200,
+   "to": -8101,
+   "title": "Spread of Farming · Establishment of Agricultural Societies",
+   "note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active."
+  },
+  {
+   "from": -8100,
+   "to": -8001,
+   "title": "Spread of Farming · Establishment of Agricultural Societies",
+   "note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active."
+  },
+  {
+   "from": -8000,
+   "to": -7901,
+   "title": "Spread of Farming · Establishment of Agricultural Societies",
+   "note": "Agricultural societies spread to Mesopotamia, Anatolia, Europe, and China. On the Korean Peninsula, Neolithic fishing and gathering people who used comb pattern pottery were active."
+  },
+  {
+   "from": -7900,
+   "to": -7801,
+   "title": "Middle Neolithic · Villages and Pottery Culture",
+   "note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed."
+  },
+  {
+   "from": -7800,
+   "to": -7701,
+   "title": "Middle Neolithic · Villages and Pottery Culture",
+   "note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed."
+  },
+  {
+   "from": -7700,
+   "to": -7601,
+   "title": "Middle Neolithic · Villages and Pottery Culture",
+   "note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed."
+  },
+  {
+   "from": -7600,
+   "to": -7501,
+   "title": "Middle Neolithic · Villages and Pottery Culture",
+   "note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed."
+  },
+  {
+   "from": -7500,
+   "to": -7401,
+   "title": "Middle Neolithic · Villages and Pottery Culture",
+   "note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed."
+  },
+  {
+   "from": -7400,
+   "to": -7301,
+   "title": "Middle Neolithic · Villages and Pottery Culture",
+   "note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed."
+  },
+  {
+   "from": -7300,
+   "to": -7201,
+   "title": "Middle Neolithic · Villages and Pottery Culture",
+   "note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed."
+  },
+  {
+   "from": -7200,
+   "to": -7101,
+   "title": "Middle Neolithic · Villages and Pottery Culture",
+   "note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed."
+  },
+  {
+   "from": -7100,
+   "to": -7001,
+   "title": "Middle Neolithic · Villages and Pottery Culture",
+   "note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed."
+  },
+  {
+   "from": -7000,
+   "to": -6901,
+   "title": "Middle Neolithic · Villages and Pottery Culture",
+   "note": "Large-scale agricultural villages such as Çatalhöyük and Mergar prospered, and pottery, weaving, and agricultural tool technologies developed."
+  },
+  {
+   "from": -6900,
+   "to": -6801,
+   "title": "Late Neolithic · Seeds of the First Cities",
+   "note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established."
+  },
+  {
+   "from": -6800,
+   "to": -6701,
+   "title": "Late Neolithic · Seeds of the First Cities",
+   "note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established."
+  },
+  {
+   "from": -6700,
+   "to": -6601,
+   "title": "Late Neolithic · Seeds of the First Cities",
+   "note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established."
+  },
+  {
+   "from": -6600,
+   "to": -6501,
+   "title": "Late Neolithic · Seeds of the First Cities",
+   "note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established."
+  },
+  {
+   "from": -6500,
+   "to": -6401,
+   "title": "Late Neolithic · Seeds of the First Cities",
+   "note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established."
+  },
+  {
+   "from": -6400,
+   "to": -6301,
+   "title": "Late Neolithic · Seeds of the First Cities",
+   "note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established."
+  },
+  {
+   "from": -6300,
+   "to": -6201,
+   "title": "Late Neolithic · Seeds of the First Cities",
+   "note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established."
+  },
+  {
+   "from": -6200,
+   "to": -6101,
+   "title": "Late Neolithic · Seeds of the First Cities",
+   "note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established."
+  },
+  {
+   "from": -6100,
+   "to": -6001,
+   "title": "Late Neolithic · Seeds of the First Cities",
+   "note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established."
+  },
+  {
+   "from": -6000,
+   "to": -5901,
+   "title": "Late Neolithic · Seeds of the First Cities",
+   "note": "The Ubaid culture begins in Mesopotamia, with irrigated agriculture and the growth of village networks. In China, agricultural cultures such as Yangshao and Zihao are established."
+  },
+  {
+   "from": -5900,
+   "to": -5801,
+   "title": "Final Neolithic · Ubaid Culture and Spread of Farming",
+   "note": "Early settlements such as Eridu and Uruk in southern Mesopotamia grew, and the Naqada culture was formed in Egypt."
+  },
+  {
+   "from": -5800,
+   "to": -5701,
+   "title": "Final Neolithic · Ubaid Culture and Spread of Farming",
+   "note": "Early settlements such as Eridu and Uruk in southern Mesopotamia grew, and the Naqada culture was formed in Egypt."
+  },
+  {
+   "from": -5700,
+   "to": -5601,
+   "title": "Final Neolithic · Ubaid Culture and Spread of Farming",
+   "note": "Early settlements such as Eridu and Uruk in southern Mesopotamia grew, and the Naqada culture was formed in Egypt."
+  },
+  {
+   "from": -5600,
+   "to": -5501,
+   "title": "Final Neolithic · Ubaid Culture and Spread of Farming",
+   "note": "Early settlements such as Eridu and Uruk in southern Mesopotamia grew, and the Naqada culture was formed in Egypt."
+  },
+  {
+   "from": -5500,
+   "to": -5401,
+   "title": "Final Neolithic · Ubaid Culture and Spread of Farming",
+   "note": "Early settlements such as Eridu and Uruk in southern Mesopotamia grew, and the Naqada culture was formed in Egypt."
+  },
+  {
+   "from": -5400,
+   "to": -5301,
+   "title": "Final Neolithic · Ubaid Culture and Spread of Farming",
+   "note": "Early settlements such as Eridu and Uruk in southern Mesopotamia grew, and the Naqada culture was formed in Egypt."
+  },
+  {
+   "from": -5300,
+   "to": -5201,
+   "title": "Final Neolithic · Ubaid Culture and Spread of Farming",
+   "note": "Early settlements such as Eridu and Uruk in southern Mesopotamia grew, and the Naqada culture was formed in Egypt."
+  },
+  {
+   "from": -5200,
+   "to": -5101,
+   "title": "Final Neolithic · Ubaid Culture and Spread of Farming",
+   "note": "Early settlements such as Eridu and Uruk in southern Mesopotamia grew, and the Naqada culture was formed in Egypt."
+  },
+  {
+   "from": -5100,
+   "to": -5001,
+   "title": "Final Neolithic · Ubaid Culture and Spread of Farming",
+   "note": "Early settlements such as Eridu and Uruk in southern Mesopotamia grew, and the Naqada culture was formed in Egypt."
+  },
+  {
+   "from": -5000,
+   "to": -4901,
+   "title": "Neolithic Sea-Level Rise",
+   "note": "About 7,000 years ago (about 5,000 BCE in academic chronology). It was a time when sea levels rose rapidly, land bridges were submerged, and farming and ranching expanded. Early settlements such as Jericho, Çatalhöyük, and Eridu and the Yangshao culture began to form."
+  },
+  {
+   "from": -4900,
+   "to": -4801,
+   "title": "Metal Age Transition · Early Uruk and the First Cities",
+   "note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus."
+  },
+  {
+   "from": -4800,
+   "to": -4701,
+   "title": "Metal Age Transition · Early Uruk and the First Cities",
+   "note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus."
+  },
+  {
+   "from": -4700,
+   "to": -4601,
+   "title": "Metal Age Transition · Early Uruk and the First Cities",
+   "note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus."
+  },
+  {
+   "from": -4600,
+   "to": -4501,
+   "title": "Metal Age Transition · Early Uruk and the First Cities",
+   "note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus."
+  },
+  {
+   "from": -4500,
+   "to": -4401,
+   "title": "Metal Age Transition · Early Uruk and the First Cities",
+   "note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus."
+  },
+  {
+   "from": -4400,
+   "to": -4301,
+   "title": "Metal Age Transition · Early Uruk and the First Cities",
+   "note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus."
+  },
+  {
+   "from": -4300,
+   "to": -4201,
+   "title": "Metal Age Transition · Early Uruk and the First Cities",
+   "note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus."
+  },
+  {
+   "from": -4200,
+   "to": -4101,
+   "title": "Metal Age Transition · Early Uruk and the First Cities",
+   "note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus."
+  },
+  {
+   "from": -4100,
+   "to": -4001,
+   "title": "Metal Age Transition · Early Uruk and the First Cities",
+   "note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus."
+  },
+  {
+   "from": -4000,
+   "to": -3901,
+   "title": "Metal Age Transition · Early Uruk and the First Cities",
+   "note": "The Uruk period (c. 4000 BCE ~) begins in Mesopotamia. Cities, temples, and administrative organizations sprouted, and agricultural societies expanded in Egypt and the Indus."
+  },
+  {
+   "from": -3900,
+   "to": -3801,
+   "title": "The Uruk Period · On the Eve of Urban Civilization",
+   "note": "Large-scale temples and urbanization progressed around Uruk, and soon the Mesopotamian urban civilization and recording system were born."
+  },
+  {
+   "from": -3800,
+   "to": -3701,
+   "title": "The Uruk Period · On the Eve of Urban Civilization",
+   "note": "Large-scale temples and urbanization progressed around Uruk, and soon the Mesopotamian urban civilization and recording system were born."
+  },
+  {
+   "from": -3700,
+   "to": -3601,
+   "title": "The Uruk Period · On the Eve of Urban Civilization",
+   "note": "Large-scale temples and urbanization progressed around Uruk, and soon the Mesopotamian urban civilization and recording system were born."
+  },
+  {
+   "from": -3600,
+   "to": -3501,
+   "title": "The Uruk Period · On the Eve of Urban Civilization",
+   "note": "Large-scale temples and urbanization progressed around Uruk, and soon the Mesopotamian urban civilization and recording system were born."
+  },
+  {
+   "from": -3500,
+   "to": -3401,
+   "title": "Beginning of Mesopotamian Civilization (Uruk)",
+   "note": "Around 3,500 BCE, Sumerian cities such as Uruk, Ur, and Eridu grew in southern Mesopotamia and early cuneiform writing began to appear. This map dates from the beginning of the Mesopotamian civilization (Uruk-Sumerian urban civilization, early cuneiform writing) to BCE."
+  },
+  {
+   "from": -3400,
+   "to": -3301,
+   "title": "Uruk Urban Civilization and Early Writing",
+   "note": "At Uruk, accounting pictographs (proto-cuneiform) began to be written on clay tablets. The Uruk period was a time when cities, temples, and administrative organizations expanded."
+  },
+  {
+   "from": -3300,
+   "to": -3201,
+   "title": "Great Temples of Uruk and Urban Expansion",
+   "note": "Uruk's large temples and urban areas expanded, and the Sumerian urban civilization spread to surrounding areas."
+  },
+  {
+   "from": -3200,
+   "to": -3101,
+   "title": "Rise of Cuneiform and Egyptian Hieroglyphs",
+   "note": "This was the period when the cuneiform writing system was established in Sumer, and early hieroglyphs began to be used in Egypt."
+  },
+  {
+   "from": -3100,
+   "to": -3001,
+   "title": "Unification of Ancient Egypt",
+   "note": "Narmer (Menes) unified Upper and Lower Egypt and established the First Dynasty, marking the beginning of the ancient Egyptian nation centered on Memphis."
+  },
+  {
+   "from": -3000,
+   "to": -2901,
+   "title": "Early Dynastic City-States and the Indus Civilization",
+   "note": "The Sumerian city-states grew, and urban civilizations such as Harappa and Mohenjo-Daro grew in the Indus River basin."
+  },
+  {
+   "from": -2900,
+   "to": -2801,
+   "title": "Rivalry among Sumerian City-States",
+   "note": "It is an early dynasty period in which Sumerian city-states such as Ur, Uruk, and Kish competed for supremacy."
+  },
+  {
+   "from": -2800,
+   "to": -2701,
+   "title": "Old Kingdom Egypt and the Early Temple Economy",
+   "note": "The Old Kingdom of Egypt emerged, and the Sumerian city-states developed irrigated agriculture and a temple economy."
+  },
+  {
+   "from": -2700,
+   "to": -2601,
+   "title": "Step Pyramid and the Mature Indus Civilization",
+   "note": "King Djoser's Step Pyramid was built at Saqqara, and the Indus Valley Civilization entered its mature phase."
+  },
+  {
+   "from": -2600,
+   "to": -2501,
+   "title": "Great Pyramid of Giza and Harappan Cities",
+   "note": "King Khufu's Great Pyramid of Giza was completed, and Mohenjodaro and Harappa flourished as planned cities."
+  },
+  {
+   "from": -2500,
+   "to": -2401,
+   "title": "Sumerian City-States and Indus Trade",
+   "note": "Sumerian city-states fought over Lagash and Uma, and maritime trade between the Indus Valley Civilization and Mesopotamia was active."
+  },
+  {
+   "from": -2400,
+   "to": -2301,
+   "title": "Sargon and the Rise of the Akkadian Empire",
+   "note": "Sargon founded the Akkadian Empire and first unified the Sumerian city-states."
+  },
+  {
+   "from": -2300,
+   "to": -2201,
+   "title": "Peak of the Akkadian Empire",
+   "note": "During the reign of Naram-Sin, the Akkadian Empire reached its greatest extent."
+  },
+  {
+   "from": -2200,
+   "to": -2101,
+   "title": "Fall of Akkad and Rise of the Third Dynasty of Ur",
+   "note": "The Akkadian Empire declined and the Third Dynasty of Ur reunified Mesopotamia."
+  },
+  {
+   "from": -2100,
+   "to": -2001,
+   "title": "Third Dynasty of Ur and the Rise of Xia",
+   "note": "It is said that the Third Dynasty of Ur built the Ur Ziggurat, and that the Xia Dynasty appeared in China."
+  },
+  {
+   "from": -2000,
+   "to": -1901,
+   "title": "Bronze Age Civilizations",
+   "note": "It was the Bronze Age when the Sumerian city-states, the Middle Kingdom of Egypt, the Indus civilization, and the Lower and Elam coexisted."
+  },
+  {
+   "from": -1900,
+   "to": -1801,
+   "title": "Bronze Age City-States",
+   "note": "This was the time when the Indus Civilization, the Middle Kingdom of Egypt, the Lower and Sumerian city-states, and Elam were located."
+  },
+  {
+   "from": -1800,
+   "to": -1701,
+   "title": "Middle Kingdom Egypt and the Indus",
+   "note": "It was a time when the Middle Kingdom of Egypt and the Indus Civilization expanded greatly, and Elam, Assyria, Babylonia, and Hyxos grew in power."
+  },
+  {
+   "from": -1700,
+   "to": -1601,
+   "title": "Middle Kingdom and Babylonia",
+   "note": "It was a time when the Middle Kingdom of Egypt, Babylonia, Hyxos, Elam, Assyria, and Ha coexisted."
+  },
+  {
+   "from": -1600,
+   "to": -1501,
+   "title": "Rise of Shang and the Hittites",
+   "note": "It was the period of the Shang Dynasty, Hittites, Babylonians, Elamites, Assyrians, and the 15th and 17th dynasties of Egypt."
+  },
+  {
+   "from": -1500,
+   "to": -1401,
+   "title": "Late Bronze Age",
+   "note": "It was a time when the New Kingdom of Egypt, Mitanni, Shang Dynasty, Babylonia, Hittite, and Mycenaean Greece were competing."
+  },
+  {
+   "from": -1400,
+   "to": -1301,
+   "title": "New Kingdom Egypt and Mitanni",
+   "note": "It was a time when the New Kingdom of Egypt, Mitanni, Hittite, Babylonia, Shang Dynasty, and Mycenaean Greece were competing."
+  },
+  {
+   "from": -1300,
+   "to": -1201,
+   "title": "New Kingdom Egypt and the Hittites",
+   "note": "It was a time when the New Kingdom of Egypt, Hittite, Assyria, Babylonia, Shang Dynasty, and Mycenaean Greece were competing for power."
+  },
+  {
+   "from": -1200,
+   "to": -1101,
+   "title": "Eve of the Late Bronze Age Collapse",
+   "note": "It is the late Bronze Age, when the New Kingdom of Egypt, Assyria, Hittite, Babylonia, Shang Dynasty, and Mycenaean Greece were located."
+  },
+  {
+   "from": -1100,
+   "to": -1001,
+   "title": "Bronze Age Collapse and a New Order",
+   "note": "It was the time of the New Kingdom of Egypt, Assyria, Shang Dynasty, Babylonia, Elam, the Greek Dark Ages, and the Neo-Hittite Empire."
+  },
+  {
+   "from": -1000,
+   "to": -901,
+   "title": "Zhou Dynasty and Egypt’s 21st Dynasty",
+   "note": "It was the period of the Zhou Dynasty, the 21st Dynasty of Egypt, the Kingdom of Kush, the Kingdom of Assyria, Babylonia, and the Kingdom of Israel."
+  },
+  {
+   "from": -900,
+   "to": -801,
+   "title": "Zhou Dynasty and the Neo-Assyrian Empire",
+   "note": "It was the period of the Zhou Dynasty, the Neo-Assyrian Empire, the 22nd Dynasty of Egypt, the Kingdom of Kush, Babylonia, and Phrygia."
+  },
+  {
+   "from": -800,
+   "to": -701,
+   "title": "Expansion of Neo-Assyria",
+   "note": "It was the period of the Zhou Dynasty, the Neo-Assyrian Empire, Urartu, the 22nd and 23rd Dynasties of Egypt, and the Greek city-states."
+  },
+  {
+   "from": -700,
+   "to": -601,
+   "title": "Spring and Autumn Period and Neo-Assyria",
+   "note": "The Spring and Autumn Period was a time when there were princely states, the Neo-Assyrian Empire, the Kingdom of Kush, Phrygia, and Greek city-states."
+  },
+  {
+   "from": -600,
+   "to": -501,
+   "title": "Spring and Autumn Period, Media and Neo-Babylonia",
+   "note": "It was the time of Media, Scythia, Spring and Autumn Period princes, Neo-Babylonia, Egypt's 26th Dynasty, and Lydia. It is discussed that Gojoseon existed as a political entity in southern Liaodong and Manchuria and northern Korea."
+  },
+  {
+   "from": -500,
+   "to": -401,
+   "title": "Ancient Empires and the Spring and Autumn / Warring States Periods",
+   "note": "It was the time of Achaemenid Persia, Greek city-states, early Roman Republic, Spring and Autumn Period feudal lords, Magadha, and Olmec. Gojoseon was located in the northern part of the Korean Peninsula - Liaodong."
+  },
+  {
+   "from": -400,
+   "to": -301,
+   "title": "Warring States Period and the Achaemenids",
+   "note": "This was the time when there were the Achaemenid Empire, the Warring States Period, the princely states of Magadha, Yuezhi, Scythia, and Carthage. Gojoseon remained a polity in Liaodong~northern Korean Peninsula."
+  },
+  {
+   "from": -300,
+   "to": -201,
+   "title": "Hellenistic World and the Warring States Period",
+   "note": "It was a time when there were the Seleucid Empire, the Mauryan Empire, the Warring States Period, the Qin Dynasty, and the Ptolemaic Kingdom."
+  },
+  {
+   "from": -200,
+   "to": -109,
+   "title": "Founding of Han and the Xiongnu",
+   "note": "The Xiongnu, Han China, the Roman Republic, the Parthian Empire, the Ptolemaic Kingdom, the Mauryan Empire and Gojoseon on the Korean Peninsula."
+  },
+  {
+   "from": -108,
+   "to": -101,
+   "title": "Han Commanderies and the Xiongnu",
+   "note": "In 108 BCE Emperor Wu of Han destroyed Gojoseon (Wiman Joseon) and set up the Han commanderies — Lelang, Zhenfan, Lintun and Xuantu — on its former territory. The Xiongnu, Han China, the Roman Republic and the Parthian Empire were contemporary."
+  },
+  {
+   "from": -100,
+   "to": -1,
+   "title": "Roman Republic and Former Han",
+   "note": "The Roman Republic, Former Han, the Parthian Empire, Ptolemaic Egypt and the Xiongnu, with the Han commanderies (Lelang, Xuantu and others) and the Jin state on the Korean Peninsula. Gojoseon had fallen in 108 BCE."
+  },
+  {
+   "from": 1,
+   "to": 99,
+   "title": "Roman Empire and Han China",
+   "note": "The Roman Empire, Han China (Former Han to Eastern Han), the Parthian and Kushan Empires and the Xiongnu, with Goguryeo, Jinhan, Mahan and Byeonhan on the Korean Peninsula and Teotihuacan in Mesoamerica."
+  },
+  {
+   "from": 100,
+   "to": 199,
+   "title": "Roman Empire and Eastern Han",
+   "note": "The Roman Empire, Eastern Han, the Parthian and Kushan Empires, Goguryeo, Jinhan, Mahan and the Gaya confederacy on the Korean Peninsula, and Teotihuacan in the Americas."
+  },
+  {
+   "from": 200,
+   "to": 299,
+   "title": "Three Kingdoms China and Western Jin",
+   "note": "After Eastern Han fell, Wei, Shu and Wu divided China; the Western Jin, Roman Empire, Sasanian Empire and Kushan Empire stood alongside Goguryeo, Mahan, Jinhan and Gaya on the Korean Peninsula."
+  },
+  {
+   "from": 300,
+   "to": 399,
+   "title": "Western Jin, Sasanian Persia and the Rise of the Three Kingdoms",
+   "note": "The Western Jin, Roman Empire and Sasanian Empire stood alongside a growing Goguryeo, Baekje (Han River basin), Silla (Saro state, Gyeongju) and the Gaya confederacy on the Korean Peninsula; remnants of Mahan and Jinhan were absorbed into Baekje and Silla. In 395 the Roman Empire was divided into Western and Eastern halves."
+  },
+  {
+   "from": 400,
+   "to": 475,
+   "title": "Northern & Southern Dynasties and the Western Roman Empire",
+   "note": "The Sasanian Empire, the Western and Eastern Roman Empires, the Gupta Empire and China's Northern and Southern Dynasties, with Goguryeo, Baekje, Silla and Gaya on the Korean Peninsula. The Western Roman Empire fell to Odoacer in 476."
+  },
+  {
+   "from": 476,
+   "to": 499,
+   "title": "Fall of Western Rome and the Ostrogoths in Italy",
+   "note": "Odoacer brought down the Western Roman Empire in 476, and the Ostrogoths entered Italy and founded the Ostrogothic Kingdom in 493. The Eastern Roman Empire, Sasanian Empire and China's Northern and Southern Dynasties stood alongside Goguryeo, Baekje, Silla and Gaya."
+  },
+  {
+   "from": 500,
+   "to": 599,
+   "title": "Ostrogothic Kingdom, Northern & Southern Dynasties and the Three Kingdoms",
+   "note": "The Ostrogothic Kingdom in Italy, the Eastern Roman and Sasanian Empires, the Gupta Empire and China's Northern and Southern Dynasties, with Goguryeo, Baekje, Silla and Gaya (ended 562) on the Korean Peninsula."
+  },
+  {
+   "from": 600,
+   "to": 617,
+   "title": "Sui Dynasty and the Eastern Turks",
+   "note": "The Sasanian Empire, Sui China, the Western and Eastern Turks, the Eastern Roman Empire and the Avar Khaganate, with Goguryeo, Baekje and Silla on the Korean Peninsula."
+  },
+  {
+   "from": 618,
+   "to": 659,
+   "title": "Tang China and the Three Kingdoms",
+   "note": "Tang China, the Western and Eastern Turks, the Sasanian Empire (ended 651) and the Eastern Roman Empire, with Goguryeo, Baekje and Silla on the Korean Peninsula."
+  },
+  {
+   "from": 660,
+   "to": 667,
+   "title": "Fall of Baekje; Goguryeo and Silla",
+   "note": "The Silla–Tang alliance destroyed Baekje in 660. Goguryeo held out until its fall in 668, while Silla fought the remnants of Baekje and Goguryeo."
+  },
+  {
+   "from": 668,
+   "to": 675,
+   "title": "Fall of Goguryeo; Tang and Silla",
+   "note": "Goguryeo fell in 668 and Tang set up the Protectorate General to Pacify the East over its former territory. In 676 Silla drove out the Tang armies and completed the unification of the Three Kingdoms."
+  },
+  {
+   "from": 676,
+   "to": 681,
+   "title": "Unification of the Three Kingdoms by Silla",
+   "note": "Silla expelled the Tang forces and unified the Three Kingdoms in 676. Tang China, the Umayyad Caliphate (from 661), the Byzantine Empire and the Tibetan Empire were contemporary."
+  },
+  {
+   "from": 682,
+   "to": 697,
+   "title": "Unified Silla and Tang China",
+   "note": "Silla entered its Unified Silla period, contemporary with Tang China, the Umayyad Caliphate, the Byzantine Empire and the Tibetan Empire. In 698 Dae Joyeong founded Balhae."
+  },
+  {
+   "from": 698,
+   "to": 799,
+   "title": "Unified Silla, Balhae and the Umayyad Caliphate",
+   "note": "Dae Joyeong founded Balhae in 698. Tang China, Unified Silla, Balhae, the Umayyad Caliphate, the Byzantine Empire and the Tibetan Empire were contemporary."
+  },
+  {
+   "from": 800,
+   "to": 899,
+   "title": "Abbasid Caliphate and Carolingian Empire",
+   "note": "The Abbasid Caliphate, the Carolingian Empire, Tang China, Balhae, Unified Silla and the Byzantine Empire."
+  },
+  {
+   "from": 900,
+   "to": 917,
+   "title": "Decline of Tang; Later Three Kingdoms and Balhae",
+   "note": "Tang China was declining as Later Baekje, Taebong and Silla formed the Later Three Kingdoms alongside Balhae; the Samanid Empire, Abbasid Caliphate and Byzantine Empire stood across Eurasia."
+  },
+  {
+   "from": 918,
+   "to": 935,
+   "title": "Founding of Goryeo and Unification of the Later Three Kingdoms",
+   "note": "Wang Geon founded Goryeo in 918 and unified the Later Three Kingdoms in 936. Balhae fell to the Khitan in 926."
+  },
+  {
+   "from": 936,
+   "to": 999,
+   "title": "Goryeo and Song China",
+   "note": "Goryeo, Song (Northern Song) China, the Byzantine Empire, the Fatimid Caliphate, Kievan Rus and Heian Japan."
+  },
+  {
+   "from": 1000,
+   "to": 1099,
+   "title": "Song China, Goryeo and the Islamic Golden Age",
+   "note": "Northern Song, Goryeo, the Byzantine Empire, the Fatimid Caliphate, the Seljuks, Kievan Rus, the Chola Empire and Heian/Kamakura Japan."
+  },
+  {
+   "from": 1100,
+   "to": 1125,
+   "title": "Great Seljuk Empire and Northern Song",
+   "note": "The Great Seljuk Empire, Northern Song, Liao, the Almoravid dynasty, Goryeo and the Byzantine Empire."
+  },
+  {
+   "from": 1126,
+   "to": 1199,
+   "title": "Jin, Southern Song and Goryeo",
+   "note": "Jin, Southern Song, Western Xia, Goryeo, the Ayyubid Sultanate, the Byzantine Empire and the Kamakura Shogunate (from 1185)."
+  },
+  {
+   "from": 1200,
+   "to": 1270,
+   "title": "Expansion of the Mongol Empire",
+   "note": "Genghis Khan's Mongol Empire conquered across Eurasia, destroying Jin, Western Xia and Khwarezm, while Goryeo resisted the Mongols from 1231."
+  },
+  {
+   "from": 1271,
+   "to": 1367,
+   "title": "Yuan China and Goryeo",
+   "note": "Yuan China, Goryeo, the Golden Horde, the Ilkhanate, the Chagatai Khanate, the Mamluk Sultanate, the Khmer Empire and the Mali Empire."
+  },
+  {
+   "from": 1368,
+   "to": 1391,
+   "title": "Founding of Ming China and Late Goryeo",
+   "note": "The Ming dynasty was founded in 1368 and pushed the Yuan back to the Mongolian plateau; Goryeo gave way to Joseon in 1392. The Timurid Empire, Ottoman Empire and Ashikaga Shogunate were contemporary."
+  },
+  {
+   "from": 1392,
+   "to": 1449,
+   "title": "Ming China, Joseon and the Timurid Empire",
+   "note": "Yi Seong-gye founded Joseon in 1392, contemporary with Ming China, the Timurid Empire, the Ottoman Empire and the Ashikaga Shogunate."
+  },
+  {
+   "from": 1450,
+   "to": 1591,
+   "title": "Renaissance, Age of Exploration and Early Joseon",
+   "note": "Joseon, Ming China, the Ottoman Empire, Safavid Persia, the Inca Empire, the Aztec Triple Alliance, Portugal, Spain and Venice."
+  },
+  {
+   "from": 1592,
+   "to": 1599,
+   "title": "Imjin War and East Asian Politics",
+   "note": "Japan's invasion in 1592 began the seven-year Imjin War between Joseon, Ming China and Japan. Safavid Persia, the Ottoman Empire and the Mughal Empire were contemporary."
+  },
+  {
+   "from": 1600,
+   "to": 1749,
+   "title": "Tokugawa Shogunate, Qing China and Mughal India",
+   "note": "The Tokugawa Shogunate, Qing China, the Mughal Empire, the Ottoman Empire, the Spanish Empire, Tsardom of Russia and Joseon."
+  },
+  {
+   "from": 1750,
+   "to": 1799,
+   "title": "Enlightenment, Industrial Revolution and Late Joseon",
+   "note": "Britain, the Kingdom of France, Qing China, Joseon, the Russian Empire, the Ottoman Empire and the United States (from 1776)."
+  },
+  {
+   "from": 1800,
+   "to": 1849,
+   "title": "Qing China, Joseon and the Napoleonic Era",
+   "note": "Qing China, Joseon, the French Consulate and First Empire, Britain, the Russian Empire, the Ottoman Empire, the United States and the Mughal Empire."
+  },
+  {
+   "from": 1850,
+   "to": 1896,
+   "title": "Imperialism and Modernization",
+   "note": "The British Empire, Russian Empire, Qing China, Empire of Japan, United States, German Empire, French Third Republic and Joseon."
+  },
+  {
+   "from": 1897,
+   "to": 1910,
+   "title": "Korean Empire and the Great Powers",
+   "note": "The Korean Empire was proclaimed in 1897 but was annexed by Japan in 1910. The British Empire, Russian Empire, Qing China, Empire of Japan, United States and German Empire were contemporary."
+  },
+  {
+   "from": 1911,
+   "to": 1945,
+   "title": "World Wars and Japanese Colonial Rule",
+   "note": "The era of the First and Second World Wars and Japanese colonial rule over Korea (1910–1945). After 1945, the Republic of Korea and DPRK governments were established in 1948."
+  },
+  {
+   "from": 1946,
+   "to": 1991,
+   "title": "Cold War, Division and the Republic of Korea",
+   "note": "The US–Soviet Cold War and the division of the Korean Peninsula (governments in North and South from 1948; Korean War 1950–1953)."
+  },
+  {
+   "from": 1992,
+   "to": 2020,
+   "title": "Post-Cold War and the 21st Century",
+   "note": "The multipolar order after the fall of the USSR and the 21st century: today's states, including the Republic of Korea, the DPRK, the United States, China, Japan, the Russian Federation and the European Union."
+  }
+ ]
+}
