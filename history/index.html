@@ -7,7 +7,7 @@
   <meta name="description" content="고해상도 세계 지형도와 빙하기 해안선 지도 위에서 시대별 국가·지역 경계와 주요 도시, 주요 역사 사건을 찾아보는 인터랙티브 지도. 약 2만 년 전부터 2020년까지, 100년 간격 시간축 위에서 1·10·50·100·1000년 단위로 이동.">
   <title>🌍 시대별 세계 지도 탐색</title>
   <link rel="stylesheet" href="assets/leaflet/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=20261230d">
+  <link rel="stylesheet" href="style.css?v=20261230e">
 </head>
 <body>
   <header id="topbar">
@@ -20,6 +20,12 @@
       <span class="basemap-label" data-i18n="basemapLabel">배경 지도</span>
       <button type="button" id="bm-terrain" class="bm-btn active" data-basemap="terrain" aria-pressed="true" title="16,200×8,100 고해상도 지형도 (현재의 해안선·국경선)" data-i18n-title="bmTerrainTitle"><span class="bm-full" data-i18n="bmTerrainFull">고해상도 지형도</span><span class="bm-short" data-i18n="bmTerrainShort">지형도</span></button>
       <button type="button" id="bm-ice" class="bm-btn" data-basemap="ice" aria-pressed="false" title="빙하기 해안선 지도 (약 2만 년 전~기원전 5000년경 해안선)" data-i18n-title="bmIceTitle"><span class="bm-full" data-i18n="bmIceFull">빙하기 해안선</span><span class="bm-short" data-i18n="bmIceShort">빙하기</span></button>
+    </div>
+
+    <div class="view-switch" id="view-switch" role="group" aria-label="보기 모드 전환 (2D 지도 · 3D 지구본)" data-i18n-aria="viewGroup">
+      <span class="view-label" data-i18n="viewLabel">보기</span>
+      <button type="button" id="view-2d" class="vw-btn active" data-view="2d" aria-pressed="true" title="평면 지도 보기 (기본)" data-i18n-title="view2dTitle"><span class="vw-full" data-i18n="view2dFull">2D 지도</span><span class="vw-short" data-i18n="view2dShort">2D</span></button>
+      <button type="button" id="view-3d" class="vw-btn" data-view="3d" aria-pressed="false" title="3D 지구본 보기 — 구체를 남북·동서로 자유롭게 회전" data-i18n-title="view3dTitle"><span class="vw-full" data-i18n="view3dFull">3D 지구본</span><span class="vw-short" data-i18n="view3dShort">3D</span></button>
     </div>
 
     <div class="search-wrap" role="search">
@@ -55,6 +61,14 @@
 
   <main id="map-wrap">
     <div id="map" aria-label="시대별 세계 지도" data-i18n-aria="mapAria"></div>
+
+    <!-- 3D 지구본 보기 모드: 3D 버튼을 처음 눌렀을 때만 globe3d.js + Three.js를 불러옵니다 -->
+    <div id="globe-wrap" hidden aria-label="3D 지구본" data-i18n-aria="globeAria">
+      <div id="globe-stage"></div>
+      <div id="globe-msg" hidden aria-live="polite"></div>
+      <div id="globe-hint" aria-hidden="true" data-i18n="globeHint">드래그: 자유 회전(북극·남극 너머) · 휠/핀치: 확대·축소 · 클릭: 경계·도시·지역 선택</div>
+      <div id="globe-attr" class="globe-attr"></div>
+    </div>
 
     <section id="era-badge" aria-live="polite">
       <div class="era-badge-head">
@@ -155,6 +169,13 @@
           <li>지도는 <strong>동서로 무한히 이어집니다</strong>(지구본처럼). 날짜변경선(±180°)을 넘어 베링기아에서 알래스카·추코트카로 스크롤해도 타일·경계·도시·마커가 끊기지 않으며, 위도는 남북극(±90°)까지만 이동합니다.</li>
           <li>처음 열면 <strong>한반도가 정중앙</strong>에 오도록 동아시아(약 100°~155°E, 12°~65°N) 배율로 표시합니다.</li>
         </ul>
+        <h3>3D 지구본 보기 모드 (2D | 3D)</h3>
+        <ul>
+          <li>헤더의 <strong>2D | 3D</strong> 전환으로 평면 지도와 3D 지구본을 오갈 수 있습니다. 3D 지구본은 <strong>3D 버튼을 처음 눌렀을 때만</strong> 불러오므로 기본 2D 화면의 첫 로딩 속도에는 영향이 없습니다.</li>
+          <li>지구본은 <strong>Three.js r128</strong>(MIT, 로컬 번들)로 그리며, 4096×2048 WebP 구형 텍스처 2장(<code>assets/globe-v3.webp</code> 지형도 · <code>assets/globe-ice.webp</code> 빙하기)은 배경 지도 타일(z=2)에서 만들었습니다. <strong>드래그하면 북극·남극 너머까지 제한 없이</strong> 동서·남북 어느 방향으로든 자유롭게 회전하고(쿼터니언 기반), 휠·핀치로 확대·축소합니다.</li>
+          <li>배경 지도(지형도 ↔ 빙하기) 전환, 시대 이동, 검색, 주요 사건, 주요 도시·빙하기 지역 마커, <strong>경계 표시</strong>와 정치체 클릭(상세 카드)이 3D에서도 그대로 동작합니다. 2D ↔ 3D 전환 시 보던 <strong>중심 위경도</strong>가 이어집니다.</li>
+          <li>3D 지구본을 그릴 수 없는 기기(WebGL 미지원)에서는 안내 메시지와 함께 자동으로 2D 지도로 돌아갑니다.</li>
+        </ul>
         <h3>시기 설명 — 시대 특징 요약 (정치·사상·문화·대표 사건)</h3>
         <ul>
           <li><strong>시기 설명</strong> 기본 화면에는 선택한 연도의 <strong>🏛 정치·사회 형태</strong>, <strong>📚 사상·문화</strong>, <strong>⚡ 대표 사건</strong>을 간략히 정리해 보여 줍니다. 기원전 20,000년(빙하기 극대기)부터 2020년까지 빈 구간 없이 22개 시기 구간으로 나누었습니다.</li>
@@ -223,6 +244,13 @@
           <li>The map <strong>continues endlessly east–west</strong> like a globe: scrolling across the antimeridian (±180°) from Beringia to Alaska and Chukotka keeps tiles, borders, cities and markers continuous. Vertically the map is limited to the poles (±90°).</li>
           <li>On open the map centers on <strong>the Korean Peninsula</strong> at a zoom framing East Asia (c. 100°–155°E, 12°–65°N).</li>
         </ul>
+        <h3>3D Globe view (2D | 3D)</h3>
+        <ul>
+          <li>Use the <strong>2D | 3D</strong> switch in the header to move between the flat map and the 3D globe. The 3D globe is loaded <strong>only when the 3D button is pressed for the first time</strong>, so the default 2D screen keeps its first-load speed.</li>
+          <li>The globe is rendered with <strong>Three.js r128</strong> (MIT, local bundle). Its two 4096×2048 WebP sphere textures (<code>assets/globe-v3.webp</code> relief and <code>assets/globe-ice.webp</code> Ice Age) were built from the base-map tiles (z=2). <strong>Dragging rotates the sphere freely in any direction — including across the North and South Poles</strong> (quaternion trackball); wheel or pinch zooms.</li>
+          <li>Base-map switching (Relief ↔ Ice Age), the timeline, search, key events, major-city and Ice Age-site markers, <strong>Borders</strong> and clicking a polity for its detail card all work in 3D too. Switching 2D ↔ 3D keeps the <strong>center latitude/longitude</strong> you were viewing.</li>
+          <li>On devices that cannot render the 3D globe (no WebGL), a notice appears and the view returns automatically to the 2D map.</li>
+        </ul>
         <h3>Period Guide — Era Features (politics · ideas · culture · key events)</h3>
         <ul>
           <li>The default <strong>Period Guide</strong> panel briefly summarizes the selected year’s <strong>🏛 Politics &amp; Society</strong>, <strong>📚 Ideas &amp; Culture</strong> and <strong>⚡ Key Developments</strong>; it covers 20,000 BCE (Last Glacial Maximum) to 2020 CE without gaps in 22 period blocks.</li>
@@ -276,6 +304,6 @@
   <div id="toast" hidden></div>
 
   <script src="assets/leaflet/leaflet.js"></script>
-  <script src="app.js?v=20261230d"></script>
+  <script src="app.js?v=20261230e"></script>
 </body>
 </html>

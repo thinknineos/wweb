@@ -68,8 +68,13 @@
     viewExact: true,      // 현재 viewEra가 정확히 일치하는 시대인지
     climateEvents: [],    // 기후변화 이벤트 빠른 이동 버튼 15개 (data/climate_events.json)
     markerCopies: {},     // 마커 동서 복제본 (id → [-360, 0, +360] 오프셋 마커 배열)
-    sliceClones: []       // 현재 슬라이스 폴리곤의 동서 복제본
+    sliceClones: [],      // 현재 슬라이스 폴리곤의 동서 복제본
+    viewMode: '2d'        // '2d' = Leaflet 평면 지도(기본) · '3d' = Three.js 3D 지구본(lazy-load)
   };
+
+  // 3D 지구본 상태 (globe3d.js는 사용자가 3D 버튼을 처음 눌렀을 때만 lazy-load)
+  var globe = { inst: null, loading: null, enterToken: 0 };
+  var globeEnter = null;
 
   var SOURCE_CLIO = {
     label: 'Cliopatria — Seshat Global History Databank (CC BY 4.0)',
@@ -154,7 +159,17 @@
       quickAria: '시대 빠른 이동',
       aboutTitle: '출처·안내',
       aboutCloseAria: '닫기',
-      langSwitchAria: '언어 전환'
+      langSwitchAria: '언어 전환',
+      viewGroup: '보기 모드 전환 (2D 지도 · 3D 지구본)',
+      viewLabel: '보기',
+      view2dFull: '2D 지도',
+      view2dShort: '2D',
+      view2dTitle: '평면 지도 보기 (기본)',
+      view3dFull: '3D 지구본',
+      view3dShort: '3D',
+      view3dTitle: '3D 지구본 보기 — 구체를 남북·동서로 자유롭게 회전',
+      globeAria: '3D 지구본',
+      globeHint: '드래그: 자유 회전(북극·남극 너머) · 휠/핀치: 확대·축소 · 클릭: 경계·도시·지역 선택'
     },
     en: {
       siteTitle: '🌍 World Map Through the Ages',
@@ -199,7 +214,17 @@
       quickAria: 'Quick jump to era',
       aboutTitle: 'Sources & Notes',
       aboutCloseAria: 'Close',
-      langSwitchAria: 'Language'
+      langSwitchAria: 'Language',
+      viewGroup: 'Switch view mode (2D map · 3D globe)',
+      viewLabel: 'View',
+      view2dFull: '2D Map',
+      view2dShort: '2D',
+      view2dTitle: 'Flat 2D map (default)',
+      view3dFull: '3D Globe',
+      view3dShort: '3D',
+      view3dTitle: '3D globe — rotate freely across poles and longitudes',
+      globeAria: '3D globe',
+      globeHint: 'Drag: free rotation (across poles) · wheel/pinch: zoom · click: select a border, city or site'
     }
   };
 
@@ -242,6 +267,7 @@
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    updateGlobeAttr();
   }
 
   var els = {
@@ -284,7 +310,14 @@
     mDescSub: $('m-desc-sub'),
     aboutModal: $('about-modal'),
     aboutClose: $('about-close'),
-    toast: $('toast')
+    toast: $('toast'),
+    viewSwitch: $('view-switch'),
+    view2d: $('view-2d'),
+    view3d: $('view-3d'),
+    globeWrap: $('globe-wrap'),
+    globeStage: $('globe-stage'),
+    globeMsg: $('globe-msg'),
+    globeAttr: $('globe-attr')
   };
 
   /* ---------------- 모바일 상단 드로어 ---------------- */
@@ -559,6 +592,11 @@
       map.flyTo(center, zoom, opts);
       return;
     }
+    // 3D 지구본 모드: 같은 비행 요청을 구체 회전(쿼터니언 슬레르프)으로 처리합니다.
+    if (state.viewMode === '3d' && globe.inst) {
+      globe.inst.flyTo(lat, lon, opts || {});
+      return;
+    }
     try {
       var c = map.getCenter();
       if (c && typeof c.lng === 'number') {
@@ -703,6 +741,7 @@
     if (els.basemapBadge) els.basemapBadge.textContent = txt ? txt.badge : '';
     if (els.basemapBadge) els.basemapBadge.setAttribute('data-basemap', state.basemap);
     syncEraOverviewExtra();
+    notifyGlobe();
   }
 
   function setBasemap(name, opts) {
@@ -730,6 +769,7 @@
       }
     }
     if (opts.toast && changed) toast(basemapText(name).toast);
+    notifyGlobe();
   }
 
   setBasemap('terrain');
@@ -835,6 +875,7 @@
       markerObjs[m.id] = copies[WRAP_OFFSETS.indexOf(0)];
       state.markerCopies[m.id] = copies;
     });
+    notifyGlobe();
   }
 
   function setActiveMarker(id) {
@@ -847,6 +888,7 @@
       var el0 = markerObjs[k] && markerObjs[k].getElement();
       if (el0) el0.classList.toggle('active', k === id);
     });
+    notifyGlobe();
   }
 
   /* ---------------- 시대별 주요 도시 ---------------- */
@@ -860,6 +902,7 @@
         if (el) el.classList.toggle('active', cityKey(it.city, it.year) === key);
       });
     });
+    notifyGlobe();
   }
 
   function cityDisplayName(c) { return isEn() ? (c.en || c.ko) : c.ko; }
@@ -867,7 +910,7 @@
   function renderCities(era) {
     cityLayer.clearLayers();
     state.cityItems = [];
-    if (!era || !state.showCities) return;
+    if (!era || !state.showCities) { notifyGlobe(); return; }
     var cityYear = era.cities_year != null ? era.cities_year : era.year;
     var list = (state.cities && state.cities.by_year && state.cities.by_year[String(cityYear)]) || [];
     list.forEach(function (c) {
@@ -904,6 +947,7 @@
       state.cityItems.push({ mk: copies[WRAP_OFFSETS.indexOf(0)], copies: copies, city: c, year: era.year });
     });
     setTimeout(updateCityLabelCollision, 30);
+    notifyGlobe();
   }
 
   // 겹치는 도시 라벨은 인구가 큰 도시를 우선해 낮은 쪽을 접습니다 (현재 줌 기준).
@@ -1099,7 +1143,7 @@
     ensureCitiesVisible();
     setActiveCity(cityKey(c, era.year));
     showCityPanel(c, era);
-    if (opts.popup !== false) openCityPopup(c, era);
+    if (opts.popup !== false && state.viewMode !== '3d') openCityPopup(c, era);
   }
 
   function showCityPanel(c, era) {
@@ -1332,6 +1376,7 @@
         els.badgeCount.textContent = '';
       }
       syncEraOverviewExtra();
+      notifyGlobe();
       return;
     }
     var cityTxt = cityN ? ' · 주요 도시 ' + cityN + '곳' : '';
@@ -1349,6 +1394,7 @@
       els.badgeCount.textContent = '';
     }
     syncEraOverviewExtra();
+    notifyGlobe();
   }
 
   // 모바일 「시기 설명」 드로어의 연대 개요에 상단 배지(개수·배경 지도 안내)를 옮겨 담습니다.
@@ -1513,6 +1559,7 @@
       try { state.selectedLayer.setStyle(baseStyle(state.selectedLayer.feature)); } catch (e) { /* ignore */ }
       state.selectedLayer = null;
     }
+    notifyGlobe();
   }
 
   function typeLabel(raw, source, typeKo) {
@@ -2086,6 +2133,7 @@
         '<p class="panel-note">※ Historical borders are approximate references with no legal force. Click any spot to see its latitude and longitude at the bottom left.</p>';
       openPanel(html, 'feature', mainName);
       updateHash(p.name || '');
+      notifyGlobe();
       if (opts.fly) {
         var z = opts.zoom || Math.max(map.getZoom(), 4);
         flyToWrapped([lat, lon], z, { duration: 0.75 });
@@ -2163,6 +2211,7 @@
 
     openPanel(html, 'feature', koName || '이름 없는 영역');
     updateHash(p.name || '');
+    notifyGlobe();
 
     if (opts.fly) {
       var zk = opts.zoom || Math.max(map.getZoom(), 4);
@@ -2782,6 +2831,230 @@
     return out;
   }
 
+  /* ---------------- 보기 모드: 2D 지도 | 3D 지구본 (lazy-load) ---------------- */
+  function updateViewUI() {
+    var is3d = state.viewMode === '3d';
+    if (els.view2d) {
+      els.view2d.classList.toggle('active', !is3d);
+      els.view2d.setAttribute('aria-pressed', !is3d ? 'true' : 'false');
+    }
+    if (els.view3d) {
+      els.view3d.classList.toggle('active', is3d);
+      els.view3d.setAttribute('aria-pressed', is3d ? 'true' : 'false');
+    }
+    document.body.classList.toggle('view-3d', is3d);
+  }
+
+  function updateGlobeAttr() {
+    if (!els.globeAttr) return;
+    var clio = '<a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> (CC BY 4.0)';
+    var hb = '<a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (GPL-3.0)';
+    els.globeAttr.innerHTML = isEn()
+      ? ('3D globe: Three.js r128 (MIT) · 4096×2048 texture from tiles z=2 · Borders: ' + clio + ' · ' + hb)
+      : ('3D 지구본: Three.js r128 (MIT) · 타일 z=2 기반 4096×2048 텍스처 · 경계: ' + clio + ' · ' + hb);
+  }
+
+  function updateGlobeMsg(kind) {
+    if (!els.globeMsg) return;
+    if (!kind || kind === 'hide') {
+      els.globeMsg.hidden = true;
+      els.globeMsg.textContent = '';
+      els.globeMsg.classList.remove('is-error');
+      return;
+    }
+    if (kind === 'loading') {
+      els.globeMsg.textContent = tr('3D 지구본 불러오는 중…', 'Loading 3D globe…');
+      els.globeMsg.classList.remove('is-error');
+      els.globeMsg.hidden = false;
+    } else if (kind === 'error') {
+      els.globeMsg.textContent = tr('3D 지구본을 표시하지 못했습니다.', 'Could not display the 3D globe.');
+      els.globeMsg.classList.add('is-error');
+      els.globeMsg.hidden = false;
+    }
+  }
+
+  function loadScriptOnce(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = false;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error('script load failed: ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function ensureGlobeLibs() {
+    if (window.AtlasGlobe) return Promise.resolve(window.AtlasGlobe);
+    if (globe.loading) return globe.loading;
+    globe.loading = loadScriptOnce('assets/three/three.min.js')
+      .then(function () { return loadScriptOnce('globe3d.js?v=20261230a'); })
+      .then(function () {
+        if (!window.AtlasGlobe) throw new Error('AtlasGlobe missing');
+        return window.AtlasGlobe;
+      })
+      .catch(function (err) {
+        globe.loading = null;
+        throw err;
+      });
+    return globe.loading;
+  }
+
+  // 3D 지구본에 넘기는 현재 장면 스냅샷 (경계·도시·마커·선택 상태)
+  function makeGlobeScene() {
+    var era = state.viewEra || state.eras[state.eraIndex];
+    var slice = (era && era.file && state.sliceCache[era.file]) || null;
+    var cityYear = era ? (era.cities_year != null ? era.cities_year : era.year) : null;
+    var cityList = (cityYear != null && state.cities && state.cities.by_year && state.cities.by_year[String(cityYear)]) || [];
+    var selectedProps = (state.selectedLayer && state.selectedLayer.feature) ? state.selectedLayer.feature.properties : null;
+    return {
+      basemap: state.basemap,
+      lang: state.lang,
+      showBorders: state.showBorders,
+      showCities: state.showCities,
+      showMarkers: state.showMarkers,
+      slice: slice,
+      selectedProps: selectedProps,
+      cities: cityList.map(function (c) {
+        return {
+          lat: c.lat, lon: c.lon,
+          name: cityDisplayName(c),
+          active: !!era && cityKey(c, era.year) === state.selectedCityKey,
+          ref: c
+        };
+      }),
+      markers: state.markers.map(function (m) {
+        return { lat: m.lat, lon: m.lon, name: markerDisplayName(m), active: m.id === state.selectedMarkerId, ref: m };
+      })
+    };
+  }
+
+  function notifyGlobe() {
+    if (state.viewMode !== '3d' || !globe.inst) return;
+    try { globe.inst.refresh(makeGlobeScene()); } catch (e) { /* ignore */ }
+  }
+
+  function makeGlobeApi() {
+    return {
+      tr: tr,
+      toast: toast,
+      getScene: makeGlobeScene,
+      onSelectFeature: function (props) {
+        var layer = null;
+        for (var i = 0; i < state.layers.length; i++) {
+          if (state.layers[i].feature && state.layers[i].feature.properties === props) { layer = state.layers[i]; break; }
+        }
+        if (layer) selectFeature(layer, layer.feature, { fly: false });
+      },
+      onSelectCity: function (c) {
+        var era = state.viewEra || state.eras[state.eraIndex];
+        if (c && era) selectCity(c, era, { popup: false });
+      },
+      onSelectMarker: function (m) { goToMarker(m); },
+      onEmptyClick: function () {
+        if (isMobileLayout() && state.mobileDrawer) setMobileDrawer(null);
+        if (els.panel.getAttribute('data-kind') !== 'era') {
+          clearSelection();
+          closePanel();
+          setActiveMarker(null);
+          setActiveCity(null);
+          updateHash('');
+        }
+      },
+      onCoords: function (lat, lng) {
+        var ln = normLng(lng);
+        els.coords.textContent = tr('위도 ', 'Lat ') + Math.abs(lat).toFixed(2) + '°' + (lat >= 0 ? 'N' : 'S') +
+          tr(' · 경도 ', ' · Lon ') + Math.abs(ln).toFixed(2) + '°' + (ln >= 0 ? 'E' : 'W');
+      },
+      onMsg: function (kind) { updateGlobeMsg(kind); },
+      onFatal: function () {
+        if (state.viewMode !== '3d') return;
+        toast(tr('3D 그래픽을 표시하지 못해 2D 지도로 돌아갑니다.', 'Could not display 3D graphics; returning to the 2D map.'));
+        if (globe.inst) {
+          try { globe.inst.destroy(); } catch (e) { /* ignore */ }
+          globe.inst = null;
+        }
+        exit3D();
+      }
+    };
+  }
+
+  function enter3D() {
+    if (globeEnter) return globeEnter;
+    var token = ++globe.enterToken;
+    if (els.globeWrap) els.globeWrap.hidden = false;
+    updateGlobeMsg('loading');
+    if (els.view3d) els.view3d.classList.add('is-loading');
+    globeEnter = ensureGlobeLibs().then(function (AtlasGlobe) {
+      if (token !== globe.enterToken) return;   // 로딩 중에 2D로 돌아감
+      if (!globe.inst) {
+        try { globe.inst = AtlasGlobe.create(els.globeStage, makeGlobeApi()); }
+        catch (e) { console.warn('3D globe init failed:', e); globe.inst = null; }
+        if (!globe.inst) {
+          if (els.globeWrap) els.globeWrap.hidden = true;
+          updateGlobeMsg('hide');
+          toast(tr('이 기기에서는 3D 지구본(WebGL)을 표시할 수 없어 2D 지도를 유지합니다.', 'This device cannot display the 3D globe (WebGL); staying on the 2D map.'));
+          return;
+        }
+      }
+      var c = null;
+      try { c = map.getCenter(); } catch (e2) { /* ignore */ }
+      var lat = c ? c.lat : 38.5;
+      var lng = c ? normLng(c.lng) : 127.5;
+      state.viewMode = '3d';
+      updateViewUI();
+      if (isMobileLayout() && state.mobileDrawer) setMobileDrawer(null);
+      globe.inst.show({ lat: lat, lng: lng, scene: makeGlobeScene() });
+      updateGlobeAttr();
+    }).catch(function (err) {
+      console.warn('3D globe load failed:', err);
+      state.viewMode = '2d';
+      if (globe.inst) { try { globe.inst.hide(); } catch (e3) { /* ignore */ } }
+      if (els.globeWrap) els.globeWrap.hidden = true;
+      updateViewUI();
+      updateGlobeMsg('hide');
+      toast(tr('3D 지구본을 불러오지 못해 2D 지도로 돌아갑니다.', 'Could not load the 3D globe; returning to the 2D map.'));
+    }).then(function () {
+      if (els.view3d) els.view3d.classList.remove('is-loading');
+      globeEnter = null;
+    });
+    return globeEnter;
+  }
+
+  function exit3D() {
+    globe.enterToken++;
+    globeEnter = null;
+    var was3d = state.viewMode === '3d';
+    var ctr = null;
+    if (was3d && globe.inst) {
+      try { ctr = globe.inst.getCenter(); } catch (e) { /* ignore */ }
+    }
+    if (globe.inst) globe.inst.hide();
+    state.viewMode = '2d';
+    if (els.globeWrap) els.globeWrap.hidden = true;
+    updateViewUI();
+    updateGlobeMsg('hide');
+    if (els.view3d) els.view3d.classList.remove('is-loading');
+    if (was3d && ctr && !isNaN(ctr.lat) && !isNaN(ctr.lng)) {
+      try {
+        var cur = map.getCenter();
+        var d = ((normLng(ctr.lng) - cur.lng + 540) % 360) - 180;
+        map.setView([Math.max(-85, Math.min(85, ctr.lat)), cur.lng + d], map.getZoom(), { animate: false });
+      } catch (e2) { /* ignore */ }
+    }
+    try { map.invalidateSize(); } catch (e3) { /* ignore */ }
+    return Promise.resolve();
+  }
+
+  function setViewMode(mode) {
+    mode = mode === '3d' ? '3d' : '2d';
+    if (mode === '3d') {
+      if (state.viewMode === '3d' && globe.inst) return Promise.resolve();
+      return enter3D();
+    }
+    return exit3D();
+  }
+
   /* ---------------- UI 이벤트 ---------------- */
   function buildQuickButtons() {
     els.quickButtons.innerHTML = '';
@@ -2959,6 +3232,7 @@
     if (state.showMarkers) markerLayer.addTo(map);
     else map.removeLayer(markerLayer);
     if (!state.showMarkers) setActiveMarker(null);
+    notifyGlobe();
   });
 
   if (els.toggleCities) {
@@ -2976,6 +3250,7 @@
           closePanel();
         }
       }
+      notifyGlobe();
     });
   }
 
@@ -2988,11 +3263,18 @@
       polygonLayer.clearLayers();
       clearSelection();
     }
+    notifyGlobe();
   });
 
   Array.prototype.forEach.call(document.querySelectorAll('.bm-btn'), function (btn) {
     btn.addEventListener('click', function () {
       setBasemap(btn.getAttribute('data-basemap'), { toast: true });
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.vw-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      setViewMode(btn.getAttribute('data-view'));
     });
   });
 
@@ -3168,6 +3450,7 @@
       state.viewEra = buildViewEra(startResolved.idx, startResolved.year, startResolved.exact);
       updateStepUnitUI();
       updateBasemapUI();
+      updateViewUI();
       return renderEra().then(function () {
         if (h.name) {
           var found = null;
@@ -3229,6 +3512,9 @@
     firstAppearanceYear: firstAppearanceYear,
     firstYearForAlias: firstYearForAlias,
     setBasemap: setBasemap,
+    setViewMode: setViewMode,
+    globe: globe,
+    makeGlobeScene: makeGlobeScene,
     setMobileDrawer: setMobileDrawer,
     isMobileLayout: isMobileLayout,
     setDefaultView: setDefaultView,
